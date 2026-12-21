@@ -93,7 +93,7 @@ it("exposes sources and stats", async () => {
   expect(data.sources).toHaveLength(14);
   expect(data.excluded).toHaveLength(3);
   expect(data.latestRun.status).toBe("ok");
-  expect(data.promptVersion).toBe("v1.0.0");
+  expect(data.promptVersion).toBe("v1.1.0");
 });
 it("separates feeds and returns attributed detail", async () => {
   const { stories } = await (await api("stories")).json<any>();
@@ -159,6 +159,7 @@ async function postPath(action: string) {
 }
 it.each(["vote", "report"])("guards %s requests", async (action) => {
   const url = await postPath(action);
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
   const body = JSON.stringify({ reason: "error", turnstileToken: "test" });
   const post = (raw: string, bindings = env, ip = "192.0.2.2") =>
     worker.fetch(
@@ -184,6 +185,19 @@ it.each(["vote", "report"])("guards %s requests", async (action) => {
   vi.stubGlobal("fetch", verify);
   for (const status of [403, 503, 503, action === "vote" ? 200 : 201])
     expect((await post(body, protectedEnv)).status).toBe(status);
+  expect(log.mock.calls.map(([line]) => JSON.parse(line))).toMatchObject(
+    [
+      "unavailable",
+      "unavailable",
+      "verification_unavailable",
+      "verification_unavailable",
+    ].map((error) => ({
+      event: "api_error",
+      status: 503,
+      method: "POST",
+      error,
+    })),
+  );
 });
 it.each([
   ["vote", 30, 200],
@@ -210,6 +224,7 @@ it.each([
   },
 );
 it("hides unexpected database errors", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
   const res = await worker.fetch(
     new Request("https://example.org/api/stories"),
     {
@@ -221,6 +236,12 @@ it("hides unexpected database errors", async () => {
     },
   );
   expect(res.status).toBe(500);
+  expect(log).toHaveBeenCalledTimes(1);
+  expect(JSON.parse(log.mock.calls[0][0])).toMatchObject({
+    event: "api_error",
+    status: 500,
+    error: "Error",
+  });
   expect(await res.json()).toEqual({ error: "internal_error" });
 });
 it("retries only unindexed articles without reassigning them", async () => {
@@ -309,5 +330,24 @@ it("logs both rejected outputs and counts the cluster once", async () => {
     succeeded: 0,
     rejected: 1,
     reasons: { "Schema: headline (invalid_type)": 1 },
+  });
+});
+
+it("logs a failed run once if the final write fails", async () => {
+  vi.stubGlobal("fetch", fetcher);
+  const log = vi.spyOn(console, "log").mockImplementation(() => {});
+  const DB = {
+    batch: env.DB.batch.bind(env.DB),
+    prepare(statement: string) {
+      if (statement.startsWith("UPDATE pipeline_runs"))
+        throw Error("final write failed");
+      return env.DB.prepare(statement);
+    },
+  } as D1Database;
+  await expect(runPipeline({ DB })).rejects.toThrow("final write failed");
+  expect(log).toHaveBeenCalledTimes(1);
+  expect(JSON.parse(log.mock.calls[0][0])).toMatchObject({
+    event: "pipeline_run",
+    status: "failed",
   });
 });

@@ -1,5 +1,5 @@
 import { readText } from "./read-text";
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { z } from "zod";
 import type { Env } from "./env";
 import { runPipeline } from "./pipeline/run";
@@ -8,18 +8,19 @@ import { rankingSql } from "./ranking";
 import { SOURCES, EXCLUDED_SOURCES } from "./sources/catalog";
 import { SYNTHESIS_PROMPT_VERSION } from "./prompts/neutral-synthesis";
 const app = new Hono<{ Bindings: Env }>();
-app.onError((error, c) => {
+function apiError(c: Context, status: 500 | 503, code: string, error = code) {
   console.error(
     JSON.stringify({
       event: "api_error",
       method: c.req.method,
       route: c.req.routePath,
-      error: error.name,
-      status: 500,
+      error,
+      status,
     }),
   );
-  return c.json({ error: "internal_error" }, 500);
-});
+  return c.json({ error: code }, status);
+}
+app.onError((error, c) => apiError(c, 500, "internal_error", error.name));
 const publicColumns =
   "id,canonical_headline,source_count,votes_count,first_seen_at,updated_at,status";
 app.get("/api/health", (c) => c.json({ ok: true }));
@@ -147,7 +148,7 @@ app.post("/api/stories/:id/:action", async (c) => {
   const parsed = action === "report" ? report.safeParse(body) : null;
   if (parsed && !parsed.success)
     return c.json({ error: "Invalid report" }, 400);
-  if (!hash) return c.json({ error: "unavailable" }, 503);
+  if (!hash) return apiError(c, 503, "unavailable");
   if (TURNSTILE_SECRET_KEY) {
     const token = z
       .object({ turnstileToken: z.string().trim().min(1).max(2048) })
@@ -157,7 +158,7 @@ app.post("/api/stories/:id/:action", async (c) => {
       if (!(await verifyToken(TURNSTILE_SECRET_KEY, token.data.turnstileToken)))
         return c.json({ error: "Invalid token" }, 403);
     } catch {
-      return c.json({ error: "verification_unavailable" }, 503);
+      return apiError(c, 503, "verification_unavailable");
     }
   }
   const now = Date.now();

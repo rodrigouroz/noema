@@ -259,29 +259,34 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
       : errors.length
         ? "partial"
         : "ok";
-    console.log(
-      JSON.stringify({
-        event: "pipeline_run",
-        run_id: run,
+    let saved = false;
+    try {
+      await sql(
+        `UPDATE pipeline_runs SET finished_at=?,status=?,fetched_count=?,kept_count=?,clustered_count=?,synthesized_count=?,estimated_neurons=?,error_message=? WHERE id=?`,
+        Date.now(),
         status,
-        feeds: { ok: feedsOk, failed: feedsFailed },
-        articles: { fetched, kept },
-        clusters: { created: created.size, updated: updated.size },
-        syntheses: { attempted, succeeded: synthesized, rejected, reasons },
-        duration_ms: Date.now() - started,
-      }),
-    );
-    await sql(
-      `UPDATE pipeline_runs SET finished_at=?,status=?,fetched_count=?,kept_count=?,clustered_count=?,synthesized_count=?,estimated_neurons=?,error_message=? WHERE id=?`,
-      Date.now(),
-      status,
-      fetched,
-      kept,
-      clustered,
-      synthesized,
-      env.AI ? null : 0,
-      errors.join(", ") || null,
-      run,
-    ).run();
+        fetched,
+        kept,
+        clustered,
+        synthesized,
+        env.AI ? null : 0,
+        errors.join(", ") || null,
+        run,
+      ).run();
+      saved = true;
+    } finally {
+      console.log(
+        JSON.stringify({
+          event: "pipeline_run",
+          run_id: run,
+          status: saved ? status : "failed",
+          feeds: { ok: feedsOk, failed: feedsFailed },
+          articles: { fetched, kept },
+          clusters: { created: created.size, updated: updated.size },
+          syntheses: { attempted, succeeded: synthesized, rejected, reasons },
+          duration_ms: Date.now() - started,
+        }),
+      );
+    }
   }
 }
