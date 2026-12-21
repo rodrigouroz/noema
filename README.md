@@ -1,0 +1,49 @@
+# Noema
+
+API para comparar cómo cubren los medios argentinos un mismo hecho. Conserva los titulares y enlaces originales, distingue coincidencias de afirmaciones atribuidas y permite votar ▲ o reportar errores.
+
+El código se publica bajo [AGPL-3.0](LICENSE). Quien ofrezca una versión modificada por red debe ofrecer a sus usuarios el código fuente correspondiente. El [catálogo](src/sources/catalog.ts), los [filtros](src/pipeline/noise-filter.ts), el [prompt versionado](src/prompts/neutral-synthesis.ts) y el [ranking](src/ranking.ts) son públicos y auditables.
+
+## Desarrollo
+
+Con Node.js 24, instalá las dependencias con `npm install`. Después ejecutá **`npm run dev`**. El paso previo aplica las migraciones a D1 local y Wrangler inicia la API en http://localhost:8787/api/health. La base arranca vacía. Para probar el cron, iniciá el servidor con `npm run dev -- --test-scheduled` y ejecutá el siguiente comando desde otra terminal.
+
+```sh
+curl "http://localhost:8787/__scheduled?cron=*/15+*+*+*+*"
+```
+
+- `npm test` ejecuta Vitest con D1 efímera, feeds de prueba y respuestas simuladas de IA.
+- `npm run typecheck` verifica TypeScript en modo estricto.
+- `npm run smoke:feeds` consulta las 23 URL reales de los 14 medios. Muestra los descartes por reglas y URL duplicada, sin aplicar el límite temporal ni llamar a IA. Devuelve un código distinto de cero si falla una consulta.
+
+## Recorrido de una noticia
+
+Cron cada 15 minutos → medios habilitados cuyo intervalo venció → RSS/Atom → filtro de ruido → deduplicación por SHA-256 de la URL normalizada en D1 → clasificación → agrupación por similitud → síntesis → API.
+
+Solo se ingieren notas de las últimas 36 horas. Para Página/12 se usa únicamente título y bajada. No se descargan páginas de artículos. Cada ejecución procesa hasta 80 notas pendientes y 10 síntesis. Las pendientes siguen en D1 mientras estén dentro de la ventana. El umbral de similitud coseno es 0,82.
+
+Con tres medios distintos se solicita una síntesis. Cada hecho compartido requiere enlaces de al menos dos medios. Las afirmaciones individuales requieren su propia URL. Si falla la validación se reintenta una vez. El control verifica la estructura y procedencia de los enlaces. La veracidad del contenido requiere revisión editorial.
+
+## Cloudflare
+
+En `wrangler.toml`, reemplazá el identificador local de **DB** por el de la base D1 correspondiente y aplicá `migrations/0001_init.sql` en ese entorno. Para activar IA y búsqueda semántica, descomentá los bloques **AI** y **VECTORIZE**. Usá un índice Vectorize de 1024 dimensiones con distancia coseno y un índice de metadatos numérico sobre `time` (milisegundos Unix). Los servicios remotos pueden generar cargos.
+
+Sin ambos bindings se comparan palabras de los titulares localmente. Sin AI las historias conservan un titular original y quedan pendientes de síntesis. Las métricas en `pipeline_runs` registran cero neuronas sin IA y `null` cuando el consumo se desconoce.
+
+Copiá `.dev.vars.example` a `.dev.vars` para configurar valores locales. Guardá los secretos remotos con `wrangler secret put NOMBRE`. Nunca los subas al repositorio.
+
+- **JEV_API_URL** y **JEV_API_KEY** activan un POST con autenticación Bearer y cuerpo `{"prompt":"…"}`. Se espera un objeto con `isHardNews` e `isLoadedHeadline` como booleanos o yes/no. Si falta Jev o falla, se intenta Workers AI y luego reglas locales.
+- **VOTER_HASH_SALT** debe ser aleatorio, privado y estable. Sin este secreto o sin la IP proporcionada por Cloudflare se deshabilitan los votos. Solo se guarda el hash.
+- **TURNSTILE_SECRET_KEY** exige un token válido al votar.
+
+## API
+
+| Método y ruta | Resultado o cuerpo |
+| --- | --- |
+| GET /api/health | Estado del Worker |
+| GET /api/stories?view=top&limit=25 | Tres medios o más, ordenados por cobertura y votos positivos con decaimiento temporal. Límite de 1 a 100 |
+| GET /api/stories?view=few | Uno o dos medios, por actualización y votos |
+| GET /api/stories/:id | Hechos, afirmaciones, medios, titulares, tonos y enlaces |
+| POST /api/stories/:id/vote | Un voto por IP y noticia. Con Turnstile enviá `{"turnstileToken":"…"}` |
+| POST /api/stories/:id/report | JSON con `reason` igual a `duplicate`, `error` o `misleading` y `details` opcional de hasta 500 caracteres |
+| GET /api/sources | Catálogo, exclusiones, versión del prompt y última ejecución |

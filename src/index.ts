@@ -1,0 +1,128 @@
+import { Hono } from "hono";
+import { z } from "zod";
+import type { Env } from "./env";
+import { runPipeline } from "./pipeline/run";
+import { sha256 } from "./pipeline/rss";
+import { rankingSql } from "./ranking";
+import { SOURCES, EXCLUDED_SOURCES } from "./sources/catalog";
+import { SYNTHESIS_PROMPT_VERSION } from "./prompts/neutral-synthesis";
+const app = new Hono<{ Bindings: Env }>();
+app.get("/api/health", (c) => c.json({ ok: true }));
+app.get("/api/sources", async (c) =>
+  c.json({
+    sources: SOURCES,
+    excluded: EXCLUDED_SOURCES,
+    promptVersion: SYNTHESIS_PROMPT_VERSION,
+    latestRun: await c.env.DB.prepare(
+      "SELECT * FROM pipeline_runs ORDER BY started_at DESC LIMIT 1",
+    ).first(),
+  }),
+);
+app.get("/api/stories", async (c) => {
+  const view = c.req.query("view") ?? "top";
+  const limit = Number(c.req.query("limit") ?? 25);
+  if (
+    !["top", "few"].includes(view) ||
+    !Number.isInteger(limit) ||
+    limit < 1 ||
+    limit > 100
+  )
+    return c.json({ error: "Invalid query" }, 400);
+  const select =
+    "SELECT id,canonical_headline,source_count,votes_count,first_seen_at,updated_at,status FROM clusters WHERE source_count ";
+  const stmt =
+    view === "few"
+      ? c.env.DB.prepare(
+          select +
+            "BETWEEN 1 AND 2 ORDER BY updated_at DESC,votes_count DESC LIMIT ?",
+        ).bind(limit)
+      : c.env.DB.prepare(
+          select + ">=3 ORDER BY " + rankingSql + ", id LIMIT ?",
+        ).bind(Date.now(), limit);
+  const { results } = await stmt.all();
+  return c.json({ stories: results });
+});
+app.get("/api/stories/:id", async (c) => {
+  const id = c.req.param("id");
+  const row = await c.env.DB.prepare("SELECT * FROM clusters WHERE id=?")
+    .bind(id)
+    .first<{ shared_facts_json: string; attributed_claims_json: string }>();
+  if (!row) return c.notFound();
+  const { shared_facts_json, attributed_claims_json, ...story } = row;
+  const { results } = await c.env.DB.prepare(
+    "SELECT source_id,s.name,title,url,headline_tone,published_at FROM cluster_articles ca JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id WHERE cluster_id=? ORDER BY published_at DESC",
+  )
+    .bind(id)
+    .all();
+  return c.json({
+    ...story,
+    sharedFacts: JSON.parse(shared_facts_json),
+    attributedClaims: JSON.parse(attributed_claims_json),
+    articles: results,
+  });
+});
+const report = z.object({
+  reason: z.enum(["duplicate", "error", "misleading"]),
+  details: z.string().max(500).optional(),
+});
+app.post("/api/stories/:id/:action", async (c) => {
+  const { id, action } = c.req.param();
+  const { DB, TURNSTILE_SECRET_KEY, VOTER_HASH_SALT } = c.env;
+  if (
+    !["vote", "report"].includes(action) ||
+    !(await DB.prepare("SELECT id FROM clusters WHERE id=?").bind(id).first())
+  )
+    return c.notFound();
+  const ip = c.req.header("CF-Connecting-IP");
+  const hash =
+    ip && VOTER_HASH_SALT ? await sha256(VOTER_HASH_SALT + "|" + ip) : null;
+  const body = await c.req.json<unknown>().catch(() => null);
+  if (action === "report") {
+    const parsed = report.safeParse(body);
+    if (!parsed.success) return c.json({ error: "Invalid report" }, 400);
+    await DB.prepare("INSERT INTO reports VALUES(?,?,?,?,?,?)")
+      .bind(
+        crypto.randomUUID(),
+        id,
+        parsed.data.reason,
+        parsed.data.details ?? null,
+        hash,
+        Date.now(),
+      )
+      .run();
+    return c.json({ ok: true }, 201);
+  }
+  if (!hash) return c.json({ error: "Voting unavailable" }, 503);
+  if (TURNSTILE_SECRET_KEY) {
+    const token = z
+      .object({ turnstileToken: z.string().min(1) })
+      .safeParse(body);
+    if (!token.success) return c.json({ error: "Token required" }, 403);
+    const response = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        body: new URLSearchParams({
+          secret: TURNSTILE_SECRET_KEY,
+          response: token.data.turnstileToken,
+        }),
+        signal: AbortSignal.timeout(5000),
+      },
+    );
+    if (
+      !response.ok ||
+      (await response.json<{ success: boolean }>()).success !== true
+    )
+      return c.json({ error: "Invalid token" }, 403);
+  }
+  const result = await DB.prepare("INSERT OR IGNORE INTO votes VALUES(?,?,?)")
+    .bind(id, hash, Date.now())
+    .run();
+  return c.json({ ok: true, added: result.meta.changes > 0 });
+});
+export default {
+  fetch: app.fetch,
+  async scheduled(_event: ScheduledController, env: Env) {
+    await runPipeline(env);
+  },
+} satisfies ExportedHandler<Env>;
