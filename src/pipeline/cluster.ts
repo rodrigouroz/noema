@@ -46,16 +46,18 @@ export async function clusterer(env: Env, now: number) {
         vector: localVector(c.canonical_headline),
       });
   }
-  return async (title: string, articleId: string) => {
-    let vector = localVector(title);
+  return async (title: string, articleId: string, existingCluster?: string) => {
+    let vector: number[];
     if (AI && VECTORIZE) {
       const result = await AI.run("@cf/baai/bge-m3", { text: [title] });
       if (!("data" in result) || !result.data?.[0])
         throw Error("Embedding failed");
       vector = result.data[0];
-    }
-    let best = assignToCluster(vector, recent, now);
-    if (AI && VECTORIZE) {
+    } else vector = localVector(title);
+    let best = existingCluster
+      ? { id: existingCluster, score: 0 }
+      : assignToCluster(vector, recent, now);
+    if (!existingCluster && AI && VECTORIZE) {
       const { matches } = await VECTORIZE.query(vector, {
         topK: 5,
         returnMetadata: "all",

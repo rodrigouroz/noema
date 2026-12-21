@@ -105,6 +105,31 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
         ).run();
     }
     const assign = await clusterer(env, now);
+    async function index(
+      articleId: string,
+      match: Awaited<ReturnType<typeof assign>>,
+    ) {
+      await match.index();
+      if (env.AI && env.VECTORIZE)
+        await sql(
+          "UPDATE articles SET vector_indexed=1 WHERE id=?",
+          articleId,
+        ).run();
+    }
+    if (env.AI && env.VECTORIZE) {
+      const backlog = await sql(
+        `SELECT a.id,title,cluster_id FROM articles a JOIN cluster_articles ca ON a.id=ca.article_id
+        WHERE vector_indexed=0 AND is_hard_news=1 AND published_at>=? ORDER BY published_at DESC LIMIT 80`,
+        now - WINDOW,
+      ).all<{ id: string; title: string; cluster_id: string }>();
+      for (const a of backlog.results) {
+        try {
+          await index(a.id, await assign(a.title, a.id, a.cluster_id));
+        } catch {
+          errors.push("index " + a.id);
+        }
+      }
+    }
     const pending = await sql(
       `SELECT * FROM articles WHERE published_at>=? AND is_hard_news IS NULL ORDER BY fetched_at,published_at DESC LIMIT 80`,
       now - WINDOW,
@@ -140,14 +165,14 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
             match.score,
           ),
           sql(
-            `UPDATE clusters SET source_count=(SELECT COUNT(DISTINCT source_id) FROM articles a JOIN cluster_articles ca ON ca.article_id=a.id WHERE ca.cluster_id=?), updated_at=?, status='pending' WHERE id=?`,
+            `UPDATE clusters SET revision=revision+1,source_count=(SELECT COUNT(DISTINCT source_id) FROM articles a JOIN cluster_articles ca ON ca.article_id=a.id WHERE ca.cluster_id=?), updated_at=?, status='pending' WHERE id=?`,
             match.id,
             now,
             match.id,
           ),
         ]);
         clustered++;
-        await match.index();
+        await index(a.id, match);
       } catch {
         errors.push("cluster " + a.id);
       }
@@ -155,10 +180,10 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
     const ai = env.AI;
     if (ai) {
       const ready = await sql(
-        "SELECT id FROM clusters WHERE source_count>=3 AND status='pending' AND first_seen_at>=? ORDER BY updated_at DESC LIMIT 10",
+        "SELECT id,revision FROM clusters WHERE source_count>=3 AND status='pending' AND first_seen_at>=? ORDER BY updated_at DESC LIMIT 10",
         now - WINDOW,
-      ).all<{ id: string }>();
-      for (const { id } of ready.results) {
+      ).all<{ id: string; revision: number }>();
+      for (const { id, revision } of ready.results) {
         try {
           const { results } = await sql(
             "SELECT a.id,title,url,source_id,excerpt FROM articles a JOIN cluster_articles ca ON ca.article_id=a.id WHERE cluster_id=?",
@@ -167,25 +192,27 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
           const out = await synthesizeCluster(results, (prompt) =>
             generate(ai, prompt),
           );
-          await db.batch([
+          const [write] = await db.batch([
             sql(
-              `UPDATE clusters SET canonical_headline=?,shared_facts_json=?,attributed_claims_json=?,status='ready',prompt_version=? WHERE id=?`,
+              `UPDATE clusters SET canonical_headline=?,shared_facts_json=?,attributed_claims_json=?,status='ready',prompt_version=? WHERE id=? AND revision=?`,
               out.headline,
               JSON.stringify(out.sharedFacts),
               JSON.stringify(out.attributedClaims),
               SYNTHESIS_PROMPT_VERSION,
               id,
+              revision,
             ),
             ...out.tones.map((t) =>
               sql(
-                "UPDATE cluster_articles SET headline_tone=? WHERE cluster_id=? AND article_id=?",
+                "UPDATE cluster_articles SET headline_tone=? WHERE cluster_id=? AND article_id=? AND EXISTS (SELECT 1 FROM clusters WHERE id=cluster_articles.cluster_id AND revision=?)",
                 t.tone,
                 id,
                 results.find((a) => a.url === t.url)!.id,
+                revision,
               ),
             ),
           ]);
-          synthesized++;
+          synthesized += write.meta.changes;
         } catch {
           errors.push("synthesis " + id);
         }

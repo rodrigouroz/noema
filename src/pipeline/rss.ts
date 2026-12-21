@@ -1,6 +1,8 @@
+import { readText } from "../read-text";
 import { XMLParser } from "fast-xml-parser";
 import { decodeHTML } from "entities";
 const parser = new XMLParser({
+  transformTagName: (name) => name.replace(/^atom:/, ""),
   ignoreAttributes: false,
   parseTagValue: false,
   processEntities: false,
@@ -29,6 +31,7 @@ type Field =
   | string
   | {
       "#text"?: string;
+      "@_xml:base"?: string;
       "@_href"?: string;
       "@_term"?: string;
       "@_rel"?: string;
@@ -45,22 +48,32 @@ function clean(value?: Field | Field[]) {
     .trim()
     .slice(0, 1500);
 }
-export function parseFeedXml(xml: string, excerptOnly = false) {
+export function parseFeedXml(
+  xml: string,
+  excerptOnly = false,
+  feedUrl?: string,
+) {
   const doc = parser.parse(xml.replace(/^\uFEFF/, ""));
   const items: Item[] = doc.rss?.channel?.item ?? doc.feed?.entry ?? [];
   return items.flatMap((item) => {
     const link = item.link?.find(
       (l) => typeof l === "string" || !l["@_rel"] || l["@_rel"] === "alternate",
     );
-    const url = decodeHTML(
+    const raw = decodeHTML(
       typeof link === "object"
         ? (link["@_href"] ?? clean(link))
         : link || clean(item.guid),
     );
     const title = clean(item.title);
-    if (!title) return [];
-    let normalizedUrl: string;
+    if (!title || !raw.trim()) return [];
+    let url: string, normalizedUrl: string;
     try {
+      let base = feedUrl;
+      for (const node of [doc.rss, doc.rss?.channel, doc.feed, item, link]) {
+        if (node?.["@_xml:base"])
+          base = new URL(decodeHTML(node["@_xml:base"]), base).href;
+      }
+      url = new URL(raw, base).href;
       normalizedUrl = normalizeUrl(url);
     } catch {
       return [];
@@ -95,7 +108,8 @@ export async function fetchFeed(url: string, excerptOnly: boolean) {
     signal: AbortSignal.timeout(15000),
   });
   if (!response.ok) throw Error(String(response.status));
-  const xml = await response.text();
-  if (!/<(?:rss|feed)\b/i.test(xml)) throw Error("Invalid feed");
-  return parseFeedXml(xml, excerptOnly);
+  const xml = await readText(response, 5 * 1024 * 1024);
+  if (xml === null) throw Error("Feed too large");
+  if (!/<(?:rss|(?:atom:)?feed)\b/i.test(xml)) throw Error("Invalid feed");
+  return parseFeedXml(xml, excerptOnly, response.url || url);
 }

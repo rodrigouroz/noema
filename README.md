@@ -20,23 +20,25 @@ curl "http://localhost:8787/__scheduled?cron=*/15+*+*+*+*"
 
 Cron cada 15 minutos → medios habilitados cuyo intervalo venció → RSS/Atom → filtro de ruido → deduplicación por SHA-256 de la URL normalizada en D1 → clasificación → agrupación por similitud → síntesis → API.
 
-Solo se ingieren notas de las últimas 36 horas. Para Página/12 se usa únicamente título y bajada. No se descargan páginas de artículos. Cada ejecución procesa hasta 80 notas pendientes y 10 síntesis. Las pendientes siguen en D1 mientras estén dentro de la ventana. El umbral de similitud coseno es 0,82.
+Se leen hasta 5 MiB por feed. Si falta la fecha o no se puede interpretar, se usa la hora de la ejecución. Las fechas futuras se ajustan a esa hora. Solo se ingieren notas de las últimas 36 horas. Para Página/12 se usa únicamente título y bajada. No se descargan páginas de artículos. Cada ejecución procesa hasta 80 notas pendientes y 10 síntesis. Las pendientes siguen en D1 mientras estén dentro de la ventana. El umbral de similitud coseno es 0,82.
 
-Con tres medios distintos se solicita una síntesis. Cada hecho compartido requiere enlaces de al menos dos medios. Las afirmaciones individuales requieren su propia URL. Si falla la validación se reintenta una vez. El control verifica la estructura y procedencia de los enlaces. La veracidad del contenido requiere revisión editorial.
+Con tres medios distintos se solicita una síntesis. Cada hecho compartido requiere enlaces de al menos dos medios. Cada afirmación individual requiere fuente, texto y URL del artículo. Se rechazan titulares de más de 180 caracteres, hechos o afirmaciones de más de 320 y coincidencias de 12 palabras consecutivas con un extracto. Si falla la generación o la validación se reintenta una vez. El control verifica la estructura y procedencia de los enlaces. La veracidad del contenido requiere revisión editorial.
 
 ## Cloudflare
 
 En `wrangler.toml`, reemplazá el identificador local de **DB** por el de la base D1 correspondiente y aplicá `migrations/0001_init.sql` en ese entorno. Para activar IA y búsqueda semántica, descomentá los bloques **AI** y **VECTORIZE**. Usá un índice Vectorize de 1024 dimensiones con distancia coseno y un índice de metadatos numérico sobre `time` (milisegundos Unix). Los servicios remotos pueden generar cargos.
 
-Sin ambos bindings se comparan palabras de los titulares localmente. Sin AI las historias conservan un titular original y quedan pendientes de síntesis. Las métricas en `pipeline_runs` registran cero neuronas sin IA y `null` cuando el consumo se desconoce.
+Sin ambos bindings se comparan palabras de los titulares localmente. Si falla la indexación en Vectorize, se reintenta en ejecuciones posteriores dentro de las 36 horas. Si cambia la composición del grupo durante la síntesis, se descarta ese resultado. Sin AI las historias conservan un titular original y quedan pendientes de síntesis. Las métricas en `pipeline_runs` registran cero neuronas sin IA y `null` cuando el consumo se desconoce.
 
 Copiá `.dev.vars.example` a `.dev.vars` para configurar valores locales. Guardá los secretos remotos con `wrangler secret put NOMBRE`. Nunca los subas al repositorio.
 
 - **JEV_API_URL** y **JEV_API_KEY** activan un POST con autenticación Bearer y cuerpo `{"prompt":"…"}`. Se espera un objeto con `isHardNews` e `isLoadedHeadline` como booleanos o yes/no. Si falta Jev o falla, se intenta Workers AI y luego reglas locales.
-- **VOTER_HASH_SALT** debe ser aleatorio, privado y estable. Sin este secreto o sin la IP proporcionada por Cloudflare se deshabilitan los votos. Solo se guarda el hash.
-- **TURNSTILE_SECRET_KEY** exige un token válido al votar.
+- **VOTER_HASH_SALT** debe ser aleatorio, privado y estable. Sin este secreto o sin la IP proporcionada por Cloudflare se deshabilitan los votos y reportes. Solo se guarda el hash.
+- **TURNSTILE_SECRET_KEY** exige un `turnstileToken` válido al votar y al reportar. Un token inválido devuelve 403 y una falla del servicio devuelve 503.
 
 ## API
+
+Ambos POST requieren JSON válido (400) de hasta 16 KiB (413). Por cada hash de IP se admiten hasta 30 solicitudes de voto y 5 reportes en los últimos 60 minutos (429 si se supera el límite). Los votos repetidos consumen cupo pero se cuentan una sola vez por noticia.
 
 | Método y ruta | Resultado o cuerpo |
 | --- | --- |
@@ -44,6 +46,6 @@ Copiá `.dev.vars.example` a `.dev.vars` para configurar valores locales. Guard�
 | GET /api/stories?view=top&limit=25 | Tres medios o más, ordenados por cobertura y votos positivos con decaimiento temporal. Límite de 1 a 100 |
 | GET /api/stories?view=few | Uno o dos medios, por actualización y votos |
 | GET /api/stories/:id | Hechos, afirmaciones, medios, titulares, tonos y enlaces |
-| POST /api/stories/:id/vote | Un voto por IP y noticia. Con Turnstile enviá `{"turnstileToken":"…"}` |
+| POST /api/stories/:id/vote | Un voto por IP y noticia. Enviá `{}` o, con Turnstile, `{"turnstileToken":"…"}` |
 | POST /api/stories/:id/report | JSON con `reason` igual a `duplicate`, `error` o `misleading` y `details` opcional de hasta 500 caracteres |
 | GET /api/sources | Catálogo, exclusiones, versión del prompt y última ejecución |

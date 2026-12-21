@@ -99,6 +99,8 @@ it("separates feeds and returns attributed detail", async () => {
   expect((await api("stories?limit=-2")).status).toBe(400);
   expect((await api("stories/missing")).status).toBe(404);
   const story = await (await api("stories/" + stories[0].id)).json<any>();
+  expect(stories[0]).not.toHaveProperty("revision");
+  expect(story).not.toHaveProperty("revision");
   expect(story.sharedFacts[0].urls.sort()).toEqual([...urls].sort());
   expect(story.articles).toHaveLength(3);
   expect(story.articles[0].headline_tone).toBe("critico");
@@ -135,4 +137,138 @@ it("validates and stores reports", async () => {
   expect(
     await env.DB.prepare("SELECT count(*) FROM reports").first("count(*)"),
   ).toBe(3);
+});
+
+async function postPath(action: string) {
+  const id = await env.DB.prepare("SELECT id FROM clusters LIMIT 1").first(
+    "id",
+  );
+  return "https://example.org/api/stories/" + id + "/" + action;
+}
+it.each(["vote", "report"])("guards %s requests", async (action) => {
+  const url = await postPath(action);
+  const body = JSON.stringify({ reason: "error", turnstileToken: "test" });
+  const post = (raw: string, bindings = env, ip = "192.0.2.2") =>
+    worker.fetch(
+      new Request(url, {
+        method: "POST",
+        headers: ip ? { "CF-Connecting-IP": ip } : {},
+        body: raw,
+      }),
+      bindings,
+    );
+  expect((await post("{")).status).toBe(400);
+  expect((await post(JSON.stringify("á".repeat(8192)))).status).toBe(413);
+  expect((await post(body, { DB: env.DB })).status).toBe(503);
+  expect((await post(body, env, "")).status).toBe(503);
+  const protectedEnv = { ...env, TURNSTILE_SECRET_KEY: "secret" };
+  expect((await post('{"reason":"error"}', protectedEnv)).status).toBe(403);
+  const verify = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ success: false }))
+    .mockRejectedValueOnce(Error("offline"))
+    .mockResolvedValueOnce(new Response(null, { status: 502 }))
+    .mockResolvedValueOnce(Response.json({ success: true }));
+  vi.stubGlobal("fetch", verify);
+  for (const status of [403, 503, 503, action === "vote" ? 200 : 201])
+    expect((await post(body, protectedEnv)).status).toBe(status);
+});
+it.each([
+  ["vote", 30, 200],
+  ["report", 5, 201],
+] as const)(
+  "limits %s requests per voter for one hour",
+  async (action, limit, status) => {
+    const url = await postPath(action);
+    const post = () =>
+      worker.fetch(
+        new Request(url, {
+          method: "POST",
+          headers: { "CF-Connecting-IP": "192.0.2.3" },
+          body: '{"reason":"error"}',
+        }),
+        env,
+      );
+    for (let i = 0; i < limit; i++) expect((await post()).status).toBe(status);
+    expect((await post()).status).toBe(429);
+    await env.DB.prepare("UPDATE action_log SET created_at=0 WHERE action=?")
+      .bind(action)
+      .run();
+    expect((await post()).status).toBe(status);
+  },
+);
+it("hides unexpected database errors", async () => {
+  const res = await worker.fetch(
+    new Request("https://example.org/api/stories"),
+    {
+      DB: {
+        prepare() {
+          throw Error("private");
+        },
+      } as unknown as D1Database,
+    },
+  );
+  expect(res.status).toBe(500);
+  expect(await res.json()).toEqual({ error: "internal_error" });
+});
+it("retries only unindexed articles without reassigning them", async () => {
+  vi.stubGlobal("fetch", fetcher);
+  const upsert = vi.fn().mockRejectedValueOnce(Error("offline"));
+  const bindings = {
+    ...env,
+    AI: { run: async () => ({ data: [[1, 2]] }) } as unknown as Ai,
+    VECTORIZE: { upsert } as unknown as VectorizeIndex,
+  };
+  const pending = () =>
+    env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM articles WHERE vector_indexed=0",
+    ).first("n");
+  expect(await pending()).toBe(4);
+  await runPipeline(bindings);
+  expect(await pending()).toBe(1);
+  await runPipeline(bindings);
+  expect(await pending()).toBe(0);
+  expect(upsert).toHaveBeenCalledTimes(5);
+  expect(upsert.mock.calls[4][0][0].id).toBe(upsert.mock.calls[0][0][0].id);
+});
+it("discards stale synthesis and tones after a concurrent membership change", async () => {
+  vi.stubGlobal("fetch", fetcher);
+  const { DB } = env;
+  const cluster = DB.prepare(
+    "SELECT revision,status,canonical_headline FROM clusters WHERE source_count=3",
+  );
+  expect(await cluster.first("revision")).toBe(4);
+  await DB.prepare(
+    "UPDATE clusters SET status='pending' WHERE source_count=3",
+  ).run();
+  const generate = async (model: string, input: { prompt: string }) => {
+    await DB.prepare(
+      "UPDATE clusters SET revision=revision+1,canonical_headline='Nueva' WHERE source_count=3",
+    ).run();
+    await DB.prepare("UPDATE cluster_articles SET headline_tone=NULL").run();
+    return run(model, input);
+  };
+  await runPipeline({ ...env, AI: { run: generate } as unknown as Ai });
+  expect(await cluster.first()).toEqual({
+    revision: 5,
+    status: "pending",
+    canonical_headline: "Nueva",
+  });
+  expect(
+    await DB.prepare(
+      "SELECT COUNT(*) AS n FROM cluster_articles WHERE headline_tone IS NOT NULL",
+    ).first("n"),
+  ).toBe(0);
+});
+it("requires all composite key columns and indexes pending vectors", async () => {
+  for (const table of ["votes", "cluster_articles"]) {
+    const { results } = await env.DB.prepare(
+      `PRAGMA table_info(${table})`,
+    ).all<{ pk: number; notnull: number }>();
+    expect(results.filter((c) => c.pk).map((c) => c.notnull)).toEqual([1, 1]);
+  }
+  const index = await env.DB.prepare(
+    "PRAGMA index_info(pending_vectors)",
+  ).first("name");
+  expect(index).toBe("vector_indexed");
 });
