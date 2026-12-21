@@ -93,7 +93,7 @@ it("exposes sources and stats", async () => {
   expect(data.sources).toHaveLength(14);
   expect(data.excluded).toHaveLength(3);
   expect(data.latestRun.status).toBe("ok");
-  expect(data.promptVersion).toBe("v1.1.0");
+  expect(data.promptVersion).toBe("v1.1.1");
 });
 it("separates feeds and returns attributed detail", async () => {
   const { stories } = await (await api("stories")).json<any>();
