@@ -91,7 +91,12 @@ it("exposes sources and stats", async () => {
 it("separates feeds and returns attributed detail", async () => {
   const { stories } = await (await api("stories")).json<any>();
   expect(stories).toMatchObject([
-    { source_count: 3, canonical_headline: "Reforma" },
+    {
+      source_count: 3,
+      canonical_headline: "Reforma",
+      summary: "Aprobada",
+      sources: expect.arrayContaining(["Clarín", "La Nación", "Infobae AR"]),
+    },
   ]);
   expect(await (await api("stories?view=few")).json()).toMatchObject({
     stories: [{ source_count: 1 }],

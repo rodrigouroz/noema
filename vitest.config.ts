@@ -5,7 +5,7 @@ export default defineConfig({
       XDG_CONFIG_HOME: process.cwd() + "/.wrangler/test-config",
       WRANGLER_SEND_METRICS: "false",
     },
-    include: ["tests/*.test.ts"],
+    include: ["tests/*.test.ts", "client/*.test.tsx"],
     restoreMocks: true,
     unstubGlobals: true,
   },

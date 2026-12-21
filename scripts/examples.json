@@ -1,0 +1,259 @@
+[
+  {
+    "id": "suba-boleto",
+    "title": "Suben desde enero las tarifas de colectivos y trenes en el AMBA",
+    "votes": 388,
+    "facts": [
+      "El boleto mínimo de colectivo en el AMBA pasará de $ 520 a $ 610 desde el 1.º de enero.",
+      "El pasaje mínimo de tren subirá de $ 280 a $ 330 en todas las líneas metropolitanas.",
+      "Quienes tengan tarifa social mantendrán un descuento del 55 %.",
+      "Las empresas deberán aplicar el nuevo cuadro en las máquinas de cobro antes del 31 de diciembre."
+    ],
+    "claims": [
+      {
+        "source": "Secretaría de Transporte",
+        "claim": "“La actualización acompaña la evolución de los costos y sostiene la tarifa social para quienes más la necesitan.”",
+        "outlet": "La Nación"
+      },
+      {
+        "source": "Central de trabajadores del transporte",
+        "claim": "“El aumento vuelve a quedar por encima de los salarios y golpea a quienes viajan todos los días para trabajar.”",
+        "outlet": "Página/12"
+      },
+      {
+        "source": "cámara de empresas de colectivos",
+        "claim": "“Las cámaras empresarias venían pidiendo una revisión porque la tarifa no cubría el costo operativo.”",
+        "outlet": "El Cronista"
+      },
+      {
+        "source": "bloque opositor porteño",
+        "claim": "“Vamos a pedir informes en la Legislatura sobre cómo se calculó el nuevo cuadro.”",
+        "outlet": "Ámbito"
+      }
+    ],
+    "articles": [
+      {
+        "name": "Infobae AR",
+        "title": "Aumenta el boleto de colectivo y tren en el AMBA: cuánto costará desde enero",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "Clarín",
+        "title": "Transporte: suben las tarifas de colectivos y trenes desde el 1.º de enero",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "La Nación",
+        "title": "El Gobierno oficializó el aumento del boleto y confirmó el esquema de tarifa social",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "Página/12",
+        "title": "Otro tarifazo: el boleto de colectivo sube 17 % en enero",
+        "tone": "critico"
+      },
+      {
+        "name": "TN",
+        "title": "“Es un golpe al bolsillo”: el reclamo de usuarios por la suba del transporte",
+        "tone": "cita"
+      },
+      {
+        "name": "Ámbito",
+        "title": "Colectivos y trenes: el nuevo cuadro tarifario, línea por línea",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "El Cronista",
+        "title": "Cuánto costará viajar en 2027: así quedan las tarifas del AMBA",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "C5N",
+        "title": "Atención usuarios: así impacta la suba del boleto desde enero",
+        "tone": "alerta"
+      },
+      {
+        "name": "Tiempo Argentino",
+        "title": "El Gobierno autorizó una nueva suba del transporte para enero",
+        "tone": "descriptivo"
+      }
+    ]
+  },
+  {
+    "id": "cosecha-trigo",
+    "title": "La cosecha de trigo cerró con un récord de producción",
+    "votes": 104,
+    "facts": [
+      "La producción de trigo de la campaña alcanzó un récord, según la estimación de cierre de la Bolsa de Cereales.",
+      "El rinde promedio nacional superó al de la campaña anterior.",
+      "Las lluvias de primavera en la región pampeana explican buena parte de la mejora."
+    ],
+    "claims": [],
+    "articles": [
+      {
+        "name": "El Cronista",
+        "title": "Trigo: la campaña cerró con producción récord",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "La Nación",
+        "title": "Récord de trigo: la cosecha superó todas las previsiones",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "Ámbito",
+        "title": "La cosecha de trigo marcó un récord y mejora el ingreso de divisas",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "Perfil",
+        "title": "Trigo récord: qué implica para las exportaciones",
+        "tone": "descriptivo"
+      }
+    ]
+  },
+  {
+    "id": "presupuesto-2027",
+    "title": "El Gobierno envió al Congreso el proyecto de Presupuesto 2027 con déficit cero como meta",
+    "votes": 412,
+    "facts": [
+      "El texto proyecta superávit primario y baja del gasto en subsidios. Diputados lo tratará en comisión desde la semana próxima."
+    ],
+    "claims": [],
+    "articles": [
+      {
+        "name": "Clarín",
+        "title": "El Gobierno envió al Congreso el proyecto de Presupuesto 2027 con déficit cero como meta",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "TN",
+        "title": "El Gobierno envió al Congreso el proyecto de Presupuesto 2027 con déficit cero como meta",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "Perfil",
+        "title": "El Gobierno envió al Congreso el proyecto de Presupuesto 2027 con déficit cero como meta",
+        "tone": "descriptivo"
+      }
+    ]
+  },
+  {
+    "id": "inflacion-noviembre",
+    "title": "La inflación de noviembre fue del 2,1 %, según el Indec",
+    "votes": 351,
+    "facts": [
+      "Es el registro más bajo en ocho meses. Alimentos y bebidas subieron por debajo del nivel general."
+    ],
+    "claims": [],
+    "articles": [
+      {
+        "name": "Clarín",
+        "title": "La inflación de noviembre fue del 2,1 %, según el Indec",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "TN",
+        "title": "La inflación de noviembre fue del 2,1 %, según el Indec",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "Perfil",
+        "title": "La inflación de noviembre fue del 2,1 %, según el Indec",
+        "tone": "descriptivo"
+      }
+    ]
+  },
+  {
+    "id": "paro-camioneros",
+    "title": "Camioneros convocó a un paro de 24 horas para el jueves por la negociación salarial",
+    "votes": 297,
+    "facts": [
+      "El gremio reclama una recomposición y no descarta ampliar la medida si no hay acuerdo en la paritaria."
+    ],
+    "claims": [],
+    "articles": [
+      {
+        "name": "Clarín",
+        "title": "Camioneros convocó a un paro de 24 horas para el jueves por la negociación salarial",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "TN",
+        "title": "Camioneros convocó a un paro de 24 horas para el jueves por la negociación salarial",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "Perfil",
+        "title": "Camioneros convocó a un paro de 24 horas para el jueves por la negociación salarial",
+        "tone": "descriptivo"
+      }
+    ]
+  },
+  {
+    "id": "reservas-bcra",
+    "title": "El Banco Central compró USD 120 millones y las reservas quedaron en su nivel más alto del año",
+    "votes": 264,
+    "facts": [
+      "Fue la novena rueda seguida con saldo comprador. El dólar mayorista cerró estable."
+    ],
+    "claims": [],
+    "articles": [
+      {
+        "name": "Clarín",
+        "title": "El Banco Central compró USD 120 millones y las reservas quedaron en su nivel más alto del año",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "TN",
+        "title": "El Banco Central compró USD 120 millones y las reservas quedaron en su nivel más alto del año",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "Perfil",
+        "title": "El Banco Central compró USD 120 millones y las reservas quedaron en su nivel más alto del año",
+        "tone": "descriptivo"
+      }
+    ]
+  },
+  {
+    "id": "tren-san-martin",
+    "title": "Suspenden por obras el servicio del tren San Martín durante tres fines de semana",
+    "votes": 38,
+    "facts": ["Habrá colectivos de reemplazo entre Retiro y José C. Paz."],
+    "claims": [],
+    "articles": [
+      {
+        "name": "Clarín",
+        "title": "Suspenden por obras el servicio del tren San Martín durante tres fines de semana",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "TN",
+        "title": "Suspenden por obras el servicio del tren San Martín durante tres fines de semana",
+        "tone": "descriptivo"
+      }
+    ]
+  },
+  {
+    "id": "agua-potable-chaco",
+    "title": "Una localidad chaqueña inauguró una planta potabilizadora para 15.000 vecinos",
+    "votes": 27,
+    "facts": [
+      "La obra reemplaza pozos domiciliarios con problemas de arsénico."
+    ],
+    "claims": [],
+    "articles": [
+      {
+        "name": "Clarín",
+        "title": "Una localidad chaqueña inauguró una planta potabilizadora para 15.000 vecinos",
+        "tone": "descriptivo"
+      },
+      {
+        "name": "TN",
+        "title": "Una localidad chaqueña inauguró una planta potabilizadora para 15.000 vecinos",
+        "tone": "descriptivo"
+      }
+    ]
+  }
+]

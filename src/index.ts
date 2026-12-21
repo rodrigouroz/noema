@@ -32,18 +32,30 @@ app.get("/api/stories", async (c) => {
     limit > 100
   )
     return c.json({ error: "Invalid query" }, 400);
-  const select = `SELECT ${publicColumns} FROM clusters WHERE source_count `;
+  const now = Date.now();
+  const since = c.req.query("edition") === "24h" ? now - 86400000 : 0;
+  const select = `SELECT ${publicColumns},
+    json_extract(shared_facts_json,'$[0].text') AS summary,
+    (SELECT json_group_array(DISTINCT s.name) FROM cluster_articles ca
+      JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id
+      WHERE ca.cluster_id=clusters.id) AS sources
+    FROM clusters WHERE updated_at >= ? AND source_count `;
   const stmt =
     view === "few"
       ? c.env.DB.prepare(
           select +
             "BETWEEN 1 AND 2 ORDER BY updated_at DESC,votes_count DESC LIMIT ?",
-        ).bind(limit)
+        ).bind(since, limit)
       : c.env.DB.prepare(
           select + ">=3 ORDER BY " + rankingSql + ", id LIMIT ?",
-        ).bind(Date.now(), limit);
-  const { results } = await stmt.all();
-  return c.json({ stories: results });
+        ).bind(since, now, limit);
+  const { results } = await stmt.all<{ sources: string }>();
+  return c.json({
+    stories: results.map((row) => ({
+      ...row,
+      sources: JSON.parse(row.sources),
+    })),
+  });
 });
 app.get("/api/stories/:id", async (c) => {
   const id = c.req.param("id");
