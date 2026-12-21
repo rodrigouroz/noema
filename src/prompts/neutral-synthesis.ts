@@ -23,6 +23,31 @@ const schema = z.strictObject({
     }),
   ),
 });
+const response_format = {
+  type: "json_schema",
+  json_schema: z.toJSONSchema(schema),
+} as const;
+export async function generateSynthesis(ai: Ai, prompt: string) {
+  const result = await ai.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
+    prompt,
+    response_format,
+    max_tokens: 4096,
+    temperature: 0,
+  });
+  if (typeof result === "string") return result;
+  if (!("response" in result)) throw Error("Missing response");
+  return result.response;
+}
+
+export function synthesisReason(error: unknown) {
+  if (error instanceof SyntaxError) return "Invalid JSON";
+  if (error instanceof z.ZodError) {
+    const issue = error.issues[0];
+    return `Schema: ${issue.path.join(".") || "$"} (${issue.code})`;
+  }
+  return error instanceof Error ? error.message : "Unknown error";
+}
+
 function* phrases(text: string) {
   const words =
     text
@@ -74,9 +99,14 @@ export async function synthesizeCluster(
     excerpt: string;
   }[],
   generate: (prompt: string) => Promise<unknown>,
+  onRetry?: (reason: string) => void,
 ) {
   const sources = new Map(articles.map((a) => [a.url, a.source_id]));
-  const prompt = PROMPT + "\n" + JSON.stringify(articles);
+  const prompt =
+    PROMPT +
+    "\n" +
+    JSON.stringify(articles) +
+    `\nIncluí exactamente ${sources.size} entradas en tones, una por cada URL, aun si no se cita en los hechos. Resumí con palabras propias en frases de menos de 10 palabras. No copies oraciones de los extractos.`;
   const validate = (raw: unknown) =>
     validateSynthesisOutput(
       raw,
@@ -86,11 +116,13 @@ export async function synthesizeCluster(
     );
   try {
     return validate(await generate(prompt));
-  } catch {
-    return validate(
-      await generate(
-        prompt + "\nCorregí el formato, las atribuciones y los tonos.",
-      ),
-    );
+  } catch (error) {
+    const reason = synthesisReason(error);
+    onRetry?.(reason);
+    const correction =
+      reason === "Verbatim excerpt"
+        ? "Reescribí desde cero. Copiaste texto de un extracto. Usá menos de 10 palabras por titular, hecho y afirmación. Resumí cifras con etiquetas breves. No reproduzcas oraciones originales."
+        : "Corregí el formato, las atribuciones y los tonos.";
+    return validate(await generate(prompt + "\n" + correction));
   }
 }

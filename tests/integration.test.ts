@@ -80,6 +80,13 @@ it("runs cron, deduplicates, groups distinct outlets, synthesizes and respects p
   await runPipeline(aiEnv, Date.now() + 60000);
   expect(fetcher).toHaveBeenCalledTimes(23);
   expect(run).toHaveBeenCalledTimes(5);
+  expect(run).toHaveBeenCalledWith(
+    "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    expect.objectContaining({
+      max_tokens: 4096,
+      response_format: expect.objectContaining({ type: "json_schema" }),
+    }),
+  );
 });
 it("exposes sources and stats", async () => {
   const data = await (await api("sources")).json<any>();
@@ -276,4 +283,31 @@ it("requires all composite key columns and indexes pending vectors", async () =>
     "PRAGMA index_info(pending_vectors)",
   ).first("name");
   expect(index).toBe("vector_indexed");
+});
+
+it("logs both rejected outputs and counts the cluster once", async () => {
+  vi.stubGlobal("fetch", fetcher);
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  const log = vi.spyOn(console, "log").mockImplementation(() => {});
+  const generate = vi
+    .fn()
+    .mockResolvedValueOnce({ response: "{} trailing prose" })
+    .mockResolvedValueOnce({ response: { headline: 42 } });
+  await runPipeline({ ...env, AI: { run: generate } as unknown as Ai });
+  const failures = warn.mock.calls.map(([line]) => JSON.parse(line));
+  expect(failures).toMatchObject([
+    { cluster_id: expect.any(String), reason: "Invalid JSON", retry: true },
+    {
+      cluster_id: failures[0].cluster_id,
+      reason: "Schema: headline (invalid_type)",
+      retry: false,
+    },
+  ]);
+  expect(log).toHaveBeenCalledTimes(1);
+  expect(JSON.parse(log.mock.calls[0][0]).syntheses).toEqual({
+    attempted: 1,
+    succeeded: 0,
+    rejected: 1,
+    reasons: { "Schema: headline (invalid_type)": 1 },
+  });
 });

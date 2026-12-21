@@ -8,7 +8,18 @@ import { rankingSql } from "./ranking";
 import { SOURCES, EXCLUDED_SOURCES } from "./sources/catalog";
 import { SYNTHESIS_PROMPT_VERSION } from "./prompts/neutral-synthesis";
 const app = new Hono<{ Bindings: Env }>();
-app.onError((_error, c) => c.json({ error: "internal_error" }, 500));
+app.onError((error, c) => {
+  console.error(
+    JSON.stringify({
+      event: "api_error",
+      method: c.req.method,
+      route: c.req.routePath,
+      error: error.name,
+      status: 500,
+    }),
+  );
+  return c.json({ error: "internal_error" }, 500);
+});
 const publicColumns =
   "id,canonical_headline,source_count,votes_count,first_seen_at,updated_at,status";
 app.get("/api/health", (c) => c.json({ ok: true }));

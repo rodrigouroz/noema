@@ -2,11 +2,13 @@ import type { Env } from "../env";
 import { SOURCES } from "../sources/catalog";
 import { fetchFeed, sha256 } from "./rss";
 import { filterNoise } from "./noise-filter";
-import { generate, triage } from "./triage";
+import { triage } from "./triage";
 import { WINDOW, clusterer } from "./cluster";
 import {
   SYNTHESIS_PROMPT_VERSION,
   synthesizeCluster,
+  generateSynthesis,
+  synthesisReason,
 } from "../prompts/neutral-synthesis";
 
 type Article = {
@@ -18,21 +20,29 @@ type Article = {
   excerpt: string;
 };
 export async function runPipeline(env: Env, now = Date.now()) {
+  const started = Date.now();
   const db = env.DB;
   const sql = (statement: string, ...params: (string | number | null)[]) =>
     db.prepare(statement).bind(...params);
   const run = crypto.randomUUID();
-  await sql(
-    "INSERT INTO pipeline_runs(id,started_at,status) VALUES (?,?,'running')",
-    run,
-    now,
-  ).run();
+  const created = new Set<string>(),
+    updated = new Set<string>();
+  const reasons: Record<string, number> = Object.create(null);
+  let feedsOk = 0,
+    feedsFailed = 0,
+    attempted = 0,
+    rejected = 0;
   let fetched = 0,
     kept = 0,
     clustered = 0,
     synthesized = 0;
   const errors: string[] = [];
   try {
+    await sql(
+      "INSERT INTO pipeline_runs(id,started_at,status) VALUES (?,?,'running')",
+      run,
+      now,
+    ).run();
     await db.batch(
       SOURCES.map((s) =>
         sql(
@@ -92,7 +102,9 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
             const results = await db.batch(inserts.splice(0, 50));
             for (const r of results) kept += r.meta.changes;
           }
+          feedsOk++;
         } catch {
+          feedsFailed++;
           errors.push(url);
           success = false;
         }
@@ -149,7 +161,7 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
           continue;
         }
         const match = await assign(a.title, a.id);
-        await db.batch([
+        const [, insert] = await db.batch([
           update,
           sql(
             "INSERT OR IGNORE INTO clusters(id,canonical_headline,first_seen_at,updated_at) VALUES(?,?,?,?)",
@@ -171,6 +183,8 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
             match.id,
           ),
         ]);
+        if (insert.meta.changes) created.add(match.id);
+        else if (!created.has(match.id)) updated.add(match.id);
         clustered++;
         await index(a.id, match);
       } catch {
@@ -184,13 +198,26 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
         now - WINDOW,
       ).all<{ id: string; revision: number }>();
       for (const { id, revision } of ready.results) {
+        attempted++;
+        const logRejection = (reason: string, retry: boolean) =>
+          console.warn(
+            JSON.stringify({
+              event: "synthesis_rejected",
+              run_id: run,
+              cluster_id: id,
+              reason,
+              retry,
+            }),
+          );
         try {
           const { results } = await sql(
             "SELECT a.id,title,url,source_id,excerpt FROM articles a JOIN cluster_articles ca ON ca.article_id=a.id WHERE cluster_id=?",
             id,
           ).all<Article>();
-          const out = await synthesizeCluster(results, (prompt) =>
-            generate(ai, prompt),
+          const out = await synthesizeCluster(
+            results,
+            (prompt) => generateSynthesis(ai, prompt),
+            (reason) => logRejection(reason, true),
           );
           const [write] = await db.batch([
             sql(
@@ -212,8 +239,13 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
               ),
             ),
           ]);
-          synthesized += write.meta.changes;
-        } catch {
+          if (!write.meta.changes) throw Error("Stale revision");
+          synthesized++;
+        } catch (error) {
+          const reason = synthesisReason(error);
+          logRejection(reason, false);
+          rejected++;
+          reasons[reason] = (reasons[reason] ?? 0) + 1;
           errors.push("synthesis " + id);
         }
       }
@@ -222,10 +254,27 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
     errors.push("pipeline");
     throw e;
   } finally {
+    const status = errors.includes("pipeline")
+      ? "failed"
+      : errors.length
+        ? "partial"
+        : "ok";
+    console.log(
+      JSON.stringify({
+        event: "pipeline_run",
+        run_id: run,
+        status,
+        feeds: { ok: feedsOk, failed: feedsFailed },
+        articles: { fetched, kept },
+        clusters: { created: created.size, updated: updated.size },
+        syntheses: { attempted, succeeded: synthesized, rejected, reasons },
+        duration_ms: Date.now() - started,
+      }),
+    );
     await sql(
       `UPDATE pipeline_runs SET finished_at=?,status=?,fetched_count=?,kept_count=?,clustered_count=?,synthesized_count=?,estimated_neurons=?,error_message=? WHERE id=?`,
       Date.now(),
-      errors.includes("pipeline") ? "failed" : errors.length ? "partial" : "ok",
+      status,
       fetched,
       kept,
       clustered,

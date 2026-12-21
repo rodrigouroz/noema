@@ -21,7 +21,7 @@ const row = {
 };
 const detail = {
   ...row,
-  sharedFacts: [{ text: "Nuevo precio", urls: [url] }],
+  sharedFacts: [{ text: "Nuevo precio", urls: [url, "https://otro.com/nota"] }],
   attributedClaims: [
     { claim: "Se mantiene el descuento", source: "Transporte", sourceUrl: url },
   ],
@@ -121,7 +121,8 @@ it("keeps the original count on a duplicate vote", async () => {
 it("shows facts, attributed versions, original headlines and origin tab", async () => {
   history.replaceState(null, "", "/hecho/a?vista=pocos");
   render(<App />);
-  await screen.findByText("Nuevo precio");
+  const fact = await screen.findByText("Nuevo precio");
+  expect(fact.querySelector("a + span:has(+ a)")?.textContent).toBe(" · ");
   for (const text of [
     "Se mantiene el descuento",
     "Aumentó el boleto",

@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { Fragment, useCallback, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ExternalLink, ChevronLeft } from "lucide-react";
 import {
@@ -240,13 +240,11 @@ export function Detail({ id }: { id: string }) {
             {s.sharedFacts.map(({ text, urls }) => (
               <li key={text}>
                 {text}{" "}
-                {urls.map((url) => (
-                  <External
-                    className="src"
-                    key={url}
-                    url={url}
-                    label={outlet(url)}
-                  />
+                {urls.map((url, i) => (
+                  <Fragment key={url}>
+                    {i > 0 && <span className="separator"> · </span>}
+                    <External className="src" url={url} label={outlet(url)} />
+                  </Fragment>
                 ))}
               </li>
             ))}
