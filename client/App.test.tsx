@@ -192,3 +192,43 @@ it("offers a route home for missing stories", async () => {
     "/",
   );
 });
+
+it.each([
+  ["", "[Otro motivo]"],
+  ["  Nota  ", "[Otro motivo] Nota"],
+  ["x".repeat(500), "[Otro motivo] " + "x".repeat(486)],
+])(
+  "marks other reports within the details limit (case %#)",
+  async (value, details) => {
+    history.replaceState(null, "", "/hecho/a");
+    render(<App />);
+    fireEvent.click(await screen.findByText("Reportar error o duplicado"));
+    fireEvent.click(screen.getByLabelText("Otro motivo"));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value } });
+    fireEvent.click(screen.getByText("Enviar reporte"));
+    await screen.findByText("Recibimos tu reporte");
+    expect(api).toHaveBeenLastCalledWith(
+      "/api/stories/a/report",
+      expect.objectContaining({
+        body: JSON.stringify({ reason: "error", details }),
+      }),
+    );
+  },
+);
+
+it.each([null, "", "favorable"])(
+  "renders headline tone %s accurately",
+  async (headline_tone) => {
+    history.replaceState(null, "", "/hecho/a");
+    api.mockResolvedValueOnce(
+      json({ ...detail, articles: [{ ...detail.articles[0], headline_tone }] }),
+    );
+    render(<App />);
+    await screen.findByText(
+      headline_tone ? "Énfasis positivo" : "Sin clasificar",
+    );
+    expect(screen.queryByText("Descriptivo")).toBeNull();
+    if (!headline_tone)
+      expect(screen.getByText("—").getAttribute("aria-hidden")).toBe("true");
+  },
+);

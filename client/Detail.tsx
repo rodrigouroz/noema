@@ -32,7 +32,7 @@ const reasons = [
   ["error", "Hay un error en la síntesis"],
   ["duplicate", "Este hecho está duplicado"],
   ["misleading", "Una nota está agrupada en el hecho equivocado"],
-  ["error", "Otro motivo"],
+  ["other", "Otro motivo"],
 ];
 function Report({ id }: { id: string }) {
   const [error, setError] = useState("");
@@ -61,12 +61,16 @@ function Report({ id }: { id: string }) {
           setError("Elegí un motivo para enviar el reporte.");
           return;
         }
+        const details = String(form.get("details") ?? "");
         setSending(true);
         setError("");
         try {
           await request("stories/" + id + "/report", {
-            reason,
-            details: form.get("details"),
+            reason: reason === "other" ? "error" : reason,
+            details:
+              reason === "other"
+                ? `[Otro motivo] ${details.trim()}`.slice(0, 500).trimEnd()
+                : details,
           });
           setSent(true);
         } catch {
@@ -106,22 +110,27 @@ function Report({ id }: { id: string }) {
     </form>
   );
 }
-function ToneBadge({ tone }: { tone: string | null }) {
-  const labels = {
-    descriptivo: "Descriptivo",
-    critico: "Énfasis crítico",
-    cita: "Cita textual",
-    alerta: "Alerta",
-  };
-  const key =
-    tone === "alarmista" || tone === "alerta"
-      ? "alerta"
-      : tone === "critico" || tone === "cita"
-        ? tone
-        : "descriptivo";
+const toneLabels = new Map([
+  ["descriptivo", "Descriptivo"],
+  ["critico", "Énfasis crítico"],
+  ["cita", "Cita textual"],
+  ["alerta", "Alerta"],
+  ["favorable", "Énfasis positivo"],
+]);
+
+function HeadlineTone({ tone }: { tone: string | null }) {
+  const key = tone === "alarmista" ? "alerta" : tone;
+  const label = key && toneLabels.get(key);
+  if (!label)
+    return (
+      <>
+        <span aria-hidden="true">—</span>
+        <span className="sr-only">Sin clasificar</span>
+      </>
+    );
   return (
     <span className="tone" data-tone={key}>
-      {labels[key]}
+      {label}
     </span>
   );
 }
@@ -167,7 +176,7 @@ function Comparison({ articles }: { articles: FullStory["articles"] }) {
                 </span>
               </td>
               <td className="c-tono">
-                <ToneBadge tone={a.headline_tone} />
+                <HeadlineTone tone={a.headline_tone} />
               </td>
               <td className="c-link">
                 <External

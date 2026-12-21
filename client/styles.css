@@ -37,6 +37,7 @@
   --muted-foreground: #5c5a55;
   --border: #e5e2da;
   --border-strong: #cfcbc1;
+  --input: #85827a;
   --primary: #002555;
   --primary-foreground: #ffffff;
   --primary-soft: #e8eef4;
@@ -729,9 +730,6 @@ main {
   width: min(460px, calc(100vw - 32px));
   box-shadow: 0 12px 32px -12px rgba(22, 22, 20, 0.28);
 }
-.dlg::backdrop {
-  background: rgba(22, 22, 20, 0.38);
-}
 .dlg-in {
   padding: 22px 22px 18px;
 }
@@ -782,7 +780,7 @@ main {
   width: 100%;
   min-height: 84px;
   resize: vertical;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--input);
   border-radius: var(--radius);
   background: var(--background);
   padding: 10px 12px;
@@ -805,20 +803,6 @@ main {
   font-size: 13.5px;
   margin: 8px 0 0;
 }
-.dlg-done {
-  text-align: left;
-}
-.dlg-done .ok-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--primary-soft);
-  color: var(--primary);
-  display: grid;
-  place-items: center;
-  margin-bottom: 12px;
-}
-
 /* states */
 .state {
   padding: 56px 0 40px;
@@ -1072,6 +1056,7 @@ main {
   --muted-foreground: #c4c6d1;
   --border: #43474f;
   --border-strong: #666c76;
+  --input: var(--border-strong);
   --primary: #acc7ff;
   --ring: var(--primary);
   --primary-foreground: #0a2f63;
@@ -1122,13 +1107,15 @@ main {
 .search {
   min-height: 44px;
   padding-left: 10px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--input);
   border-radius: 6px;
   background: var(--surface);
   color: var(--muted-foreground);
   width: 254px;
 }
 .search input {
+  align-self: stretch;
+  min-height: 44px;
   background: none;
   border: none;
   font: inherit;
@@ -1206,6 +1193,11 @@ main,
 @media (max-width: 767px) {
   .search {
     width: 100%;
+  }
+  .story h2 a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
   .search input,
   .dlg textarea {
