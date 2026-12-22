@@ -262,11 +262,16 @@ it("hides unexpected database errors", async () => {
 });
 it("retries only unindexed articles without reassigning them", async () => {
   vi.stubGlobal("fetch", fetcher);
-  const { upsert, VECTORIZE } = fakeVectorize();
+  const { upsert, VECTORIZE, query } = fakeVectorize();
+  query.mockResolvedValue({ matches: [] });
   upsert.mockRejectedValueOnce(Error("offline"));
   const bindings = {
     ...env,
-    AI: { run: async () => ({ data: [[1, 2]] }) } as unknown as Ai,
+    AI: {
+      run: async (_: string, { text }: { text: string[] }) => ({
+        data: text.map(() => [1, 2]),
+      }),
+    } as unknown as Ai,
     VECTORIZE,
   };
   const pending = () =>
@@ -278,7 +283,8 @@ it("retries only unindexed articles without reassigning them", async () => {
   expect(await pending()).toBe(1);
   await runPipeline(bindings);
   expect(await pending()).toBe(0);
-  expect(upsert).toHaveBeenCalledTimes(5);
+  // Four initial attempts, one retry, then three replay refreshes.
+  expect(upsert).toHaveBeenCalledTimes(8);
   expect(upsert.mock.calls[4][0][0].id).toBe(upsert.mock.calls[0][0][0].id);
 });
 it("discards stale synthesis and tones after a concurrent membership change", async () => {

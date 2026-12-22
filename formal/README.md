@@ -199,9 +199,9 @@ Everystate 0.4.13 verified `ScopeFilter.tla` with 62,971 generated states, 3,829
 
 ## 6. Vector repair
 
-After migration 0003, the lease holder repairs up to 40 articles per run after synthesis. Metadata refreshes count toward that limit. Version 1 covers missing or legacy vectors, version 2 records a successful title-plus-description upsert, and version 3 records completed replay. Replay waits for a run with no indexed legacy rows in the window and skips IDs indexed during that run. A merge sets `cluster_articles.metadata_pending` in the same transaction that moves members. A retry can therefore refresh even members already at version 3.
+After migration 0003, the lease holder repairs up to 40 articles per run after synthesis. With Vectorize enabled, synthesis stops admitting jobs after 80 seconds of the 90-second run. Metadata refreshes count toward the 40-article limit. Version 1 covers missing or legacy vectors, version 2 records a successful title-plus-description upsert, and version 3 records completed replay. Replay waits for a run with no indexed legacy rows in the window and skips IDs indexed during that run. Replay marks articles in expired clusters complete without matching. It re-embeds active articles in batches of up to 20 and selects the strongest qualifying neighbor in a different live cluster using current D1 membership. A merge sets `cluster_articles.metadata_pending` in the same transaction that moves members. A retry can therefore refresh even members already at version 3.
 
-`VectorRepair.tla` models three legacy articles and one new arrival, a single lease holder, separate AI, Vectorize and D1 steps, crashes and expiry between runs. It checks version monotonicity, vector content, phase ordering, unique membership, article conservation and recovery of stale metadata. The model abstracts similarity as a choice of eligible neighbor or no match. It assumes successful upserts persist and does not establish visibility timing or eventual completion.
+`VectorRepair.tla` models three legacy articles and one new arrival, a single lease holder, separate AI, Vectorize and D1 steps, crashes and expiry between runs. It checks version monotonicity, vector content, phase ordering, unique membership, article conservation, recovery of stale metadata, live cross-cluster merges and preservation of published status. The model abstracts similarity as a choice of eligible neighbor or no match. It assumes successful upserts persist and does not establish visibility timing or eventual completion.
 
 ```bash
 npx everystate -workers auto formal/VectorRepair.tla
@@ -211,6 +211,6 @@ Everystate 0.4.13 completed all three models with empty queues and no errors.
 
 | Model | Generated | Distinct | Depth |
 |---|---:|---:|---:|
-| VectorRepair | 52,438 | 24,791 | 50 |
+| VectorRepair | 41,353 | 21,280 | 65 |
 | PipelineSync | 80,526,235 | 14,400,934 | 32 |
 | ScopeFilter | 62,971 | 3,829 | 8 |

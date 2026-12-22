@@ -178,7 +178,11 @@ app.post("/api/stories/:id/:action", async (c) => {
   const { DB, TURNSTILE_SECRET_KEY, VOTER_HASH_SALT } = c.env;
   if (
     !["vote", "report"].includes(action) ||
-    !(await DB.prepare("SELECT id FROM clusters WHERE id=?").bind(id).first())
+    !(await DB.prepare(
+      "SELECT cluster_id FROM cluster_articles WHERE cluster_id=? LIMIT 1",
+    )
+      .bind(id)
+      .first())
   )
     return c.notFound();
   const ip = c.req.header("CF-Connecting-IP");
@@ -220,7 +224,9 @@ app.post("/api/stories/:id/:action", async (c) => {
   ]);
   if (!insert.meta.changes) return c.json({ error: "rate_limited" }, 429);
   if (parsed) {
-    await DB.prepare("INSERT INTO reports VALUES(?,?,?,?,?,?)")
+    const saved = await DB.prepare(
+      "INSERT INTO reports SELECT ?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM cluster_articles WHERE cluster_id=?)",
+    )
       .bind(
         crypto.randomUUID(),
         id,
@@ -228,12 +234,16 @@ app.post("/api/stories/:id/:action", async (c) => {
         parsed.data.details ?? null,
         hash,
         Date.now(),
+        id,
       )
       .run();
+    if (!saved.meta.changes) return c.notFound();
     return c.json({ ok: true }, 201);
   }
-  const result = await DB.prepare("INSERT OR IGNORE INTO votes VALUES(?,?,?)")
-    .bind(id, hash, Date.now())
+  const result = await DB.prepare(
+    "INSERT OR IGNORE INTO votes SELECT ?,?,? WHERE EXISTS (SELECT 1 FROM cluster_articles WHERE cluster_id=?)",
+  )
+    .bind(id, hash, Date.now(), id)
     .run();
   return c.json({ ok: true, added: result.meta.changes > 0 });
 });

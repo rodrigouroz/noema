@@ -7,6 +7,7 @@ type Row = {
   description: string | null;
   published_at: number;
   cluster_id: string;
+  first_seen_at: number;
 };
 
 export async function repairVectors(
@@ -20,8 +21,8 @@ export async function repairVectors(
 ) {
   const since = now - WINDOW;
   let remaining = 40;
-  const select = `SELECT a.id,title,description,published_at,cluster_id
-    FROM articles a JOIN cluster_articles ca ON ca.article_id=a.id
+  const select = `SELECT a.id,title,description,published_at,cluster_id,c.first_seen_at
+    FROM articles a JOIN cluster_articles ca ON ca.article_id=a.id JOIN clusters c ON c.id=ca.cluster_id
     WHERE published_at>=? AND is_hard_news=1 AND vector_indexed=1`;
   async function embed(rows: Row[]) {
     const result = await ai.run("@cf/baai/bge-m3", {
@@ -39,7 +40,7 @@ export async function repairVectors(
   }
   const ids = (rows: Row[]) => JSON.stringify(rows.map((a) => a.id));
   const legacy = await sql(
-    `${select} AND embedding_version=1 ORDER BY published_at,id LIMIT ?`,
+    `${select} AND embedding_version=1 ORDER BY published_at,a.id LIMIT ?`,
     since,
     remaining,
   ).all<Row>();
@@ -58,6 +59,14 @@ export async function repairVectors(
     return;
   }
 
+  const fresh = new Map<string, VectorizeVector>();
+  // Reuse only this run's embeddings. A stale read during metadata refresh
+  // could otherwise overwrite a fresh replay vector.
+  async function embedMissing(rows: Row[]) {
+    const missing = rows.filter((a) => !fresh.has(a.id));
+    if (!missing.length) return;
+    for (const v of await embed(missing)) fresh.set(v.id, v);
+  }
   // A merge can move already-regrouped members. Resume their refresh even
   // when replaying the original match would now find a single cluster.
   async function refresh() {
@@ -68,14 +77,10 @@ export async function repairVectors(
         Math.min(20, remaining),
       ).all<Row>();
       if (!rows.length) return true;
-      const stored = await index.getByIds(rows.map((a) => a.id));
-      const vectors = new Map(stored.map((v) => [v.id, v]));
-      const missing = rows.filter((a) => !vectors.has(a.id));
-      if (missing.length)
-        for (const v of await embed(missing)) vectors.set(v.id, v);
+      await embedMissing(rows);
       await index.upsert(
         rows.map((a) => ({
-          ...vectors.get(a.id)!,
+          ...fresh.get(a.id)!,
           metadata: { cluster: a.cluster_id, time: a.published_at },
         })),
       );
@@ -99,51 +104,42 @@ export async function repairVectors(
     JSON.stringify(indexed),
     remaining,
   ).all<Row>();
-  for (const a of replay.results) {
-    if (!remaining || !admit()) break;
-    remaining--;
-    const [stored] = await index.getByIds([a.id]);
-    // Previous iterations may have moved either side of this match.
+  // Only live clusters can merge, so eligibility is stable for this run.
+  async function match(a: Row) {
+    const vector = fresh.get(a.id)!;
+    // Earlier matches in the batch may have moved this article.
     a.cluster_id = (await sql(
       "SELECT cluster_id FROM cluster_articles WHERE article_id=?",
       a.id,
     ).first<string>("cluster_id"))!;
-    const vector = stored ?? (await embed([a]))[0];
-    if (!stored || stored.metadata?.cluster !== a.cluster_id)
-      await index.upsert([
-        {
-          ...vector,
-          metadata: { cluster: a.cluster_id, time: a.published_at },
-        },
-      ]);
+    await index.upsert([
+      {
+        ...vector,
+        metadata: { cluster: a.cluster_id, time: a.published_at },
+      },
+    ]);
     const { matches } = await index.query(vector.values, {
       topK: 10,
-      returnMetadata: "all",
+      returnMetadata: "none",
       filter: { time: { $gte: since } },
     });
     const candidates = matches
-      .filter(
-        (m) =>
-          m.id !== a.id &&
-          m.score >= 0.82 &&
-          typeof m.metadata?.cluster === "string",
-      )
+      .filter((m) => m.id !== a.id && m.score >= 0.82)
       .sort((x, y) => y.score - x.score)
-      .map((m) => [m.id, m.metadata!.cluster]);
+      .map((m) => m.id);
     const target =
       candidates.length &&
       (await sql(
         `SELECT ca.cluster_id FROM json_each(?) m
-         JOIN clusters original ON original.id=json_extract(m.value,'$[1]')
-         JOIN cluster_articles ca ON ca.article_id=json_extract(m.value,'$[0]')
+         JOIN cluster_articles ca ON ca.article_id=m.value
          JOIN clusters current ON current.id=ca.cluster_id
-         WHERE original.first_seen_at>=? AND current.first_seen_at>=?
+         WHERE ca.cluster_id<>? AND current.first_seen_at>=?
          ORDER BY m.key LIMIT 1`,
         JSON.stringify(candidates),
-        since,
+        a.cluster_id,
         since,
       ).first<string>("cluster_id"));
-    if (target && target !== a.cluster_id) {
+    if (target) {
       // The survivor already has the minimum first_seen_at.
       const {
         results: [{ id: keep }, { id: drop }],
@@ -166,12 +162,26 @@ export async function repairVectors(
         sql("DELETE FROM votes WHERE cluster_id=?", drop),
         sql("UPDATE reports SET cluster_id=? WHERE cluster_id=?", keep, drop),
         sql(
-          `UPDATE clusters SET revision=revision+1,updated_at=?,
-          votes_count=(SELECT COUNT(*) FROM votes WHERE cluster_id=?),
-          source_count=(SELECT COUNT(DISTINCT source_id) FROM articles a JOIN cluster_articles ca ON ca.article_id=a.id WHERE cluster_id=?)
-          WHERE id=?`,
-          now,
+          `UPDATE clusters SET canonical_headline=d.canonical_headline,
+            shared_facts_json=d.shared_facts_json,attributed_claims_json=d.attributed_claims_json,
+            status=d.status,prompt_version=d.prompt_version,
+            synthesized_source_count=d.synthesized_source_count,synthesized_at=d.synthesized_at,
+            synthesis_attempts=0,next_synthesis_at=0
+          FROM clusters d WHERE clusters.id=? AND clusters.status<>'ready' AND d.id=? AND d.status='ready'`,
           keep,
+          drop,
+        ),
+        sql(
+          `WITH counts AS (SELECT COUNT(DISTINCT a.source_id) AS n FROM articles a
+            JOIN cluster_articles ca ON ca.article_id=a.id WHERE ca.cluster_id=?)
+          UPDATE clusters SET revision=revision+1,updated_at=?,
+            votes_count=(SELECT COUNT(*) FROM votes WHERE cluster_id=?),source_count=counts.n,
+            status=CASE WHEN status='failed' AND counts.n>source_count THEN 'pending' ELSE status END,
+            synthesis_attempts=CASE WHEN counts.n>source_count THEN 0 ELSE synthesis_attempts END,
+            next_synthesis_at=CASE WHEN counts.n>source_count THEN 0 ELSE next_synthesis_at END
+          FROM counts WHERE clusters.id=?`,
+          keep,
+          now,
           keep,
           keep,
         ),
@@ -181,11 +191,21 @@ export async function repairVectors(
         ),
       ]);
       counts.merged++;
-      if (!(await refresh())) return;
+      return refresh();
     }
-    await write([
-      sql("UPDATE articles SET embedding_version=3 WHERE id=?", a.id),
-    ]);
-    counts.regrouped++;
+    return true;
+  }
+  for (let i = 0; i < replay.results.length && remaining && admit(); i += 20) {
+    const batch = replay.results.slice(i, i + Math.min(20, remaining));
+    await embedMissing(batch.filter((a) => a.first_seen_at >= since));
+    for (const a of batch) {
+      if (!remaining || !admit()) return;
+      remaining--;
+      if (a.first_seen_at >= since && !(await match(a))) return;
+      await write([
+        sql("UPDATE articles SET embedding_version=3 WHERE id=?", a.id),
+      ]);
+      counts.regrouped++;
+    }
   }
 }

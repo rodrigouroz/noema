@@ -105,7 +105,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
         await index(a.id, match);
       }
     }
-    // Reserve the final 30 seconds for synthesis.
+    // Reserve the final 30 seconds for synthesis and repair.
     const admitPending = () => Date.now() - started < PENDING_BUDGET_MS;
     const pending = admitPending()
       ? (
@@ -180,7 +180,10 @@ export async function runPipeline(env: Env, now = Date.now()) {
       await index(a.id, match);
     }
     const ai = env.AI;
-    if (ai && admit()) {
+    // Leave 10 seconds for repair when Vectorize is enabled.
+    const synthesisBudget = RUN_BUDGET_MS - (env.VECTORIZE ? 10_000 : 0);
+    const admitSynthesis = () => Date.now() - started < synthesisBudget;
+    if (ai && admitSynthesis()) {
       const time = Date.now();
       const ready = await sql(
         `SELECT id,revision FROM clusters WHERE first_seen_at>=? AND source_count>=3
@@ -195,7 +198,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
         time,
       ).all<{ id: string; revision: number }>();
       for (const { id, revision } of ready.results) {
-        if (!admit()) break;
+        if (!admitSynthesis()) break;
         const { results } = await sql(
           `SELECT a.id,title,url,source_id,COALESCE(excerpt,'') AS excerpt FROM articles a
           JOIN cluster_articles ca ON ca.article_id=a.id JOIN clusters c ON c.id=ca.cluster_id
@@ -206,7 +209,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
           revision,
         ).all<Article>();
         if (!results.length) continue;
-        if (!admit()) break;
+        if (!admitSynthesis()) break;
         const stale = () =>
           console.warn(
             JSON.stringify({
