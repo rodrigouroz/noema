@@ -161,3 +161,38 @@ Run `npx everystate -workers auto formal/PipelineSync.tla`. See PipelineSync.cfg
 Feed and attach actions represent successful database mutations only. Delayed requests can arrive at any tick while running. Fenced no-ops are stuttering. AI returns are explicit transitions. The model assumes D1 serialization and correct use of the fence. It omits SQL execution, tone/content values, membership uniqueness, catalog changes, queue ordering, run logs, budgets and external effects. A crash discards local work. Deadlock checks do not guarantee eventual processing.
 
 Everystate 0.4.13 completed with 80,526,235 generated states, 14,400,934 distinct states, depth 32 and an empty queue in 60 seconds. No errors were reported. Removing the lease checks from the two AI completion actions in a temporary copy produced a CompletionSafety violation.
+
+---
+
+## 5. Geographic Scope Filter (`ScopeFilter.tla`)
+
+`formal/ScopeFilter.tla` (with `formal/ScopeFilter.cfg`) complements `PipelineSync.tla` by modeling article admission at ingest and read-time visibility for `NOEMA_SCOPE` (`"AR"` or `"GLOBAL"`). It starts from a legacy D1 state containing both an in-scope `AR` row and an out-of-scope `US` row, and also allows switching scope between runs (`SwitchScope`) so both `AR` and `GLOBAL` behaviors are checked in a single run.
+
+### Code mapping
+
+| TLA+ Action / Operator | Code |
+|---|---|
+| `ArticleCountry(srcCountry, edition)` | `articleCountry(source, url)` in `src/sources/scope.ts` (edition by first URL path segment, else `source.country`) |
+| `InScope(s, c)` | `inScope(scope, country)` in `src/sources/scope.ts` (`scope === "GLOBAL" \|\| scope === country`) |
+| `OldNoiseKeep(noiseKeep, seg)` | Previous `filterNoise` behavior before `estados unidos` and `en` were removed in `src/pipeline/noise-filter.ts` |
+| `FetchAndDecide(...)` | Admission gate before `INSERT INTO articles` in `src/pipeline/feeds.ts`: `!inScope(...) \|\| !filterNoise(...).keep \|\| published < now - WINDOW` |
+| `ArticleInScope(s, a)` / `Read` | `articleFilter(scope)` SQL predicate in `src/index.ts` applied in `/api/stories` and `/api/stories/:id` |
+| `EvaluateClusterView(s, stored)` | Mixed-cluster handling in `src/index.ts`: hides synthesized summary/canonical headline and reports `status = 'pending'` when `scope !== "GLOBAL"` and some cluster members are out of scope |
+
+### Invariants
+
+- `TypeOK`: state domains and subset bounds.
+- `StoredInScope`: every article stored by the new ingest under `AR` has country `AR` (legacy rows and rows ingested under `GLOBAL` are excluded).
+- `GlobalSameAsBefore`: under `GLOBAL`, an item is stored iff `noiseKeep /\ withinAge`. For segments other than `en` / `estados-unidos`, this matches the old filter; for `en` / `estados-unidos`, items passing noise and age are now stored and mapped to `US` (whereas the old noise filter blocked them).
+- `ReadHidesOutOfScope`: under `AR`, no visible article is out of scope, including legacy rows and rows ingested under `GLOBAL`.
+- `GlobalReadsAll`: under `GLOBAL`, every stored article is visible.
+- `MixedClusterSafety`: under `AR`, a cluster containing any out-of-scope row hides synthesized content and reports `pending` (or `not_found`); under `GLOBAL`, the cluster is visible with its full count and summary.
+
+### Rerun commands
+
+```bash
+npx everystate -workers auto formal/ScopeFilter.tla
+npx everystate -workers auto formal/PipelineSync.tla
+```
+
+Everystate 0.4.13 verified `ScopeFilter.tla` with 62,971 generated states, 3,829 distinct states, depth 8 and 0 errors (in `<1s`), and re-verified `PipelineSync.tla` with 80,526,235 generated states, 14,400,934 distinct states, depth 32 and 0 errors (in 12s). Temporarily dropping `scopeOk` in `FetchAndDecide` violated `StoredInScope`, and temporarily dropping `ArticleInScope` in `Read` violated `ReadHidesOutOfScope` (both in scratch copies, not committed).
