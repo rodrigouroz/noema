@@ -13,7 +13,8 @@ db == <<articles, indexed, version, stored, members, pending, ready>>
 store == <<full, metadata>>
 Cluster(a) == CHOOSE c \in Ids : <<a,c>> \in members
 Legacy == {a \in live \cap indexed : version[a] = 1}
-Replay == {a \in live \cap indexed : version[a] = 2}
+Protected == {Cluster(a) : a \in {i \in articles : version[i] = 4}}
+Replay == {a \in live \cap indexed : version[a] = 2 /\ Cluster(a) \notin Protected}
 Dirty == live \cap pending
 First(S) == CHOOSE a \in S : \A b \in S : a <= b
 
@@ -38,12 +39,16 @@ Attach(b) ==
   /\ b \in Incoming \cup {0}
   /\ articles' = articles \cup {N}
   /\ members' = members \cup {<<N, IF b = 0 THEN N ELSE Cluster(b)>>}
-  /\ UNCHANGED <<pc, live, indexed, version, stored, pending, ready, store, item, target>>
+  /\ UNCHANGED <<pc, live, indexed, pending, ready, metadata, item, target>>
+  \* Legacy attach, or an on-mode commit followed by legacy repair (shadow or unset).
+  /\ \/ UNCHANGED <<version, stored, full>>
+     \/ /\ version' = [version EXCEPT ![N] = 4]
+        /\ stored' = stored \cup {N} /\ full' = full \cup {N}
 
 \* New indexing and phase A use the same AI and upsert steps. A crash
 \* before marking a new article leaves it eligible for backlog indexing.
 StartEmbed(a) ==
-  /\ pc = "idle" /\ a \in Legacy \cup ((articles \cap live) \ indexed)
+  /\ pc = "idle" /\ a \in Legacy \cup {i \in (articles \cap live) \ indexed : version[i] < 4}
   /\ item' = a /\ pc' = "embed"
   /\ UNCHANGED <<live, db, store, target>>
 
@@ -84,7 +89,7 @@ Restore ==
 \* Compare fresh AI output against all D1 vectors with current membership.
 \* Abstract the strongest qualifying cosine match, or 0 for none.
 Eligible == {a \in live \cap indexed \cap stored :
-  Cluster(a) \in live /\ Cluster(a) # Cluster(item)}
+  Cluster(a) \in live /\ Cluster(a) # Cluster(item) /\ Cluster(a) \notin Protected}
 Match(b) ==
   /\ pc = "match" /\ b \in Eligible \cup {0}
   /\ target' = IF b = 0 THEN Cluster(item) ELSE Cluster(b)
@@ -183,6 +188,8 @@ Conservation == [][(pc = "merge") =>
   /\ articles' = articles /\ Cardinality(members') = Cardinality(members)]_vars
 LiveMerge == pc = "merge" =>
   /\ Cluster(item) \in live /\ target \in live /\ Cluster(item) # target
+ProtectedMerge == pc = "merge" =>
+  /\ Cluster(item) \notin Protected /\ target \notin Protected
 PublishedPreserved == [][(pc = "merge") =>
   \A a \in articles : Cluster(a) \in ready => Cluster(a)' \in ready']_vars
 MetadataRecoverable ==

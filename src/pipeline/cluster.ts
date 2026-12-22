@@ -20,7 +20,11 @@ export function assignToCluster(
   }
   return best;
 }
-export function embeddingInput(title: string, description?: string | null) {
+export function embeddingInput(
+  title: string,
+  description?: string | null,
+  full = false,
+) {
   const clean = (s: string) => s.replace(/\s+/g, " ").trim();
   const key = (s: string) =>
     s
@@ -44,7 +48,7 @@ export function embeddingInput(title: string, description?: string | null) {
     snippet = snippet.slice(offset).replace(/^[\p{M}\s–—:.-]+/u, "");
   }
   const limit = Math.min(240, 399 - headline.length);
-  if (snippet.length > limit)
+  if (!full && snippet.length > limit)
     snippet = snippet.slice(0, snippet.lastIndexOf(" ", limit) + 1).trimEnd();
   return snippet ? headline + "\n" + snippet : headline;
 }
