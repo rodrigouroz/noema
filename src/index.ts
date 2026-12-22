@@ -1,3 +1,4 @@
+import { parseScope } from "./sources/scope";
 import { readText } from "./read-text";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
@@ -21,11 +22,34 @@ function apiError(c: Context, status: 500 | 503, code: string, error = code) {
   return c.json({ error: code }, status);
 }
 app.onError((error, c) => apiError(c, 500, "internal_error", error.name));
+// RSS URLs are absolute HTTP(S). Strip the authority before matching so a
+// nested segment or a query parameter cannot be mistaken for an edition.
+function articleFilter(scope: string) {
+  if (scope === "GLOBAL") return { sql: "1", params: [] };
+  const params: string[] = [];
+  const path = "substr(a.url, 8 + instr(substr(a.url, 9), '/'))";
+  const cases = SOURCES.map(({ id, country, editions }) => {
+    params.push(id);
+    const rules = Object.entries(editions ?? {}).map(([segment, code]) => {
+      params.push("/" + segment + "/%", code);
+      return `WHEN replace(replace(${path}, '?', '/'), '#', '/') || '/' LIKE ? THEN ?`;
+    });
+    params.push(country);
+    return rules.length
+      ? `WHEN ? THEN CASE ${rules.join(" ")} ELSE ? END`
+      : "WHEN ? THEN ?";
+  });
+  params.push(scope);
+  return { sql: `CASE a.source_id ${cases.join(" ")} END = ?`, params };
+}
+const memberCount =
+  "(SELECT count(*) FROM cluster_articles WHERE cluster_id=c.id)";
 const publicColumns =
   "id,canonical_headline,source_count,votes_count,first_seen_at,updated_at,status";
 app.get("/api/health", (c) => c.json({ ok: true }));
 app.get("/api/sources", async (c) =>
   c.json({
+    scope: parseScope(c.env.NOEMA_SCOPE),
     sources: SOURCES,
     excluded: EXCLUDED_SOURCES,
     promptVersion: SYNTHESIS_PROMPT_VERSION,
@@ -46,21 +70,39 @@ app.get("/api/stories", async (c) => {
     return c.json({ error: "Invalid query" }, 400);
   const now = Date.now();
   const since = c.req.query("edition") === "24h" ? now - 86400000 : 0;
-  const select = `SELECT ${publicColumns},
-    json_extract(shared_facts_json,'$[0].text') AS summary,
-    (SELECT json_group_array(DISTINCT s.name) FROM cluster_articles ca
-      JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id
-      WHERE ca.cluster_id=clusters.id) AS sources
-    FROM clusters WHERE updated_at >= ? AND source_count `;
+  const scope = parseScope(c.env.NOEMA_SCOPE);
+  const filter = articleFilter(scope);
+  const mixed = scope === "GLOBAL" ? "0" : `count(*) < ${memberCount}`;
+  const select = `WITH members AS (
+    SELECT ca.cluster_id,a.source_id,s.name,a.title,
+      row_number() OVER (PARTITION BY ca.cluster_id ORDER BY a.published_at DESC,a.id) AS position
+    FROM clusters c JOIN cluster_articles ca ON ca.cluster_id=c.id
+    JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id
+    WHERE c.updated_at >= ? AND (${filter.sql})
+  ), visible AS (
+    SELECT c.rowid AS cluster_rowid,c.id,c.votes_count,c.first_seen_at,c.updated_at,
+      CASE WHEN ${mixed} THEN 'pending' ELSE c.status END AS status,
+      CASE WHEN ${mixed} THEN max(CASE WHEN position=1 THEN title END)
+        ELSE c.canonical_headline END AS canonical_headline,
+      CASE WHEN ${mixed} THEN NULL ELSE c.shared_facts_json END AS shared_facts_json,
+      count(DISTINCT source_id) AS source_count,
+      CASE WHEN ${mixed} THEN json_group_array(DISTINCT name)
+        ELSE (SELECT json_group_array(DISTINCT s.name) FROM cluster_articles ca
+          JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id
+          WHERE ca.cluster_id=c.id) END AS sources
+    FROM clusters c JOIN members ON members.cluster_id=c.id GROUP BY c.id
+  ) SELECT ${publicColumns}, json_extract(shared_facts_json,'$[0].text') AS summary,
+    sources FROM visible WHERE source_count `;
   const stmt =
     view === "few"
+      // Preserve the feed index scan order for ties after grouping by ID.
       ? c.env.DB.prepare(
           select +
-            "BETWEEN 1 AND 2 ORDER BY updated_at DESC,votes_count DESC LIMIT ?",
-        ).bind(since, limit)
+            "BETWEEN 1 AND 2 ORDER BY updated_at DESC,votes_count DESC,source_count ASC,cluster_rowid ASC LIMIT ?",
+        ).bind(since, ...filter.params, limit)
       : c.env.DB.prepare(
           select + ">=3 ORDER BY " + rankingSql + ", id LIMIT ?",
-        ).bind(since, now, limit);
+        ).bind(since, ...filter.params, now, limit);
   const { results } = await stmt.all<{ sources: string }>();
   return c.json({
     stories: results.map((row) => ({
@@ -71,8 +113,11 @@ app.get("/api/stories", async (c) => {
 });
 app.get("/api/stories/:id", async (c) => {
   const id = c.req.param("id");
+  const scope = parseScope(c.env.NOEMA_SCOPE);
+  const filter = articleFilter(scope);
   const row = await c.env.DB.prepare(
-    `SELECT ${publicColumns},prompt_version,shared_facts_json,attributed_claims_json FROM clusters WHERE id=?`,
+    `SELECT ${publicColumns},prompt_version,shared_facts_json,attributed_claims_json,
+      ${memberCount} AS member_count FROM clusters c WHERE id=?`,
   )
     .bind(id)
     .first<
@@ -83,21 +128,23 @@ app.get("/api/stories/:id", async (c) => {
     >();
   if (!row) return c.notFound();
   const { results } = await c.env.DB.prepare(
-    "SELECT source_id,s.name,title,url,headline_tone,published_at FROM cluster_articles ca JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id WHERE cluster_id=? ORDER BY published_at DESC",
+    `SELECT source_id,s.name,title,url,headline_tone,published_at FROM cluster_articles ca JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id WHERE cluster_id=? AND (${filter.sql}) ORDER BY published_at DESC,a.id`,
   )
-    .bind(id)
-    .all();
+    .bind(id, ...filter.params)
+    .all<{ source_id: string; title: string }>();
+  if (!results.length) return c.notFound();
+  const mixed = scope !== "GLOBAL" && results.length !== row.member_count;
   return c.json({
     id: row.id,
-    canonical_headline: row.canonical_headline,
-    source_count: row.source_count,
+    canonical_headline: mixed ? results[0].title : row.canonical_headline,
+    source_count: new Set(results.map((a) => a.source_id)).size,
     votes_count: row.votes_count,
     first_seen_at: row.first_seen_at,
     updated_at: row.updated_at,
-    status: row.status,
+    status: mixed ? "pending" : row.status,
     prompt_version: row.prompt_version,
-    sharedFacts: JSON.parse(row.shared_facts_json),
-    attributedClaims: JSON.parse(row.attributed_claims_json),
+    sharedFacts: mixed ? [] : JSON.parse(row.shared_facts_json),
+    attributedClaims: mixed ? [] : JSON.parse(row.attributed_claims_json),
     articles: results,
   });
 });

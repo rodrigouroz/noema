@@ -1,3 +1,4 @@
+import { parseScope } from "../sources/scope";
 import type { Env } from "../env";
 import { pipelineLease, sqliteNow } from "./lease";
 import { pollFeeds } from "./feeds";
@@ -26,6 +27,7 @@ type Article = {
 };
 export async function runPipeline(env: Env, now = Date.now()) {
   const started = Date.now();
+  const scope = parseScope(env.NOEMA_SCOPE);
   const run = crypto.randomUUID();
   const lease = pipelineLease(env.DB, run);
   const { sql, write } = lease;
@@ -53,7 +55,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
         now,
       ),
     ]);
-    await pollFeeds(lease, admit, stats, errors);
+    await pollFeeds(lease, admit, stats, errors, scope);
     if (!admit()) return;
     const assign = await clusterer(env, now);
     async function index(

@@ -1,3 +1,4 @@
+import worker from "../src";
 import { beforeAll, afterAll, beforeEach, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";
@@ -480,3 +481,166 @@ it("rolls tones back and does not charge a rejected D1 commit as an AI attempt",
     await sql("DROP TRIGGER reject_commit").run();
   }
 }, 30000);
+
+it("rejects invalid scope before polling", async () => {
+  await expect(runPipeline({ DB, NOEMA_SCOPE: "ZZ" })).rejects.toThrow(
+    "NOEMA_SCOPE",
+  );
+});
+
+it.each([
+  ["AR", 1],
+  ["GLOBAL", 3],
+] as const)(
+  "ingests Cronista editions under %s",
+  async (NOEMA_SCOPE, count) => {
+    const cronista = SOURCES.find((s) => s.id === "cronista")!;
+    vi.stubGlobal("fetch", async (feed: string) =>
+      cronista.feedUrls.includes(feed)
+        ? new Response(
+            "<rss><channel>" +
+              ["usa/irs", "espana/zbe", "economia/nota"]
+                .map(
+                  (path) =>
+                    `<item><title>El Senado aprueba la reforma</title><link>https://www.cronista.com/${path}</link></item>`,
+                )
+                .join("") +
+              "</channel></rss>",
+          )
+        : empty(),
+    );
+    await runPipeline({ DB, NOEMA_SCOPE });
+    const { results } = await sql("SELECT url FROM articles").all();
+    expect(results).toHaveLength(count);
+    expect(results).toContainEqual({
+      url: "https://www.cronista.com/economia/nota",
+    });
+  },
+);
+
+it("logs a specific error for invalid scope", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  try {
+    const response = await worker.fetch(
+      new Request("https://example.org/api/stories"),
+      {
+        DB,
+        NOEMA_SCOPE: "ZZ",
+      },
+    );
+    expect(response.status).toBe(500);
+    expect(log).toHaveBeenCalledWith(
+      expect.stringContaining('"error":"InvalidScopeError"'),
+    );
+  } finally {
+    log.mockRestore();
+  }
+});
+
+it("keeps main's feed index order when a few limit cuts through a tie", async () => {
+  await runPipeline({ DB });
+  await DB.batch([
+    sql(`INSERT INTO clusters(id,canonical_headline,source_count,first_seen_at,updated_at)
+      VALUES ('b','B',2,1,42),('z','Z',1,1,42),('m','M',1,1,42),('a','A',1,1,42)`),
+    article(0, 0),
+    article(1, 1),
+    article(2, 0),
+    article(3, 0),
+    article(4, 0),
+    sql(`INSERT INTO cluster_articles(cluster_id,article_id)
+      VALUES ('b','0'),('b','1'),('z','2'),('m','3'),('a','4')`),
+  ]);
+  const response = await worker.fetch(
+    new Request("https://example.org/api/stories?view=few&limit=2"),
+    { DB },
+  );
+  // Main scans one-source stories in rowid order (z, m, a) before b.
+  expect(await response.json()).toMatchObject({
+    stories: [{ id: "z" }, { id: "m" }],
+  });
+});
+
+it("filters stored editions before counting, ranking and limiting stories", async () => {
+  await runPipeline({ DB });
+  const cronista = SOURCES.findIndex((s) => s.id === "cronista");
+  const foreignUrl = "https://www.cronista.com/usa/irs";
+  const sharedFacts = [{ text: "Shared fact", urls: [url(0), foreignUrl] }];
+  const attributedClaims = [
+    { source: "Cronista", claim: "US claim", sourceUrl: foreignUrl },
+  ];
+  await DB.batch([
+    article(0, 0, "Older"),
+    article(1, 1, "Newest visible"),
+    sql("UPDATE articles SET published_at=CAST(id AS INTEGER)"),
+    article(2, cronista),
+    article(3, cronista),
+    sql("UPDATE articles SET url=? WHERE id='2'", foreignUrl),
+    sql(
+      "UPDATE articles SET url='https://cronista.com/espana/zbe' WHERE id='3'",
+    ),
+    sql(
+      "INSERT INTO clusters(id,canonical_headline,source_count,first_seen_at,updated_at) VALUES('mixed','Mixed',3,1,1),('foreign','Foreign',1,2,2)",
+    ),
+    sql(
+      "UPDATE clusters SET status='ready',shared_facts_json=?,attributed_claims_json=? WHERE id='mixed'",
+      JSON.stringify(sharedFacts),
+      JSON.stringify(attributedClaims),
+    ),
+    sql(
+      "INSERT INTO cluster_articles(cluster_id,article_id) VALUES('mixed','0'),('mixed','1'),('mixed','2'),('foreign','3')",
+    ),
+  ]);
+  const get = async (path: string, NOEMA_SCOPE?: string) =>
+    worker.fetch(new Request("https://example.org/api/" + path), {
+      DB,
+      NOEMA_SCOPE,
+    });
+  const json = async (path: string, scope?: string) =>
+    (await get(path, scope)).json<any>();
+  expect((await json("sources")).scope).toBe("AR");
+  expect((await json("sources", "global")).scope).toBe("GLOBAL");
+  expect((await json("stories")).stories).toEqual([]);
+  expect((await json("stories?view=few&limit=1")).stories).toMatchObject([
+    {
+      id: "mixed",
+      canonical_headline: "Newest visible",
+      status: "pending",
+      summary: null,
+      source_count: 2,
+      sources: expect.arrayContaining(["Clarín", "La Nación"]),
+    },
+  ]);
+  expect(await json("stories/mixed", "AR")).toMatchObject({
+    canonical_headline: "Newest visible",
+    status: "pending",
+    sharedFacts: [],
+    attributedClaims: [],
+    articles: [{ url: url(1) }, { url: url(0) }],
+  });
+  expect((await get("stories/foreign")).status).toBe(404);
+  expect((await json("stories?view=few", "GLOBAL")).stories).toMatchObject([
+    { id: "foreign" },
+  ]);
+  expect((await json("stories", "GLOBAL")).stories).toMatchObject([
+    {
+      id: "mixed",
+      source_count: 3,
+      canonical_headline: "Mixed",
+      status: "ready",
+      summary: "Shared fact",
+      sources: ["Clarín", "La Nación", SOURCES[cronista].name],
+    },
+  ]);
+  expect(await json("stories/mixed", "GLOBAL")).toMatchObject({
+    canonical_headline: "Mixed",
+    status: "ready",
+    sharedFacts,
+    attributedClaims,
+    articles: [{ url: foreignUrl }, { url: url(1) }, { url: url(0) }],
+  });
+  expect((await json("stories/foreign", "GLOBAL")).articles).toHaveLength(1);
+  expect(await json("stories/mixed", "US")).toMatchObject({
+    source_count: 1,
+    articles: [{ source_id: "cronista" }],
+  });
+});
