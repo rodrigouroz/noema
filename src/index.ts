@@ -80,11 +80,16 @@ app.get("/api/stories", async (c) => {
     JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id
     WHERE c.updated_at >= ? AND (${filter.sql})
   ), visible AS (
-    SELECT c.id,c.votes_count,c.first_seen_at,c.updated_at,c.status,
+    SELECT c.id,c.votes_count,c.first_seen_at,c.updated_at,
+      CASE WHEN ${mixed} THEN 'pending' ELSE c.status END AS status,
       CASE WHEN ${mixed} THEN max(CASE WHEN position=1 THEN title END)
         ELSE c.canonical_headline END AS canonical_headline,
       CASE WHEN ${mixed} THEN NULL ELSE c.shared_facts_json END AS shared_facts_json,
-      count(DISTINCT source_id) AS source_count, json_group_array(DISTINCT name) AS sources
+      count(DISTINCT source_id) AS source_count,
+      CASE WHEN ${mixed} THEN json_group_array(DISTINCT name)
+        ELSE (SELECT json_group_array(DISTINCT s.name) FROM cluster_articles ca
+          JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id
+          WHERE ca.cluster_id=c.id) END AS sources
     FROM clusters c JOIN members ON members.cluster_id=c.id GROUP BY c.id
   ) SELECT ${publicColumns}, json_extract(shared_facts_json,'$[0].text') AS summary,
     sources FROM visible WHERE source_count `;
@@ -135,7 +140,7 @@ app.get("/api/stories/:id", async (c) => {
     votes_count: row.votes_count,
     first_seen_at: row.first_seen_at,
     updated_at: row.updated_at,
-    status: row.status,
+    status: mixed ? "pending" : row.status,
     prompt_version: row.prompt_version,
     sharedFacts: mixed ? [] : JSON.parse(row.shared_facts_json),
     attributedClaims: mixed ? [] : JSON.parse(row.attributed_claims_json),

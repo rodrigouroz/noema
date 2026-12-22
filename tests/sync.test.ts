@@ -581,6 +581,7 @@ it("filters stored editions before counting, ranking and limiting stories", asyn
     {
       id: "mixed",
       canonical_headline: "Newest visible",
+      status: "pending",
       summary: null,
       source_count: 2,
       sources: expect.arrayContaining(["Clarín", "La Nación"]),
@@ -588,6 +589,7 @@ it("filters stored editions before counting, ranking and limiting stories", asyn
   ]);
   expect(await json("stories/mixed", "AR")).toMatchObject({
     canonical_headline: "Newest visible",
+    status: "pending",
     sharedFacts: [],
     attributedClaims: [],
     articles: [{ url: url(1) }, { url: url(0) }],
@@ -601,11 +603,14 @@ it("filters stored editions before counting, ranking and limiting stories", asyn
       id: "mixed",
       source_count: 3,
       canonical_headline: "Mixed",
+      status: "ready",
       summary: "Shared fact",
+      sources: ["Clarín", "La Nación", SOURCES[cronista].name],
     },
   ]);
   expect(await json("stories/mixed", "GLOBAL")).toMatchObject({
     canonical_headline: "Mixed",
+    status: "ready",
     sharedFacts,
     attributedClaims,
     articles: [{ url: foreignUrl }, { url: url(1) }, { url: url(0) }],
