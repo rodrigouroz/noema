@@ -518,22 +518,50 @@ it.each([
   },
 );
 
+it("logs a specific error for invalid scope", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  try {
+    const response = await worker.fetch(
+      new Request("https://example.org/api/stories"),
+      {
+        DB,
+        NOEMA_SCOPE: "ZZ",
+      },
+    );
+    expect(response.status).toBe(500);
+    expect(log).toHaveBeenCalledWith(
+      expect.stringContaining('"error":"InvalidScopeError"'),
+    );
+  } finally {
+    log.mockRestore();
+  }
+});
+
 it("filters stored editions before counting, ranking and limiting stories", async () => {
   await runPipeline({ DB });
   const cronista = SOURCES.findIndex((s) => s.id === "cronista");
+  const foreignUrl = "https://www.cronista.com/usa/irs";
+  const sharedFacts = [{ text: "Shared fact", urls: [url(0), foreignUrl] }];
+  const attributedClaims = [
+    { source: "Cronista", claim: "US claim", sourceUrl: foreignUrl },
+  ];
   await DB.batch([
-    article(0),
-    article(1),
+    article(0, 0, "Older"),
+    article(1, 1, "Newest visible"),
+    sql("UPDATE articles SET published_at=CAST(id AS INTEGER)"),
     article(2, cronista),
     article(3, cronista),
-    sql(
-      "UPDATE articles SET url='https://www.cronista.com/usa/irs' WHERE id='2'",
-    ),
+    sql("UPDATE articles SET url=? WHERE id='2'", foreignUrl),
     sql(
       "UPDATE articles SET url='https://cronista.com/espana/zbe' WHERE id='3'",
     ),
     sql(
       "INSERT INTO clusters(id,canonical_headline,source_count,first_seen_at,updated_at) VALUES('mixed','Mixed',3,1,1),('foreign','Foreign',1,2,2)",
+    ),
+    sql(
+      "UPDATE clusters SET status='ready',shared_facts_json=?,attributed_claims_json=? WHERE id='mixed'",
+      JSON.stringify(sharedFacts),
+      JSON.stringify(attributedClaims),
     ),
     sql(
       "INSERT INTO cluster_articles(cluster_id,article_id) VALUES('mixed','0'),('mixed','1'),('mixed','2'),('foreign','3')",
@@ -552,18 +580,36 @@ it("filters stored editions before counting, ranking and limiting stories", asyn
   expect((await json("stories?view=few&limit=1")).stories).toMatchObject([
     {
       id: "mixed",
+      canonical_headline: "Newest visible",
+      summary: null,
       source_count: 2,
       sources: expect.arrayContaining(["Clarín", "La Nación"]),
     },
   ]);
-  expect((await json("stories/mixed")).articles).toHaveLength(2);
+  expect(await json("stories/mixed", "AR")).toMatchObject({
+    canonical_headline: "Newest visible",
+    sharedFacts: [],
+    attributedClaims: [],
+    articles: [{ url: url(1) }, { url: url(0) }],
+  });
   expect((await get("stories/foreign")).status).toBe(404);
   expect((await json("stories?view=few", "GLOBAL")).stories).toMatchObject([
     { id: "foreign" },
   ]);
   expect((await json("stories", "GLOBAL")).stories).toMatchObject([
-    { id: "mixed", source_count: 3 },
+    {
+      id: "mixed",
+      source_count: 3,
+      canonical_headline: "Mixed",
+      summary: "Shared fact",
+    },
   ]);
+  expect(await json("stories/mixed", "GLOBAL")).toMatchObject({
+    canonical_headline: "Mixed",
+    sharedFacts,
+    attributedClaims,
+    articles: [{ url: foreignUrl }, { url: url(1) }, { url: url(0) }],
+  });
   expect((await json("stories/foreign", "GLOBAL")).articles).toHaveLength(1);
   expect(await json("stories/mixed", "US")).toMatchObject({
     source_count: 1,

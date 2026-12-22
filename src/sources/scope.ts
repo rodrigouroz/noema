@@ -20,7 +20,9 @@ export interface Geography {
 export function parseScope(value?: string) {
   const scope = value?.trim().toUpperCase() || "AR";
   if (scope === "GLOBAL" || countries.includes(scope)) return scope;
-  throw Error("Invalid NOEMA_SCOPE: " + value);
+  throw Object.assign(Error("Invalid NOEMA_SCOPE: " + value), {
+    name: "InvalidScopeError",
+  });
 }
 
 export function articleCountry(source: Geography, url: string) {

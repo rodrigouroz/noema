@@ -42,6 +42,8 @@ function articleFilter(scope: string) {
   params.push(scope);
   return { sql: `CASE a.source_id ${cases.join(" ")} END = ?`, params };
 }
+const memberCount =
+  "(SELECT count(*) FROM cluster_articles WHERE cluster_id=c.id)";
 const publicColumns =
   "id,canonical_headline,source_count,votes_count,first_seen_at,updated_at,status";
 app.get("/api/health", (c) => c.json({ ok: true }));
@@ -68,14 +70,22 @@ app.get("/api/stories", async (c) => {
     return c.json({ error: "Invalid query" }, 400);
   const now = Date.now();
   const since = c.req.query("edition") === "24h" ? now - 86400000 : 0;
-  const filter = articleFilter(parseScope(c.env.NOEMA_SCOPE));
-  const select = `WITH visible AS (
-    SELECT c.id,c.canonical_headline,c.votes_count,c.first_seen_at,c.updated_at,c.status,
-      c.shared_facts_json, count(DISTINCT a.source_id) AS source_count,
-      json_group_array(DISTINCT s.name) AS sources
+  const scope = parseScope(c.env.NOEMA_SCOPE);
+  const filter = articleFilter(scope);
+  const mixed = scope === "GLOBAL" ? "0" : `count(*) < ${memberCount}`;
+  const select = `WITH members AS (
+    SELECT ca.cluster_id,a.source_id,s.name,a.title,
+      row_number() OVER (PARTITION BY ca.cluster_id ORDER BY a.published_at DESC,a.id) AS position
     FROM clusters c JOIN cluster_articles ca ON ca.cluster_id=c.id
     JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id
-    WHERE c.updated_at >= ? AND (${filter.sql}) GROUP BY c.id
+    WHERE c.updated_at >= ? AND (${filter.sql})
+  ), visible AS (
+    SELECT c.id,c.votes_count,c.first_seen_at,c.updated_at,c.status,
+      CASE WHEN ${mixed} THEN max(CASE WHEN position=1 THEN title END)
+        ELSE c.canonical_headline END AS canonical_headline,
+      CASE WHEN ${mixed} THEN NULL ELSE c.shared_facts_json END AS shared_facts_json,
+      count(DISTINCT source_id) AS source_count, json_group_array(DISTINCT name) AS sources
+    FROM clusters c JOIN members ON members.cluster_id=c.id GROUP BY c.id
   ) SELECT ${publicColumns}, json_extract(shared_facts_json,'$[0].text') AS summary,
     sources FROM visible WHERE source_count `;
   const stmt =
@@ -97,9 +107,11 @@ app.get("/api/stories", async (c) => {
 });
 app.get("/api/stories/:id", async (c) => {
   const id = c.req.param("id");
-  const filter = articleFilter(parseScope(c.env.NOEMA_SCOPE));
+  const scope = parseScope(c.env.NOEMA_SCOPE);
+  const filter = articleFilter(scope);
   const row = await c.env.DB.prepare(
-    `SELECT ${publicColumns},prompt_version,shared_facts_json,attributed_claims_json FROM clusters WHERE id=?`,
+    `SELECT ${publicColumns},prompt_version,shared_facts_json,attributed_claims_json,
+      ${memberCount} AS member_count FROM clusters c WHERE id=?`,
   )
     .bind(id)
     .first<
@@ -110,22 +122,23 @@ app.get("/api/stories/:id", async (c) => {
     >();
   if (!row) return c.notFound();
   const { results } = await c.env.DB.prepare(
-    `SELECT source_id,s.name,title,url,headline_tone,published_at FROM cluster_articles ca JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id WHERE cluster_id=? AND (${filter.sql}) ORDER BY published_at DESC`,
+    `SELECT source_id,s.name,title,url,headline_tone,published_at FROM cluster_articles ca JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id WHERE cluster_id=? AND (${filter.sql}) ORDER BY published_at DESC,a.id`,
   )
     .bind(id, ...filter.params)
-    .all<{ source_id: string }>();
+    .all<{ source_id: string; title: string }>();
   if (!results.length) return c.notFound();
+  const mixed = scope !== "GLOBAL" && results.length !== row.member_count;
   return c.json({
     id: row.id,
-    canonical_headline: row.canonical_headline,
+    canonical_headline: mixed ? results[0].title : row.canonical_headline,
     source_count: new Set(results.map((a) => a.source_id)).size,
     votes_count: row.votes_count,
     first_seen_at: row.first_seen_at,
     updated_at: row.updated_at,
     status: row.status,
     prompt_version: row.prompt_version,
-    sharedFacts: JSON.parse(row.shared_facts_json),
-    attributedClaims: JSON.parse(row.attributed_claims_json),
+    sharedFacts: mixed ? [] : JSON.parse(row.shared_facts_json),
+    attributedClaims: mixed ? [] : JSON.parse(row.attributed_claims_json),
     articles: results,
   });
 });
