@@ -271,7 +271,7 @@ export function Detail({ id }: { id: string }) {
           <p>
             {s.source_count === 1
               ? "Solo un medio publicó este hecho."
-              : s.status === "pending"
+              : s.status !== "ready"
                 ? "Todavía no hay versiones comparadas."
                 : `Los ${s.source_count} medios cuentan el hecho de la misma manera: no hay versiones distintas para comparar.`}
           </p>

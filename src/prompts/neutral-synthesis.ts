@@ -45,7 +45,20 @@ export function synthesisReason(error: unknown) {
     const issue = error.issues[0];
     return `Schema: ${issue.path.join(".") || "$"} (${issue.code})`;
   }
-  return error instanceof Error ? error.message : "Unknown error";
+  // Provider exceptions may contain request details. Only log known validation labels.
+  if (
+    error instanceof Error &&
+    [
+      "Unknown URL",
+      "Insufficient sources",
+      "Verbatim excerpt",
+      "Unexpected tone URL",
+      "Missing tones",
+      "Missing response",
+    ].includes(error.message)
+  )
+    return error.message;
+  return "Generation failed";
 }
 
 function* phrases(text: string) {

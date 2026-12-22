@@ -1,0 +1,163 @@
+# Noema Pipeline Sync v2 — Architecture & Formal Verification
+
+This document describes the pipeline implementation and its TLA+ model. The bounded model checks lease, feed and cluster safety. It does not prove throughput, AI quality, external service behavior or liveness. See §4 for verification.
+
+## 1. Pipeline architecture
+
+### Fix 1 — Concurrency, Bounded Runtime & Run-Overlap Guard
+- **Atomic D1 lease (`pipeline_leases`)**: Single row keyed by `name = 'pipeline'` with `owner_id` (unique `runId`), `acquired_at`, and `expires_at = now + LEASE_TTL_MS` (`240_000` ms = 4 min, strictly less than the 15-minute cron interval and well above the run budget).
+- **Atomic acquire / stale-lease takeover**: Single conditional upsert using SQLite time for acquisition and expiry (`ON CONFLICT(name) DO UPDATE ... WHERE pipeline_leases.expires_at <= excluded.acquired_at`). If `meta.changes === 0`, log `{ event: "pipeline_skipped", reason: "lease_held" }` and return early without writing a `'running'` row to `pipeline_runs` (keeping `/api/sources` `latestRun` clean).
+- **Atomic CAS release**: In `finally`, run `DELETE FROM pipeline_leases WHERE name = 'pipeline' AND owner_id = ?`. A stalled/zombie worker whose lease expired and was taken over by another worker cannot delete the new owner's lease.
+- **Bounded feed concurrency**: Feeds run in a fixed-concurrency worker pool (`FEED_CONCURRENCY = 4`, safely below Cloudflare Workers' 6 simultaneous outbound connection limit).
+- **Soft admission budget**: The worker measures elapsed time from run start. It stops admitting Vectorize backlog items at 30 seconds and skips the pending query and new triage work at 60 seconds. This reserves about 30 seconds for synthesis within the 90-second run budget. Feeds and in-flight calls can consume that time. The worker logs `budget_reached: true` when the full budget expires. A release failure emits `lease_release_failed` and preserves the run log and any prior error.
+
+### Fix 2 — Queue Ordering & Cold-Start Source Balancing
+- `src/pipeline/run.ts` selects pending articles with a freshest-first, source-balanced window query:
+  ```sql
+  WITH ranked AS (
+    SELECT
+      a.*,
+      ROW_NUMBER() OVER (
+        PARTITION BY a.source_id
+        ORDER BY a.published_at DESC, a.id ASC
+      ) AS rn
+    FROM articles a
+    WHERE a.published_at >= ? AND a.is_hard_news IS NULL
+  )
+  SELECT id, source_id, url, title, COALESCE(description, '') AS description,
+         excerpt, published_at
+  FROM ranked
+  ORDER BY rn ASC, published_at DESC, id ASC
+  LIMIT 80
+  ```
+- Backed by partial index `articles_pending_triage(source_id, published_at DESC) WHERE is_hard_news IS NULL`.
+- With 14 outlets each supplying enough rows, the first 80 selections include 5–6 per outlet. A short budget can truncate this prefix. Neither successful triage nor multi-source matches are guaranteed. Join enabled sources if disabled outlets must be excluded. The partial index may help ordering but the window still ranks the eligible set.
+
+### Fix 3 — Bounded Re-Synthesis & Retry Backoff
+- **Non-destructive `ready` preservation**: Attaching a new article to a `ready` cluster NEVER blanks its synthesis or flips `status` back to `'pending'`. Readers always see the last committed synthesis while updates happen in the background.
+- **Material re-synthesis trigger**: A `ready` cluster is only eligible for re-synthesis when ALL of:
+  1. `source_count >= synthesized_source_count + 2` (`RESYNTH_SOURCE_DELTA = 2`)
+  2. `synthesized_at + 3_600_000 <= now` (`RESYNTH_COOLDOWN_MS = 1h`)
+  3. `synthesis_attempts < 3` (`MAX_SYNTHESIS_ATTEMPTS = 3`)
+  4. `next_synthesis_at <= now`
+- **Priority ordering**: Synthesis selection prioritizes unsynthesized clusters first (`CASE WHEN status = 'pending' THEN 0 ELSE 1 END ASC, source_count DESC, updated_at DESC LIMIT 10`) so pending work wins each selection. Continuous pending demand can defer refreshes.
+- **Lease-fenced monotonic CAS commit (`revision = revision + 1`)**: `CommitSynthesis` runs a single `db.batch()` that updates `cluster_articles.headline_tone` guarded by `EXISTS (... WHERE id = ? AND revision = ?)` FIRST, then updates `clusters` setting `status = 'ready'`, `synthesized_source_count = source_count`, `synthesized_at = now`, `synthesis_attempts = 0`, `next_synthesis_at = 0`, and **`revision = revision + 1`** `WHERE id = ? AND revision = ?`.
+  - Bumping `revision` on commit ensures a stale/zombie worker that started at the same revision cannot overwrite a newly committed synthesis or clobber its `synthesis_attempts`.
+  - Read the **last** batch result for the cluster update. If `write.meta.changes === 0`, treat as an optimistic concurrency conflict (`synthesis_stale`), not a quality rejection (no backoff applied to the newer revision).
+- **Exponential backoff & attempt cap on rejection**: After final AI/validation failure (one attempt per synthesis job, including internal retries), execute a fenced conditional update `WHERE id = ? AND revision = ? AND synthesis_attempts < 3`:
+  - Do not charge database errors, lease loss or ambiguous commit responses as AI failures.
+  - Failure 1 -> `synthesis_attempts = 1`, `next_synthesis_at = now + 15m`
+  - Failure 2 -> `synthesis_attempts = 2`, `next_synthesis_at = now + 30m`
+  - Failure 3 -> `synthesis_attempts = 3`, `next_synthesis_at = 0`; if `status = 'pending'` (never synthesized), transition to `status = 'failed'`; if `status = 'ready'`, **stay `status = 'ready'`** and stop retrying until a new distinct source arrives.
+- **New-source revival**: When `AttachArticle` increases `source_count` (a genuinely new distinct outlet), reset `synthesis_attempts = 0, next_synthesis_at = 0` and revive `'failed' -> 'pending'` (while leaving `'ready'` as `'ready'`). Same-source attaches bump `revision` and `updated_at` without resetting backoff or `'failed'`.
+- `client/Detail.tsx` treats all non-ready clusters as unsynthesized. The integration test applies migration 0002 and checks revision 5 after synthesis and 6 after a concurrent update.
+
+### Fix 4 — Infobae Feeds & Per-Feed Polling State
+- **Independent `feed_state` table** keyed by `feed_url` (referencing `sources(id)`): tracks `last_success_at`, `last_attempt_at`, `consecutive_failures`, `next_retry_at`, and `last_error`.
+- **Bootstrap** after source upserts and before due selection. Insert each current catalog URL with its source ID and `ON CONFLICT(feed_url) DO NOTHING`. Require unique URL ownership, schedule only current catalog pairs, and dispatch once per URL per run. New rows are immediately due. Do not infer per-feed success from legacy source timestamps.
+- **Independent scheduling**: A feed is due iff `s.enabled = 1 AND f.next_retry_at <= now AND (f.consecutive_failures > 0 OR f.last_success_at = 0 OR f.last_success_at + s.poll_interval_minutes * 60000 <= now)`.
+- **Independent exponential backoff**: Failure on one feed updates ONLY its own `feed_state` row with `backoff = min(6h, 15m * 2^(consecutive_failures - 1))` (15m, 30m, 60m, 120m, 240m, capped at 360m). Healthy sibling feeds for the same outlet record `last_success_at = now` and keep their normal poll cadence — never blocked and never forced into early re-polls.
+- **Diagnostics & RSS headers**:
+  - `fetchFeed` sends `Accept: application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.1` and `Accept-Language: es-AR,es;q=0.9`.
+  - The worker stores sanitized failure details in `feed_state.last_error`, logs a structured `feed_error` event and includes a bounded summary in the publicly visible `pipeline_runs.error_message`.
+
+### Fix 5 — Clustering Quality (Title + Cleaned Description Snippet)
+- Pending clustering and backlog indexing both call `embeddingInput` in `src/pipeline/cluster.ts`. It collapses whitespace, removes duplicate title text and limits the description snippet to 240 characters and the combined input to 400 characters.
+- The worker indexes committed memberships using stable article metadata, including publication time. It sets the D1 flag after a successful Vectorize upsert. Vectorize writes occur outside the D1 transaction. Existing vectors retain their original input until replaced.
+
+---
+
+## 2. One-time D1 migration (`migrations/0002_pipeline_sync.sql`)
+
+Drain legacy writers before cutover. Apply once after 0001 in each database. The migration restores ready rows that the legacy attach path demoted without clearing `prompt_version` or facts. Counts and update times are conservative baselines because the original synthesis snapshot cannot be recovered. No JSON, votes, revisions or article links change.
+
+```sql
+CREATE TABLE IF NOT EXISTS pipeline_leases (
+  name TEXT PRIMARY KEY,
+  owner_id TEXT NOT NULL,
+  acquired_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS feed_state (
+  feed_url TEXT PRIMARY KEY,
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  last_success_at INTEGER NOT NULL DEFAULT 0,
+  last_attempt_at INTEGER NOT NULL DEFAULT 0,
+  consecutive_failures INTEGER NOT NULL DEFAULT 0,
+  next_retry_at INTEGER NOT NULL DEFAULT 0,
+  last_error TEXT
+);
+
+
+ALTER TABLE clusters ADD COLUMN synthesized_source_count INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE clusters ADD COLUMN synthesized_at INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE clusters ADD COLUMN synthesis_attempts INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE clusters ADD COLUMN next_synthesis_at INTEGER NOT NULL DEFAULT 0;
+
+UPDATE clusters
+SET status = 'ready',
+    synthesized_source_count = source_count,
+    synthesized_at = updated_at
+WHERE status = 'ready' OR (status = 'pending' AND prompt_version IS NOT NULL);
+
+CREATE INDEX IF NOT EXISTS articles_pending_triage
+  ON articles(source_id, published_at DESC)
+  WHERE is_hard_news IS NULL;
+
+
+```
+
+---
+
+Both story endpoints select explicit columns and return all statuses. Ranking has no status filter. A failed story remains public. The two detail reads can straddle a commit, so batch them if a consistent facts/tones snapshot is required. A crash can leave a running log row until a newer run supersedes it. Defer extra feed and cluster indexes pending query-plan evidence. The existing recent_clusters index covers the time window.
+
+## 3. Transaction boundaries
+
+Use a fresh UUID per invocation. Acquire using the UPSERT below with both timestamps computed in that statement from SQLite time. Never reuse the run-start timestamp for lease checks, cooldowns or backoff.
+
+**Fence every shared write batch** including source/bootstrap writes, each article chunk, feed outcomes, negative triage, attachments, synthesis outcomes and vector flags. Prepend this statement inside the same D1 batch. The deliberate NOT NULL violation aborts the batch on missing, replaced or expired ownership. No worker-side preflight or check of a zero-row result after the batch can roll back later statements. Use normal abort semantics, never OR IGNORE on this guard.
+
+```sql
+INSERT INTO pipeline_leases(name, owner_id, acquired_at, expires_at)
+SELECT 'pipeline', NULL, 0, 0
+WHERE NOT EXISTS (
+  SELECT 1 FROM pipeline_leases
+  WHERE name = 'pipeline' AND owner_id = ?
+    AND expires_at > CAST(strftime('%s','now') AS INTEGER)*1000
+                     + CAST(substr(strftime('%f','now'),4,3) AS INTEGER)
+);
+```
+
+Lease validity is evaluated at transaction admission. A takeover cannot interleave between statements. Stop on fence failure. Keep infrastructure errors separate from feed/AI failures. Release by owner even after expiry. Only a run's own log may be finalized without the fence. Skip all finalization for a lost acquisition. Keep triage and synthesis serial per owner. Require is_hard_news IS NULL on decisions and retain the strict unique membership insert so duplicates roll back. Compute distinct counts inside the attach batch. Feed inserts may partially complete before a crash, so retain URL-hash deduplication and record success only after all chunks commit.
+
+Use positional bindings for symbolic timestamps in the SQL sketches. The table lists batch bodies **after** the fence. Reads, network calls and writes are separate. Read synthesis inputs with the selected revision in one consistent query or read batch. Recheck revision in every tone update and the final cluster update. Never split a synthesis commit across batches. A rejected job leaves revision unchanged, which is safe only with the lease fence and one job per cluster per owner at a time.
+
+| TLA+ Action | Exact SQL / Worker Step |
+|---|---|
+| `AcquireLease(w)` | `INSERT INTO pipeline_leases(name, owner_id, acquired_at, expires_at) SELECT 'pipeline', ?, t, t+240000 FROM (SELECT CAST(strftime('%s','now') AS INTEGER)*1000 + CAST(substr(strftime('%f','now'),4,3) AS INTEGER) AS t) WHERE true ON CONFLICT(name) DO UPDATE SET owner_id=excluded.owner_id, acquired_at=excluded.acquired_at, expires_at=excluded.expires_at WHERE pipeline_leases.expires_at <= excluded.acquired_at` (succeeds iff `meta.changes === 1`) |
+| `ReleaseLease(w)` | `DELETE FROM pipeline_leases WHERE name = 'pipeline' AND owner_id = ?` (executed in `finally`; no-op if lease was taken over by another owner) |
+| `CrashWorker(w)` | Unclean Worker exit / CPU limit / OOM (`finally` skipped; lease remains in `pipeline_leases` until `expires_at <= now`) |
+| `PollFeedSuccess(w, f)` | Recheck due at write time in the UPDATE predicate; after batch-inserting articles: `UPDATE feed_state SET last_success_at=?, last_attempt_at=?, consecutive_failures=0, next_retry_at=0, last_error=NULL WHERE feed_url=? AND next_retry_at<=:now AND EXISTS (SELECT 1 FROM sources s WHERE s.id=feed_state.source_id AND s.enabled=1 AND (consecutive_failures>0 OR last_success_at=0 OR last_success_at+s.poll_interval_minutes*60000<=:now))` |
+| `PollFeedFail(w, f)` | Recheck due at write time in the UPDATE predicate; on fetch/parse error: `UPDATE feed_state SET last_attempt_at=?, consecutive_failures=consecutive_failures+1, next_retry_at=? + MIN(?, ? * (1 << MIN(consecutive_failures, 10))), last_error=? WHERE feed_url=? AND next_retry_at<=:now AND EXISTS (SELECT 1 FROM sources s WHERE s.id=feed_state.source_id AND s.enabled=1 AND (consecutive_failures>0 OR last_success_at=0 OR last_success_at+s.poll_interval_minutes*60000<=:now))` |
+| `AttachArticle(w, newSource)` | Atomic `db.batch()`: `UPDATE articles ...`, `INSERT OR IGNORE INTO clusters ...`, `INSERT INTO cluster_articles ...`, and `WITH counts AS (SELECT COUNT(DISTINCT a.source_id) AS n FROM articles a JOIN cluster_articles ca ON ca.article_id=a.id WHERE ca.cluster_id=?) UPDATE clusters SET revision=revision+1, source_count=counts.n, status=CASE WHEN status='ready' THEN 'ready' WHEN status='failed' AND counts.n > source_count THEN 'pending' ELSE status END, synthesis_attempts=CASE WHEN counts.n > source_count THEN 0 ELSE synthesis_attempts END, next_synthesis_at=CASE WHEN counts.n > source_count THEN 0 ELSE next_synthesis_at END, updated_at=? FROM counts WHERE clusters.id=?` |
+| `StartSynthesis(w)` | Guarded by time budget; executes synthesis eligibility `SELECT id, revision, source_count, status FROM clusters WHERE first_seen_at>=? AND source_count>=3 AND synthesis_attempts<? AND next_synthesis_at<=? AND (status='pending' OR (status='ready' AND source_count>=synthesized_source_count+? AND synthesized_at+?<=?)) ...` and starts async Workers AI synthesis |
+| `CommitSynthesis(w)` | Atomic `db.batch()` (live owner only): (1) `UPDATE cluster_articles SET headline_tone=? WHERE cluster_id=? AND article_id=? AND EXISTS (SELECT 1 FROM clusters WHERE id=cluster_articles.cluster_id AND revision=?)` for each tone; (2) `UPDATE clusters SET canonical_headline=?, shared_facts_json=?, attributed_claims_json=?, status='ready', prompt_version=?, synthesized_source_count=source_count, synthesized_at=?, synthesis_attempts=0, next_synthesis_at=0, revision=revision+1 WHERE id=? AND revision=?` |
+| `RejectSynthesis(w)` | Atomic conditional `UPDATE` (live owner only): `UPDATE clusters SET synthesis_attempts=synthesis_attempts+1, status=CASE WHEN status='ready' THEN 'ready' WHEN synthesis_attempts+1>=? THEN 'failed' ELSE status END, next_synthesis_at=CASE WHEN synthesis_attempts+1>=? THEN 0 ELSE ? + (? * (1 << synthesis_attempts)) END WHERE id=? AND revision=? AND synthesis_attempts<?` |
+| `Tick` | Monotonic logical clock advancement (`now -> now + 1`) |
+
+---
+
+## 4. Verification scope
+
+Run `npx everystate -workers auto formal/PipelineSync.tla`. See PipelineSync.cfg for the bounds. Two reusable worker slots model separate invocations with no outstanding work after crash or release. One enabled source has two feeds. One in-window cluster starts empty. Ticks compress real time, including the feed cap and cooldown. The clock stops at tick 4. HorizonDone permits stuttering for an abandoned live lease at that boundary.
+
+- TypeOK, MutualExclusionLiveLease and LeaseOwnershipIntegrity check state domains and live ownership.
+- ReadyClusterPreserved, ReadyNeverRegresses, MonotonicProgress, NoStaleOverwrite and SynthesisCommitSafety check committed coverage, eligibility, revision and status.
+- CompletionSafety requires an expired, displaced or revision-stale AI completion to leave the whole modeled cluster unchanged, including retry state.
+- AttemptsBounded and RetrySafety check exhaustion, retry delays, same-source preservation, revision bumps and revival on distinct sources.
+- FeedIndependence and FeedWriteSafety check due times, sibling isolation and backoff.
+
+Feed and attach actions represent successful database mutations only. Delayed requests can arrive at any tick while running. Fenced no-ops are stuttering. AI returns are explicit transitions. The model assumes D1 serialization and correct use of the fence. It omits SQL execution, tone/content values, membership uniqueness, catalog changes, queue ordering, run logs, budgets and external effects. A crash discards local work. Deadlock checks do not guarantee eventual processing.
+
+Everystate 0.4.13 completed with 80,526,235 generated states, 14,400,934 distinct states, depth 32 and an empty queue in 60 seconds. No errors were reported. Removing the lease checks from the two AI completion actions in a temporary copy produced a CompletionSafety violation.

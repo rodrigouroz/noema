@@ -20,6 +20,34 @@ export function assignToCluster(
   }
   return best;
 }
+export function embeddingInput(title: string, description?: string | null) {
+  const clean = (s: string) => s.replace(/\s+/g, " ").trim();
+  const key = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[^\p{L}\p{N}]/gu, "");
+  const headline = clean(title).slice(0, 400).trimEnd();
+  let snippet = clean(description ?? "");
+  const prefix = key(headline),
+    body = key(snippet);
+  if (headline.length >= 399 || prefix.includes(body)) return headline;
+  if (prefix && body.startsWith(prefix)) {
+    // Count normalized characters but slice at the original UTF-16 offset.
+    let offset = 0,
+      length = 0;
+    for (const char of snippet) {
+      offset += char.length;
+      length += key(char).length;
+      if (length >= prefix.length) break;
+    }
+    snippet = snippet.slice(offset).replace(/^[\p{M}\s–—:.-]+/u, "");
+  }
+  const limit = Math.min(240, 399 - headline.length);
+  if (snippet.length > limit)
+    snippet = snippet.slice(0, snippet.lastIndexOf(" ", limit) + 1).trimEnd();
+  return snippet ? headline + "\n" + snippet : headline;
+}
 function localVector(title: string) {
   const vector = Array<number>(1024).fill(0);
   for (const word of title.toLowerCase().match(/\p{L}{4,}/gu) ?? []) {
@@ -35,18 +63,28 @@ export async function clusterer(env: Env, now: number) {
   const { AI, VECTORIZE } = env;
   if (!AI || !VECTORIZE) {
     const { results } = await env.DB.prepare(
-      "SELECT id,canonical_headline,first_seen_at FROM clusters WHERE first_seen_at>=?",
+      "SELECT c.id,a.title,a.description,c.first_seen_at FROM clusters c JOIN cluster_articles ca ON c.id=ca.cluster_id JOIN articles a ON a.id=ca.article_id WHERE c.first_seen_at>=?",
     )
       .bind(now - WINDOW)
-      .all<{ id: string; canonical_headline: string; first_seen_at: number }>();
+      .all<{
+        id: string;
+        title: string;
+        description: string | null;
+        first_seen_at: number;
+      }>();
     for (const c of results)
       recent.push({
         id: c.id,
         time: c.first_seen_at,
-        vector: localVector(c.canonical_headline),
+        vector: localVector(embeddingInput(c.title, c.description)),
       });
   }
-  return async (title: string, articleId: string, existingCluster?: string) => {
+  return async (
+    title: string,
+    articleId: string,
+    existingCluster?: string,
+    publishedAt = now,
+  ) => {
     let vector: number[];
     if (AI && VECTORIZE) {
       const result = await AI.run("@cf/baai/bge-m3", { text: [title] });
@@ -83,13 +121,13 @@ export async function clusterer(env: Env, now: number) {
       id,
       score: best.score,
       async index() {
-        recent.push({ id, vector, time: now });
+        recent.push({ id, vector, time: publishedAt });
         if (AI && VECTORIZE)
           await VECTORIZE.upsert([
             {
               id: articleId,
               values: vector,
-              metadata: { cluster: id, time: now },
+              metadata: { cluster: id, time: publishedAt },
             },
           ]);
       },
