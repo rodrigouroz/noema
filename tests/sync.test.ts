@@ -737,7 +737,7 @@ it("recomputes a missing version 2 embedding before replay", async () => {
 it.each([75000, 91000])(
   "commits slow replay and admits synthesis after %i ms",
   async (delay) => {
-    const { env, now, run } = await repairFixture(6);
+    const { env, now, run } = await repairFixture(11);
     await DB.batch([
       sql("UPDATE articles SET embedding_version=2,embedding='[1,0]'"),
       sql("UPDATE articles SET source_id=? WHERE id='2'", SOURCES[2].id),
@@ -754,7 +754,7 @@ it.each([75000, 91000])(
       await sql(
         "SELECT COUNT(*) AS n FROM articles WHERE embedding_version=3",
       ).first("n"),
-    ).toBe(5);
+    ).toBe(10);
     expect(
       await sql("SELECT synthesis_attempts FROM clusters WHERE id='0'").first(
         "synthesis_attempts",
@@ -764,7 +764,7 @@ it.each([75000, 91000])(
       await sql(
         "SELECT SUM(metadata_pending) AS n FROM cluster_articles",
       ).first("n"),
-    ).toBe(5);
+    ).toBe(10);
   },
 );
 
@@ -854,6 +854,85 @@ it.each([0, 0.819, 0.82, 0.9])(
   30000,
 );
 
+it.each([false, true])(
+  "keeps AB separate from C after replay (refresh interrupted: %s)",
+  async (interrupted) => {
+    const { env, now, upsert } = await repairFixture(3);
+    // A matches both B and C. Replaying A after merging AB would absorb C.
+    await DB.batch([
+      sql(
+        "INSERT INTO clusters(id,canonical_headline,first_seen_at,updated_at,source_count) VALUES('2','C',?,?,1)",
+        now + 2,
+        now,
+      ),
+      sql("UPDATE cluster_articles SET cluster_id='2' WHERE article_id='2'"),
+      sql(`UPDATE articles SET embedding_version=CASE WHEN id='0' THEN 2 ELSE 3 END,
+        embedding=CASE id WHEN '0' THEN '[1,0]' WHEN '1' THEN '[0.95,0.31225]' ELSE '[0.85,-0.52678]' END`),
+    ]);
+    if (interrupted)
+      upsert
+        .mockResolvedValueOnce(undefined)
+        .mockRejectedValueOnce(Error("offline"));
+    await runPipeline(env);
+    expect(
+      await sql(
+        "SELECT SUM(metadata_pending) AS n FROM cluster_articles",
+      ).first("n"),
+    ).toBe(Number(interrupted));
+    await runPipeline(env);
+    expect(
+      (
+        await sql(
+          "SELECT cluster_id,metadata_pending FROM cluster_articles ORDER BY article_id",
+        ).all()
+      ).results,
+    ).toEqual(
+      ["0", "0", "2"].map((cluster_id) => ({
+        cluster_id,
+        metadata_pending: 0,
+      })),
+    );
+  },
+);
+
+it.each(["embedding", "upsert"])(
+  "retries failed repair %s without starving synthesis",
+  async (operation) => {
+    const { env, run, upsert } = await repairFixture(4);
+    await DB.batch([
+      sql("UPDATE articles SET source_id=? WHERE id='2'", SOURCES[2].id),
+      sql("UPDATE articles SET source_id=? WHERE id='3'", SOURCES[3].id),
+      sql("UPDATE clusters SET source_count=3 WHERE id='1'"),
+    ]);
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      (operation === "embedding" ? run : upsert).mockRejectedValueOnce(
+        Error("offline"),
+      );
+      await sql("UPDATE clusters SET next_synthesis_at=0").run();
+      await runPipeline(env);
+      expect(
+        await sql("SELECT synthesis_attempts FROM clusters WHERE id='1'").first(
+          "synthesis_attempts",
+        ),
+      ).toBe(attempt);
+      expect(
+        await sql("SELECT MAX(embedding_version) AS v FROM articles").first(
+          "v",
+        ),
+      ).toBe(1);
+      expect(
+        await sql(
+          "SELECT COUNT(*) AS n FROM pipeline_runs WHERE status='partial' AND error_message LIKE '%vector repair%'",
+        ).first("n"),
+      ).toBe(attempt);
+    }
+    await runPipeline(env);
+    expect(
+      await sql("SELECT MIN(embedding_version) AS v FROM articles").first("v"),
+    ).toBe(2);
+  },
+);
+
 it("resumes a crashed metadata refresh for all moved members, including version 3", async () => {
   const { env, vectors, upsert } = await repairFixture(3);
   await runPipeline(env);
@@ -865,12 +944,12 @@ it("resumes a crashed metadata refresh for all moved members, including version 
   upsert
     .mockResolvedValueOnce(undefined)
     .mockRejectedValueOnce(Error("interrupted"));
-  await expect(runPipeline(env)).rejects.toThrow("interrupted");
+  await runPipeline(env);
   expect(
     await sql("SELECT embedding_version FROM articles WHERE id='0'").first(
       "embedding_version",
     ),
-  ).toBe(2);
+  ).toBe(3);
   expect(
     (
       await sql(

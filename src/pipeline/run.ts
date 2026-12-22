@@ -1,7 +1,7 @@
 import { parseScope } from "../sources/scope";
 import type { Env } from "../env";
 import { pipelineLease, sqliteNow } from "./lease";
-import { repairVectors } from "./reembed";
+import { RepairProviderError, repairVectors } from "./reembed";
 import { pollFeeds } from "./feeds";
 import { triage } from "./triage";
 import { WINDOW, clusterer, embeddingInput } from "./cluster";
@@ -183,16 +183,23 @@ export async function runPipeline(env: Env, now = Date.now()) {
     }
     const ai = env.AI;
     const admitRepair = () => Date.now() - started < REPAIR_BUDGET_MS;
-    if (env.AI && env.VECTORIZE && admitRepair())
-      await repairVectors(
-        lease,
-        env.AI,
-        env.VECTORIZE,
-        now,
-        admitRepair,
-        indexed,
-        repair,
-      );
+    if (env.AI && env.VECTORIZE && admitRepair()) {
+      try {
+        await repairVectors(
+          lease,
+          env.AI,
+          env.VECTORIZE,
+          now,
+          admitRepair,
+          indexed,
+          repair,
+        );
+      } catch (error) {
+        if (!(error instanceof RepairProviderError)) throw error;
+        errors.push("vector repair");
+        await write([]); // Recheck the lease after a failed provider call.
+      }
+    }
     // An admitted repair batch can overrun even the synthesis reserve.
     const admitSynthesis = () => attempted === 0 || admit();
     if (ai) {

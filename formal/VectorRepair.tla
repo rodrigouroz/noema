@@ -97,13 +97,14 @@ Merge ==
       moved == {a \in articles : <<a,drop>> \in members}
   IN /\ pc = "merge" /\ pc' = "drain"
      /\ members' = (members \ (moved \X {drop})) \cup (moved \X {keep})
+     /\ version' = [version EXCEPT ![item] = 3]
      /\ pending' = pending \cup moved
      /\ ready' = IF drop \in ready THEN ready \cup {keep} ELSE ready
-     /\ UNCHANGED <<live, articles, indexed, version, stored, store, item, target>>
+     /\ UNCHANGED <<live, articles, indexed, stored, store, item, target>>
 
 \* The budget can defer refresh after the merge has durably queued it.
 DeferRefresh ==
-  /\ pc = "drain" /\ pc' = "mark3"
+  /\ pc = "drain" /\ pc' = "advance"
   /\ UNCHANGED <<live, db, store, item, target>>
 
 ReadMoved ==
@@ -119,18 +120,34 @@ Refresh ==
 
 Ack ==
   /\ pc \in {"recoverAck","ack"} /\ pending' = pending \ Dirty
-  /\ pc' = IF pc = "recoverAck" THEN "idle" ELSE "mark3"
+  /\ pc' = IF pc = "recoverAck" THEN "idle" ELSE "advance"
   /\ UNCHANGED <<live, articles, indexed, version, stored, members, ready, store, item, target>>
 
 MarkThree ==
   /\ pc = "mark3"
   /\ version' = [version EXCEPT ![item] = 3]
-  \* Finish an already admitted batch even if metadata refresh was deferred.
+  /\ pc' = "advance"
+  /\ UNCHANGED <<live, articles, indexed, stored, members, pending, ready, store, item, target>>
+
+\* Both paths have committed version 3, even if refresh was deferred.
+Advance ==
+  /\ pc = "advance"
   /\ \/ pc' = "idle" /\ item' = item
-     \/ /\ Replay \ {item} # {}
-        /\ item' = First(Replay \ {item})
+     \/ /\ Replay # {}
+        /\ item' = First(Replay)
         /\ pc' = IF Cluster(item') \in live THEN "restore" ELSE "mark3"
-  /\ UNCHANGED <<live, articles, indexed, stored, members, pending, ready, store, target>>
+  /\ UNCHANGED <<live, db, store, target>>
+
+\* With a valid lease a provider rejection records a partial run and
+\* proceeds directly to synthesis admission. Crash covers lease loss.
+ProviderFailure ==
+  /\ pc \in {"embed","upsert","reembed","restore","recover","refresh"}
+  /\ pc' = "partialSynthesis"
+  /\ UNCHANGED <<live, db, store, item, target>>
+
+Synthesis ==
+  /\ pc = "partialSynthesis" /\ pc' = "idle"
+  /\ UNCHANGED <<live, db, store, item, target>>
 
 Crash ==
   /\ pc \notin {"idle","migration"} /\ pc' = "idle"
@@ -145,7 +162,7 @@ Expire ==
 Next == MarkLegacy \/ (\E b \in 0..N : Attach(b)) \/ (\E a \in Ids : StartEmbed(a))
         \/ Embed \/ Upsert \/ MarkTwo \/ StartReplay \/ Reembed \/ Restore
         \/ (\E b \in 0..N : Match(b)) \/ Merge \/ DeferRefresh \/ ReadMoved \/ Refresh \/ Ack
-        \/ MarkThree \/ Crash \/ Expire \/ (live = {} /\ UNCHANGED vars)
+        \/ MarkThree \/ Advance \/ ProviderFailure \/ Synthesis \/ Crash \/ Expire \/ (live = {} /\ UNCHANGED vars)
 Spec == Init /\ [][Next]_vars
 
 FreshAttachment == [][(N \notin articles /\ N \in articles') =>
@@ -153,9 +170,12 @@ FreshAttachment == [][(N \notin articles /\ N \in articles') =>
 VersionsMonotonic == [][\A a \in Ids : version'[a] >= version[a]]_vars
 HasFullVector == \A a \in articles : version[a] >= 2 => a \in full \cap stored
 PhaseOrdering ==
-  pc \in {"reembed","restore","match","merge","drain","refresh","ack","mark3"} =>
+  pc \in {"reembed","restore","match","merge","drain","refresh","ack","mark3","advance"} =>
     /\ live \cap indexed \subseteq full \cap stored
     /\ Legacy = {}
+ReplayProgress ==
+  /\ pc \in {"reembed","restore","match","merge","mark3"} => version[item] = 2
+  /\ pc \in {"drain","refresh","ack","advance"} => version[item] = 3
 OneCluster ==
   /\ members \subseteq articles \X Ids
   /\ \A a \in articles : Cardinality({c \in Ids : <<a,c>> \in members}) = 1

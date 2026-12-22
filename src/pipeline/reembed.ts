@@ -10,6 +10,16 @@ type Row = {
   first_seen_at: number;
 };
 
+export class RepairProviderError extends Error {}
+
+async function provider<T>(operation: () => Promise<T>) {
+  try {
+    return await operation();
+  } catch (cause) {
+    throw new RepairProviderError(String(cause), { cause });
+  }
+}
+
 export async function repairVectors(
   { sql, write }: ReturnType<typeof pipelineLease>,
   ai: Ai,
@@ -25,12 +35,11 @@ export async function repairVectors(
     FROM articles a JOIN cluster_articles ca ON ca.article_id=a.id JOIN clusters c ON c.id=ca.cluster_id
     WHERE published_at>=? AND is_hard_news=1 AND vector_indexed=1`;
   async function embed(rows: Row[]) {
-    const result = await ai.run("@cf/baai/bge-m3", {
-      text: rows.map((a) => embeddingInput(a.title, a.description)),
-    });
+    const text = rows.map((a) => embeddingInput(a.title, a.description));
+    const result = await provider(() => ai.run("@cf/baai/bge-m3", { text }));
     return rows.map((a, i) => {
       const values = "data" in result && result.data?.[i];
-      if (!values) throw Error("Embedding failed");
+      if (!values) throw new RepairProviderError("Embedding failed");
       return {
         id: a.id,
         values,
@@ -38,6 +47,8 @@ export async function repairVectors(
       };
     });
   }
+  const upsert = (vectors: VectorizeVector[]) =>
+    provider(() => index.upsert(vectors));
   const ids = (rows: Row[]) => JSON.stringify(rows.map((a) => a.id));
   const legacy = await sql(
     `${select} AND (embedding_version=1 OR (embedding_version=2 AND embedding IS NULL))
@@ -49,7 +60,7 @@ export async function repairVectors(
     for (let i = 0; i < legacy.results.length && admit(); i += 20) {
       const batch = legacy.results.slice(i, i + 20);
       const vectors = await embed(batch);
-      await index.upsert(vectors);
+      await upsert(vectors);
       await write(
         vectors.map(({ id, values }) =>
           sql(
@@ -84,7 +95,7 @@ export async function repairVectors(
       if (!rows.length) return true;
       if (!admit()) return false;
       await embedMissing(rows);
-      await index.upsert(
+      await upsert(
         rows.map((a) => ({
           ...fresh.get(a.id)!,
           metadata: { cluster: a.cluster_id, time: a.published_at },
@@ -136,10 +147,12 @@ export async function repairVectors(
     }
     if (results.length < 100) break;
   }
+  const mark = (a: Row) =>
+    sql("UPDATE articles SET embedding_version=3 WHERE id=?", a.id);
   async function match(a: Row) {
     const vector = fresh.get(a.id)!;
     a.cluster_id = candidates.get(a.id)!.cluster;
-    await index.upsert([
+    await upsert([
       {
         ...vector,
         metadata: { cluster: a.cluster_id, time: a.published_at },
@@ -206,18 +219,19 @@ export async function repairVectors(
           "UPDATE clusters SET source_count=0,votes_count=0 WHERE id=?",
           drop,
         ),
+        mark(a),
       ]);
       // Later comparisons in this run must use the committed membership.
       for (const candidate of candidates.values())
         if (candidate.cluster === drop) candidate.cluster = keep;
       counts.merged++;
-      await refresh();
     }
+    return !!target;
   }
   // Reserve the whole batch before refreshes consume the remaining quota.
   // Finish admitted subjects even if embedding crosses the deadline. Moved
   // members still awaiting refresh are durably tracked by metadata_pending.
-  const batchSize = 5;
+  const batchSize = 10;
   for (
     let i = 0;
     i < replay.results.length && remaining && admit();
@@ -227,11 +241,10 @@ export async function repairVectors(
     remaining -= batch.length;
     await embedMissing(batch.filter((a) => a.first_seen_at >= since));
     for (const a of batch) {
-      if (a.first_seen_at >= since) await match(a);
-      await write([
-        sql("UPDATE articles SET embedding_version=3 WHERE id=?", a.id),
-      ]);
+      const merged = a.first_seen_at >= since && (await match(a));
+      if (!merged) await write([mark(a)]);
       counts.regrouped++;
+      if (merged) await refresh();
     }
   }
 }
