@@ -97,24 +97,32 @@ export async function clusterer(env: Env, now: number) {
       : assignToCluster(vector, recent, now);
     if (!existingCluster && AI && VECTORIZE) {
       const { matches } = await VECTORIZE.query(vector, {
-        topK: 5,
-        returnMetadata: "all",
+        topK: 20,
         filter: { time: { $gte: now - WINDOW } },
       });
-      for (const m of matches) {
-        const id = m.metadata?.cluster;
-        if (
-          typeof id === "string" &&
-          m.score >= 0.82 &&
-          m.score > best.score &&
-          (await env.DB.prepare(
-            // Stale metadata must not repopulate a merged-away cluster.
-            "SELECT id FROM clusters WHERE id=? AND first_seen_at>=? AND source_count>0",
-          )
-            .bind(id, now - WINDOW)
-            .first())
+      // Vectorize may still rank legacy vectors first. Validate the shortlist
+      // in one read using current membership and the stored fresh embeddings.
+      if (matches.length) {
+        const { results } = await env.DB.prepare(
+          `SELECT c.id,a.embedding,c.first_seen_at FROM articles a
+           JOIN cluster_articles ca ON ca.article_id=a.id
+           JOIN clusters c ON c.id=ca.cluster_id
+           WHERE a.id IN (SELECT value FROM json_each(?))
+             AND a.embedding_version>=2 AND a.embedding IS NOT NULL
+             AND c.first_seen_at>=? AND c.source_count>0`,
         )
-          best = { id, score: m.score };
+          .bind(JSON.stringify(matches.map((m) => m.id)), now - WINDOW)
+          .all<{ id: string; embedding: string; first_seen_at: number }>();
+        const validated = assignToCluster(
+          vector,
+          results.map((row) => ({
+            id: row.id,
+            vector: JSON.parse(row.embedding),
+            time: row.first_seen_at,
+          })),
+          now,
+        );
+        if (validated.score > best.score) best = validated;
       }
     }
     const id = best.id || articleId;

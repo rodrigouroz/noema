@@ -40,7 +40,8 @@ export async function repairVectors(
   }
   const ids = (rows: Row[]) => JSON.stringify(rows.map((a) => a.id));
   const legacy = await sql(
-    `${select} AND embedding_version=1 ORDER BY published_at,a.id LIMIT ?`,
+    `${select} AND (embedding_version=1 OR (embedding_version=2 AND embedding IS NULL))
+     ORDER BY published_at,a.id LIMIT ?`,
     since,
     remaining,
   ).all<Row>();
@@ -81,6 +82,7 @@ export async function repairVectors(
         Math.min(20, remaining),
       ).all<Row>();
       if (!rows.length) return true;
+      if (!admit()) return false;
       await embedMissing(rows);
       await index.upsert(
         rows.map((a) => ({
@@ -209,17 +211,23 @@ export async function repairVectors(
       for (const candidate of candidates.values())
         if (candidate.cluster === drop) candidate.cluster = keep;
       counts.merged++;
-      return refresh();
+      await refresh();
     }
-    return true;
   }
-  for (let i = 0; i < replay.results.length && remaining && admit(); i += 20) {
-    const batch = replay.results.slice(i, i + Math.min(20, remaining));
+  // Reserve the whole batch before refreshes consume the remaining quota.
+  // Finish admitted subjects even if embedding crosses the deadline. Moved
+  // members still awaiting refresh are durably tracked by metadata_pending.
+  const batchSize = 5;
+  for (
+    let i = 0;
+    i < replay.results.length && remaining && admit();
+    i += batchSize
+  ) {
+    const batch = replay.results.slice(i, i + Math.min(batchSize, remaining));
+    remaining -= batch.length;
     await embedMissing(batch.filter((a) => a.first_seen_at >= since));
     for (const a of batch) {
-      if (!remaining || !admit()) return;
-      remaining--;
-      if (a.first_seen_at >= since && !(await match(a))) return;
+      if (a.first_seen_at >= since) await match(a);
       await write([
         sql("UPDATE articles SET embedding_version=3 WHERE id=?", a.id),
       ]);

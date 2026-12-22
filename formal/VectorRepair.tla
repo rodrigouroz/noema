@@ -2,7 +2,7 @@
 EXTENDS Integers, FiniteSets
 
 \* IDs order publication and, independently for survivor selection, stand
-\* for cluster age with ties broken by id. One lease holder, singleton batches.
+\* for cluster age with ties broken by id. One lease holder, one replay subject per step.
 CONSTANT N
 Ids == 1..N
 VARIABLES pc, live, articles, indexed, version, stored, full, members, metadata,
@@ -30,9 +30,14 @@ MarkLegacy ==
   /\ version' = [a \in Ids |-> 1]
   /\ UNCHANGED <<live, articles, indexed, stored, members, pending, ready, store, item, target>>
 
-Attach ==
+\* A Vectorize hit can have any index score. Only a stored neighbor
+\* passing fresh cosine can supply its current cluster. Zero means no match.
+Incoming == {a \in live \cap indexed \cap stored : Cluster(a) \in live}
+Attach(b) ==
   /\ pc = "idle" /\ N \notin articles /\ N \in live
-  /\ articles' = articles \cup {N} /\ members' = members \cup {<<N,N>>}
+  /\ b \in Incoming \cup {0}
+  /\ articles' = articles \cup {N}
+  /\ members' = members \cup {<<N, IF b = 0 THEN N ELSE Cluster(b)>>}
   /\ UNCHANGED <<pc, live, indexed, version, stored, pending, ready, store, item, target>>
 
 \* New indexing and phase A use the same AI and upsert steps. A crash
@@ -96,6 +101,11 @@ Merge ==
      /\ ready' = IF drop \in ready THEN ready \cup {keep} ELSE ready
      /\ UNCHANGED <<live, articles, indexed, version, stored, store, item, target>>
 
+\* The budget can defer refresh after the merge has durably queued it.
+DeferRefresh ==
+  /\ pc = "drain" /\ pc' = "mark3"
+  /\ UNCHANGED <<live, db, store, item, target>>
+
 ReadMoved ==
   /\ pc \in {"idle","drain"} /\ Dirty # {}
   /\ pc' = IF pc = "idle" THEN "recover" ELSE "refresh"
@@ -113,9 +123,14 @@ Ack ==
   /\ UNCHANGED <<live, articles, indexed, version, stored, members, ready, store, item, target>>
 
 MarkThree ==
-  /\ pc = "mark3" /\ pc' = "idle"
+  /\ pc = "mark3"
   /\ version' = [version EXCEPT ![item] = 3]
-  /\ UNCHANGED <<live, articles, indexed, stored, members, pending, ready, store, item, target>>
+  \* Finish an already admitted batch even if metadata refresh was deferred.
+  /\ \/ pc' = "idle" /\ item' = item
+     \/ /\ Replay \ {item} # {}
+        /\ item' = First(Replay \ {item})
+        /\ pc' = IF Cluster(item') \in live THEN "restore" ELSE "mark3"
+  /\ UNCHANGED <<live, articles, indexed, stored, members, pending, ready, store, target>>
 
 Crash ==
   /\ pc \notin {"idle","migration"} /\ pc' = "idle"
@@ -127,12 +142,14 @@ Expire ==
   /\ pc = "idle" /\ live # {} /\ live' = live \ {First(live)}
   /\ UNCHANGED <<pc, db, store, item, target>>
 
-Next == MarkLegacy \/ Attach \/ (\E a \in Ids : StartEmbed(a))
+Next == MarkLegacy \/ (\E b \in 0..N : Attach(b)) \/ (\E a \in Ids : StartEmbed(a))
         \/ Embed \/ Upsert \/ MarkTwo \/ StartReplay \/ Reembed \/ Restore
-        \/ (\E b \in 0..N : Match(b)) \/ Merge \/ ReadMoved \/ Refresh \/ Ack
+        \/ (\E b \in 0..N : Match(b)) \/ Merge \/ DeferRefresh \/ ReadMoved \/ Refresh \/ Ack
         \/ MarkThree \/ Crash \/ Expire \/ (live = {} /\ UNCHANGED vars)
 Spec == Init /\ [][Next]_vars
 
+FreshAttachment == [][(N \notin articles /\ N \in articles') =>
+  (Cluster(N)' = N \/ \E a \in Incoming : Cluster(a) = Cluster(N)')]_vars
 VersionsMonotonic == [][\A a \in Ids : version'[a] >= version[a]]_vars
 HasFullVector == \A a \in articles : version[a] >= 2 => a \in full \cap stored
 PhaseOrdering ==

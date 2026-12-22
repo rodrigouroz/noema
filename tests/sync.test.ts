@@ -6,7 +6,7 @@ import { getPlatformProxy } from "wrangler";
 import type { Env } from "../src/env";
 import { runPipeline } from "../src/pipeline/run";
 import { pipelineLease } from "../src/pipeline/lease";
-import { embeddingInput } from "../src/pipeline/cluster";
+import { clusterer, embeddingInput } from "../src/pipeline/cluster";
 import { feedReason } from "../src/pipeline/rss";
 import { SOURCES } from "../src/sources/catalog";
 
@@ -694,6 +694,79 @@ async function repairFixture(n: number) {
     now,
   };
 }
+
+it("validates incoming hits against D1 even below five stale neighbors", async () => {
+  const { env, vectors, now } = await repairFixture(6);
+  const assign = await clusterer(env, now);
+  for (let i = 0; i < 6; i++)
+    vectors.set(String(i), {
+      id: String(i),
+      values: i === 5 ? [0, 1] : [1, 0],
+      metadata: { cluster: "0", time: now },
+    });
+  expect(await assign(title, "new")).toMatchObject({ id: "new", score: 0 });
+  await sql(
+    "UPDATE articles SET embedding_version=2,embedding='[0,1]' WHERE id='0'",
+  ).run();
+  expect(await assign(title, "new")).toMatchObject({ id: "new", score: 0 });
+  await sql(
+    "UPDATE articles SET embedding_version=2,embedding=? WHERE id='5'",
+    JSON.stringify([0.82, Math.sqrt(1 - 0.82 ** 2)]),
+  ).run();
+  const match = await assign(title, "new");
+  expect(match.id).toBe("1");
+  expect(match.score).toBeCloseTo(0.82);
+});
+
+it("recomputes a missing version 2 embedding before replay", async () => {
+  const { env } = await repairFixture(2);
+  await runPipeline(env);
+  await sql("UPDATE articles SET embedding=NULL WHERE id='0'").run();
+  await runPipeline(env);
+  expect(
+    await sql(
+      "SELECT embedding_version,embedding FROM articles WHERE id='0'",
+    ).first(),
+  ).toEqual({ embedding_version: 2, embedding: "[1,0]" });
+  await runPipeline(env);
+  expect(
+    await sql("SELECT MIN(embedding_version) AS v FROM articles").first("v"),
+  ).toBe(3);
+});
+
+it.each([75000, 91000])(
+  "commits slow replay and admits synthesis after %i ms",
+  async (delay) => {
+    const { env, now, run } = await repairFixture(6);
+    await DB.batch([
+      sql("UPDATE articles SET embedding_version=2,embedding='[1,0]'"),
+      sql("UPDATE articles SET source_id=? WHERE id='2'", SOURCES[2].id),
+    ]);
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+    run.mockImplementation(async (_, { text }) => {
+      if (!text) throw Error("synthesis attempted");
+      clock.mockReturnValue(now + delay);
+      return { data: text.map(() => [1, 0]) };
+    });
+    await runPipeline(env);
+    expect(run.mock.calls.filter(([, input]) => input.text)).toHaveLength(1);
+    expect(
+      await sql(
+        "SELECT COUNT(*) AS n FROM articles WHERE embedding_version=3",
+      ).first("n"),
+    ).toBe(5);
+    expect(
+      await sql("SELECT synthesis_attempts FROM clusters WHERE id='0'").first(
+        "synthesis_attempts",
+      ),
+    ).toBe(1);
+    expect(
+      await sql(
+        "SELECT SUM(metadata_pending) AS n FROM cluster_articles",
+      ).first("n"),
+    ).toBe(5);
+  },
+);
 
 it("batches legacy repairs before replay and skips expired articles", async () => {
   const { env, run, query, upsert } = await repairFixture(43);

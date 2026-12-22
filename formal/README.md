@@ -199,11 +199,13 @@ Everystate 0.4.13 verified `ScopeFilter.tla` with 62,971 generated states, 3,829
 
 ## 6. Vector repair
 
-Migration 0004 adds `articles.embedding` and resets earlier version 2 and 3 rows to version 1 for recomputation. Repair runs after pending clustering and before synthesis within the 90-second admission budget. The 40-article limit includes metadata refreshes. After a successful Vectorize upsert, both normal indexing and repair store the title-plus-description vector in D1 in the same fenced write that marks version 2. Version 3 records completed replay.
+Migration 0004 adds `articles.embedding` and resets earlier version 2 and 3 rows to version 1 for recomputation. Repair runs after pending clustering and stops admitting batches at 75 seconds. An admitted batch finishes even if it overruns. The first eligible synthesis can still start after 90 seconds, and later jobs observe the 90-second cutoff. The 40-article limit includes metadata refreshes. After a successful Vectorize upsert, both normal indexing and repair store the title-plus-description vector in D1 in the same fenced write that marks version 2. Version 3 records completed replay.
 
-Replay waits for a run with no indexed legacy rows in the window and skips IDs indexed during that run as replay subjects. It marks articles in expired clusters complete without matching. The Worker loads active in-window indexed hard-news vectors once per run in pages of 100, re-embeds subjects in batches of up to 20, and compares each against every stored vector in a different active cluster. It selects the highest cosine score of at least 0.82 and updates cached membership after each committed merge. Vectorize visibility and result limits do not affect these comparisons. A merge sets `cluster_articles.metadata_pending` in the same transaction that moves members. A retry can therefore refresh even members already at version 3.
+Incoming articles use up to 20 Vectorize hits to reduce crowding by legacy vectors. One D1 query retrieves current active memberships and stored version 2 or 3 embeddings. Only fresh cosine scores of at least 0.82 qualify. A valid neighbor outside the shortlist can still be missed. Phase A also recomputes version 2 rows with missing embeddings.
 
-`VectorRepair.tla` models three legacy articles and one new arrival, a single lease holder, separate AI, Vectorize and D1 steps, crashes and expiry between runs. It checks version monotonicity, vector content, phase ordering, unique membership, article conservation, recovery of stale metadata, live cross-cluster merges and preservation of published status. The model abstracts similarity as a choice of eligible neighbor or no match. It assumes successful upserts persist and does not establish visibility timing or eventual completion.
+Replay waits for a run with no indexed legacy rows in the window and skips IDs indexed during that run as replay subjects. It marks articles in expired clusters complete without matching. The Worker loads active in-window indexed hard-news vectors once per run in pages of 100, re-embeds subjects in batches of up to five, and compares each against every stored vector in a different active cluster. It selects the highest cosine score of at least 0.82 and updates cached membership after each committed merge. Vectorize visibility and result limits do not affect these comparisons. A merge sets `cluster_articles.metadata_pending` in the same transaction that moves members. A retry can therefore refresh even members already at version 3.
+
+`VectorRepair.tla` models three legacy articles and one new arrival, a single lease holder, separate AI, Vectorize and D1 steps, crashes and expiry between runs. It checks incoming assignment against stored neighbors, version monotonicity, vector content, phase ordering, unique membership, article conservation, recovery of stale metadata, live cross-cluster merges and preservation of published status. The model abstracts similarity as a choice of eligible neighbor or no match. It assumes successful upserts persist and does not establish visibility timing or eventual completion.
 
 ```bash
 npx everystate -workers auto formal/VectorRepair.tla
@@ -213,6 +215,6 @@ Everystate 0.4.13 completed all three models with empty queues and no errors.
 
 | Model | Generated | Distinct | Depth |
 |---|---:|---:|---:|
-| VectorRepair | 41,353 | 21,280 | 65 |
+| VectorRepair | 136,844 | 67,836 | 61 |
 | PipelineSync | 80,526,235 | 14,400,934 | 32 |
 | ScopeFilter | 62,971 | 3,829 | 8 |

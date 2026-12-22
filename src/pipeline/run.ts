@@ -13,6 +13,7 @@ import {
 } from "../prompts/neutral-synthesis";
 
 const PENDING_BUDGET_MS = 60_000;
+const REPAIR_BUDGET_MS = 75_000;
 const RUN_BUDGET_MS = 90_000;
 const MAX_SYNTHESIS_ATTEMPTS = 3;
 const RESYNTH_SOURCE_DELTA = 2;
@@ -181,17 +182,20 @@ export async function runPipeline(env: Env, now = Date.now()) {
       await index(a.id, match);
     }
     const ai = env.AI;
-    if (env.AI && env.VECTORIZE && admit())
+    const admitRepair = () => Date.now() - started < REPAIR_BUDGET_MS;
+    if (env.AI && env.VECTORIZE && admitRepair())
       await repairVectors(
         lease,
         env.AI,
         env.VECTORIZE,
         now,
-        admit,
+        admitRepair,
         indexed,
         repair,
       );
-    if (ai && admit()) {
+    // An admitted repair batch can overrun even the synthesis reserve.
+    const admitSynthesis = () => attempted === 0 || admit();
+    if (ai) {
       const time = Date.now();
       const ready = await sql(
         `SELECT id,revision FROM clusters WHERE first_seen_at>=? AND source_count>=3
@@ -206,7 +210,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
         time,
       ).all<{ id: string; revision: number }>();
       for (const { id, revision } of ready.results) {
-        if (!admit()) break;
+        if (!admitSynthesis()) break;
         const { results } = await sql(
           `SELECT a.id,title,url,source_id,COALESCE(excerpt,'') AS excerpt FROM articles a
           JOIN cluster_articles ca ON ca.article_id=a.id JOIN clusters c ON c.id=ca.cluster_id
@@ -217,7 +221,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
           revision,
         ).all<Article>();
         if (!results.length) continue;
-        if (!admit()) break;
+        if (!admitSynthesis()) break;
         const stale = () =>
           console.warn(
             JSON.stringify({
