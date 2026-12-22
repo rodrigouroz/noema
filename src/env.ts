@@ -1,6 +1,9 @@
 export interface Env {
   DB: D1Database;
   NOEMA_SCOPE?: string;
+  CLUSTER_MODE?: string;
+  CLUSTER_JUDGE_MODEL?: string;
+  CLUSTER_JUDGE_BUDGET?: string;
   AI?: Ai;
   VECTORIZE?: VectorizeIndex;
   JEV_API_URL?: string;

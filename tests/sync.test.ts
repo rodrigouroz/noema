@@ -75,6 +75,13 @@ beforeAll(async () => {
     .split(/;\s*/)
     .filter(Boolean))
     await DB.prepare(statement).run();
+  for (const statement of readFileSync(
+    "migrations/0005_cluster_decisions.sql",
+    "utf8",
+  )
+    .split(/;\s*/)
+    .filter(Boolean))
+    await DB.prepare(statement).run();
   legacyLink = await sql("SELECT * FROM cluster_articles").first();
   legacy = (await sql("SELECT * FROM clusters ORDER BY id").all()).results;
 }, 30000);
@@ -1205,3 +1212,170 @@ it.each(["vote", "report"])(
     expect((await post("b", racing)).status).toBe(404);
   },
 );
+
+function staged(mode: string, answer: () => unknown) {
+  const index = fakeVectorize();
+  const judge = vi.fn(async (_input: unknown) => answer());
+  const run = vi.fn(
+    async (model: string, input: { text?: string[]; max_tokens?: number }) => {
+      if (input.text)
+        return {
+          data: input.text.map((t) =>
+            t.startsWith("Otra") ? [1, 0] : [0.7, 0.71],
+          ),
+        };
+      if (model === "test-judge") return judge(input);
+      if (input.max_tokens === 80)
+        return { response: { isHardNews: true, isLoadedHeadline: false } };
+      return valid(3);
+    },
+  );
+  const env = {
+    ...bindings(run),
+    VECTORIZE: index.VECTORIZE,
+    CLUSTER_MODE: mode,
+    CLUSTER_JUDGE_MODEL: "test-judge",
+  };
+  return { env, index, judge, run };
+}
+
+it("keeps the legacy groups and persists a separate shadow history across runs", async () => {
+  await runPipeline({ DB });
+  const { env, judge, index } = staged("shadow", () => ({
+    response: '{"match":1}',
+  }));
+  index.query.mockResolvedValue({ matches: [] });
+  await article(0).run();
+  await runPipeline(env);
+  await article(1, 1, "Otra perspectiva").run();
+  await runPipeline(env);
+  expect(judge).toHaveBeenCalledOnce();
+  expect(
+    (
+      await sql(
+        "SELECT article_id,cluster_id FROM cluster_articles ORDER BY article_id",
+      ).all()
+    ).results,
+  ).toEqual([
+    { article_id: "0", cluster_id: "0" },
+    { article_id: "1", cluster_id: "1" },
+  ]);
+  expect(
+    await sql("SELECT * FROM cluster_decisions WHERE article_id='1'").first(),
+  ).toMatchObject({
+    mode: "shadow",
+    published_id: "1",
+    proposed_id: "0",
+    outcome: "join",
+  });
+  await article(2).run();
+  await runPipeline(env);
+  expect(
+    JSON.parse(
+      (await sql(
+        "SELECT candidates FROM cluster_decisions WHERE article_id='2'",
+      ).first<string>("candidates")) ?? "",
+    ),
+  ).toHaveLength(1);
+});
+
+it("uses D1 across runs in on mode, embeds the excerpt and only judges headlines and descriptions", async () => {
+  await runPipeline({ DB });
+  const { env, index, judge, run } = staged("on", () => ({
+    response: { match: 1 },
+  }));
+  await article(0).run();
+  await runPipeline(env);
+  await article(1).run();
+  await sql(
+    "UPDATE articles SET excerpt='secreto Leer más' WHERE id='1'",
+  ).run();
+  await runPipeline(env);
+  expect(run).toHaveBeenCalledWith("@cf/baai/bge-m3", {
+    text: [title + "\nsecreto"],
+  });
+  expect(JSON.stringify(judge.mock.calls)).toContain(description);
+  expect(JSON.stringify(judge.mock.calls)).not.toContain("secreto");
+  expect(
+    await sql(
+      "SELECT cluster_id FROM cluster_articles WHERE article_id='1'",
+    ).first(),
+  ).toEqual({ cluster_id: "0" });
+  expect(index.query).not.toHaveBeenCalled();
+  expect(index.upsert).not.toHaveBeenCalled();
+});
+
+it.each([
+  ["reject", () => ({ response: '{"match":null}' })],
+  ["judge_error", () => ({ response: { match: 7 } })],
+  [
+    "judge_error",
+    () => {
+      throw Error("unavailable");
+    },
+  ],
+  ["timeout", () => new Promise(() => {})],
+] as const)(
+  "isolates %s and respects the call budget",
+  async (reason, answer) => {
+    await runPipeline({ DB });
+    const { env, judge } = staged("on", answer);
+    await DB.batch([article(0), article(1), article(2)]);
+    await sql("UPDATE articles SET published_at=?", Date.now()).run();
+    await runPipeline({ ...env, CLUSTER_JUDGE_BUDGET: "1" });
+    expect(judge).toHaveBeenCalledOnce();
+    expect(
+      (
+        await sql(
+          "SELECT article_id,proposed_id,outcome FROM cluster_decisions ORDER BY article_id",
+        ).all()
+      ).results,
+    ).toEqual(
+      ["no_candidate", reason, "budget"].map((outcome, i) => ({
+        article_id: String(i),
+        proposed_id: String(i),
+        outcome,
+      })),
+    );
+    expect(await sql("SELECT count(*) n FROM clusters").first("n")).toBe(3);
+  },
+  15000,
+);
+
+it("still synthesizes an eligible story after a judge outage", async () => {
+  await runPipeline({ DB });
+  const { env, judge } = staged("on", () => ({ response: { match: 1 } }));
+  judge
+    .mockImplementationOnce(async () => ({ response: { match: 1 } }))
+    .mockImplementationOnce(async () => ({ response: { match: 1 } }))
+    .mockRejectedValueOnce(Error("down"));
+  await DB.batch([article(0), article(1), article(2), article(3)]);
+  await sql("UPDATE articles SET published_at=?", Date.now()).run();
+  await runPipeline(env);
+  expect(
+    await sql("SELECT status FROM clusters WHERE id='0'").first("status"),
+  ).toBe("ready");
+  expect(
+    await sql(
+      "SELECT outcome FROM cluster_decisions WHERE article_id='3'",
+    ).first("outcome"),
+  ).toBe("judge_error");
+});
+
+it("excludes expired articles and clusters from the D1 window", async () => {
+  await runPipeline({ DB });
+  const { env, judge } = staged("on", () => ({ response: { match: null } }));
+  await DB.batch([article(0), article(1)]);
+  await runPipeline(env);
+  await sql("UPDATE articles SET published_at=1 WHERE id='0'").run();
+  await sql("UPDATE clusters SET first_seen_at=1 WHERE id='1'").run();
+  judge.mockClear();
+  await article(2).run();
+  await runPipeline(env);
+  expect(judge).not.toHaveBeenCalled();
+  expect(
+    await sql(
+      "SELECT outcome FROM cluster_decisions WHERE article_id='2'",
+    ).first("outcome"),
+  ).toBe("no_candidate");
+});

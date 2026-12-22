@@ -3,6 +3,7 @@ import type { Env } from "../env";
 import { pipelineLease, sqliteNow } from "./lease";
 import { RepairProviderError, repairVectors } from "./reembed";
 import { pollFeeds } from "./feeds";
+import { runShadow, twoStage } from "./two-stage";
 import { triage } from "./triage";
 import { WINDOW, clusterer, embeddingInput } from "./cluster";
 import {
@@ -61,10 +62,12 @@ export async function runPipeline(env: Env, now = Date.now()) {
     ]);
     await pollFeeds(lease, admit, stats, errors, scope);
     if (!admit()) return;
-    const assign = await clusterer(env, now);
+    const apply = env.CLUSTER_MODE === "on";
+    const shadow = env.CLUSTER_MODE === "shadow";
+    const assign = apply ? undefined : await clusterer(env, now);
     async function index(
       articleId: string,
-      match: Awaited<ReturnType<typeof assign>>,
+      match: Awaited<ReturnType<NonNullable<typeof assign>>>,
     ) {
       try {
         await match.index();
@@ -83,7 +86,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
         indexed.push(articleId);
       }
     }
-    if (env.AI && env.VECTORIZE) {
+    if (assign && env.AI && env.VECTORIZE) {
       // Stop admitting backlog items after 30s to reserve time for new work.
       const backlog = await sql(
         `SELECT a.id,title,COALESCE(a.description, '') AS description,published_at,cluster_id FROM articles a JOIN cluster_articles ca ON a.id=ca.article_id
@@ -121,6 +124,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
           ).all<Article>()
         ).results
       : [];
+    let decide: Awaited<ReturnType<typeof twoStage>> | undefined;
     for (const a of pending) {
       if (!admitPending()) break;
       const decision = await triage(env, a.title, a.description);
@@ -137,12 +141,17 @@ export async function runPipeline(env: Env, now = Date.now()) {
       }
       let match;
       try {
-        match = await assign(
-          embeddingInput(a.title, a.description),
-          a.id,
-          undefined,
-          a.published_at,
-        );
+        if (assign) {
+          match = await assign(
+            embeddingInput(a.title, a.description),
+            a.id,
+            undefined,
+            a.published_at,
+          );
+        } else {
+          decide ??= await twoStage(env, lease, now, admitPending);
+          match = await decide(a);
+        }
       } catch {
         errors.push("cluster " + a.id);
         continue;
@@ -175,15 +184,27 @@ export async function runPipeline(env: Env, now = Date.now()) {
           attached,
           match.id,
         ),
+        ...("statements" in match ? match.statements : []),
+        ...(shadow
+          ? [
+              sql(
+                "INSERT INTO cluster_decisions(article_id,run_id,mode,published_id) VALUES(?,?,'shadow',?)",
+                a.id,
+                run,
+                match.id,
+              ),
+            ]
+          : []),
       ]);
       if (insert.meta.changes) created.add(match.id);
       else if (!created.has(match.id)) updated.add(match.id);
       clustered++;
-      await index(a.id, match);
+      if ("commit" in match) match.commit();
+      else await index(a.id, match);
     }
     const ai = env.AI;
     const admitRepair = () => Date.now() - started < REPAIR_BUDGET_MS;
-    if (env.AI && env.VECTORIZE && admitRepair()) {
+    if (!apply && env.AI && env.VECTORIZE && admitRepair()) {
       try {
         await repairVectors(
           lease,
@@ -306,6 +327,13 @@ export async function runPipeline(env: Env, now = Date.now()) {
         ]);
         if (!committed.at(-1)!.meta.changes) stale();
         else synthesized++;
+      }
+    }
+    if (shadow && ai && admit()) {
+      try {
+        await runShadow(env, lease, now, admit);
+      } catch {
+        errors.push("cluster shadow");
       }
     }
   } catch (e) {

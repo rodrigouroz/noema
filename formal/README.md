@@ -218,3 +218,13 @@ Everystate 0.4.13 completed all three models with empty queues and no errors.
 | VectorRepair | 136,844 | 67,836 | 61 |
 | PipelineSync | 80,526,235 | 14,400,934 | 32 |
 | ScopeFilter | 62,971 | 3,829 | 8 |
+
+## 7. Two-stage clustering
+
+Apply migration 0005 before setting `CLUSTER_MODE`. An unset mode retains the existing pipeline. In `shadow`, the legacy attach batch also queues the article in `cluster_decisions`. After synthesis the worker processes up to 80 queued articles in insertion order, subject to the run deadline. A new lease holder can resume pending rows within 36 hours. The published ID is a snapshot at attachment, before any legacy repair. Shadow vectors and proposed memberships are separate from published data.
+
+In `on`, the decision, membership and version 4 embedding commit in one fenced batch. This mode skips Vectorize, backlog indexing and legacy repair. It uses actual memberships, including when reading vectors computed in shadow. Historical articles without a shadow vector use their previous D1 embeddings until they age out. Switching back to the legacy pipeline leaves version 4 articles eligible for backlog indexing.
+
+The judge receives the original headline and description only. Set `CLUSTER_JUDGE_MODEL` to override `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, and `CLUSTER_JUDGE_BUDGET` to limit calls per invocation (default 20, maximum 80, zero disables calls). A 4-second timeout, invalid response, provider failure or exhausted budget results in a separate fact. The decision row records the reason.
+
+Run `npx everystate -workers 2 formal/TwoStage.tla`. The model checks three articles, up to two invocations and a one-call budget. It verifies that shadow publication follows the legacy baseline, on-mode publication matches decisions, only joins reuse a group, committed decisions persist and the call count stays bounded. A restart discards a pending call. The model assumes fenced commits, a fixed mode and an active window. It abstracts vector search and judge quality as nondeterministic choices. PipelineSync covers lease ownership separately.
