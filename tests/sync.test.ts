@@ -1221,7 +1221,9 @@ function staged(mode: string, answer: () => unknown) {
       if (input.text)
         return {
           data: input.text.map((t) =>
-            t.startsWith("Otra") ? [1, 0] : [0.7, 0.71],
+            (t.startsWith("Otra") ? [1, 0] : [0.7, 0.71]).concat(
+              Array(1022).fill(0),
+            ),
           ),
         };
       if (model === "test-judge") return judge(input);
@@ -1378,4 +1380,219 @@ it("excludes expired articles and clusters from the D1 window", async () => {
       "SELECT outcome FROM cluster_decisions WHERE article_id='2'",
     ).first("outcome"),
   ).toBe("no_candidate");
+});
+
+it("continues publication, replay and synthesis after a shadow enqueue abort", async () => {
+  await runPipeline({ DB });
+  const { env } = staged("shadow", () => ({ response: { match: null } }));
+  await article(0).run();
+  await runPipeline(env);
+  await sql(`CREATE TRIGGER fail_queue BEFORE INSERT ON cluster_decisions
+    BEGIN SELECT RAISE(ABORT,'queue failure'); END`).run();
+  try {
+    await DB.batch([article(1), article(2)]);
+    await runPipeline(env);
+    expect(await cluster()).toMatchObject({ source_count: 3, status: "ready" });
+    expect(
+      await sql("SELECT embedding_version FROM articles WHERE id='0'").first(
+        "embedding_version",
+      ),
+    ).toBe(3);
+    expect(
+      await sql("SELECT count(*) n FROM cluster_decisions").first("n"),
+    ).toBe(1);
+    expect(
+      await sql(
+        "SELECT error_message FROM pipeline_runs WHERE status='partial'",
+      ).first("error_message"),
+    ).toContain("shadow enqueue");
+  } finally {
+    await sql("DROP TRIGGER fail_queue").run();
+  }
+});
+
+it.each([true, false])(
+  "filters shadow members by simulated fact age (live: %s)",
+  async (live) => {
+    await runPipeline({ DB });
+    const { env, index } = staged("shadow", () => ({
+      response: { match: live ? null : 1 },
+    }));
+    if (!live) index.query.mockResolvedValue({ matches: [] });
+    const hour = 3600000;
+    const old = Date.now() - 35 * hour;
+    await article(0).run();
+    await runPipeline(env);
+    await DB.batch([
+      sql("UPDATE articles SET published_at=?", old),
+      sql("UPDATE clusters SET first_seen_at=?", old),
+      sql("UPDATE cluster_decisions SET proposed_first_seen_at=?", old),
+      article(1, 1, live ? title : "Otra perspectiva"),
+    ]);
+    await runPipeline(env);
+    expect(
+      await sql(
+        "SELECT proposed_id,published_id FROM cluster_decisions WHERE article_id='1'",
+      ).first(),
+    ).toEqual({
+      proposed_id: live ? "1" : "0",
+      published_id: live ? "0" : "1",
+    });
+    await article(2).run();
+    await runPipeline(env, Date.now() + 2 * hour);
+    expect(
+      await sql(
+        "SELECT outcome FROM cluster_decisions WHERE article_id='2'",
+      ).first("outcome"),
+    ).toBe(live ? "reject" : "no_candidate");
+  },
+);
+
+it.each(["shadow", undefined])(
+  "preserves rejections and mixed groups on rollback to %s",
+  async (mode) => {
+    await runPipeline({ DB });
+    const { env, index } = staged("on", () => ({ response: { match: null } }));
+    await DB.batch([
+      article(0),
+      article(1),
+      sql("UPDATE articles SET published_at=?", Date.now()),
+    ]);
+    await runPipeline(env);
+    expect(
+      await sql(
+        "SELECT outcome FROM cluster_decisions WHERE article_id='1'",
+      ).first("outcome"),
+    ).toBe("reject");
+    const legacy = { ...env, CLUSTER_MODE: mode };
+    index.query.mockResolvedValue({ matches: [] });
+    await article(2).run();
+    await runPipeline(legacy);
+    // An indexed legacy neighbor in group 1 must not expose it as a replay target.
+    await sql(
+      "UPDATE cluster_articles SET cluster_id='1' WHERE article_id='2'",
+    ).run();
+    await article(3).run();
+    await runPipeline(legacy);
+    await runPipeline(legacy);
+    expect(
+      (
+        await sql(
+          "SELECT id,embedding_version,cluster_id FROM articles JOIN cluster_articles ON id=article_id ORDER BY id",
+        ).all()
+      ).results,
+    ).toEqual([
+      { id: "0", embedding_version: 4, cluster_id: "0" },
+      { id: "1", embedding_version: 4, cluster_id: "1" },
+      { id: "2", embedding_version: 2, cluster_id: "1" },
+      { id: "3", embedding_version: 3, cluster_id: "3" },
+    ]);
+  },
+);
+
+it.each(["on", "shadow"])(
+  "skips malformed window rows in %s and counts them once",
+  async (mode) => {
+    await runPipeline({ DB });
+    const { env } = staged(mode, () => ({ response: { match: null } }));
+    await DB.batch([article(0), article(1), article(2), article(3)]);
+    await runPipeline(env);
+    const table =
+      mode === "on"
+        ? "articles SET embedding"
+        : "cluster_decisions SET shadow_embedding";
+    const key = mode === "on" ? "id" : "article_id";
+    await DB.batch([
+      sql(
+        `UPDATE ${table}=CASE ${key} WHEN '0' THEN '[' WHEN '1' THEN '[1]' WHEN '2' THEN ? END WHERE ${key}<>'3'`,
+        JSON.stringify(Array(1024).fill(0)),
+      ),
+      article(4),
+      article(5),
+    ]);
+    await runPipeline(env);
+    expect(console.warn).toHaveBeenCalledWith(
+      expect.stringContaining('"invalid":3'),
+    );
+    expect(
+      await sql(
+        "SELECT count(*) n FROM cluster_decisions WHERE article_id IN ('4','5') AND outcome='reject'",
+      ).first("n"),
+    ).toBe(2);
+  },
+);
+
+it("attempts a failed window initialization only once per run", async () => {
+  await runPipeline({ DB });
+  const { env } = staged("on", () => ({ response: { match: null } }));
+  await DB.batch([article(0), article(1), article(2)]);
+  let reads = 0;
+  const failing = {
+    prepare(q: string) {
+      if (q.includes("INDEXED BY article_window")) {
+        reads++;
+        throw Error("window unavailable");
+      }
+      return DB.prepare(q);
+    },
+    batch: DB.batch.bind(DB),
+  } as D1Database;
+  await runPipeline({ ...env, DB: failing });
+  expect(reads).toBe(1);
+  await runPipeline(env);
+  expect(await sql("SELECT count(*) n FROM cluster_decisions").first("n")).toBe(
+    3,
+  );
+});
+
+it("expires pending shadow work and drops only old vectors even after switching on", async () => {
+  await runPipeline({ DB });
+  const { env } = staged("shadow", () => ({ response: { match: null } }));
+  await DB.batch([
+    article(0),
+    article(1),
+    article(2),
+    sql("UPDATE articles SET published_at=?", Date.now()),
+  ]);
+  await runPipeline(env);
+  await DB.batch([
+    sql("UPDATE articles SET published_at=1 WHERE id IN ('0','1')"),
+    sql(
+      "UPDATE cluster_decisions SET outcome=NULL,decided_at=NULL,shadow_embedding=NULL WHERE article_id='1'",
+    ),
+  ]);
+  await runPipeline({ ...env, CLUSTER_MODE: "on" });
+  expect(
+    (
+      await sql(
+        "SELECT article_id,outcome,shadow_embedding IS NULL cleared,decided_at IS NOT NULL decided FROM cluster_decisions ORDER BY article_id",
+      ).all()
+    ).results,
+  ).toEqual([
+    { article_id: "0", outcome: "no_candidate", cleared: 1, decided: 1 },
+    { article_id: "1", outcome: "expired", cleared: 1, decided: 1 },
+    { article_id: "2", outcome: "reject", cleared: 0, decided: 1 },
+  ]);
+});
+
+it("drains expired shadow work in bounded batches", async () => {
+  await runPipeline({ DB });
+  await DB.batch([
+    sql(
+      `WITH RECURSIVE ids(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM ids WHERE i<101)
+      INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at)
+      SELECT i,?,i,i,i,'old',1,1 FROM ids`,
+      SOURCES[0].id,
+    ),
+    sql(`INSERT INTO cluster_decisions(article_id,run_id,mode,published_id)
+      SELECT id,'old','shadow',id FROM articles`),
+  ]);
+  for (const n of [100, 101]) {
+    await runPipeline({ DB, CLUSTER_MODE: "shadow" });
+    expect(
+      await sql(
+        "SELECT count(*) n FROM cluster_decisions WHERE outcome='expired'",
+      ).first("n"),
+    ).toBe(n);
+  }
 });

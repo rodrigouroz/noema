@@ -3,7 +3,7 @@ import type { Env } from "../env";
 import { pipelineLease, sqliteNow } from "./lease";
 import { RepairProviderError, repairVectors } from "./reembed";
 import { pollFeeds } from "./feeds";
-import { runShadow, twoStage } from "./two-stage";
+import { expireShadow, runShadow, twoStage } from "./two-stage";
 import { triage } from "./triage";
 import { WINDOW, clusterer, embeddingInput } from "./cluster";
 import {
@@ -90,7 +90,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
       // Stop admitting backlog items after 30s to reserve time for new work.
       const backlog = await sql(
         `SELECT a.id,title,COALESCE(a.description, '') AS description,published_at,cluster_id FROM articles a JOIN cluster_articles ca ON a.id=ca.article_id
-        WHERE vector_indexed=0 AND is_hard_news=1 AND published_at>=? ORDER BY published_at DESC LIMIT 80`,
+        WHERE vector_indexed=0 AND embedding_version<4 AND is_hard_news=1 AND published_at>=? ORDER BY published_at DESC LIMIT 80`,
         now - WINDOW,
       ).all<Article & { cluster_id: string }>();
       for (const a of backlog.results) {
@@ -124,7 +124,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
           ).all<Article>()
         ).results
       : [];
-    let decide: Awaited<ReturnType<typeof twoStage>> | undefined;
+    let decide: ReturnType<typeof twoStage> | undefined;
     for (const a of pending) {
       if (!admitPending()) break;
       const decision = await triage(env, a.title, a.description);
@@ -149,8 +149,8 @@ export async function runPipeline(env: Env, now = Date.now()) {
             a.published_at,
           );
         } else {
-          decide ??= await twoStage(env, lease, now, admitPending);
-          match = await decide(a);
+          decide ??= twoStage(env, lease, now, admitPending);
+          match = await (await decide)(a);
         }
       } catch {
         errors.push("cluster " + a.id);
@@ -185,17 +185,23 @@ export async function runPipeline(env: Env, now = Date.now()) {
           match.id,
         ),
         ...("statements" in match ? match.statements : []),
-        ...(shadow
-          ? [
-              sql(
-                "INSERT INTO cluster_decisions(article_id,run_id,mode,published_id) VALUES(?,?,'shadow',?)",
-                a.id,
-                run,
-                match.id,
-              ),
-            ]
-          : []),
       ]);
+      // Never replay a publication on an ambiguous queue failure.
+      if (shadow) {
+        try {
+          await write([
+            sql(
+              "INSERT INTO cluster_decisions(article_id,run_id,mode,published_id) VALUES(?,?,'shadow',?)",
+              a.id,
+              run,
+              match.id,
+            ),
+          ]);
+        } catch {
+          errors.push("shadow enqueue " + a.id);
+          await write([]); // Stop if the lease was lost.
+        }
+      }
       if (insert.meta.changes) created.add(match.id);
       else if (!created.has(match.id)) updated.add(match.id);
       clustered++;
@@ -329,9 +335,10 @@ export async function runPipeline(env: Env, now = Date.now()) {
         else synthesized++;
       }
     }
-    if (shadow && ai && admit()) {
+    if ((shadow || apply) && admit()) {
       try {
-        await runShadow(env, lease, now, admit);
+        await expireShadow(lease, now);
+        if (shadow && ai && admit()) await runShadow(env, lease, now, admit);
       } catch {
         errors.push("cluster shadow");
       }

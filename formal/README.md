@@ -205,26 +205,29 @@ Incoming articles use up to 20 Vectorize hits to reduce crowding by legacy vecto
 
 Replay waits for a run with no indexed legacy rows in the window and skips IDs indexed during that run as replay subjects. It marks articles in expired clusters complete without matching. The Worker loads active in-window indexed hard-news vectors once per run in pages of 100, re-embeds subjects in batches of up to five, and compares each against every stored vector in a different active cluster. It selects the highest cosine score of at least 0.82 and updates cached membership after each committed merge. Vectorize visibility and result limits do not affect these comparisons. A merge sets `cluster_articles.metadata_pending` in the same transaction that moves members. A retry can therefore refresh even members already at version 3.
 
-`VectorRepair.tla` models three legacy articles and one new arrival, a single lease holder, separate AI, Vectorize and D1 steps, crashes and expiry between runs. It checks incoming assignment against stored neighbors, version monotonicity, vector content, phase ordering, unique membership, article conservation, recovery of stale metadata, live cross-cluster merges and preservation of published status. The model abstracts similarity as a choice of eligible neighbor or no match. It assumes successful upserts persist and does not establish visibility timing or eventual completion.
+`VectorRepair.tla` models three legacy articles and one new arrival, a single lease holder, separate AI, Vectorize and D1 steps, crashes and expiry between runs. It checks incoming assignment against stored neighbors, version monotonicity, vector content, phase ordering, unique membership, article conservation, recovery of stale metadata, live cross-cluster merges and preservation of published status. The new arrival can also commit a version 4 content vector in D1 before switching back to legacy repair. The model checks that neither merge endpoint contains that article. It abstracts similarity as a choice of eligible neighbor or no match. It assumes successful upserts persist and does not establish visibility timing or eventual completion.
 
 ```bash
 npx everystate -workers auto formal/VectorRepair.tla
 ```
 
-Everystate 0.4.13 completed all three models with empty queues and no errors.
+Everystate 0.4.13 completed all four models with empty queues and no errors.
 
 | Model | Generated | Distinct | Depth |
 |---|---:|---:|---:|
-| VectorRepair | 136,844 | 67,836 | 61 |
+| VectorRepair | 202,390 | 87,118 | 50 |
+| TwoStage | 108,626 | 48,457 | 13 |
 | PipelineSync | 80,526,235 | 14,400,934 | 32 |
 | ScopeFilter | 62,971 | 3,829 | 8 |
 
 ## 7. Two-stage clustering
 
-Apply migration 0005 before setting `CLUSTER_MODE`. An unset mode retains the existing pipeline. In `shadow`, the legacy attach batch also queues the article in `cluster_decisions`. After synthesis the worker processes up to 80 queued articles in insertion order, subject to the run deadline. A new lease holder can resume pending rows within 36 hours. The published ID is a snapshot at attachment, before any legacy repair. Shadow vectors and proposed memberships are separate from published data.
+Apply migration 0005 before setting `CLUSTER_MODE`. An unset mode retains the existing pipeline. In `shadow`, publication commits first. A separate lease-guarded batch queues the article in `cluster_decisions`. An enqueue error records a partial run and rechecks the lease before continuing. A crash between writes can lose a sample. Neither write is retried on an uncertain result. After synthesis the worker processes up to 80 queued articles in insertion order, subject to the run deadline. A new lease holder can resume pending rows within 36 hours. The published ID is a snapshot at attachment, before any legacy repair. Each shadow member stores the simulated fact’s creation time, inherited on join. Both the article and the simulated fact must be within 36 hours. Invalid vectors are skipped and counted. Window initialization runs at most once per invocation.
 
-In `on`, the decision, membership and version 4 embedding commit in one fenced batch. This mode skips Vectorize, backlog indexing and legacy repair. It uses actual memberships, including when reading vectors computed in shadow. Historical articles without a shadow vector use their previous D1 embeddings until they age out. Switching back to the legacy pipeline leaves version 4 articles eligible for backlog indexing.
+After synthesis, if time permits, both configured modes clear shadow vectors for up to 100 expired articles per run and mark expired pending decisions as `expired`. Completed decision metadata stays available. With the variable unset, the worker never queries migration 0005.
+
+In `on`, the decision, membership and version 4 embedding commit in one fenced batch. This mode skips Vectorize, backlog indexing and legacy repair. It uses actual memberships, including when reading vectors computed in shadow. Historical articles without a shadow vector use their previous D1 embeddings until they age out. When switching to `shadow` or unsetting the variable, backlog indexing skips version 4 articles. Legacy replay excludes every group containing a version 4 member as both a source and a destination, including mixed groups.
 
 The judge receives the original headline and description only. Set `CLUSTER_JUDGE_MODEL` to override `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, and `CLUSTER_JUDGE_BUDGET` to limit calls per invocation (default 20, maximum 80, zero disables calls). A 4-second timeout, invalid response, provider failure or exhausted budget results in a separate fact. The decision row records the reason.
 
-Run `npx everystate -workers 2 formal/TwoStage.tla`. The model checks three articles, up to two invocations and a one-call budget. It verifies that shadow publication follows the legacy baseline, on-mode publication matches decisions, only joins reuse a group, committed decisions persist and the call count stays bounded. A restart discards a pending call. The model assumes fenced commits, a fixed mode and an active window. It abstracts vector search and judge quality as nondeterministic choices. PipelineSync covers lease ownership separately.
+Run `npx everystate -workers 2 formal/TwoStage.tla`. The model checks three articles, up to two invocations and a one-call budget. It verifies that shadow publication follows the legacy baseline, on-mode publication matches decisions, only joins reuse a group, committed decisions persist and the call count stays bounded. A restart discards a pending call. It models queue loss after publication, independent expiry of simulated and published groups at restart, and switching from `on` to `shadow` or unset. It assumes fenced commits and abstracts away individual article expiry, cleanup and synthesis. It abstracts vector search and judge quality as nondeterministic choices. PipelineSync covers lease ownership separately.

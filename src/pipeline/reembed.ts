@@ -31,9 +31,14 @@ export async function repairVectors(
 ) {
   const since = now - WINDOW;
   let remaining = 40;
+  // A legacy member can share a group with an on-mode decision. Neither
+  // side of a replay merge may contain such a decision, even outside the window.
+  const unprotectedGroup = `NOT EXISTS (
+    SELECT 1 FROM cluster_articles m JOIN articles v ON v.id=m.article_id
+    WHERE m.cluster_id=ca.cluster_id AND v.embedding_version>=4)`;
   const select = `SELECT a.id,title,description,published_at,cluster_id,c.first_seen_at
     FROM articles a JOIN cluster_articles ca ON ca.article_id=a.id JOIN clusters c ON c.id=ca.cluster_id
-    WHERE published_at>=? AND is_hard_news=1 AND vector_indexed=1`;
+    WHERE published_at>=? AND is_hard_news=1 AND vector_indexed=1 AND embedding_version<4`;
   async function embed(rows: Row[]) {
     const text = rows.map((a) => embeddingInput(a.title, a.description));
     const result = await provider(() => ai.run("@cf/baai/bge-m3", { text }));
@@ -114,7 +119,7 @@ export async function repairVectors(
   if (!(await refresh())) return;
   // Defer newly indexed articles as replay subjects until the next run.
   const replay = await sql(
-    `${select} AND embedding_version=2
+    `${select} AND embedding_version=2 AND ${unprotectedGroup}
     AND a.id NOT IN (SELECT value FROM json_each(?))
     ORDER BY published_at,a.id LIMIT ?`,
     since,
@@ -132,7 +137,7 @@ export async function repairVectors(
       `SELECT a.id,ca.cluster_id,a.embedding FROM articles a
        JOIN cluster_articles ca ON ca.article_id=a.id JOIN clusters c ON c.id=ca.cluster_id
        WHERE a.published_at>=? AND a.is_hard_news=1 AND a.vector_indexed=1
-         AND a.embedding IS NOT NULL AND c.first_seen_at>=? AND a.id>?
+         AND ${unprotectedGroup} AND a.embedding IS NOT NULL AND c.first_seen_at>=? AND a.id>?
        ORDER BY a.id LIMIT 100`,
       since,
       since,
