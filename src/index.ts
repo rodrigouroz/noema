@@ -1,0 +1,198 @@
+import { readText } from "./read-text";
+import { Hono, type Context } from "hono";
+import { z } from "zod";
+import type { Env } from "./env";
+import { runPipeline } from "./pipeline/run";
+import { sha256 } from "./pipeline/rss";
+import { rankingSql } from "./ranking";
+import { SOURCES, EXCLUDED_SOURCES } from "./sources/catalog";
+import { SYNTHESIS_PROMPT_VERSION } from "./prompts/neutral-synthesis";
+const app = new Hono<{ Bindings: Env }>();
+function apiError(c: Context, status: 500 | 503, code: string, error = code) {
+  console.error(
+    JSON.stringify({
+      event: "api_error",
+      method: c.req.method,
+      route: c.req.routePath,
+      error,
+      status,
+    }),
+  );
+  return c.json({ error: code }, status);
+}
+app.onError((error, c) => apiError(c, 500, "internal_error", error.name));
+const publicColumns =
+  "id,canonical_headline,source_count,votes_count,first_seen_at,updated_at,status";
+app.get("/api/health", (c) => c.json({ ok: true }));
+app.get("/api/sources", async (c) =>
+  c.json({
+    sources: SOURCES,
+    excluded: EXCLUDED_SOURCES,
+    promptVersion: SYNTHESIS_PROMPT_VERSION,
+    latestRun: await c.env.DB.prepare(
+      "SELECT * FROM pipeline_runs ORDER BY started_at DESC LIMIT 1",
+    ).first(),
+  }),
+);
+app.get("/api/stories", async (c) => {
+  const view = c.req.query("view") ?? "top";
+  const limit = Number(c.req.query("limit") ?? 25);
+  if (
+    !["top", "few"].includes(view) ||
+    !Number.isInteger(limit) ||
+    limit < 1 ||
+    limit > 100
+  )
+    return c.json({ error: "Invalid query" }, 400);
+  const now = Date.now();
+  const since = c.req.query("edition") === "24h" ? now - 86400000 : 0;
+  const select = `SELECT ${publicColumns},
+    json_extract(shared_facts_json,'$[0].text') AS summary,
+    (SELECT json_group_array(DISTINCT s.name) FROM cluster_articles ca
+      JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id
+      WHERE ca.cluster_id=clusters.id) AS sources
+    FROM clusters WHERE updated_at >= ? AND source_count `;
+  const stmt =
+    view === "few"
+      ? c.env.DB.prepare(
+          select +
+            "BETWEEN 1 AND 2 ORDER BY updated_at DESC,votes_count DESC LIMIT ?",
+        ).bind(since, limit)
+      : c.env.DB.prepare(
+          select + ">=3 ORDER BY " + rankingSql + ", id LIMIT ?",
+        ).bind(since, now, limit);
+  const { results } = await stmt.all<{ sources: string }>();
+  return c.json({
+    stories: results.map((row) => ({
+      ...row,
+      sources: JSON.parse(row.sources),
+    })),
+  });
+});
+app.get("/api/stories/:id", async (c) => {
+  const id = c.req.param("id");
+  const row = await c.env.DB.prepare(
+    `SELECT ${publicColumns},prompt_version,shared_facts_json,attributed_claims_json FROM clusters WHERE id=?`,
+  )
+    .bind(id)
+    .first<
+      Record<string, string | number | null> & {
+        shared_facts_json: string;
+        attributed_claims_json: string;
+      }
+    >();
+  if (!row) return c.notFound();
+  const { results } = await c.env.DB.prepare(
+    "SELECT source_id,s.name,title,url,headline_tone,published_at FROM cluster_articles ca JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id WHERE cluster_id=? ORDER BY published_at DESC",
+  )
+    .bind(id)
+    .all();
+  return c.json({
+    id: row.id,
+    canonical_headline: row.canonical_headline,
+    source_count: row.source_count,
+    votes_count: row.votes_count,
+    first_seen_at: row.first_seen_at,
+    updated_at: row.updated_at,
+    status: row.status,
+    prompt_version: row.prompt_version,
+    sharedFacts: JSON.parse(row.shared_facts_json),
+    attributedClaims: JSON.parse(row.attributed_claims_json),
+    articles: results,
+  });
+});
+async function verifyToken(secret: string, token: string) {
+  const response = await fetch(
+    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    {
+      method: "POST",
+      body: new URLSearchParams({ secret, response: token }),
+      signal: AbortSignal.timeout(5000),
+    },
+  );
+  if (!response.ok) throw Error("Siteverify unavailable");
+  const result = await response.json<{
+    success: boolean;
+    "error-codes"?: string[];
+  }>();
+  if (
+    typeof result.success !== "boolean" ||
+    result["error-codes"]?.includes("internal-error")
+  )
+    throw Error("Siteverify failed");
+  return result.success;
+}
+const report = z.object({
+  reason: z.enum(["duplicate", "error", "misleading"]),
+  details: z.string().max(500).optional(),
+});
+app.post("/api/stories/:id/:action", async (c) => {
+  const { id, action } = c.req.param();
+  const { DB, TURNSTILE_SECRET_KEY, VOTER_HASH_SALT } = c.env;
+  if (
+    !["vote", "report"].includes(action) ||
+    !(await DB.prepare("SELECT id FROM clusters WHERE id=?").bind(id).first())
+  )
+    return c.notFound();
+  const ip = c.req.header("CF-Connecting-IP");
+  const hash =
+    ip && VOTER_HASH_SALT ? await sha256(VOTER_HASH_SALT + "|" + ip) : null;
+  const raw = await readText(c.req.raw, 16 * 1024);
+  if (raw === null) return c.json({ error: "body_too_large" }, 413);
+  let body: unknown;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return c.json({ error: "invalid_json" }, 400);
+  }
+  const parsed = action === "report" ? report.safeParse(body) : null;
+  if (parsed && !parsed.success)
+    return c.json({ error: "Invalid report" }, 400);
+  if (!hash) return apiError(c, 503, "unavailable");
+  if (TURNSTILE_SECRET_KEY) {
+    const token = z
+      .object({ turnstileToken: z.string().trim().min(1).max(2048) })
+      .safeParse(body);
+    if (!token.success) return c.json({ error: "Token required" }, 403);
+    try {
+      if (!(await verifyToken(TURNSTILE_SECRET_KEY, token.data.turnstileToken)))
+        return c.json({ error: "Invalid token" }, 403);
+    } catch {
+      return apiError(c, 503, "verification_unavailable");
+    }
+  }
+  const now = Date.now();
+  const [, insert] = await DB.batch([
+    DB.prepare("DELETE FROM action_log WHERE created_at<=?").bind(
+      now - 3600000,
+    ),
+    DB.prepare(
+      `INSERT INTO action_log SELECT ?,?,?
+      WHERE (SELECT COUNT(*) FROM action_log WHERE voter_hash=? AND action=?) < ?`,
+    ).bind(hash, action, now, hash, action, parsed ? 5 : 30),
+  ]);
+  if (!insert.meta.changes) return c.json({ error: "rate_limited" }, 429);
+  if (parsed) {
+    await DB.prepare("INSERT INTO reports VALUES(?,?,?,?,?,?)")
+      .bind(
+        crypto.randomUUID(),
+        id,
+        parsed.data.reason,
+        parsed.data.details ?? null,
+        hash,
+        Date.now(),
+      )
+      .run();
+    return c.json({ ok: true }, 201);
+  }
+  const result = await DB.prepare("INSERT OR IGNORE INTO votes VALUES(?,?,?)")
+    .bind(id, hash, Date.now())
+    .run();
+  return c.json({ ok: true, added: result.meta.changes > 0 });
+});
+export default {
+  fetch: app.fetch,
+  async scheduled(_event: ScheduledController, env: Env) {
+    await runPipeline(env);
+  },
+} satisfies ExportedHandler<Env>;
