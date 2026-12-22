@@ -194,7 +194,9 @@ describe("synthesis", () => {
       .fn()
       .mockResolvedValueOnce("invalid")
       .mockResolvedValueOnce(valid);
-    expect(await synthesizeCluster(input, generate)).toEqual(valid);
+    const retry = vi.fn();
+    expect(await synthesizeCluster(input, generate, retry)).toEqual(valid);
+    expect(retry).toHaveBeenCalledWith("Invalid JSON");
     await expect(synthesizeCluster(input, generate)).rejects.toThrow();
     expect(generate).toHaveBeenCalledTimes(4);
   });
