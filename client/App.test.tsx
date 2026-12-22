@@ -20,6 +20,7 @@ const row = {
   updated_at: Date.now(),
 };
 const detail = {
+  status: "ready",
   ...row,
   sharedFacts: [{ text: "Nuevo precio", urls: [url, "https://otro.com/nota"] }],
   attributedClaims: [
@@ -233,3 +234,18 @@ it.each([null, "", "favorable"])(
       expect(screen.getByText("—").getAttribute("aria-hidden")).toBe("true");
   },
 );
+
+it("does not imply agreement when synthesis failed", async () => {
+  history.replaceState(null, "", "/hecho/a");
+  api.mockResolvedValueOnce(
+    json({
+      ...detail,
+      status: "failed",
+      sharedFacts: [],
+      attributedClaims: [],
+    }),
+  );
+  render(<App />);
+  await screen.findByText("Todavía no hay versiones comparadas.");
+  expect(screen.queryByText(/Los 3 medios cuentan/)).toBeNull();
+});

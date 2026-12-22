@@ -1,0 +1,482 @@
+import { beforeAll, afterAll, beforeEach, it, expect, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { getPlatformProxy } from "wrangler";
+import type { Env } from "../src/env";
+import { runPipeline } from "../src/pipeline/run";
+import { pipelineLease } from "../src/pipeline/lease";
+import { embeddingInput } from "../src/pipeline/cluster";
+import { feedReason } from "../src/pipeline/rss";
+import { SOURCES } from "../src/sources/catalog";
+
+let DB: D1Database, dispose: () => Promise<void>;
+const sql = (s: string, ...args: (string | number)[]) =>
+  DB.prepare(s).bind(...args);
+const empty = () => new Response("<rss><channel/></rss>");
+const cluster = () => sql("SELECT * FROM clusters").first();
+const minute = 60000;
+const title = "Congreso aprueba presupuesto";
+const description =
+  "Reforma tributaria nacional debate legislativo trabajo salarios empresas";
+const url = (i: number) => "https://example.org/" + i;
+function article(i: number, source = i, headline = title) {
+  return sql(
+    `INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at)
+ VALUES(?,?,?,?,?,?,?,?,?)`,
+    String(i),
+    SOURCES[source].id,
+    url(i),
+    url(i),
+    String(i),
+    headline,
+    description,
+    Date.now() - i,
+    Date.now(),
+  );
+}
+let legacy: unknown;
+let legacyLink: unknown;
+beforeAll(async () => {
+  const proxy = await getPlatformProxy<Env>({ persist: false });
+  DB = proxy.env.DB;
+  dispose = proxy.dispose;
+  for (const statement of readFileSync("migrations/0001_init.sql", "utf8")
+    .trim()
+    .split(/;\n(?=CREATE)/))
+    await DB.prepare(statement).run();
+  await sql(`INSERT INTO clusters(id,status,canonical_headline,shared_facts_json,source_count,revision,prompt_version,first_seen_at,updated_at)
+ SELECT column1,column2,'Original','[{}]',4,9,column3,1,42 FROM (VALUES ('old','pending','v1'),('published','ready',NULL),('new','pending',NULL))`).run();
+  await sql("INSERT INTO votes VALUES('old','test',1)").run();
+  await sql(
+    "INSERT INTO sources VALUES(?, 'Example','example.org','[]',30,0,1,0)",
+    SOURCES[0].id,
+  ).run();
+  await article(0).run();
+  await sql("INSERT INTO cluster_articles VALUES('old','0','critico',1)").run();
+  for (const statement of readFileSync(
+    "migrations/0002_pipeline_sync.sql",
+    "utf8",
+  )
+    .split(/;\s*/)
+    .filter(Boolean))
+    await DB.prepare(statement).run();
+  legacyLink = await sql("SELECT * FROM cluster_articles").first();
+  legacy = (await sql("SELECT * FROM clusters ORDER BY id").all()).results;
+}, 30000);
+afterAll(() => dispose());
+it("backfills legacy published rows without altering votes, revision or facts", async () => {
+  expect(legacyLink).toMatchObject({
+    cluster_id: "old",
+    article_id: "0",
+    headline_tone: "critico",
+  });
+  expect(legacy).toMatchObject([
+    { status: "pending", synthesized_at: 0, synthesized_source_count: 0 },
+    {
+      status: "ready",
+      revision: 9,
+      shared_facts_json: "[{}]",
+      votes_count: 1,
+      synthesized_at: 42,
+      synthesized_source_count: 4,
+    },
+    {
+      status: "ready",
+      synthesized_at: 42,
+      synthesized_source_count: 4,
+      synthesis_attempts: 0,
+      next_synthesis_at: 0,
+    },
+  ]);
+});
+beforeEach(async () => {
+  vi.spyOn(console, "log").mockImplementation(() => {});
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+  vi.stubGlobal("fetch", empty);
+  await DB.batch(
+    [
+      "votes",
+      "cluster_articles",
+      "articles",
+      "clusters",
+      "pipeline_runs",
+      "pipeline_leases",
+      "feed_state",
+    ].map((table) => sql("DELETE FROM " + table)),
+  );
+});
+it("balances the first 80 articles by rank across all outlets on cold start", async () => {
+  const now = Date.now();
+  vi.stubGlobal("fetch", async (feed: string) => {
+    const index = SOURCES.findIndex((s) => s.feedUrls[0] === feed);
+    if (index < 0) return empty();
+    return new Response(
+      "<rss><channel>" +
+        Array.from({ length: 7 }, (_, rank) => {
+          const n = index * 10 + rank;
+          return `<item><title>${title} ${n}</title><link>${url(n)}</link><pubDate>${new Date(now - 1000 * n).toISOString()}</pubDate></item>`;
+        })
+          .reverse()
+          .join("") +
+        "</channel></rss>",
+    );
+  });
+  const order: number[] = [];
+  const run = async (_: string, { prompt }: { prompt: string }) => {
+    if (!prompt.includes("AP/Reuters"))
+      order.push(Number(prompt.match(/presupuesto (\d+)/)![1]));
+    return { response: { isHardNews: true, isLoadedHeadline: false } };
+  };
+  await runPipeline({ DB, AI: { run } as unknown as Ai });
+  expect(order).toEqual(
+    Array.from({ length: 80 }, (_, i) => 10 * (i % 14) + Math.floor(i / 14)),
+  );
+  expect(await cluster()).toMatchObject({ source_count: 14, revision: 81 });
+}, 60000);
+it("skips overlapping runs, takes over expired leases and fences late feed outcomes", async () => {
+  let signal!: () => void, unblock!: () => void;
+  const started = new Promise<void>((r) => (signal = r)),
+    resume = new Promise<void>((r) => (unblock = r));
+  vi.stubGlobal("fetch", async () => {
+    signal();
+    await resume;
+    return empty();
+  });
+  const first = runPipeline({ DB });
+  await started;
+  await runPipeline({ DB });
+  expect(await sql("SELECT count(*) n FROM pipeline_runs").first("n")).toBe(1);
+  expect(console.log).toHaveBeenCalledWith(
+    JSON.stringify({ event: "pipeline_skipped", reason: "lease_held" }),
+  );
+  await sql("UPDATE pipeline_leases SET expires_at=0").run();
+  const next = pipelineLease(DB, "successor");
+  expect(await next.acquire()).toBe(true);
+  unblock();
+  await expect(first).rejects.toThrow(/NOT NULL/);
+  expect(
+    await sql("SELECT max(last_attempt_at) n FROM feed_state").first("n"),
+  ).toBe(0);
+  expect(
+    await sql("SELECT owner_id FROM pipeline_leases").first("owner_id"),
+  ).toBe("successor");
+}, 30000);
+it("stops admitting pending articles at 60 seconds and starts synthesis", async () => {
+  await runPipeline({ DB });
+  await DB.batch([article(0), article(1), article(2), article(3)]);
+  let time = Date.now();
+  vi.spyOn(Date, "now").mockImplementation(() => time);
+  let triaged = 0;
+  const run = async (_: string, { prompt }: { prompt: string }) => {
+    if (prompt.includes("AP/Reuters")) throw new Error("synthesis attempted");
+    if (++triaged === 3) time += minute;
+    return { response: { isHardNews: true, isLoadedHeadline: false } };
+  };
+  await runPipeline({ DB, AI: { run } as unknown as Ai });
+  expect(triaged).toBe(3);
+  expect(await cluster()).toMatchObject({
+    source_count: 3,
+    synthesis_attempts: 1,
+  });
+});
+it("drains four active feeds at the budget boundary", async () => {
+  let time = Date.now();
+  vi.spyOn(Date, "now").mockImplementation(() => time);
+  const fetcher = vi.fn(async () => {
+    await Promise.resolve();
+    time += 90000;
+    return empty();
+  });
+  vi.stubGlobal("fetch", fetcher);
+  await runPipeline({ DB });
+  expect(fetcher).toHaveBeenCalledTimes(4);
+  expect(console.log).toHaveBeenCalledWith(
+    expect.stringContaining('"budget_reached":true'),
+  );
+  expect(await sql("SELECT * FROM pipeline_leases").first()).toBeNull();
+});
+it("backs off a failing feed independently, reports safe HTTP details and recovers", async () => {
+  let now = Date.now();
+  vi.spyOn(Date, "now").mockImplementation(() => now);
+  const [bad, good] = SOURCES[0].feedUrls;
+  let fail = true;
+  const fetcher = vi.fn(async (feed: string) =>
+    feed === bad && fail
+      ? new Response("private body", {
+          status: 503,
+          statusText: "Unavailable",
+          headers: { "content-type": "text/html" },
+        })
+      : empty(),
+  );
+  vi.stubGlobal("fetch", fetcher);
+  const state = () =>
+    sql("SELECT * FROM feed_state WHERE feed_url=?", bad).first();
+  await runPipeline({ DB });
+  const reason = "Error: HTTP 503 Unavailable (text/html)";
+  expect(await state()).toMatchObject({
+    last_error: reason,
+    next_retry_at: now + 15 * minute,
+  });
+  expect(await sql("SELECT * FROM pipeline_runs").first()).toMatchObject({
+    status: "partial",
+    error_message: bad + " " + reason,
+  });
+  expect(console.warn).toHaveBeenCalledWith(expect.stringContaining(reason));
+  expect(fetcher).toHaveBeenCalledWith(
+    bad,
+    expect.objectContaining({
+      headers: expect.objectContaining({
+        "Accept-Language": "es-AR,es;q=0.9",
+        Accept: expect.stringContaining("application/rss+xml"),
+      }),
+    }),
+  );
+  now += 15 * minute;
+  await runPipeline({ DB });
+  expect(await state()).toMatchObject({
+    consecutive_failures: 2,
+    next_retry_at: now + 30 * minute,
+  });
+  expect(fetcher.mock.calls.filter(([u]) => u === good)).toHaveLength(1);
+  now += 15 * minute;
+  await runPipeline({ DB });
+  expect(fetcher.mock.calls.filter(([u]) => u === good)).toHaveLength(2);
+  expect(fetcher.mock.calls.filter(([u]) => u === bad)).toHaveLength(2);
+  now += 15 * minute;
+  fail = false;
+  await runPipeline({ DB });
+  expect(await state()).toMatchObject({
+    last_success_at: now,
+    next_retry_at: 0,
+    last_error: null,
+    consecutive_failures: 0,
+  });
+  expect(feedReason(new TypeError("connection reset"))).toBe(
+    "TypeError: connection reset",
+  );
+  expect(
+    feedReason(Error("timeout https://example.org/?token=private")),
+  ).not.toContain("private");
+}, 30000);
+
+async function seed() {
+  await runPipeline({ DB });
+  await DB.batch([article(0), article(1), article(2)]);
+  await runPipeline({ DB });
+}
+function valid(n: number) {
+  const urls = Array.from({ length: n }, (_, i) => url(i));
+  return {
+    response: {
+      headline: "Publicado",
+      sharedFacts: [{ text: "Hecho", urls }],
+      attributedClaims: [],
+      tones: urls.map((url) => ({ url, tone: "critico" })),
+    },
+  };
+}
+const bindings = (run: Function) => ({ DB, AI: { run } as unknown as Ai });
+it.each([true, false])(
+  "fences a zombie AI completion (valid=%s), including tones and retries",
+  async (validResult) => {
+    await seed();
+    const snapshot = await cluster();
+    const generate = vi.fn(async () => {
+      await sql("UPDATE pipeline_leases SET owner_id='replacement'").run();
+      return validResult ? valid(3) : { response: {} };
+    });
+    await expect(runPipeline(bindings(generate))).rejects.toThrow(/NOT NULL/);
+    expect(await cluster()).toEqual(snapshot);
+    expect(
+      await sql("SELECT count(headline_tone) n FROM cluster_articles").first(
+        "n",
+      ),
+    ).toBe(0);
+    expect(
+      await sql("SELECT owner_id FROM pipeline_leases").first("owner_id"),
+    ).toBe("replacement");
+  },
+  30000,
+);
+
+it.each([false, true])(
+  "backs off once per job, caps retries and revives only for distinct outlets (published=%s)",
+  async (published) => {
+    let now = Date.now();
+    vi.spyOn(Date, "now").mockImplementation(() => now);
+    await seed();
+    if (published) {
+      const success = vi.fn(async () => valid(3));
+      await runPipeline(bindings(success));
+      await sql(
+        "UPDATE clusters SET synthesized_at=?",
+        now - 60 * minute,
+      ).run();
+      await article(3).run();
+      await runPipeline({ DB });
+      await runPipeline(bindings(success));
+      expect(success).toHaveBeenCalledTimes(1);
+      await sql("UPDATE clusters SET synthesized_at=?", now).run();
+      await article(4).run();
+      await runPipeline({ DB });
+      await runPipeline(bindings(success));
+      expect(success).toHaveBeenCalledTimes(1);
+      expect(await cluster()).toMatchObject({
+        status: "ready",
+        canonical_headline: "Publicado",
+        synthesized_source_count: 3,
+        source_count: 5,
+      });
+      now += 60 * minute;
+    }
+    const generate = vi.fn(async () => ({ response: {} }));
+    const env = bindings(generate);
+    const before = await cluster();
+    for (const [i, delay] of [15, 30, 0].entries()) {
+      await runPipeline(env);
+      expect(await cluster()).toMatchObject({
+        revision: before!.revision,
+        synthesis_attempts: i + 1,
+        next_synthesis_at: delay ? now + delay * minute : 0,
+        status: published ? "ready" : i === 2 ? "failed" : "pending",
+        shared_facts_json: before!.shared_facts_json,
+      });
+      if (delay) now += delay * minute - 1;
+      await runPipeline(env);
+      expect(generate).toHaveBeenCalledTimes(2 * (i + 1));
+      now++;
+    }
+    await article(20, 0).run();
+    await runPipeline({ DB });
+    expect(await cluster()).toMatchObject({
+      synthesis_attempts: 3,
+      status: published ? "ready" : "failed",
+    });
+    await article(6).run();
+    await runPipeline({ DB });
+    expect(await cluster()).toMatchObject({
+      synthesis_attempts: 0,
+      next_synthesis_at: 0,
+      status: published ? "ready" : "pending",
+      source_count: published ? 6 : 4,
+    });
+  },
+  60000,
+);
+
+it("deduplicates normalized prefixes at original offsets and bounds embedding text", () => {
+  expect(
+    embeddingInput("  Economía  hoy ", "ECONÓMIA:   HOY — Más   datos"),
+  ).toBe("Economía hoy\nMás datos");
+  expect(embeddingInput("El Senado votó", "senado")).toBe("El Senado votó");
+  expect(embeddingInput("Dato", "Dáto.")).toBe("Dato");
+  expect(embeddingInput("a".repeat(500))).toHaveLength(400);
+  expect(embeddingInput("Noticia", "texto ".repeat(70))).toBe(
+    "Noticia\n" + "texto ".repeat(40).trim(),
+  );
+  expect(embeddingInput("a".repeat(394), "texto adicional")).toHaveLength(400);
+});
+it("uses description overlap for local clustering across runs", async () => {
+  await runPipeline({ DB });
+  await article(0, 0, "Senadores").run();
+  await runPipeline({ DB });
+  await article(1, 1, "Diputados").run();
+  await runPipeline({ DB });
+  expect(await cluster()).toMatchObject({ source_count: 2 });
+}, 30000);
+it("replays the same embedding and publication metadata after a failed upsert", async () => {
+  await runPipeline({ DB });
+  await article(0).run();
+  const upsert = vi.fn().mockRejectedValueOnce(Error("offline"));
+  const run = vi.fn(async (_: string, { text }: { text?: string[] }) =>
+    text
+      ? { data: [[1, 2]] }
+      : { response: { isHardNews: true, isLoadedHeadline: false } },
+  );
+  const env = {
+    ...bindings(run),
+    VECTORIZE: {
+      query: async () => ({ matches: [] }),
+      upsert,
+    } as unknown as VectorizeIndex,
+  };
+  await runPipeline(env);
+  expect(
+    await sql("SELECT vector_indexed FROM articles").first("vector_indexed"),
+  ).toBe(0);
+  await runPipeline(env);
+  expect(
+    run.mock.calls.filter(([, v]) => v.text).map(([, v]) => v.text),
+  ).toEqual([[title + "\n" + description], [title + "\n" + description]]);
+  expect(upsert.mock.calls[1]).toEqual(upsert.mock.calls[0]);
+  expect(upsert.mock.calls[1][0][0].metadata.time).toBe(
+    await sql("SELECT published_at FROM articles").first("published_at"),
+  );
+  expect(
+    await sql("SELECT vector_indexed FROM articles").first("vector_indexed"),
+  ).toBe(1);
+}, 30000);
+
+it("keeps the old publication visible until the entire refresh commits", async () => {
+  await seed();
+  await runPipeline(bindings(async () => valid(3)));
+  await DB.batch([
+    article(3),
+    article(4),
+    sql("UPDATE clusters SET synthesized_at=1"),
+  ]);
+  await runPipeline({ DB });
+  const snapshot = await cluster();
+  let during: unknown;
+  await runPipeline(
+    bindings(async () => {
+      during = await cluster();
+      const out = valid(5);
+      out.response.headline = "Actualizado";
+      return out;
+    }),
+  );
+  expect(during).toEqual(snapshot);
+  expect(during).toMatchObject({
+    status: "ready",
+    canonical_headline: "Publicado",
+    synthesized_source_count: 3,
+    source_count: 5,
+  });
+  expect(await cluster()).toMatchObject({
+    status: "ready",
+    canonical_headline: "Actualizado",
+    synthesized_source_count: 5,
+    revision: Number(snapshot!.revision) + 1,
+    synthesis_attempts: 0,
+    next_synthesis_at: 0,
+  });
+  expect(
+    await sql("SELECT count(headline_tone) n FROM cluster_articles").first("n"),
+  ).toBe(5);
+}, 30000);
+
+it("rolls tones back and does not charge a rejected D1 commit as an AI attempt", async () => {
+  await seed();
+  await sql(`CREATE TRIGGER reject_commit BEFORE UPDATE OF prompt_version ON clusters
+ BEGIN SELECT RAISE(ABORT,'commit unavailable'); END`).run();
+  try {
+    await expect(runPipeline(bindings(async () => valid(3)))).rejects.toThrow(
+      /commit unavailable/,
+    );
+    expect(await cluster()).toMatchObject({
+      status: "pending",
+      revision: 4,
+      synthesis_attempts: 0,
+      next_synthesis_at: 0,
+    });
+    expect(
+      await sql("SELECT count(headline_tone) n FROM cluster_articles").first(
+        "n",
+      ),
+    ).toBe(0);
+    expect(await sql("SELECT * FROM pipeline_leases").first()).toBeNull();
+  } finally {
+    await sql("DROP TRIGGER reject_commit").run();
+  }
+}, 30000);

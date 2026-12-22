@@ -100,16 +100,44 @@ export function parseFeedXml(
     ];
   });
 }
+// This text is also returned by the public sources API.
+export function feedReason(error: unknown) {
+  if (!(error instanceof Error)) return "Feed request failed";
+  return (error.name + ": " + error.message)
+    .replace(/https?:\/\/\S+/gi, "[url]")
+    .replace(
+      /(?:authorization|bearer|password|token|secret|api[-_ ]?key|cookie|credentials?)\b.*/gis,
+      "[redacted]",
+    )
+    .replace(/\S+@\S+|[?&]\S+|[\w-]{32,}/g, "[redacted]")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 200);
+}
 export async function fetchFeed(url: string, excerptOnly: boolean) {
   const response = await fetch(url, {
     headers: {
-      "User-Agent": "Noema/1.0 (+https://github.com/rodrigouroz/noema)",
+      Accept:
+        "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.1",
+      "Accept-Language": "es-AR,es;q=0.9",
+      "User-Agent": "Noema/1.0",
     },
     signal: AbortSignal.timeout(15000),
   });
-  if (!response.ok) throw Error(String(response.status));
+  if (!response.ok) {
+    await response.body?.cancel().catch(() => {
+      /* Preserve the original HTTP failure. */
+    });
+    throw Error(
+      `HTTP ${response.status} ${response.statusText} (${response.headers.get("content-type") ?? "unknown"})`,
+    );
+  }
   const xml = await readText(response, 5 * 1024 * 1024);
   if (xml === null) throw Error("Feed too large");
   if (!/<(?:rss|(?:atom:)?feed)\b/i.test(xml)) throw Error("Invalid feed");
-  return parseFeedXml(xml, excerptOnly, response.url || url);
+  try {
+    return parseFeedXml(xml, excerptOnly, response.url || url);
+  } catch {
+    throw Error("Invalid feed XML");
+  }
 }

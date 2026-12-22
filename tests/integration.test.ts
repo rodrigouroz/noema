@@ -22,6 +22,14 @@ beforeAll(async () => {
   const schema = readFileSync("migrations/0001_init.sql", "utf8");
   for (const statement of schema.trim().split(/;\n(?=CREATE)/))
     await DB.prepare(statement).run();
+  for (const statement of readFileSync(
+    "migrations/0002_pipeline_sync.sql",
+    "utf8",
+  )
+    .trim()
+    .split(/;\s*/)
+    .filter(Boolean))
+    await DB.prepare(statement).run();
 });
 afterAll(() => dispose());
 function api(path: string, body?: unknown) {
@@ -270,7 +278,7 @@ it("discards stale synthesis and tones after a concurrent membership change", as
   const cluster = DB.prepare(
     "SELECT revision,status,canonical_headline FROM clusters WHERE source_count=3",
   );
-  expect(await cluster.first("revision")).toBe(4);
+  expect(await cluster.first("revision")).toBe(5);
   await DB.prepare(
     "UPDATE clusters SET status='pending' WHERE source_count=3",
   ).run();
@@ -283,7 +291,7 @@ it("discards stale synthesis and tones after a concurrent membership change", as
   };
   await runPipeline({ ...env, AI: { run: generate } as unknown as Ai });
   expect(await cluster.first()).toEqual({
-    revision: 5,
+    revision: 6,
     status: "pending",
     canonical_headline: "Nueva",
   });
