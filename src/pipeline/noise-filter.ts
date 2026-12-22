@@ -25,7 +25,7 @@ export function filterNoise({
   const blocked = [...sections, section]
     .map(normalize)
     .find((s) =>
-      /^(estados unidos|en|horoscopos?|quiniela|loteria|espectaculos?|farandula|shows?|tv|gran hermano|deportes?|futbol|tenis|nba|f1|formula 1|recetas?|turismo|lifestyle|autos|juegos)$/.test(
+      /^(horoscopos?|quiniela|loteria|espectaculos?|farandula|shows?|tv|gran hermano|deportes?|futbol|tenis|nba|f1|formula 1|recetas?|turismo|lifestyle|autos|juegos)$/.test(
         s,
       ),
     );

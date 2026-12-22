@@ -69,12 +69,7 @@ it.each(
       }).keep,
     ).toBe(false);
 });
-it("filters US and English La Nación items and keeps hard news", () => {
-  for (const path of ["/en/story", "/estados-unidos/nota"])
-    expect(
-      filterNoise({ url: "https://www.lanacion.com.ar" + path, title: "Nota" })
-        .keep,
-    ).toBe(false);
+it("filters English headlines and keeps hard news", () => {
   expect(
     filterNoise({
       url: "https://lanacion.com.ar/",

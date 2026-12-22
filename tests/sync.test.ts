@@ -1,3 +1,4 @@
+import worker from "../src";
 import { beforeAll, afterAll, beforeEach, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";
@@ -480,3 +481,92 @@ it("rolls tones back and does not charge a rejected D1 commit as an AI attempt",
     await sql("DROP TRIGGER reject_commit").run();
   }
 }, 30000);
+
+it("rejects invalid scope before polling", async () => {
+  await expect(runPipeline({ DB, NOEMA_SCOPE: "ZZ" })).rejects.toThrow(
+    "NOEMA_SCOPE",
+  );
+});
+
+it.each([
+  ["AR", 1],
+  ["GLOBAL", 3],
+] as const)(
+  "ingests Cronista editions under %s",
+  async (NOEMA_SCOPE, count) => {
+    const cronista = SOURCES.find((s) => s.id === "cronista")!;
+    vi.stubGlobal("fetch", async (feed: string) =>
+      cronista.feedUrls.includes(feed)
+        ? new Response(
+            "<rss><channel>" +
+              ["usa/irs", "espana/zbe", "economia/nota"]
+                .map(
+                  (path) =>
+                    `<item><title>El Senado aprueba la reforma</title><link>https://www.cronista.com/${path}</link></item>`,
+                )
+                .join("") +
+              "</channel></rss>",
+          )
+        : empty(),
+    );
+    await runPipeline({ DB, NOEMA_SCOPE });
+    const { results } = await sql("SELECT url FROM articles").all();
+    expect(results).toHaveLength(count);
+    expect(results).toContainEqual({
+      url: "https://www.cronista.com/economia/nota",
+    });
+  },
+);
+
+it("filters stored editions before counting, ranking and limiting stories", async () => {
+  await runPipeline({ DB });
+  const cronista = SOURCES.findIndex((s) => s.id === "cronista");
+  await DB.batch([
+    article(0),
+    article(1),
+    article(2, cronista),
+    article(3, cronista),
+    sql(
+      "UPDATE articles SET url='https://www.cronista.com/usa/irs' WHERE id='2'",
+    ),
+    sql(
+      "UPDATE articles SET url='https://cronista.com/espana/zbe' WHERE id='3'",
+    ),
+    sql(
+      "INSERT INTO clusters(id,canonical_headline,source_count,first_seen_at,updated_at) VALUES('mixed','Mixed',3,1,1),('foreign','Foreign',1,2,2)",
+    ),
+    sql(
+      "INSERT INTO cluster_articles(cluster_id,article_id) VALUES('mixed','0'),('mixed','1'),('mixed','2'),('foreign','3')",
+    ),
+  ]);
+  const get = async (path: string, NOEMA_SCOPE?: string) =>
+    worker.fetch(new Request("https://example.org/api/" + path), {
+      DB,
+      NOEMA_SCOPE,
+    });
+  const json = async (path: string, scope?: string) =>
+    (await get(path, scope)).json<any>();
+  expect((await json("sources")).scope).toBe("AR");
+  expect((await json("sources", "global")).scope).toBe("GLOBAL");
+  expect((await json("stories")).stories).toEqual([]);
+  expect((await json("stories?view=few&limit=1")).stories).toMatchObject([
+    {
+      id: "mixed",
+      source_count: 2,
+      sources: expect.arrayContaining(["Clarín", "La Nación"]),
+    },
+  ]);
+  expect((await json("stories/mixed")).articles).toHaveLength(2);
+  expect((await get("stories/foreign")).status).toBe(404);
+  expect((await json("stories?view=few", "GLOBAL")).stories).toMatchObject([
+    { id: "foreign" },
+  ]);
+  expect((await json("stories", "GLOBAL")).stories).toMatchObject([
+    { id: "mixed", source_count: 3 },
+  ]);
+  expect((await json("stories/foreign", "GLOBAL")).articles).toHaveLength(1);
+  expect(await json("stories/mixed", "US")).toMatchObject({
+    source_count: 1,
+    articles: [{ source_id: "cronista" }],
+  });
+});

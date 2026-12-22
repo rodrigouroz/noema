@@ -1,3 +1,4 @@
+import { articleCountry, inScope } from "../sources/scope";
 import { SOURCES } from "../sources/catalog";
 import { fetchFeed, feedReason, sha256 } from "./rss";
 import { filterNoise } from "./noise-filter";
@@ -14,6 +15,7 @@ export async function pollFeeds(
   admit: () => boolean,
   stats: { ok: number; failed: number; fetched: number; kept: number },
   errors: string[],
+  scope: string,
 ) {
   const catalog = new Map<string, (typeof SOURCES)[number]>();
   for (const source of SOURCES)
@@ -107,6 +109,7 @@ VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,domain=excl
             ? Math.min(now, Date.parse(a.publishedAt))
             : now;
           if (
+            !inScope(scope, articleCountry(s, a.url)) ||
             !filterNoise({ ...a, sourceId: s.id }).keep ||
             published < now - WINDOW
           )

@@ -1,3 +1,4 @@
+import { parseScope } from "./sources/scope";
 import { readText } from "./read-text";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
@@ -21,11 +22,32 @@ function apiError(c: Context, status: 500 | 503, code: string, error = code) {
   return c.json({ error: code }, status);
 }
 app.onError((error, c) => apiError(c, 500, "internal_error", error.name));
+// RSS URLs are absolute HTTP(S). Strip the authority before matching so a
+// nested segment or a query parameter cannot be mistaken for an edition.
+function articleFilter(scope: string) {
+  if (scope === "GLOBAL") return { sql: "1", params: [] };
+  const params: string[] = [];
+  const path = "substr(a.url, 8 + instr(substr(a.url, 9), '/'))";
+  const cases = SOURCES.map(({ id, country, editions }) => {
+    params.push(id);
+    const rules = Object.entries(editions ?? {}).map(([segment, code]) => {
+      params.push("/" + segment + "/%", code);
+      return `WHEN replace(replace(${path}, '?', '/'), '#', '/') || '/' LIKE ? THEN ?`;
+    });
+    params.push(country);
+    return rules.length
+      ? `WHEN ? THEN CASE ${rules.join(" ")} ELSE ? END`
+      : "WHEN ? THEN ?";
+  });
+  params.push(scope);
+  return { sql: `CASE a.source_id ${cases.join(" ")} END = ?`, params };
+}
 const publicColumns =
   "id,canonical_headline,source_count,votes_count,first_seen_at,updated_at,status";
 app.get("/api/health", (c) => c.json({ ok: true }));
 app.get("/api/sources", async (c) =>
   c.json({
+    scope: parseScope(c.env.NOEMA_SCOPE),
     sources: SOURCES,
     excluded: EXCLUDED_SOURCES,
     promptVersion: SYNTHESIS_PROMPT_VERSION,
@@ -46,21 +68,25 @@ app.get("/api/stories", async (c) => {
     return c.json({ error: "Invalid query" }, 400);
   const now = Date.now();
   const since = c.req.query("edition") === "24h" ? now - 86400000 : 0;
-  const select = `SELECT ${publicColumns},
-    json_extract(shared_facts_json,'$[0].text') AS summary,
-    (SELECT json_group_array(DISTINCT s.name) FROM cluster_articles ca
-      JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id
-      WHERE ca.cluster_id=clusters.id) AS sources
-    FROM clusters WHERE updated_at >= ? AND source_count `;
+  const filter = articleFilter(parseScope(c.env.NOEMA_SCOPE));
+  const select = `WITH visible AS (
+    SELECT c.id,c.canonical_headline,c.votes_count,c.first_seen_at,c.updated_at,c.status,
+      c.shared_facts_json, count(DISTINCT a.source_id) AS source_count,
+      json_group_array(DISTINCT s.name) AS sources
+    FROM clusters c JOIN cluster_articles ca ON ca.cluster_id=c.id
+    JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id
+    WHERE c.updated_at >= ? AND (${filter.sql}) GROUP BY c.id
+  ) SELECT ${publicColumns}, json_extract(shared_facts_json,'$[0].text') AS summary,
+    sources FROM visible WHERE source_count `;
   const stmt =
     view === "few"
       ? c.env.DB.prepare(
           select +
             "BETWEEN 1 AND 2 ORDER BY updated_at DESC,votes_count DESC LIMIT ?",
-        ).bind(since, limit)
+        ).bind(since, ...filter.params, limit)
       : c.env.DB.prepare(
           select + ">=3 ORDER BY " + rankingSql + ", id LIMIT ?",
-        ).bind(since, now, limit);
+        ).bind(since, ...filter.params, now, limit);
   const { results } = await stmt.all<{ sources: string }>();
   return c.json({
     stories: results.map((row) => ({
@@ -71,6 +97,7 @@ app.get("/api/stories", async (c) => {
 });
 app.get("/api/stories/:id", async (c) => {
   const id = c.req.param("id");
+  const filter = articleFilter(parseScope(c.env.NOEMA_SCOPE));
   const row = await c.env.DB.prepare(
     `SELECT ${publicColumns},prompt_version,shared_facts_json,attributed_claims_json FROM clusters WHERE id=?`,
   )
@@ -83,14 +110,15 @@ app.get("/api/stories/:id", async (c) => {
     >();
   if (!row) return c.notFound();
   const { results } = await c.env.DB.prepare(
-    "SELECT source_id,s.name,title,url,headline_tone,published_at FROM cluster_articles ca JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id WHERE cluster_id=? ORDER BY published_at DESC",
+    `SELECT source_id,s.name,title,url,headline_tone,published_at FROM cluster_articles ca JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id WHERE cluster_id=? AND (${filter.sql}) ORDER BY published_at DESC`,
   )
-    .bind(id)
-    .all();
+    .bind(id, ...filter.params)
+    .all<{ source_id: string }>();
+  if (!results.length) return c.notFound();
   return c.json({
     id: row.id,
     canonical_headline: row.canonical_headline,
-    source_count: row.source_count,
+    source_count: new Set(results.map((a) => a.source_id)).size,
     votes_count: row.votes_count,
     first_seen_at: row.first_seen_at,
     updated_at: row.updated_at,
