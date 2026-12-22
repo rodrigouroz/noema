@@ -108,7 +108,8 @@ export async function clusterer(env: Env, now: number) {
           m.score >= 0.82 &&
           m.score > best.score &&
           (await env.DB.prepare(
-            "SELECT id FROM clusters WHERE id=? AND first_seen_at>=?",
+            // Stale metadata must not repopulate a merged-away cluster.
+            "SELECT id FROM clusters WHERE id=? AND first_seen_at>=? AND source_count>0",
           )
             .bind(id, now - WINDOW)
             .first())

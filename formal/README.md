@@ -196,3 +196,21 @@ npx everystate -workers auto formal/PipelineSync.tla
 ```
 
 Everystate 0.4.13 verified `ScopeFilter.tla` with 62,971 generated states, 3,829 distinct states, depth 8 and 0 errors (in `<1s`), and re-verified `PipelineSync.tla` with 80,526,235 generated states, 14,400,934 distinct states, depth 32 and 0 errors (in 12s). Temporarily dropping `scopeOk` in `FetchAndDecide` violated `StoredInScope`, and temporarily dropping `ArticleInScope` in `Read` violated `ReadHidesOutOfScope` (both in scratch copies, not committed).
+
+## 6. Vector repair
+
+After migration 0003, the lease holder repairs up to 40 articles per run after synthesis. Metadata refreshes count toward that limit. Version 1 covers missing or legacy vectors, version 2 records a successful title-plus-description upsert, and version 3 records completed replay. Replay waits for a run with no indexed legacy rows in the window and skips IDs indexed during that run. A merge sets `cluster_articles.metadata_pending` in the same transaction that moves members. A retry can therefore refresh even members already at version 3.
+
+`VectorRepair.tla` models three legacy articles and one new arrival, a single lease holder, separate AI, Vectorize and D1 steps, crashes and expiry between runs. It checks version monotonicity, vector content, phase ordering, unique membership, article conservation and recovery of stale metadata. The model abstracts similarity as a choice of eligible neighbor or no match. It assumes successful upserts persist and does not establish visibility timing or eventual completion.
+
+```bash
+npx everystate -workers auto formal/VectorRepair.tla
+```
+
+Everystate 0.4.13 completed all three models with empty queues and no errors.
+
+| Model | Generated | Distinct | Depth |
+|---|---:|---:|---:|
+| VectorRepair | 52,438 | 24,791 | 50 |
+| PipelineSync | 80,526,235 | 14,400,934 | 32 |
+| ScopeFilter | 62,971 | 3,829 | 8 |

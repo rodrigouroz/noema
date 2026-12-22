@@ -1,6 +1,7 @@
 import { parseScope } from "../sources/scope";
 import type { Env } from "../env";
 import { pipelineLease, sqliteNow } from "./lease";
+import { repairVectors } from "./reembed";
 import { pollFeeds } from "./feeds";
 import { triage } from "./triage";
 import { WINDOW, clusterer, embeddingInput } from "./cluster";
@@ -42,6 +43,8 @@ export async function runPipeline(env: Env, now = Date.now()) {
     updated = new Set<string>();
   const reasons: Record<string, number> = Object.create(null);
   const stats = { ok: 0, failed: 0, fetched: 0, kept: 0 };
+  const repair = { recomputed: 0, regrouped: 0, merged: 0 };
+  const indexed: string[] = [];
   let attempted = 0,
     rejected = 0,
     clustered = 0,
@@ -68,10 +71,15 @@ export async function runPipeline(env: Env, now = Date.now()) {
         errors.push("index " + articleId);
         return;
       }
-      if (env.AI && env.VECTORIZE)
+      if (env.AI && env.VECTORIZE) {
         await write([
-          sql("UPDATE articles SET vector_indexed=1 WHERE id=?", articleId),
+          sql(
+            "UPDATE articles SET vector_indexed=1,embedding_version=2 WHERE id=?",
+            articleId,
+          ),
         ]);
+        indexed.push(articleId);
+      }
     }
     if (env.AI && env.VECTORIZE) {
       // Stop admitting backlog items after 30s to reserve time for new work.
@@ -278,6 +286,16 @@ export async function runPipeline(env: Env, now = Date.now()) {
         else synthesized++;
       }
     }
+    if (env.AI && env.VECTORIZE && admit())
+      await repairVectors(
+        lease,
+        env.AI,
+        env.VECTORIZE,
+        now,
+        admit,
+        indexed,
+        repair,
+      );
   } catch (e) {
     errors.push("pipeline");
     throw e;
@@ -320,6 +338,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
           articles: { fetched, kept },
           clusters: { created: created.size, updated: updated.size },
           syntheses: { attempted, succeeded: synthesized, rejected, reasons },
+          repair,
           budget_reached: !admit(),
           duration_ms: Date.now() - started,
         }),

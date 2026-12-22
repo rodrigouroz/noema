@@ -1,3 +1,4 @@
+import { fakeVectorize } from "./vectorize";
 import { getPlatformProxy } from "wrangler";
 import { readFileSync } from "node:fs";
 import { beforeAll, afterAll, it, expect, vi } from "vitest";
@@ -27,6 +28,13 @@ beforeAll(async () => {
     "utf8",
   )
     .trim()
+    .split(/;\s*/)
+    .filter(Boolean))
+    await DB.prepare(statement).run();
+  for (const statement of readFileSync(
+    "migrations/0003_embedding_version.sql",
+    "utf8",
+  )
     .split(/;\s*/)
     .filter(Boolean))
     await DB.prepare(statement).run();
@@ -254,11 +262,12 @@ it("hides unexpected database errors", async () => {
 });
 it("retries only unindexed articles without reassigning them", async () => {
   vi.stubGlobal("fetch", fetcher);
-  const upsert = vi.fn().mockRejectedValueOnce(Error("offline"));
+  const { upsert, VECTORIZE } = fakeVectorize();
+  upsert.mockRejectedValueOnce(Error("offline"));
   const bindings = {
     ...env,
     AI: { run: async () => ({ data: [[1, 2]] }) } as unknown as Ai,
-    VECTORIZE: { upsert } as unknown as VectorizeIndex,
+    VECTORIZE,
   };
   const pending = () =>
     env.DB.prepare(

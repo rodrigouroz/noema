@@ -1,3 +1,4 @@
+import { fakeVectorize } from "./vectorize";
 import worker from "../src";
 import { beforeAll, afterAll, beforeEach, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
@@ -60,6 +61,13 @@ beforeAll(async () => {
     .split(/;\s*/)
     .filter(Boolean))
     await DB.prepare(statement).run();
+  for (const statement of readFileSync(
+    "migrations/0003_embedding_version.sql",
+    "utf8",
+  )
+    .split(/;\s*/)
+    .filter(Boolean))
+    await DB.prepare(statement).run();
   legacyLink = await sql("SELECT * FROM cluster_articles").first();
   legacy = (await sql("SELECT * FROM clusters ORDER BY id").all()).results;
 }, 30000);
@@ -96,6 +104,7 @@ beforeEach(async () => {
   await DB.batch(
     [
       "votes",
+      "reports",
       "cluster_articles",
       "articles",
       "clusters",
@@ -388,7 +397,8 @@ it("uses description overlap for local clustering across runs", async () => {
 it("replays the same embedding and publication metadata after a failed upsert", async () => {
   await runPipeline({ DB });
   await article(0).run();
-  const upsert = vi.fn().mockRejectedValueOnce(Error("offline"));
+  const { upsert, VECTORIZE } = fakeVectorize();
+  upsert.mockRejectedValueOnce(Error("offline"));
   const run = vi.fn(async (_: string, { text }: { text?: string[] }) =>
     text
       ? { data: [[1, 2]] }
@@ -396,10 +406,7 @@ it("replays the same embedding and publication metadata after a failed upsert", 
   );
   const env = {
     ...bindings(run),
-    VECTORIZE: {
-      query: async () => ({ matches: [] }),
-      upsert,
-    } as unknown as VectorizeIndex,
+    VECTORIZE,
   };
   await runPipeline(env);
   expect(
@@ -410,12 +417,12 @@ it("replays the same embedding and publication metadata after a failed upsert", 
     run.mock.calls.filter(([, v]) => v.text).map(([, v]) => v.text),
   ).toEqual([[title + "\n" + description], [title + "\n" + description]]);
   expect(upsert.mock.calls[1]).toEqual(upsert.mock.calls[0]);
-  expect(upsert.mock.calls[1][0][0].metadata.time).toBe(
+  expect(upsert.mock.calls[1][0][0].metadata?.time).toBe(
     await sql("SELECT published_at FROM articles").first("published_at"),
   );
   expect(
-    await sql("SELECT vector_indexed FROM articles").first("vector_indexed"),
-  ).toBe(1);
+    await sql("SELECT vector_indexed,embedding_version FROM articles").first(),
+  ).toEqual({ vector_indexed: 1, embedding_version: 2 });
 }, 30000);
 
 it("keeps the old publication visible until the entire refresh commits", async () => {
@@ -644,3 +651,195 @@ it("filters stored editions before counting, ranking and limiting stories", asyn
     articles: [{ source_id: "cronista" }],
   });
 });
+
+async function repairFixture(n: number) {
+  await runPipeline({ DB });
+  const now = Date.now();
+  await DB.batch([
+    ...[0, 1].map((i) =>
+      sql(
+        "INSERT INTO clusters(id,canonical_headline,first_seen_at,updated_at,source_count) VALUES(?,?,?,?,1)",
+        String(i),
+        title,
+        now + i,
+        now,
+      ),
+    ),
+    ...Array.from({ length: n }, (_, i) => article(i, Math.min(i, 1))),
+    sql(
+      "UPDATE articles SET is_hard_news=1,vector_indexed=1,published_at=?+CAST(id AS INTEGER)",
+      now - 1000,
+    ),
+    sql(
+      "INSERT INTO cluster_articles(cluster_id,article_id) SELECT CASE WHEN id='0' THEN '0' ELSE '1' END,id FROM articles",
+    ),
+  ]);
+  const fake = fakeVectorize();
+  const run = vi.fn(async (_: string, { text }: { text: string[] }) => ({
+    data: text.map(() => [1, 0]),
+  }));
+  return {
+    ...fake,
+    run,
+    env: { ...bindings(run), VECTORIZE: fake.VECTORIZE },
+    now,
+  };
+}
+
+it("batches legacy repairs before replay and skips expired articles", async () => {
+  const { env, run, query, upsert } = await repairFixture(43);
+  await sql("UPDATE articles SET embedding_version=2 WHERE id='42'").run();
+  await sql("UPDATE articles SET published_at=0 WHERE id='41'").run();
+  await runPipeline(env);
+  expect(run.mock.calls.map(([, input]) => input.text)).toEqual([
+    Array(20).fill(title + "\n" + description),
+    Array(20).fill(title + "\n" + description),
+  ]);
+  expect(upsert.mock.calls.map(([batch]) => batch.length)).toEqual([20, 20]);
+  expect(
+    await sql(
+      "SELECT COUNT(*) AS n FROM articles WHERE embedding_version=2 AND vector_indexed=1",
+    ).first("n"),
+  ).toBe(41);
+  await runPipeline(env);
+  expect(query).not.toHaveBeenCalled();
+  expect(
+    await sql("SELECT id FROM articles WHERE embedding_version=1").first("id"),
+  ).toBe("41");
+}, 30000);
+
+it("marks new articles as version 2 and repairs a missing vector on replay", async () => {
+  await runPipeline({ DB });
+  await article(0).run();
+  const { VECTORIZE, vectors } = fakeVectorize();
+  const env = {
+    ...bindings(async (_: string, { text }: { text?: string[] }) =>
+      text
+        ? { data: [[1, 0]] }
+        : { response: { isHardNews: true, isLoadedHeadline: false } },
+    ),
+    VECTORIZE,
+  };
+  await runPipeline(env);
+  expect(
+    await sql("SELECT vector_indexed,embedding_version FROM articles").first(),
+  ).toEqual({ vector_indexed: 1, embedding_version: 2 });
+  vectors.clear();
+  await runPipeline(env);
+  expect(vectors.get("0")?.values).toEqual([1, 0]);
+  expect(
+    await sql("SELECT embedding_version FROM articles").first(
+      "embedding_version",
+    ),
+  ).toBe(3);
+}, 30000);
+
+it.each([0.819, 0.82])(
+  "replays split stories at cosine %s using current D1 membership",
+  async (score) => {
+    const { env, vectors, now, run, query, getByIds, upsert } =
+      await repairFixture(2);
+    await runPipeline(env);
+    vectors.set("1", {
+      id: "1",
+      values: [score, Math.sqrt(1 - score ** 2)],
+      metadata: { cluster: "0", time: now - 999 },
+    });
+    await runPipeline(env);
+    expect(getByIds.mock.calls[0]).toEqual([["0"]]);
+    expect(
+      await sql(
+        "SELECT COUNT(DISTINCT cluster_id) AS n FROM cluster_articles",
+      ).first("n"),
+    ).toBe(score >= 0.82 ? 1 : 2);
+    expect(vectors.get("1")?.metadata).toEqual({
+      cluster: score >= 0.82 ? "0" : "1",
+      time: now - 999,
+    });
+    expect(
+      await sql("SELECT MIN(embedding_version) AS v FROM articles").first("v"),
+    ).toBe(3);
+    for (const mock of [run, query, getByIds, upsert]) mock.mockClear();
+    await runPipeline(env);
+    for (const mock of [run, query, getByIds, upsert])
+      expect(mock).not.toHaveBeenCalled();
+  },
+  30000,
+);
+
+it("resumes a crashed metadata refresh for all moved members, including version 3", async () => {
+  const { env, vectors, upsert } = await repairFixture(3);
+  await runPipeline(env);
+  await DB.batch([
+    sql("UPDATE articles SET embedding_version=3 WHERE id='2'"),
+    sql("INSERT INTO votes VALUES('0','a',1),('1','a',2),('1','b',3)"),
+    sql("INSERT INTO reports VALUES('r','1','error',NULL,'b',3)"),
+  ]);
+  upsert.mockRejectedValueOnce(Error("interrupted"));
+  await expect(runPipeline(env)).rejects.toThrow("interrupted");
+  expect(
+    await sql("SELECT embedding_version FROM articles WHERE id='0'").first(
+      "embedding_version",
+    ),
+  ).toBe(2);
+  expect(
+    (
+      await sql(
+        "SELECT id,source_count,votes_count,revision FROM clusters ORDER BY id",
+      ).all()
+    ).results,
+  ).toEqual([
+    { id: "0", source_count: 2, votes_count: 2, revision: 2 },
+    { id: "1", source_count: 0, votes_count: 0, revision: 1 },
+  ]);
+  expect(await sql("SELECT cluster_id FROM reports").first("cluster_id")).toBe(
+    "0",
+  );
+  await runPipeline(env);
+  expect([...vectors.values()].map((v) => v.metadata?.cluster)).toEqual([
+    "0",
+    "0",
+    "0",
+  ]);
+  expect(
+    await sql(
+      "SELECT COUNT(*) AS n FROM cluster_articles WHERE cluster_id='0' AND metadata_pending=0",
+    ).first("n"),
+  ).toBe(3);
+}, 30000);
+
+it("finishes only the admitted repair batch at the run deadline", async () => {
+  const { env, run, now } = await repairFixture(21);
+  const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+  run.mockImplementationOnce(async (_, { text }) => {
+    clock.mockReturnValue(now + 90000);
+    return { data: text.map(() => [1, 0]) };
+  });
+  await runPipeline(env);
+  expect(run).toHaveBeenCalledOnce();
+  expect(
+    await sql(
+      "SELECT COUNT(*) AS n FROM articles WHERE embedding_version=2",
+    ).first("n"),
+  ).toBe(20);
+}, 30000);
+
+it("rejects a matching article whose current cluster has expired", async () => {
+  const { env, vectors, now } = await repairFixture(2);
+  await runPipeline(env);
+  await DB.batch([
+    sql("UPDATE articles SET embedding_version=3 WHERE id='1'"),
+    sql("UPDATE clusters SET first_seen_at=0 WHERE id='1'"),
+  ]);
+  vectors.set("1", {
+    id: "1",
+    values: [1, 0],
+    metadata: { cluster: "0", time: now - 999 },
+  });
+  await runPipeline(env);
+  expect(
+    await sql(
+      "SELECT COUNT(DISTINCT cluster_id) AS n FROM cluster_articles",
+    ).first("n"),
+  ).toBe(2);
+}, 30000);
