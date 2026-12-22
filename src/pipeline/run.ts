@@ -74,7 +74,8 @@ export async function runPipeline(env: Env, now = Date.now()) {
       if (env.AI && env.VECTORIZE) {
         await write([
           sql(
-            "UPDATE articles SET vector_indexed=1,embedding_version=2 WHERE id=?",
+            "UPDATE articles SET vector_indexed=1,embedding_version=2,embedding=? WHERE id=?",
+            JSON.stringify(match.vector),
             articleId,
           ),
         ]);
@@ -180,10 +181,17 @@ export async function runPipeline(env: Env, now = Date.now()) {
       await index(a.id, match);
     }
     const ai = env.AI;
-    // Leave 10 seconds for repair when Vectorize is enabled.
-    const synthesisBudget = RUN_BUDGET_MS - (env.VECTORIZE ? 10_000 : 0);
-    const admitSynthesis = () => Date.now() - started < synthesisBudget;
-    if (ai && admitSynthesis()) {
+    if (env.AI && env.VECTORIZE && admit())
+      await repairVectors(
+        lease,
+        env.AI,
+        env.VECTORIZE,
+        now,
+        admit,
+        indexed,
+        repair,
+      );
+    if (ai && admit()) {
       const time = Date.now();
       const ready = await sql(
         `SELECT id,revision FROM clusters WHERE first_seen_at>=? AND source_count>=3
@@ -198,7 +206,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
         time,
       ).all<{ id: string; revision: number }>();
       for (const { id, revision } of ready.results) {
-        if (!admitSynthesis()) break;
+        if (!admit()) break;
         const { results } = await sql(
           `SELECT a.id,title,url,source_id,COALESCE(excerpt,'') AS excerpt FROM articles a
           JOIN cluster_articles ca ON ca.article_id=a.id JOIN clusters c ON c.id=ca.cluster_id
@@ -209,7 +217,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
           revision,
         ).all<Article>();
         if (!results.length) continue;
-        if (!admitSynthesis()) break;
+        if (!admit()) break;
         const stale = () =>
           console.warn(
             JSON.stringify({
@@ -289,16 +297,6 @@ export async function runPipeline(env: Env, now = Date.now()) {
         else synthesized++;
       }
     }
-    if (env.AI && env.VECTORIZE && admit())
-      await repairVectors(
-        lease,
-        env.AI,
-        env.VECTORIZE,
-        now,
-        admit,
-        indexed,
-        repair,
-      );
   } catch (e) {
     errors.push("pipeline");
     throw e;

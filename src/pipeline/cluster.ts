@@ -121,6 +121,7 @@ export async function clusterer(env: Env, now: number) {
     return {
       id,
       score: best.score,
+      vector,
       async index() {
         recent.push({ id, vector, time: publishedAt });
         if (AI && VECTORIZE)

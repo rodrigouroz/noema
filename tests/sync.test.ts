@@ -68,6 +68,13 @@ beforeAll(async () => {
     .split(/;\s*/)
     .filter(Boolean))
     await DB.prepare(statement).run();
+  for (const statement of readFileSync(
+    "migrations/0004_article_embedding.sql",
+    "utf8",
+  )
+    .split(/;\s*/)
+    .filter(Boolean))
+    await DB.prepare(statement).run();
   legacyLink = await sql("SELECT * FROM cluster_articles").first();
   legacy = (await sql("SELECT * FROM clusters ORDER BY id").all()).results;
 }, 30000);
@@ -421,8 +428,10 @@ it("replays the same embedding and publication metadata after a failed upsert", 
     await sql("SELECT published_at FROM articles").first("published_at"),
   );
   expect(
-    await sql("SELECT vector_indexed,embedding_version FROM articles").first(),
-  ).toEqual({ vector_indexed: 1, embedding_version: 2 });
+    await sql(
+      "SELECT vector_indexed,embedding_version,embedding FROM articles",
+    ).first(),
+  ).toEqual({ vector_indexed: 1, embedding_version: 2, embedding: "[1,2]" });
 }, 30000);
 
 it("keeps the old publication visible until the entire refresh commits", async () => {
@@ -722,8 +731,10 @@ it("marks new articles as version 2 and repairs a missing vector on replay", asy
   };
   await runPipeline(env);
   expect(
-    await sql("SELECT vector_indexed,embedding_version FROM articles").first(),
-  ).toEqual({ vector_indexed: 1, embedding_version: 2 });
+    await sql(
+      "SELECT vector_indexed,embedding_version,embedding FROM articles",
+    ).first(),
+  ).toEqual({ vector_indexed: 1, embedding_version: 2, embedding: "[1,0]" });
   vectors.clear();
   await runPipeline(env);
   expect(vectors.get("0")?.values).toEqual([1, 0]);
@@ -734,34 +745,31 @@ it("marks new articles as version 2 and repairs a missing vector on replay", asy
   ).toBe(3);
 }, 30000);
 
-it.each([0.819, 0.82])(
-  "replays split stories at cosine %s using current D1 membership",
+it.each([0, 0.819, 0.82, 0.9])(
+  "replays at fresh cosine %s even when Vectorize would decide the opposite",
   async (score) => {
-    const { env, vectors, now, run, query, getByIds, upsert } =
+    const { env, vectors, run, query, getByIds, upsert } =
       await repairFixture(2);
+    const neighbor = [score, Math.sqrt(1 - score ** 2)];
+    run.mockResolvedValue({ data: [[1, 0], neighbor] });
     await runPipeline(env);
-    run.mockResolvedValueOnce({
-      data: [
-        [1, 0],
-        [score, Math.sqrt(1 - score ** 2)],
-      ],
-    });
-    vectors.set("1", {
-      id: "1",
-      values: [score, Math.sqrt(1 - score ** 2)],
-      metadata: { cluster: "0", time: now - 999 },
-    });
+    expect(
+      await sql("SELECT embedding FROM articles WHERE id='1'").first(
+        "embedding",
+      ),
+    ).toBe(JSON.stringify(neighbor));
+    // Keep both stale neighbors visible throughout replay.
+    vectors.get("1")!.values = score >= 0.82 ? [0, 1] : [1, 0];
+    vectors.get("0")!.values = score >= 0.82 ? [0, 1] : neighbor;
+    upsert.mockImplementation(async () => {});
     await runPipeline(env);
+    expect(query).not.toHaveBeenCalled();
     expect(getByIds).not.toHaveBeenCalled();
     expect(
       await sql(
         "SELECT COUNT(DISTINCT cluster_id) AS n FROM cluster_articles",
       ).first("n"),
     ).toBe(score >= 0.82 ? 1 : 2);
-    expect(vectors.get("1")?.metadata).toEqual({
-      cluster: score >= 0.82 ? "0" : "1",
-      time: now - 999,
-    });
     expect(
       await sql("SELECT MIN(embedding_version) AS v FROM articles").first("v"),
     ).toBe(3);
@@ -858,7 +866,7 @@ it("marks an expired cluster's recent article complete without absorbing a live 
   await sql("UPDATE clusters SET first_seen_at=0 WHERE id='0'").run();
   run.mockClear();
   await runPipeline(env);
-  expect(query).toHaveBeenCalledOnce();
+  expect(query).not.toHaveBeenCalled();
   expect(run.mock.calls[0][1].text).toHaveLength(1);
   expect(
     await sql(
@@ -876,7 +884,7 @@ it("replays stale vectors using fresh batched embeddings and current metadata", 
   expect(run.mock.calls.map(([, input]) => input.text)).toEqual([
     Array(2).fill(title + "\n" + description),
   ]);
-  expect(query.mock.calls[0][0]).toEqual([1, 0]);
+  expect(query).not.toHaveBeenCalled();
   expect(vectors.get("0")!.values).toEqual([1, 0]);
   expect(vectors.get("1")!.metadata?.cluster).toBe("0");
 });
@@ -958,7 +966,7 @@ it.each(["failed", "pending"])(
   },
 );
 
-it("leaves repair time when synthesis reaches 80 seconds", async () => {
+it("repairs before synthesis can overrun the 90 second budget", async () => {
   const { env, now, run } = await repairFixture(6);
   await DB.batch([
     sql(
@@ -974,8 +982,9 @@ it("leaves repair time when synthesis reaches 80 seconds", async () => {
     sql("UPDATE clusters SET source_count=3"),
   ]);
   const clock = vi.spyOn(Date, "now").mockReturnValue(now);
-  run.mockImplementationOnce(async () => {
-    clock.mockReturnValue(now + 80000);
+  run.mockImplementation(async (_, { text }) => {
+    if (text) return { data: text.map(() => [1, 0]) };
+    clock.mockReturnValue(now + 91000);
     throw Error("slow synthesis");
   });
   await runPipeline(env);
@@ -986,3 +995,61 @@ it("leaves repair time when synthesis reaches 80 seconds", async () => {
     await sql("SELECT MIN(embedding_version) AS v FROM articles").first("v"),
   ).toBe(2);
 });
+
+it("merges two clusters of 11 even when each has ten closer neighbors", async () => {
+  const { env, run, query } = await repairFixture(22);
+  await DB.batch([
+    sql(
+      "UPDATE cluster_articles SET cluster_id='0' WHERE CAST(article_id AS INTEGER)<11",
+    ),
+    sql(
+      "UPDATE articles SET title='Other story' WHERE CAST(id AS INTEGER)>=11",
+    ),
+  ]);
+  run.mockImplementation(async (_, { text }) => ({
+    data: text.map((t) =>
+      t.startsWith("Other") ? [0.9, Math.sqrt(0.19)] : [1, 0],
+    ),
+  }));
+  await runPipeline(env);
+  await runPipeline(env);
+  expect(query).not.toHaveBeenCalled();
+  expect(
+    await sql(
+      "SELECT COUNT(*) AS n FROM cluster_articles WHERE cluster_id='0'",
+    ).first("n"),
+  ).toBe(22);
+}, 30000);
+
+it.each(["vote", "report"])(
+  "returns 404 if a merge races a %s insert",
+  async (action) => {
+    const { env } = await repairFixture(2);
+    await runPipeline(env);
+    const post = (ip: string, db = DB) =>
+      worker.fetch(
+        new Request("https://example.org/api/stories/1/" + action, {
+          method: "POST",
+          headers: { "CF-Connecting-IP": ip },
+          body: JSON.stringify({ reason: "error" }),
+        }),
+        { ...env, DB: db, VOTER_HASH_SALT: "salt" },
+      );
+    if (action === "vote") {
+      expect(await (await post("a")).json()).toEqual({ ok: true, added: true });
+      expect(await (await post("a")).json()).toEqual({
+        ok: true,
+        added: false,
+      });
+    }
+    const racing = {
+      prepare: (q: string) => DB.prepare(q),
+      async batch(statements: D1PreparedStatement[]) {
+        const result = await DB.batch(statements);
+        await runPipeline(env);
+        return result;
+      },
+    } as D1Database;
+    expect((await post("b", racing)).status).toBe(404);
+  },
+);

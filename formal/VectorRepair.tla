@@ -5,11 +5,11 @@ EXTENDS Integers, FiniteSets
 \* for cluster age with ties broken by id. One lease holder, singleton batches.
 CONSTANT N
 Ids == 1..N
-VARIABLES pc, live, articles, indexed, version, full, members, metadata,
+VARIABLES pc, live, articles, indexed, version, stored, full, members, metadata,
           pending, ready, item, target
-vars == <<pc, live, articles, indexed, version, full, members, metadata,
+vars == <<pc, live, articles, indexed, version, stored, full, members, metadata,
           pending, ready, item, target>>
-db == <<articles, indexed, version, members, pending, ready>>
+db == <<articles, indexed, version, stored, members, pending, ready>>
 store == <<full, metadata>>
 Cluster(a) == CHOOSE c \in Ids : <<a,c>> \in members
 Legacy == {a \in live \cap indexed : version[a] = 1}
@@ -20,7 +20,7 @@ First(S) == CHOOSE a \in S : \A b \in S : a <= b
 Init ==
   /\ pc = "migration" /\ live = Ids /\ articles = Ids \ {N}
   /\ indexed = articles /\ version = [a \in Ids |-> 0]
-  /\ full = {} /\ members = {<<a,a>> : a \in articles}
+  /\ stored = {} /\ full = {} /\ members = {<<a,a>> : a \in articles}
   /\ metadata = [a \in Ids |-> a] /\ pending = {}
   /\ ready = {2,4}
   /\ item = 0 /\ target = 0
@@ -28,12 +28,12 @@ Init ==
 MarkLegacy ==
   /\ pc = "migration" /\ pc' = "idle"
   /\ version' = [a \in Ids |-> 1]
-  /\ UNCHANGED <<live, articles, indexed, members, pending, ready, store, item, target>>
+  /\ UNCHANGED <<live, articles, indexed, stored, members, pending, ready, store, item, target>>
 
 Attach ==
   /\ pc = "idle" /\ N \notin articles /\ N \in live
   /\ articles' = articles \cup {N} /\ members' = members \cup {<<N,N>>}
-  /\ UNCHANGED <<pc, live, indexed, version, pending, ready, store, item, target>>
+  /\ UNCHANGED <<pc, live, indexed, version, stored, pending, ready, store, item, target>>
 
 \* New indexing and phase A use the same AI and upsert steps. A crash
 \* before marking a new article leaves it eligible for backlog indexing.
@@ -52,8 +52,10 @@ Upsert ==
   /\ metadata' = [metadata EXCEPT ![item] = Cluster(item)]
   /\ UNCHANGED <<live, db, item, target>>
 
+\* The same fenced D1 write stores the fresh vector and marks version 2.
 MarkTwo ==
   /\ pc = "mark2" /\ pc' = "idle"
+  /\ stored' = stored \cup {item}
   /\ indexed' = indexed \cup {item}
   /\ version' = [version EXCEPT ![item] = 2]
   /\ UNCHANGED <<live, articles, members, pending, ready, store, item, target>>
@@ -63,7 +65,7 @@ StartReplay ==
   /\ item' = First(Replay) /\ pc' = IF Cluster(item') \in live THEN "reembed" ELSE "mark3"
   /\ UNCHANGED <<live, db, store, target>>
 
-\* Query with fresh AI output even when Vectorize still serves stale values.
+\* Re-embed the subject and restore its Vectorize entry without reading the index.
 Reembed ==
   /\ pc = "reembed" /\ pc' = "restore"
   /\ UNCHANGED <<live, db, store, item, target>>
@@ -74,8 +76,9 @@ Restore ==
   /\ metadata' = [metadata EXCEPT ![item] = Cluster(item)]
   /\ UNCHANGED <<live, db, item, target>>
 
-\* Abstract the strongest qualifying cross-cluster neighbor, or 0 for none.
-Eligible == {a \in live \cap indexed :
+\* Compare fresh AI output against all D1 vectors with current membership.
+\* Abstract the strongest qualifying cosine match, or 0 for none.
+Eligible == {a \in live \cap indexed \cap stored :
   Cluster(a) \in live /\ Cluster(a) # Cluster(item)}
 Match(b) ==
   /\ pc = "match" /\ b \in Eligible \cup {0}
@@ -91,7 +94,7 @@ Merge ==
      /\ members' = (members \ (moved \X {drop})) \cup (moved \X {keep})
      /\ pending' = pending \cup moved
      /\ ready' = IF drop \in ready THEN ready \cup {keep} ELSE ready
-     /\ UNCHANGED <<live, articles, indexed, version, store, item, target>>
+     /\ UNCHANGED <<live, articles, indexed, version, stored, store, item, target>>
 
 ReadMoved ==
   /\ pc \in {"idle","drain"} /\ Dirty # {}
@@ -107,12 +110,12 @@ Refresh ==
 Ack ==
   /\ pc \in {"recoverAck","ack"} /\ pending' = pending \ Dirty
   /\ pc' = IF pc = "recoverAck" THEN "idle" ELSE "mark3"
-  /\ UNCHANGED <<live, articles, indexed, version, members, ready, store, item, target>>
+  /\ UNCHANGED <<live, articles, indexed, version, stored, members, ready, store, item, target>>
 
 MarkThree ==
   /\ pc = "mark3" /\ pc' = "idle"
   /\ version' = [version EXCEPT ![item] = 3]
-  /\ UNCHANGED <<live, articles, indexed, members, pending, ready, store, item, target>>
+  /\ UNCHANGED <<live, articles, indexed, stored, members, pending, ready, store, item, target>>
 
 Crash ==
   /\ pc \notin {"idle","migration"} /\ pc' = "idle"
@@ -131,10 +134,10 @@ Next == MarkLegacy \/ Attach \/ (\E a \in Ids : StartEmbed(a))
 Spec == Init /\ [][Next]_vars
 
 VersionsMonotonic == [][\A a \in Ids : version'[a] >= version[a]]_vars
-HasFullVector == \A a \in articles : version[a] = 3 => a \in full
+HasFullVector == \A a \in articles : version[a] >= 2 => a \in full \cap stored
 PhaseOrdering ==
   pc \in {"reembed","restore","match","merge","drain","refresh","ack","mark3"} =>
-    /\ live \cap indexed \subseteq full
+    /\ live \cap indexed \subseteq full \cap stored
     /\ Legacy = {}
 OneCluster ==
   /\ members \subseteq articles \X Ids

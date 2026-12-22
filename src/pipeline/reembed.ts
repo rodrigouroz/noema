@@ -1,4 +1,4 @@
-import { embeddingInput, WINDOW } from "./cluster";
+import { cosineSimilarity, embeddingInput, WINDOW } from "./cluster";
 import type { pipelineLease } from "./lease";
 
 type Row = {
@@ -47,13 +47,17 @@ export async function repairVectors(
   if (legacy.results.length) {
     for (let i = 0; i < legacy.results.length && admit(); i += 20) {
       const batch = legacy.results.slice(i, i + 20);
-      await index.upsert(await embed(batch));
-      await write([
-        sql(
-          "UPDATE articles SET embedding_version=2 WHERE id IN (SELECT value FROM json_each(?))",
-          ids(batch),
+      const vectors = await embed(batch);
+      await index.upsert(vectors);
+      await write(
+        vectors.map(({ id, values }) =>
+          sql(
+            "UPDATE articles SET embedding_version=2,embedding=? WHERE id=?",
+            JSON.stringify(values),
+            id,
+          ),
         ),
-      ]);
+      );
       counts.recomputed += batch.length;
     }
     return;
@@ -95,7 +99,7 @@ export async function repairVectors(
     return false;
   }
   if (!(await refresh())) return;
-  // Give asynchronous Vectorize writes from this run time to become visible.
+  // Defer newly indexed articles as replay subjects until the next run.
   const replay = await sql(
     `${select} AND embedding_version=2
     AND a.id NOT IN (SELECT value FROM json_each(?))
@@ -104,41 +108,52 @@ export async function repairVectors(
     JSON.stringify(indexed),
     remaining,
   ).all<Row>();
-  // Only live clusters can merge, so eligibility is stable for this run.
+  if (!replay.results.length) return;
+
+  // Decode one page at a time. 1,200 x 1,024 doubles occupy about 10 MB.
+  const candidates = new Map<string, { cluster: string; values: number[] }>();
+  let cursor = "";
+  while (true) {
+    if (!admit()) return;
+    const { results } = await sql(
+      `SELECT a.id,ca.cluster_id,a.embedding FROM articles a
+       JOIN cluster_articles ca ON ca.article_id=a.id JOIN clusters c ON c.id=ca.cluster_id
+       WHERE a.published_at>=? AND a.is_hard_news=1 AND a.vector_indexed=1
+         AND a.embedding IS NOT NULL AND c.first_seen_at>=? AND a.id>?
+       ORDER BY a.id LIMIT 100`,
+      since,
+      since,
+      cursor,
+    ).all<{ id: string; cluster_id: string; embedding: string }>();
+    for (const row of results) {
+      candidates.set(row.id, {
+        cluster: row.cluster_id,
+        values: JSON.parse(row.embedding),
+      });
+      cursor = row.id;
+    }
+    if (results.length < 100) break;
+  }
   async function match(a: Row) {
     const vector = fresh.get(a.id)!;
-    // Earlier matches in the batch may have moved this article.
-    a.cluster_id = (await sql(
-      "SELECT cluster_id FROM cluster_articles WHERE article_id=?",
-      a.id,
-    ).first<string>("cluster_id"))!;
+    a.cluster_id = candidates.get(a.id)!.cluster;
     await index.upsert([
       {
         ...vector,
         metadata: { cluster: a.cluster_id, time: a.published_at },
       },
     ]);
-    const { matches } = await index.query(vector.values, {
-      topK: 10,
-      returnMetadata: "none",
-      filter: { time: { $gte: since } },
-    });
-    const candidates = matches
-      .filter((m) => m.id !== a.id && m.score >= 0.82)
-      .sort((x, y) => y.score - x.score)
-      .map((m) => m.id);
-    const target =
-      candidates.length &&
-      (await sql(
-        `SELECT ca.cluster_id FROM json_each(?) m
-         JOIN cluster_articles ca ON ca.article_id=m.value
-         JOIN clusters current ON current.id=ca.cluster_id
-         WHERE ca.cluster_id<>? AND current.first_seen_at>=?
-         ORDER BY m.key LIMIT 1`,
-        JSON.stringify(candidates),
-        a.cluster_id,
-        since,
-      ).first<string>("cluster_id"));
+    const values = Array.from(vector.values);
+    let best = 0,
+      target = "";
+    for (const candidate of candidates.values()) {
+      if (candidate.cluster === a.cluster_id) continue;
+      const score = cosineSimilarity(values, candidate.values);
+      if (score >= 0.82 && score > best) {
+        best = score;
+        target = candidate.cluster;
+      }
+    }
     if (target) {
       // The survivor already has the minimum first_seen_at.
       const {
@@ -190,6 +205,9 @@ export async function repairVectors(
           drop,
         ),
       ]);
+      // Later comparisons in this run must use the committed membership.
+      for (const candidate of candidates.values())
+        if (candidate.cluster === drop) candidate.cluster = keep;
       counts.merged++;
       return refresh();
     }

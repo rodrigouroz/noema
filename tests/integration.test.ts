@@ -38,6 +38,13 @@ beforeAll(async () => {
     .split(/;\s*/)
     .filter(Boolean))
     await DB.prepare(statement).run();
+  for (const statement of readFileSync(
+    "migrations/0004_article_embedding.sql",
+    "utf8",
+  )
+    .split(/;\s*/)
+    .filter(Boolean))
+    await DB.prepare(statement).run();
 });
 afterAll(() => dispose());
 function api(path: string, body?: unknown) {
@@ -269,7 +276,7 @@ it("retries only unindexed articles without reassigning them", async () => {
     ...env,
     AI: {
       run: async (_: string, { text }: { text: string[] }) => ({
-        data: text.map(() => [1, 2]),
+        data: text.map((t) => (t.includes("diplomática") ? [0, 1] : [1, 0])),
       }),
     } as unknown as Ai,
     VECTORIZE,

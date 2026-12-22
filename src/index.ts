@@ -245,6 +245,15 @@ app.post("/api/stories/:id/:action", async (c) => {
   )
     .bind(id, hash, Date.now(), id)
     .run();
+  if (
+    !result.meta.changes &&
+    !(await DB.prepare(
+      "SELECT 1 FROM votes WHERE cluster_id=? AND voter_hash=?",
+    )
+      .bind(id, hash)
+      .first())
+  )
+    return c.notFound();
   return c.json({ ok: true, added: result.meta.changes > 0 });
 });
 export default {
