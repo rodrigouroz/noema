@@ -537,6 +537,29 @@ it("logs a specific error for invalid scope", async () => {
   }
 });
 
+it("keeps main's feed index order when a few limit cuts through a tie", async () => {
+  await runPipeline({ DB });
+  await DB.batch([
+    sql(`INSERT INTO clusters(id,canonical_headline,source_count,first_seen_at,updated_at)
+      VALUES ('b','B',2,1,42),('z','Z',1,1,42),('m','M',1,1,42),('a','A',1,1,42)`),
+    article(0, 0),
+    article(1, 1),
+    article(2, 0),
+    article(3, 0),
+    article(4, 0),
+    sql(`INSERT INTO cluster_articles(cluster_id,article_id)
+      VALUES ('b','0'),('b','1'),('z','2'),('m','3'),('a','4')`),
+  ]);
+  const response = await worker.fetch(
+    new Request("https://example.org/api/stories?view=few&limit=2"),
+    { DB },
+  );
+  // Main scans one-source stories in rowid order (z, m, a) before b.
+  expect(await response.json()).toMatchObject({
+    stories: [{ id: "z" }, { id: "m" }],
+  });
+});
+
 it("filters stored editions before counting, ranking and limiting stories", async () => {
   await runPipeline({ DB });
   const cronista = SOURCES.findIndex((s) => s.id === "cronista");

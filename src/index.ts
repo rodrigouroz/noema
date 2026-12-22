@@ -80,7 +80,7 @@ app.get("/api/stories", async (c) => {
     JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id
     WHERE c.updated_at >= ? AND (${filter.sql})
   ), visible AS (
-    SELECT c.id,c.votes_count,c.first_seen_at,c.updated_at,
+    SELECT c.rowid AS cluster_rowid,c.id,c.votes_count,c.first_seen_at,c.updated_at,
       CASE WHEN ${mixed} THEN 'pending' ELSE c.status END AS status,
       CASE WHEN ${mixed} THEN max(CASE WHEN position=1 THEN title END)
         ELSE c.canonical_headline END AS canonical_headline,
@@ -95,9 +95,10 @@ app.get("/api/stories", async (c) => {
     sources FROM visible WHERE source_count `;
   const stmt =
     view === "few"
+      // Preserve the feed index scan order for ties after grouping by ID.
       ? c.env.DB.prepare(
           select +
-            "BETWEEN 1 AND 2 ORDER BY updated_at DESC,votes_count DESC LIMIT ?",
+            "BETWEEN 1 AND 2 ORDER BY updated_at DESC,votes_count DESC,source_count ASC,cluster_rowid ASC LIMIT ?",
         ).bind(since, ...filter.params, limit)
       : c.env.DB.prepare(
           select + ">=3 ORDER BY " + rankingSql + ", id LIMIT ?",
