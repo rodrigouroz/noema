@@ -539,7 +539,8 @@ main {
 .agree a.src {
   text-decoration: underline;
   text-decoration-color: var(--border-strong);
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .agree a.src:hover {
   color: var(--primary);
@@ -636,6 +637,9 @@ main {
 }
 .cmp .c-hora .mono {
   font-size: 12.5px;
+}
+.cmp .c-hora span.mono {
+  white-space: normal;
 }
 .cmp .c-tono {
   width: 104px;

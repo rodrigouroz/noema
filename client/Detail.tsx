@@ -56,7 +56,7 @@ type FullStory = Story & {
     focusEvidence?: { phrase: string; field?: string };
     origin?: number;
     wording?: { kind: string; text: string } | null;
-    published_at: number;
+    published_at: number | null;
   }[];
 };
 const reasons = [
@@ -307,12 +307,16 @@ function Comparison({ articles }: { articles: FullStory["articles"] }) {
                   )}
                 </td>
                 <td className="c-hora">
-                  <time
-                    className="mono"
-                    dateTime={new Date(a.published_at).toISOString()}
-                  >
-                    {date(a.published_at)}
-                  </time>
+                  {a.published_at === null ? (
+                    <span className="mono">Sin fecha informada</span>
+                  ) : (
+                    <time
+                      className="mono"
+                      dateTime={new Date(a.published_at).toISOString()}
+                    >
+                      {date(a.published_at)}
+                    </time>
+                  )}
                 </td>
                 <td className="c-tono">
                   <HeadlineTone tone={a.headline_tone} />
@@ -340,40 +344,16 @@ function Comparison({ articles }: { articles: FullStory["articles"] }) {
     </section>
   );
 }
-export function Detail({ id }: { id: string }) {
-  const {
-    data: s,
-    error,
-    retry,
-  } = useData(useCallback(() => request<FullStory>("stories/" + id), [id]));
-  const { voteButton, toast } = useVotes();
-  const back = (
-    <a className="back" href={isFew() ? fewUrl : "/"}>
-      <ChevronLeft size={18} />
-      Volver a la portada
-    </a>
-  );
-  if (
-    error === 404 ||
-    (s &&
-      s.source_count >= 3 &&
-      (s.status !== "ready" ||
-        !s.sharedFacts.length ||
-        !s.articles.every((a) => a.focus)))
-  )
-    return (
-      <section className="state">
-        <h1>No encontramos este hecho</h1>
-        {back}
-      </section>
-    );
-  if (!s)
-    return (
-      <>
-        {back}
-        {error ? <Failure retry={retry} /> : <Loading />}
-      </>
-    );
+// Also rendered offline from accepted evaluations. This component has no
+// access to publication state, voting or the public API.
+export function EditionContent({
+  story: s,
+}: {
+  story: Pick<
+    FullStory,
+    "canonical_headline" | "sharedFacts" | "attributedClaims" | "articles"
+  >;
+}) {
   const titleIsFact =
     s.sharedFacts.length > 0 &&
     repeatsHeadline(s.canonical_headline, s.sharedFacts[0].text);
@@ -381,20 +361,6 @@ export function Detail({ id }: { id: string }) {
     s.articles.find((a) => a.url === url)?.name ?? "Fuente";
   return (
     <>
-      {back}
-      <header className="fact-head">
-        <time
-          className="edition-time"
-          dateTime={new Date(s.updated_at).toISOString()}
-        >
-          {date(s.updated_at, true)} ART
-        </time>
-        <h1>{s.canonical_headline}</h1>
-        <div className="fact-actions">
-          {voteButton(s, true)}
-          <Meta story={s} />
-        </div>
-      </header>
       {s.sharedFacts.length > 0 ? (
         <section className="block">
           <h2>
@@ -488,6 +454,61 @@ export function Detail({ id }: { id: string }) {
         </section>
       )}
       <Comparison articles={s.articles} />
+    </>
+  );
+}
+
+export function Detail({ id }: { id: string }) {
+  const {
+    data: s,
+    error,
+    retry,
+  } = useData(useCallback(() => request<FullStory>("stories/" + id), [id]));
+  const { voteButton, toast } = useVotes();
+  const back = (
+    <a className="back" href={isFew() ? fewUrl : "/"}>
+      <ChevronLeft size={18} />
+      Volver a la portada
+    </a>
+  );
+  if (
+    error === 404 ||
+    (s &&
+      s.source_count >= 3 &&
+      (s.status !== "ready" ||
+        !s.sharedFacts.length ||
+        !s.articles.every((a) => a.focus)))
+  )
+    return (
+      <section className="state">
+        <h1>No encontramos este hecho</h1>
+        {back}
+      </section>
+    );
+  if (!s)
+    return (
+      <>
+        {back}
+        {error ? <Failure retry={retry} /> : <Loading />}
+      </>
+    );
+  return (
+    <>
+      {back}
+      <header className="fact-head">
+        <time
+          className="edition-time"
+          dateTime={new Date(s.updated_at).toISOString()}
+        >
+          {date(s.updated_at, true)} ART
+        </time>
+        <h1>{s.canonical_headline}</h1>
+        <div className="fact-actions">
+          {voteButton(s, true)}
+          <Meta story={s} />
+        </div>
+      </header>
+      <EditionContent story={s} />
       <div className="report-row">
         <Modal trigger="Reportar error o duplicado">
           <Report id={id} />

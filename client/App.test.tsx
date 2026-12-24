@@ -8,6 +8,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { App } from "./App";
+import { EditionContent } from "./Detail";
 import { repeatsHeadline } from "./shared";
 
 const url = "https://ejemplo.com/nota";
@@ -85,6 +86,21 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   api.mockClear();
+});
+it("does not manufacture an epoch or request a public edition for undated review fragments", () => {
+  render(
+    <EditionContent
+      story={{
+        canonical_headline: detail.canonical_headline,
+        sharedFacts: detail.sharedFacts,
+        attributedClaims: [],
+        articles: [{ ...detail.articles[0], published_at: null }],
+      }}
+    />,
+  );
+  expect(screen.getByText("Sin fecha informada")).toBeTruthy();
+  expect(document.querySelector("time")).toBeNull();
+  expect(api).not.toHaveBeenCalled();
 });
 it("syncs keyboard tabs, links and URL", async () => {
   render(<App />);
