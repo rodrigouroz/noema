@@ -1,3 +1,4 @@
+import { SYNTHESIS_PROMPT_VERSION } from "../src/prompts/neutral-synthesis";
 import { generateEdition } from "./editorial-mock";
 import { fakeVectorize } from "./vectorize";
 import worker from "../src";
@@ -90,8 +91,13 @@ beforeEach(async () => {
   vi.spyOn(console, "log").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.stubGlobal("fetch", empty);
+  await sql(
+    "INSERT OR REPLACE INTO edition_policy VALUES('AR',?,0)",
+    SYNTHESIS_PROMPT_VERSION,
+  ).run();
   await DB.batch(
     [
+      "edition_evaluations",
       "edition_holds",
       "edition_jobs",
       "story_editions",
@@ -557,6 +563,83 @@ it("does not present yesterday's articles as today's news after a delayed first 
   ]);
   expect(await list("?view=few")).toHaveLength(1);
   expect(await list("?view=few&edition=24h")).toHaveLength(0);
+});
+it.each(["missing", "paused", "other version"])(
+  "keeps automatic publication closed with a %s permit",
+  async (mode) => {
+    await seed();
+    if (mode === "missing") await sql("DELETE FROM edition_policy").run();
+    else if (mode === "paused")
+      await sql("UPDATE edition_policy SET live_version=NULL").run();
+    else await sql("UPDATE edition_policy SET live_version='another'").run();
+    const initial = await cluster();
+    const generate = vi.fn(valid(3));
+    await runPipeline(bindings(generate));
+    expect(await cluster()).toEqual(initial);
+    expect(
+      await sql("SELECT count(*) FROM story_editions").first("count(*)"),
+    ).toBe(0);
+    expect(
+      await sql(
+        "SELECT count(headline_tone) AS tones FROM cluster_articles",
+      ).first("tones"),
+    ).toBe(0);
+    expect(await sql("SELECT state,reason FROM edition_jobs").first()).toEqual({
+      state: "review",
+      reason: "Evaluation only",
+    });
+    expect(
+      await sql(
+        "SELECT version,source_count,json_extract(content,'$.headline') AS title FROM edition_evaluations",
+      ).first(),
+    ).toMatchObject({
+      version: SYNTHESIS_PROMPT_VERSION,
+      source_count: 3,
+      title: "Publicado",
+    });
+    expect(
+      await sql(
+        "SELECT max(synthesized_count) AS published FROM pipeline_runs",
+      ).first("published"),
+    ).toBe(0);
+    expect(
+      await sql(
+        "SELECT max(json_extract(trace,'$.editions.evaluated')) AS n FROM pipeline_diagnostics",
+      ).first("n"),
+    ).toBe(1);
+    expect(await (await getStory()).json()).toEqual({ stories: [] });
+    expect((await getStory("/" + initial!.id)).status).toBe(404);
+    const calls = generate.mock.calls.length;
+    await runPipeline(bindings(generate));
+    expect(generate).toHaveBeenCalledTimes(calls);
+    await expect(
+      sql(
+        "INSERT INTO story_editions SELECT cluster_id,revision,scope,version,evaluated_at,source_count,content FROM edition_evaluations",
+      ).run(),
+    ).rejects.toThrow("Publication paused");
+  },
+);
+it("keeps the last valid revision public while evaluating a newer one", async () => {
+  await seed();
+  await runPipeline(bindings(valid(3)));
+  const previous = await sql("SELECT * FROM story_editions").first();
+  await sql("UPDATE edition_policy SET live_version=NULL").run();
+  await expect(
+    sql("UPDATE story_editions SET revision=revision+1").run(),
+  ).rejects.toThrow("Publication paused");
+  await article(3, 3, title + " 3").run();
+  await runPipeline({ DB });
+  vi.spyOn(Date, "now").mockReturnValue(Date.now() + 181 * minute);
+  await runPipeline(bindings(valid(4, "Actualizado")));
+  expect(await sql("SELECT * FROM story_editions").first()).toEqual(previous);
+  expect(
+    await sql(
+      "SELECT json_extract(content,'$.headline') AS headline FROM edition_evaluations",
+    ).first("headline"),
+  ).toBe("Actualizado");
+  expect(
+    await (await getStory("/" + previous!.cluster_id)).json(),
+  ).toMatchObject({ canonical_headline: "Publicado", source_count: 3 });
 });
 it("holds only the reviewed revision, preserving its record and permitting a new validated edition", async () => {
   await seed();

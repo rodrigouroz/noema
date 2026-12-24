@@ -43,8 +43,10 @@ type Attempt = {
 export function editionStats() {
   return {
     version,
+    mode: "evaluate" as "evaluate" | "publish",
     attempted: 0,
     succeeded: 0,
+    evaluated: 0,
     rejected: 0,
     transient: 0,
     stale: 0,
@@ -104,7 +106,13 @@ async function enroll(lease: Lease, scope: string, now: number) {
   ]);
 }
 
-async function defer(lease: Lease, j: Job, reason: string, transient: boolean) {
+async function defer(
+  lease: Lease,
+  j: Job,
+  reason: string,
+  transient: boolean,
+  publish: boolean,
+) {
   const { sql, write } = lease;
   const now = Date.now();
   const rejections = j.rejections + Number(!transient);
@@ -130,15 +138,52 @@ async function defer(lease: Lease, j: Job, reason: string, transient: boolean) {
     sql(
       `UPDATE clusters SET synthesis_attempts=?,next_synthesis_at=?,
       status=CASE WHEN status='ready' THEN 'ready' WHEN ? THEN 'failed' ELSE 'pending' END
-      WHERE id=? AND revision=?`,
+      WHERE id=? AND revision=? AND ?`,
       rejections,
       next,
       +stop,
       j.cluster_id,
       j.revision,
+      +publish,
     ),
   ]);
   return job.meta.changes;
+}
+
+// An accepted shadow candidate is separate from the frozen public edition.
+// Never update the source links, cluster, legacy status, or publication time.
+async function saveEvaluation(
+  lease: Lease,
+  scope: string,
+  j: Job,
+  out: Edition,
+) {
+  const { sql, write, run } = lease;
+  const now = Date.now();
+  const [stored] = await write([
+    sql(
+      `INSERT INTO edition_evaluations(run_id,cluster_id,revision,scope,version,evaluated_at,source_count,content)
+      SELECT ?,id,revision,?,?,?,?,? FROM clusters WHERE id=? AND revision=?`,
+      run,
+      scope,
+      version,
+      now,
+      j.source_count,
+      JSON.stringify(out),
+      j.cluster_id,
+      j.revision,
+    ),
+    sql(
+      `UPDATE edition_jobs SET attempted_at=?,state='review',reason='Evaluation only',due_at=0
+      WHERE cluster_id=? AND revision=? AND EXISTS
+        (SELECT 1 FROM edition_evaluations e WHERE e.run_id=? AND e.cluster_id=edition_jobs.cluster_id)`,
+      now,
+      j.cluster_id,
+      j.revision,
+      run,
+    ),
+  ]);
+  return stored.meta.changes;
 }
 
 // D1 batch is atomic. In addition to the lease, guard every statement against
@@ -219,6 +264,14 @@ export async function processEditions(
 ) {
   const { sql, run } = lease;
   const now = Date.now();
+  // The permit is scoped to an exact prompt version. New configurations
+  // are always evaluated privately until they receive an explicit permit.
+  const publish =
+    (await sql(
+      "SELECT live_version FROM edition_policy WHERE scope=?",
+      scope,
+    ).first<string>("live_version")) === version;
+  stats.mode = publish ? "publish" : "evaluate";
   await enroll(lease, scope, now);
   const active = `FROM edition_jobs j JOIN clusters c ON c.id=j.cluster_id AND j.revision=c.revision
     WHERE c.first_seen_at>=? AND c.source_count>=3 AND j.scope=? AND j.version=?`;
@@ -302,7 +355,7 @@ export async function processEditions(
     } catch (error) {
       const reason = synthesisReason(error),
         transient = isTransient(error);
-      if (!(await defer(lease, j, reason, transient))) {
+      if (!(await defer(lease, j, reason, transient, publish))) {
         stale();
         continue;
       }
@@ -323,12 +376,16 @@ export async function processEditions(
       );
       continue;
     }
-    if (!(await publishEdition(lease, scope, j, results, out))) {
+    const saved = publish
+      ? await publishEdition(lease, scope, j, results, out)
+      : await saveEvaluation(lease, scope, j, out);
+    if (!saved) {
       stale();
       continue;
     }
-    stats.succeeded++;
-    trace.outcome = "published";
+    if (publish) stats.succeeded++;
+    else stats.evaluated++;
+    trace.outcome = publish ? "published" : "evaluated";
     const evidence = prepareEvidence(results);
     trace.accepted = {
       articles: results.length,

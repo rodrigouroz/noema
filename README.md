@@ -43,7 +43,9 @@ La [cola](src/pipeline/editions.ts) en D1 atiende primero los grupos con notas d
 
 ## Cloudflare
 
-El `wrangler.toml` del repositorio apunta a D1 local. En el archivo del entorno configurá la base **DB**, **AI**, el modo de agrupamiento y sus variables. Para Vectorize usá un índice de 1024 dimensiones con distancia coseno y un índice de metadatos numérico sobre `time` (milisegundos Unix). Los servicios remotos pueden generar cargos. Aplicá las migraciones pendientes hasta `0007_edition_review.sql` tras cotejar el esquema real y ejecutá `npm run build` antes de desplegar.
+El `wrangler.toml` del repositorio apunta a D1 local. En el archivo del entorno configurá la base **DB**, **AI**, el modo de agrupamiento y sus variables. Para Vectorize usá un índice de 1024 dimensiones con distancia coseno y un índice de metadatos numérico sobre `time` (milisegundos Unix). Los servicios remotos pueden generar cargos. Aplicá las migraciones pendientes hasta `0008_evaluation.sql` tras cotejar el esquema real y ejecutá `npm run build` antes de desplegar.
+
+La publicación de síntesis nuevas está **cerrada por defecto**. La tabla `edition_policy` debe habilitar de forma explícita la versión y el alcance. Sin permiso, el cron sigue procesando notas y deposita candidatas en `edition_evaluations` sin cambios en lista, detalle ni en la última edición aprobada. Los titulares originales de cobertura limitada se mantienen aparte.
 
 Sin AI o Vectorize el agrupamiento anterior usa palabras de los titulares. Para `CLUSTER_MODE=on` hace falta AI. Sin AI no se genera una edición nueva. Solo una publicación completa y atómica puede reemplazar a la última válida en lista y detalle. Se conservan las columnas históricas para recuperación. Una síntesis antigua sin referencias verificables queda fuera de portada hasta su reprocesamiento. Las métricas en `pipeline_runs` registran cero neuronas sin IA y `null` cuando el consumo se desconoce.
 

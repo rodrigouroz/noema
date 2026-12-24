@@ -62,10 +62,18 @@ node --import tsx scripts/measure-editorial.ts "$CAPTURA"
 ## Despliegue y recuperación
 
 1. Confirmá cuenta, Worker, dominio, versión activa, D1, AI, variables, secretos por nombre, índice y cron. Guardá la versión anterior y el marcador de recuperación D1 en el registro privado de la operación. Verificá `npm test`, `npm run typecheck`, `npm run build` y `wrangler versions upload --dry-run` con la configuración del entorno.
-2. Cotejá `d1_migrations` con `sqlite_master` y los campos de las tablas. Si el esquema 0001–0005 ya existe y se instaló manualmente, aplicá solo las que falten entre [0006](../migrations/0006_editorial.sql) y [0007](../migrations/0007_edition_review.sql). Ambas son aditivas. No reinicialices la base ni repitas migraciones anteriores.
+2. Cotejá `d1_migrations` con `sqlite_master` y los campos de las tablas. Si el esquema 0001–0005 ya existe y se instaló manualmente, aplicá solo las que falten entre [0006](../migrations/0006_editorial.sql), [0007](../migrations/0007_edition_review.sql) y [0008](../migrations/0008_evaluation.sql). Se conservan las filas anteriores. La última migración pausa la publicación automática. No reinicialices la base ni repitas migraciones anteriores.
 3. Verificá la vista `reader_editions`. La edición de 24 horas exige al menos una nota publicada en ese período. El archivo conserva las demás noticias aprobadas. Un grupo nuevo con tres o más medios se oculta en lista y detalle hasta contar con una edición completa. En una actualización, la edición válida mantiene sus miembros, fecha y cantidad de fuentes mientras se procesa la nueva. Un cambio de revisión durante la inferencia invalida el intento. Al sumar dos medios se permite renovar pasada una hora, o pasadas tres horas para los demás cambios.
 4. Subí la versión sin tráfico, verificá los bindings y probá portada, detalle, enlaces, `/api/health`, `/api/sources` y ambas vistas. Evitá cambiar el cron o perder secretos. Después de activarla comprobá al menos una ejecución programada y corroborá sus resultados en D1 y en la interfaz pública.
 5. Si falla la lectura, se mezclan revisiones o se pierde un binding, volvé a desplegar la versión anterior del Worker con sus recursos estáticos. Verificá rutas y cron. Conservá las tablas nuevas y los datos existentes. Una restauración de D1 afecta también escrituras posteriores y debe evaluarse por separado.
+
+## Evaluación privada
+
+La ausencia de una política, una versión nula o una versión distinta activan la evaluación privada. Los dos disparadores de D1 impiden que una ejecución anterior reemplace la edición cuando su permiso ya no es válido. Una reversión a un Worker anterior a 0008 puede hacer que falle el intento de publicar. Conservá el modo de evaluación durante la recuperación.
+
+En este modo las salidas aceptadas se registran en `edition_evaluations`, identificadas por ejecución, grupo, versión y revisión. El trabajo pasa a `review` con motivo `Evaluation only`. El contador de publicaciones queda en cero y el valor `editions.evaluated` de la traza cuenta las candidatas. Los rechazos conservan su causa y su política de reintentos. Ninguna ruta pública lee candidatas. La ingesta y la sección de titulares originales de uno o dos medios continúan.
+
+Antes de reactivar revisá las salidas nuevas y sus pasajes. Para habilitar la publicación hace falta una decisión explícita sobre una versión concreta y su alcance. La reactivación no promueve candidatas automáticamente. Una nueva versión vuelve por defecto al modo de evaluación. Para pausar una versión habilitada, fijá `edition_policy.live_version` en `NULL` para el alcance correspondiente.
 
 ## Seguimiento
 

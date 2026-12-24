@@ -21,6 +21,11 @@ if (
 const proxy = await getPlatformProxy<Env>({ persist: true });
 try {
   const { DB } = proxy.env;
+  await DB.prepare(
+    "INSERT INTO edition_policy(scope,live_version,updated_at) VALUES('AR','demo',?) ON CONFLICT(scope) DO UPDATE SET live_version='demo',updated_at=excluded.updated_at",
+  )
+    .bind(Date.now())
+    .run();
   const statements = SOURCES.map((s) =>
     DB.prepare("INSERT OR IGNORE INTO sources VALUES (?,?,?,?,?,?,1,0)").bind(
       s.id,
