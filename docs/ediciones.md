@@ -1,0 +1,90 @@
+# Validación y operación de ediciones
+
+## Comparación del 24 de diciembre de 2026
+
+La [medición histórica](../experimentos/sintesis-astra/medicion-sintesis/evaluacion.json) se filtró por los 16 identificadores del [piloto](../experimentos/sintesis-astra/piloto-fase1/llamadas.jsonl), modelo 70B e intento 0. La candidata v2.0.0 usó las mismas 103 notas de [la exportación](../experimentos/sintesis-astra/prod-clusters-3plus.json) con DeepSeek V4.1 Flash 1214 de Workers AI, temperatura 0, sin razonamiento adicional y hasta una corrección. El tope de salida fue de 1900 tokens para extraer, 800 para redactar, 2000 para comparar titulares y 1100 para revisar.
+
+| Medida | Base histórica | v2.0.0 |
+|---|---:|---:|
+| Casos aceptados por el control respectivo | 3/16 | 7/16 |
+| Mediana por caso | 29 664,5 ms | 5 318 ms |
+| Máximo por caso | 120 102 ms | 10 523 ms |
+| Casos de más de 45 s | 6 | 0 |
+
+La base registra una llamada y sus reglas originales. La candidata suma el tiempo de todas sus llamadas por caso, incluidas las correcciones, sin D1 ni cron. Cambiaron el modelo, las instrucciones, los controles y el momento de medición. Esta muestra se usó para desarrollo. El resultado mide aceptación técnica y latencia, no exactitud editorial ni rendimiento en producción.
+
+La candidata hizo 60 llamadas, activó 11 correcciones y consumió 1 899,21 neuronas informadas por la API. Cubrió las 55 notas de los siete grupos aceptados, con siete hechos y dos datos atribuidos. En `dcf173e8` se conservaron por separado dos cotizaciones sin horario comparable. Una tuvo solapamiento de 12 palabras. En `aafb829e` y `27817b2c` se rechazaron complementos sin apoyo en ambos pasajes.
+
+| Caso | Notas | Base | ms | v2.0.0 | ms |
+|---|---:|---|---:|---|---:|
+| `aafb829e` | 4 | Verbatim excerpt | 23494 | Unsupported qualifier #29 | 3141 |
+| `f48edad7` | 4 | Verbatim excerpt | 18485 | Unverified enfoques | 5495 |
+| `2754aecc` | 5 | OK | 19613 | Unsupported action #17 | 3139 |
+| `911d6b30` | 5 | Verbatim excerpt | 31381 | OK | 5432 |
+| `c26acb22` | 7 | Verbatim excerpt | 60527 | OK | 6239 |
+| `27817b2c` | 7 | Verbatim excerpt | 24639 | Unsupported qualifier #27 | 4645 |
+| `6692d760` | 13 | Generation failed | 120102 | Unsupported speaker #55 | 7022 |
+| `e1449a2f` | 3 | Verbatim excerpt | 16143 | Unsupported speech #4 | 3931 |
+| `dcf173e8` | 5 | Invalid JSON | 118495 | OK | 5511 |
+| `00f4950a` | 3 | Verbatim excerpt | 21215 | Unsupported action #15 | 3423 |
+| `fd9c5ee4` | 9 | Invalid JSON | 112498 | OK | 7102 |
+| `ecabf4c2` | 3 | OK | 11602 | Unsupported date #2 | 4597 |
+| `7c48c59d` | 11 | Invalid JSON | 119714 | OK | 8226 |
+| `f12db42d` | 5 | OK | 28630 | OK | 5204 |
+| `14c31d5b` | 13 | Insufficient sources | 30699 | OK | 10523 |
+| `797abecf` | 6 | Generation failed | 120080 | Unsupported event #12 | 4210 |
+
+### Controles
+
+Los [controles](../scripts/controls.ts) reconstruyen las referencias del piloto original, sin sustituir pasajes. Los controles deterministas de la narración rechazaron 63 de 64 respuestas, incluidos los 15 negativos graves y los casos 29, 55 y 61. Conservaron el positivo 5 del [arbitraje](../experimentos/sintesis-astra/ARBITRAJE-kai.md). No todas las demás respuestas fueron calificadas como graves y el motivo de rechazo puede diferir del error señalado por los evaluadores. El piloto no tenía las fichas actuales y no se inventaron para esta medición.
+
+El revisor de IA probó por separado los 15 negativos graves y el positivo. Dejó pasar los negativos 9, 10 y 24 y conservó el positivo. Las reglas bloquearon los tres por cifras sin respaldo. El revisor y el redactor usan llamadas distintas al mismo modelo y pueden compartir errores. Un anuncio público acredita el acto de anunciar. Antes de presentar un resultado como ocurrido hay que comprobarlo por separado.
+
+### Reproducción
+
+`npm test` incluye los negativos históricos y casos sintéticos de cable repetido, vocero, pronóstico, cifras, discrepancias, horario, pérdida de permiso de escritura, revisión obsoleta y recuperación tras fallas. No consume inferencias remotas.
+
+Para una evaluación nueva, elegí directorios privados sin crear, fuera del repositorio. `--live` consume Workers AI y requiere `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` en el entorno. No usa D1 ni publica. Cada captura guarda la configuración, hashes, primeras respuestas, tiempos, consumos disponibles, rechazos e intentos. No subir las capturas al repositorio. Cambiar `corpus` por un JSON de hasta 16 entradas con `id` y `articles` permite evaluar otras fuentes.
+
+```sh
+node --import tsx scripts/evaluate.ts --live "$CAPTURA" corpus
+node --import tsx scripts/evaluate.ts --live "$CONTROL" controls
+```
+
+Con las capturas en disco, la reproducción es local. Comprueba el hash de las entradas, el de cada pedido y la decisión final. No exige credenciales.
+
+```sh
+node --import tsx scripts/evaluate.ts --replay "$CAPTURA" corpus
+node --import tsx scripts/evaluate.ts --replay "$CONTROL" controls
+node --import tsx scripts/measure-editorial.ts "$CAPTURA"
+```
+
+## Despliegue y recuperación
+
+1. Confirmá cuenta, Worker, dominio, versión activa, D1, AI, variables, secretos por nombre, índice y cron. Guardá la versión anterior y el marcador de recuperación D1 en el registro privado de la operación. Verificá `npm test`, `npm run typecheck`, `npm run build` y `wrangler versions upload --dry-run` con la configuración del entorno.
+2. Cotejá `d1_migrations` con `sqlite_master` y los campos de las tablas. Si el esquema 0001–0005 ya existe y se instaló manualmente, ejecutá solo [0006](../migrations/0006_editorial.sql). La nueva migración es aditiva. No reinicialices la base ni repitas migraciones anteriores.
+3. Verificá la vista `public_editions`. Un grupo nuevo con tres o más medios se oculta en lista y detalle hasta contar con una edición completa. En una actualización, la edición válida mantiene sus miembros, fecha y cantidad de fuentes mientras se procesa la nueva. Un cambio de revisión durante la inferencia invalida el intento. Al sumar dos medios se permite renovar pasada una hora, o pasadas tres horas para los demás cambios.
+4. Subí la versión sin tráfico, verificá los bindings y probá portada, detalle, enlaces, `/api/health`, `/api/sources` y ambas vistas. Evitá cambiar el cron o perder secretos. Después de activarla comprobá al menos una ejecución programada y corroborá sus resultados en D1 y en la interfaz pública.
+5. Si falla la lectura, se mezclan revisiones o se pierde un binding, volvé a desplegar la versión anterior del Worker con sus recursos estáticos. Verificá rutas y cron. Conservá las tablas nuevas y los datos existentes. Una restauración de D1 afecta también escrituras posteriores y debe evaluarse por separado.
+
+## Seguimiento
+
+Las trazas registran identificadores, motivos acotados, etapas, tiempos, cantidades y cola al final de cada ejecución. La causa de un estado `partial` puede ser un feed, un artículo diferido o un rechazo editorial. Un timeout técnico no incrementa el contador de rechazos editoriales. La consulta de cola se limita a la ventana activa y a la revisión corriente.
+
+```sql
+SELECT datetime(r.started_at/1000,'unixepoch') AS inicio_utc, r.status,
+       r.finished_at-r.started_at AS ms, r.clustered_count, r.synthesized_count,
+       json_extract(d.trace,'$.timings') AS tiempos,
+       json_extract(d.trace,'$.editions.queue') AS cola,
+       json_extract(d.trace,'$.editions.reasons') AS motivos
+FROM pipeline_runs r LEFT JOIN pipeline_diagnostics d ON d.run_id=r.id
+ORDER BY r.started_at DESC LIMIT 8;
+
+SELECT j.state,j.reason,count(*) AS grupos
+FROM edition_jobs j JOIN clusters c ON j.cluster_id=c.id AND j.revision=c.revision
+WHERE c.first_seen_at >= unixepoch()*1000-36*3600000
+  AND j.scope='AR' AND c.source_count>=3
+GROUP BY j.state,j.reason;
+```
+
+Revisá las ediciones aceptadas junto a sus referencias y los casos derivados a `review`. Un origen no identificado, una precisión agregada por una sola fuente o una corrección posterior del medio requieren revisión humana. Los enlaces y el número de pasaje identifican el respaldo en las notas recibidas por el sistema.

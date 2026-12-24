@@ -1,12 +1,12 @@
 # Noema
 
-Aplicación para comparar cómo cubren los medios argentinos un mismo hecho. Conserva los titulares y enlaces originales, distingue coincidencias de afirmaciones atribuidas y permite votar ▲ o reportar errores.
+Aplicación para comparar cómo cubren los medios argentinos un mismo hecho. Conserva los titulares y enlaces originales, separa hechos corroborados, versiones atribuidas y enfoques documentados y permite votar ▲ o reportar errores.
 
 El código se publica bajo [AGPL-3.0](LICENSE). Quien ofrezca una versión modificada por red debe ofrecer a sus usuarios el código fuente correspondiente. El [catálogo](src/sources/catalog.ts), los [filtros](src/pipeline/noise-filter.ts), el [prompt versionado](src/prompts/neutral-synthesis.ts) y el [ranking](src/ranking.ts) son públicos y auditables.
 
 ## Desarrollo
 
-Con Node.js 24, instalá las dependencias con `npm install`. Después ejecutá **`npm run dev`**. El paso previo compila React con Vite y aplica las migraciones a D1 local. Wrangler sirve la portada en http://localhost:8787 y la API en el mismo origen. La base arranca vacía. Para recompilar cambios del cliente ejecutá `npm run build` (salida en `dist/client`).
+Con Node.js 24, instalá las dependencias con `npm ci`. Después ejecutá **`npm run dev`**. El paso previo compila React con Vite y aplica las migraciones a D1 local. Wrangler sirve la portada en http://localhost:8787 y la API en el mismo origen. La base arranca vacía. Para recompilar cambios del cliente ejecutá `npm run build` (salida en `dist/client`).
 
 Para probar la interfaz, ejecutá **`npm run seed:local`** antes de iniciar el servidor. Se generan ocho hechos ficticios en D1 local y una clave aleatoria para votos en `.dev.vars` si falta. Podés repetirlo para renovar las fechas sin duplicar noticias ni perder votos. Los enlaces de ejemplo apuntan a las portadas de los medios. Probá `/hecho/demo-suba-boleto` para comparar versiones y `/hecho/demo-cosecha-trigo` para ver el caso sin discrepancias.
 
@@ -26,15 +26,26 @@ curl "http://localhost:8787/__scheduled?cron=*/15+*+*+*+*"
 
 Cron cada 15 minutos → medios habilitados cuyo intervalo venció → RSS/Atom → filtro de ruido → deduplicación por SHA-256 de la URL normalizada en D1 → clasificación → agrupación por similitud → síntesis → API.
 
-Se leen hasta 5 MiB por feed. Si falta la fecha o no se puede interpretar, se usa la hora de la ejecución. Las fechas futuras se ajustan a esa hora. Solo se ingieren notas de las últimas 36 horas. Para Página/12 se usa únicamente título y bajada. No se descargan páginas de artículos. Cada ejecución procesa hasta 80 notas pendientes y 10 síntesis. Las pendientes siguen en D1 mientras estén dentro de la ventana. El umbral de similitud coseno es 0,82.
+Se leen hasta 5 MiB por feed. Si falta la fecha o no se puede interpretar, se usa la hora de la ejecución. Las fechas futuras se ajustan a esa hora. Solo se ingieren notas de las últimas 36 horas. Para Página/12 se usa únicamente título y bajada. No se descargan páginas de artículos. Cada ejecución admite hasta 80 notas pendientes y 10 síntesis. Los errores técnicos de agrupamiento se reintentan sin inventar un hecho nuevo.
 
-Con tres medios distintos se solicita una síntesis. Cada hecho compartido requiere enlaces de al menos dos medios. Cada afirmación individual requiere fuente, texto y URL del artículo. Se rechazan titulares de más de 180 caracteres, hechos o afirmaciones de más de 320 y coincidencias de 12 palabras consecutivas con un extracto. Si falla la generación o la validación se reintenta una vez. El control verifica la estructura y procedencia de los enlaces. La veracidad del contenido requiere revisión editorial.
+Con `CLUSTER_MODE=on` se comparan vectores BGE-M3 en D1 y un juez recibe hasta cinco hechos candidatos con similitud mínima 0,65, ordenados por su mejor nota. El límite configurable `CLUSTER_JUDGE_BUDGET` es de 20 por defecto y admite hasta 80. Si vence el plazo del juez (4 s), falla la consulta o se agota el cupo, se difiere la nota. El agrupamiento anterior conserva el umbral 0,82.
+
+Con tres medios distintos y al menos dos orígenes estimados, la [edición](src/prompts/neutral-synthesis.ts) se arma en cuatro pasos.
+
+1. Extraer una afirmación central de cada nota y ubicarla en su título, bajada o extracto.
+2. Redactar un hecho con dos a cuatro pasajes de medios y orígenes distintos. Un anuncio acredita lo anunciado. Las declaraciones requieren vocero identificado en el mismo pasaje. Se admiten hasta dos versiones atribuidas. Solo se presenta una discrepancia cuando hay dos versiones incompatibles sobre una misma medida, alcance y momento.
+3. Describir el enfoque de cada titular por separado y subrayar las palabras originales que lo sustentan. Conservar todos los enlaces y señalar posibles republicaciones.
+4. Volver a contrastar con las fuentes en una llamada separada al mismo modelo. Los [controles locales](src/prompts/evidence.ts) verifican las referencias y buscan cambios de cantidad, unidad, fecha, condicional, negación o atribución. Un solapamiento de 12 palabras se registra como señal y uno de 22 en hechos o versiones se rechaza. Hay una corrección como máximo y se vuelve a validar la edición entera.
+
+La detección de un origen compartido usa agencia, titulares, bajadas y coincidencias de texto. Puede fallar si un cable se parafrasea o dos notas independientes se parecen. La corroboración se limita a lo que figura en los pasajes disponibles. Las comprobaciones automáticas no certifican la veracidad de una declaración ni sustituyen la revisión editorial.
+
+La [cola](src/pipeline/editions.ts) en D1 da prioridad al vencimiento y la antigüedad. El cron admite nuevas tareas durante 90 s, limita cada llamada de síntesis a 45 s y deja de esperar a proveedores a los 210 s. El permiso exclusivo de escritura caduca a los 240 s. Los rechazos se reintentan a los 15 y 30 minutos y las fallas de proveedor a los 15, 30 y 60 minutos. Después pasan a revisión. Una fuente nueva o una nueva versión editorial pueden reactivar el grupo. La [guía de validación y operación](docs/ediciones.md) incluye la comparación histórica y las consultas de diagnóstico.
 
 ## Cloudflare
 
-En `wrangler.toml`, reemplazá el identificador local de **DB** por el de la base D1 correspondiente y aplicá `migrations/0001_init.sql` en ese entorno. Ejecutá `npm run build` antes de desplegar. Para activar IA y búsqueda semántica, descomentá los bloques **AI** y **VECTORIZE**. Usá un índice Vectorize de 1024 dimensiones con distancia coseno y un índice de metadatos numérico sobre `time` (milisegundos Unix). Los servicios remotos pueden generar cargos.
+El `wrangler.toml` del repositorio apunta a D1 local. En el archivo del entorno configurá la base **DB**, **AI**, el modo de agrupamiento y sus variables. Para Vectorize usá un índice de 1024 dimensiones con distancia coseno y un índice de metadatos numérico sobre `time` (milisegundos Unix). Los servicios remotos pueden generar cargos. Aplicá las migraciones pendientes hasta `0006_editorial.sql` tras cotejar el esquema real y ejecutá `npm run build` antes de desplegar.
 
-Sin ambos bindings se comparan palabras de los titulares localmente. Si falla la indexación en Vectorize, se reintenta en ejecuciones posteriores dentro de las 36 horas. Si cambia la composición del grupo durante la síntesis, se descarta ese resultado. Sin AI las historias conservan un titular original y quedan pendientes de síntesis. Las métricas en `pipeline_runs` registran cero neuronas sin IA y `null` cuando el consumo se desconoce.
+Sin AI o Vectorize el agrupamiento anterior usa palabras de los titulares. Para `CLUSTER_MODE=on` hace falta AI. Sin AI no se genera una edición nueva. Solo una publicación completa y atómica puede reemplazar a la última válida en lista y detalle. Se conservan las columnas históricas para recuperación. Una síntesis antigua sin referencias verificables queda fuera de portada hasta su reprocesamiento. Las métricas en `pipeline_runs` registran cero neuronas sin IA y `null` cuando el consumo se desconoce.
 
 Si no generaste el archivo con el seed, copiá `.dev.vars.example` a `.dev.vars` para configurar valores locales. Guardá los secretos remotos con `wrangler secret put NOMBRE`. Nunca los subas al repositorio.
 
@@ -49,9 +60,9 @@ Ambos POST requieren JSON válido (400) de hasta 16 KiB (413). Por cada hash de 
 | Método y ruta | Resultado o cuerpo |
 | --- | --- |
 | GET /api/health | Estado del Worker |
-| GET /api/stories?view=top&limit=25 | Tres medios o más, ordenados por cobertura y votos positivos con decaimiento temporal. Límite de 1 a 100 |
-| GET /api/stories?view=few | Uno o dos medios, por actualización y votos |
-| GET /api/stories/:id | Hechos, afirmaciones, medios, titulares, tonos y enlaces |
+| GET /api/stories?view=top&limit=25 | Ediciones completas de tres medios o más, ordenadas por cobertura y votos positivos con decaimiento temporal. Límite de 1 a 100 |
+| GET /api/stories?view=few | Uno o dos medios con enlaces originales y sin relato sintetizado |
+| GET /api/stories/:id | Hechos con referencias, versiones, titulares, enfoques y enlaces. Devuelve 404 para grupos de tres o más medios sin edición válida |
 | POST /api/stories/:id/vote | Un voto por IP y noticia. Enviá `{}` o, con Turnstile, `{"turnstileToken":"…"}` |
 | POST /api/stories/:id/report | JSON con `reason` igual a `duplicate`, `error` o `misleading` y `details` opcional de hasta 500 caracteres |
 | GET /api/sources | Catálogo, exclusiones, versión del prompt y última ejecución |
