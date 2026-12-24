@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "ts": "2026-12-23T13:57:00.200Z",
+    "slug": "llama-3.3-70b",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "cluster": "911d6b30",
+    "attempt": 1,
+    "mode": "prompt",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 1227,
+    "input_tokens": 2415,
+    "output_tokens": 23,
+    "total_tokens": 2438,
+    "est_usd": 0.0007594139999999999,
+    "est_neurons": 69.03763636363635,
+    "shape": "response_obj",
+    "exact_ok": false,
+    "exact_reason": "Missing tones",
+    "verbatim_12_count": 0,
+    "max_run_len": 0,
+    "error": null
+  },
+  "extracted_text": {
+    "headline": ", ",
+    "sharedFacts": [],
+    "attributedClaims": [],
+    "tones": []
+  },
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2415,
+    "completion_tokens": 23,
+    "total_tokens": 2438,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 69.11294555664062
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Missing tones",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 0,
+    "max_run_span": "",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [
+      "https://www.perfil.com/economia/ypf-y-shell-presentaron-una-solicitud-de-rigi-por-usd-23.000-millones-en-vaca-muerta-aduZE2f3MeL8",
+      "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+      "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+      "https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta",
+      "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/"
+    ],
+    "tone_counts": {},
+    "output": {
+      "headline": ",",
+      "sharedFacts": [],
+      "attributedClaims": [],
+      "tones": []
+    }
+  },
+  "api_errors": null
+}

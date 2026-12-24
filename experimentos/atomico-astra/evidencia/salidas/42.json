@@ -1,0 +1,162 @@
+{
+  "salida": {
+    "titular": "Los senadores de La Libertad Avanza se reunieron en un bodegón después de la sesión fallida en el Senado",
+    "comun": [
+      "Los senadores de La Libertad Avanza se fueron a un bodegón después de la sesión fallida en el Senado",
+      "El bloque oficialista almorzó en El Tropezón",
+      "Patricia Bullrich no se sumó a la reunión de su bloque en el bodegón"
+    ],
+    "diferencias": [
+      {
+        "quien": "lpo",
+        "texto": "Corrieron Negronis, Fernet con Coca, Aperoles y caipirinhas"
+      },
+      {
+        "quien": "lpo",
+        "texto": "Jugó mal, a media máquina como viene haciendo"
+      },
+      {
+        "quien": "lpo",
+        "texto": "No existen los almuerzos gratis"
+      },
+      {
+        "quien": "pagina12",
+        "texto": "La jefa del bloque, Patricia Bullrich, una de las señaladas por la fallida sesión"
+      },
+      {
+        "quien": "eldestape",
+        "texto": "Patricia Bullrich reunió a su equipo con regalos"
+      },
+      {
+        "quien": "lpo",
+        "texto": "El entrerriano Joaquín Benegas Lynch se animó con la guitarra para tocar unas zambas"
+      },
+      {
+        "quien": "lpo",
+        "texto": "Agustín Monteverde, senador por la Capital, publicó un video en el que todo el bloque interpreta una alegre versión de Zamba por vos, un clásico de Alfredo Zitarrosa"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Los senadores de La Libertad Avanza se reunieron en un bodegón después de la sesión fallida en el Senado",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los senadores de La Libertad Avanza se reunieron en un bodegón después de la sesión fallida en el Senado"
+    },
+    "C0": {
+      "original": "Los senadores de La Libertad Avanza se fueron a un bodegón después de la sesión fallida en el Senado",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los senadores de La Libertad Avanza se fueron a un bodegón después de la sesión fallida en el Senado"
+    },
+    "C1": {
+      "original": "El bloque oficialista almorzó en El Tropezón",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bloque oficialista almorzó en El Tropezón"
+    },
+    "C2": {
+      "original": "Patricia Bullrich no se sumó a la reunión de su bloque en el bodegón",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Patricia Bullrich no se sumó a la reunión de su bloque en el bodegón"
+    },
+    "D0": {
+      "original": {
+        "quien": "lpo",
+        "texto": "Corrieron Negronis, Fernet con Coca, Aperoles y caipirinhas"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Corrieron Negronis, Fernet con Coca, Aperoles y caipirinhas"
+    },
+    "D1": {
+      "original": {
+        "quien": "lpo",
+        "texto": "Jugó mal, a media máquina como viene haciendo"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jugó mal, a media máquina como viene haciendo"
+    },
+    "D2": {
+      "original": {
+        "quien": "lpo",
+        "texto": "No existen los almuerzos gratis"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "No existen los almuerzos gratis"
+    },
+    "D3": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "La jefa del bloque, Patricia Bullrich, una de las señaladas por la fallida sesión"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La jefa del bloque, Patricia Bullrich, una de las señaladas por la fallida sesión"
+    },
+    "D4": {
+      "original": {
+        "quien": "eldestape",
+        "texto": "Patricia Bullrich reunió a su equipo con regalos"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Patricia Bullrich reunió a su equipo con regalos"
+    },
+    "D5": {
+      "original": {
+        "quien": "lpo",
+        "texto": "El entrerriano Joaquín Benegas Lynch se animó con la guitarra para tocar unas zambas"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El entrerriano Joaquín Benegas Lynch se animó con la guitarra para tocar unas zambas"
+    },
+    "D6": {
+      "original": {
+        "quien": "lpo",
+        "texto": "Agustín Monteverde, senador por la Capital, publicó un video en el que todo el bloque interpreta una alegre versión de Zamba por vos, un clásico de Alfredo Zitarrosa"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Agustín Monteverde, senador por la Capital, publicó un video en el que todo el bloque interpreta una alegre versión de Zamba por vos, un clásico de Alfredo Zitarrosa"
+    }
+  }
+}

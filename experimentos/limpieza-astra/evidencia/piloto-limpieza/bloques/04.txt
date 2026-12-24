@@ -1,0 +1,39 @@
+===== ORIGEN 4 6692d760 llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: La Corte Suprema de Justicia falló contra Gildo Insfrán y le impide postularse para un noveno mandato como gobernador de Formosa
+COMUN (3):
+- La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa que habilitaba a Gildo Insfrán a postularse para un noveno mandato
+- La decisión se tomó por unanimidad
+- La cláusula transitoria cuarta había sido incorporada en la reforma de 2025 y establecía que el mandato actual de Insfrán sería considerado como el primer período
+DIFERENCIAS (6):
+- [Gildo Insfrán] Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino
+- [tn] El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño
+- [lpo] La Corte Suprema volteó el intento de Gildo Insfrán de ir por su noveno mandato en Formosa al declarar inconstitucional una cláusula de la Constitución provincial que lo habilitaba a volver a presentarse
+- [tiempoar] El jefe de los fiscales recordó que la Corte ya en 2024 había declarado inconstitucional otro artículo de la Constitución provincial que permitía la reelección indefinida
+- [clarin] Sectores del oficialismo, de la UCR y del PRO salieron a celebrar el fallo
+- [perfil] Tras el fallo de la Corte Suprema, Gildo Insfran podría impulsar a su hija para gobernar Formosa
+-- DESPUES deepseek-v4.1-flash-1214 llamada 4 fin=stop --
+TITULAR: La Corte Suprema de Justicia falló contra Gildo Insfrán y le impide postularse para un noveno mandato como gobernador de Formosa
+COMUN (3):
+- La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa que habilitaba a Gildo Insfrán a postularse para un noveno mandato
+- La decisión se tomó por unanimidad
+- La cláusula transitoria cuarta había sido incorporada en la reforma de 2025 y establecía que el mandato actual de Insfrán sería considerado como el primer período
+DIFERENCIAS (6):
+- [Gildo Insfrán] Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino
+- [tn] El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño
+- [lpo] La Corte Suprema volteó el intento de Gildo Insfrán de ir por su noveno mandato en Formosa al declarar inconstitucional una cláusula de la Constitución provincial que lo habilitaba a volver a presentarse
+- [tiempoar] El jefe de los fiscales recordó que la Corte ya en 2024 había declarado inconstitucional otro artículo de la Constitución provincial que permitía la reelección indefinida
+- [clarin] Sectores del oficialismo, de la UCR y del PRO salieron a celebrar el fallo
+- [perfil] Tras el fallo de la Corte Suprema, Gildo Insfran podría impulsar a su hija para gobernar Formosa
+-- DESPUES gemma-4-26b-a4b-it llamada 68 fin=stop --
+TITULAR: La Corte Suprema de Justicia falló contra Gildo Insfrán y le impide postularse para un noveno mandato como gobernador de Formosa
+COMUN (3):
+- La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa que habilitaba a Gildo Insfrán a postularse para un noveno mandato
+- La decisión se tomó por unanimidad
+- La cláusula transitoria cuarta había sido incorporada en la reforma de 2025 y establecía que el mandato actual de Insfrán sería considerado como el primer período
+DIFERENCIAS (5):
+- [Gildo Insfrán] Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino
+- [tn] El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño
+- [tiempoar] El jefe de los fiscales recordó que la Corte ya en 2024 había declarado inconstitucional otro artículo de la Constitución provincial que permitía la reelección indefinida
+- [clarin] Sectores del oficialismo, de la UCR y del PRO salieron a celebrar el fallo
+- [Gabriela Neme] El mandatario buscará impulsar a su hija o a su hermano

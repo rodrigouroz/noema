@@ -1,0 +1,259 @@
+{
+  "salida": {
+    "titular": "Cotización del dólar oficial y blue este miércoles 23 de diciembre",
+    "comun": [
+      "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.",
+      "El dólar blue se ubica en $1705 para la venta."
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ofrece a $1685 para la compra."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,32%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026 ($1530)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,02%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Durante diciembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar mayorista se ubica en $1651,70 para la venta."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar blue opera a $1685 para la compra."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar blue aumentó $175 o 11,44% en lo que va del año."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar mayorista opera a $1628."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar mayorista subió $173 o 11,89% en lo que va del año."
+      },
+      {
+        "quien": "tn",
+        "texto": "Cotizaciones financieras: MEP $1664,22; CCL $1757,68; Cripto $1737,29."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar blue cerró enero de 2026 a $1470."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar blue cerró 2025 a $1530."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Cotización del dólar oficial y blue este miércoles 23 de diciembre",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Cotización del dólar oficial y blue este miércoles 23 de diciembre"
+    },
+    "C0": {
+      "original": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación."
+    },
+    "C1": {
+      "original": "El dólar blue se ubica en $1705 para la venta.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue se ubica en $1705 para la venta."
+    },
+    "D0": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar blue se ofrece a $1685 para la compra."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue se ofrece a $1685 para la compra."
+    },
+    "D1": {
+      "original": {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,32%."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La brecha entre el blue y el oficial es de 3,32%."
+    },
+    "D2": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026 ($1530)."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026 ($1530)."
+    },
+    "D3": {
+      "original": {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,02%."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La brecha entre el blue y el oficial es de 3,02%."
+    },
+    "D4": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Durante diciembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Durante diciembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+    },
+    "D5": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Durante noviembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+      },
+      "estados": [
+        "sin_respaldo",
+        "parcial"
+      ],
+      "accion": "pendiente"
+    },
+    "D6": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar mayorista se ubica en $1651,70 para la venta."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar mayorista se ubica en $1651,70 para la venta."
+    },
+    "D7": {
+      "original": {
+        "quien": "tn",
+        "texto": "El dólar blue opera a $1685 para la compra."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue opera a $1685 para la compra."
+    },
+    "D8": {
+      "original": {
+        "quien": "tn",
+        "texto": "El dólar blue aumentó $175 o 11,44% en lo que va del año."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue aumentó $175 o 11,44% en lo que va del año."
+    },
+    "D9": {
+      "original": {
+        "quien": "tn",
+        "texto": "El dólar mayorista opera a $1628."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar mayorista opera a $1628."
+    },
+    "D10": {
+      "original": {
+        "quien": "tn",
+        "texto": "El dólar mayorista subió $173 o 11,89% en lo que va del año."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar mayorista subió $173 o 11,89% en lo que va del año."
+    },
+    "D11": {
+      "original": {
+        "quien": "tn",
+        "texto": "Cotizaciones financieras: MEP $1664,22; CCL $1757,68; Cripto $1737,29."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Cotizaciones financieras: MEP $1664,22; CCL $1757,68; Cripto $1737,29."
+    },
+    "D12": {
+      "original": {
+        "quien": "tn",
+        "texto": "El dólar blue cerró enero de 2026 a $1470."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue cerró enero de 2026 a $1470."
+    },
+    "D13": {
+      "original": {
+        "quien": "tn",
+        "texto": "El dólar blue cerró 2025 a $1530."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue cerró 2025 a $1530."
+    }
+  }
+}

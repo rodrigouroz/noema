@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "ts": "2026-12-23T13:57:41.626Z",
+    "slug": "mistral-small-3.1",
+    "model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "cluster": "aafb829e",
+    "attempt": 1,
+    "mode": "prompt",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 24513,
+    "input_tokens": 1929,
+    "output_tokens": 1512,
+    "total_tokens": 3441,
+    "est_usd": 0.001516239,
+    "est_neurons": 137.8399090909091,
+    "shape": "response_obj",
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "verbatim_12_count": 6,
+    "max_run_len": 14,
+    "error": null
+  },
+  "extracted_text": {
+    "headline": "AySA pasa a manos privadas tras 20 años de gestión estatal",
+    "sharedFacts": [
+      {
+        "text": "La empresa Agua y Saneamientos Argentinos (AySA) fue transferida a manos privadas tras una licitación pública.",
+        "urls": [
+          "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+        ]
+      },
+      {
+        "text": "El consorcio Compañía Aguas del Plata S.A. (CAPSA) adquirió el 90% de las acciones de AySA por 340,2 millones de dólares.",
+        "urls": [
+          "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+        ]
+      },
+      {
+        "text": "El 10% restante de las acciones de AySA permanecerá en manos de los trabajadores a través del Programa de Propiedad Participada.",
+        "urls": [
+          "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/",
+          "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+        ]
+      },
+      {
+        "text": "La concesión de AySA se otorgó por 30 años, con opción a una prórroga de otros 10 años.",
+        "urls": [
+          "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+        ]
+      },
+      {
+        "text": "El nuevo operador se comprometió a invertir 2.000 millones de dólares en el período 2027-2031.",
+        "urls": [
+          "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+        ]
+      }
+    ],
+    "attributedClaims": [
+      {
+        "source": "Cronista",
+        "claim": "El ministro de Economía, Luis Caputo, destacó que el nuevo operador deberá ejecutar un Plan de Acción obligatorio de 2.89 billones de pesos para el período 2027-2031.",
+        "sourceUrl": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/"
+      },
+      {
+        "source": "La Nación",
+        "claim": "El consorcio que adquirió AySA está liderado por Rowing, del empresario Walter Román, y Transclor, de Mauricio Filiberti.",
+        "sourceUrl": "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+      },
+      {
+        "source": "Noticias Argentinas",
+        "claim": "La empresa CAPSA asumirá la conducción de AySA con el objetivo de liderar la transformación operativa y empresarial de la compañía.",
+        "sourceUrl": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+      },
+      {
+        "source": "Página 12",
+        "claim": "El gobierno de Javier Milei remató el 90% de AySA por 340,2 millones de dólares, menos de lo que costó el juicio con Suez.",
+        "sourceUrl": "https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/"
+      }
+    ],
+    "tones": [
+      {
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+        "tone": "favorable"
+      },
+      {
+        "url": "https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/",
+        "tone": "critico"
+      }
+    ]
+  },
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1929,
+    "completion_tokens": 1512,
+    "total_tokens": 3441,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 137.82666015625
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "sharedFacts[2].text",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+        "span": "en manos de los trabajadores a traves del programa de propiedad participada",
+        "field_text": "El 10% restante de las acciones de AySA permanecerá en manos de los trabajadores a través del Programa de Propiedad Participada."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "el nuevo operador debera ejecutar un plan de accion obligatorio de 2",
+        "field_text": "El ministro de Economía, Luis Caputo, destacó que el nuevo operador deberá ejecutar un Plan de Acción obligatorio de 2.89 billones de pesos para el período 2027-2031."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "nuevo operador debera ejecutar un plan de accion obligatorio de 2 89",
+        "field_text": "El ministro de Economía, Luis Caputo, destacó que el nuevo operador deberá ejecutar un Plan de Acción obligatorio de 2.89 billones de pesos para el período 2027-2031."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "operador debera ejecutar un plan de accion obligatorio de 2 89 billones",
+        "field_text": "El ministro de Economía, Luis Caputo, destacó que el nuevo operador deberá ejecutar un Plan de Acción obligatorio de 2.89 billones de pesos para el período 2027-2031."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+        "span": "con el objetivo de liderar la transformacion operativa y empresarial de la",
+        "field_text": "La empresa CAPSA asumirá la conducción de AySA con el objetivo de liderar la transformación operativa y empresarial de la compañía."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+        "span": "el objetivo de liderar la transformacion operativa y empresarial de la compania",
+        "field_text": "La empresa CAPSA asumirá la conducción de AySA con el objetivo de liderar la transformación operativa y empresarial de la compañía."
+      }
+    ],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 14,
+    "max_run_span": "el nuevo operador debera ejecutar un plan de accion obligatorio de 2 89 billones",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 2,
+      "favorable": 1,
+      "critico": 1
+    },
+    "output": {
+      "headline": "AySA pasa a manos privadas tras 20 años de gestión estatal",
+      "sharedFacts": [
+        {
+          "text": "La empresa Agua y Saneamientos Argentinos (AySA) fue transferida a manos privadas tras una licitación pública.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+            "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+          ]
+        },
+        {
+          "text": "El consorcio Compañía Aguas del Plata S.A. (CAPSA) adquirió el 90% de las acciones de AySA por 340,2 millones de dólares.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+            "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+          ]
+        },
+        {
+          "text": "El 10% restante de las acciones de AySA permanecerá en manos de los trabajadores a través del Programa de Propiedad Participada.",
+          "urls": [
+            "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/",
+            "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+          ]
+        },
+        {
+          "text": "La concesión de AySA se otorgó por 30 años, con opción a una prórroga de otros 10 años.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+            "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+          ]
+        },
+        {
+          "text": "El nuevo operador se comprometió a invertir 2.000 millones de dólares en el período 2027-2031.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+            "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Cronista",
+          "claim": "El ministro de Economía, Luis Caputo, destacó que el nuevo operador deberá ejecutar un Plan de Acción obligatorio de 2.89 billones de pesos para el período 2027-2031.",
+          "sourceUrl": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/"
+        },
+        {
+          "source": "La Nación",
+          "claim": "El consorcio que adquirió AySA está liderado por Rowing, del empresario Walter Román, y Transclor, de Mauricio Filiberti.",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+        },
+        {
+          "source": "Noticias Argentinas",
+          "claim": "La empresa CAPSA asumirá la conducción de AySA con el objetivo de liderar la transformación operativa y empresarial de la compañía.",
+          "sourceUrl": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+        },
+        {
+          "source": "Página 12",
+          "claim": "El gobierno de Javier Milei remató el 90% de AySA por 340,2 millones de dólares, menos de lo que costó el juicio con Suez.",
+          "sourceUrl": "https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+          "tone": "favorable"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/",
+          "tone": "critico"
+        }
+      ]
+    }
+  },
+  "api_errors": null
+}

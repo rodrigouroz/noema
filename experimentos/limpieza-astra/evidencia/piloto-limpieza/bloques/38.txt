@@ -1,0 +1,88 @@
+===== ORIGEN 38 fd9c5ee4 mistral-small-3.1-24b-instruct =====
+-- ANTES --
+TITULAR: La Cámara de Diputados aprobó el Presupuesto 2027 con cambios en las partidas universitarias.
+COMUN (5):
+- La Cámara de Diputados aprobó el Presupuesto 2027.
+- El proyecto incluye cambios en las partidas universitarias.
+- El oficialismo contó con el apoyo de sus aliados para la aprobación.
+- El peronismo se abstuvo en la votación.
+- La izquierda votó en contra del proyecto.
+DIFERENCIAS (38):
+- [cronista] El texto que aprobó el Senado no es el que envió el Ejecutivo originalmente ni el que había aprobado Diputados.
+- [cronista] La versión que avaló la Cámara alta incluye acuerdos con los rectores de las universidades nacionales y con los gobernadores.
+- [cronista] La inflación bajaría a 18% interanual a diciembre de 2027.
+- [cronista] La norma anticipa que la baja seguiría en los años siguientes, hasta 10% en 2028 y 6% en 2029.
+- [cronista] El Gobierno atribuye esa baja al equilibrio fiscal y a haber dejado de emitir dinero para financiar el gasto público.
+- [cronista] Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027.
+- [tn] El proyecto había vuelto a la Cámara baja porque el Senado le hizo cambios la semana pasada, principalmente en las partidas universitarias.
+- [tn] El Gobierno calcula que los precios van a subir 18% entre diciembre de 2026 y diciembre de 2027.
+- [tn] La economía va a crecer 4%.
+- [tn] Para el dólar oficial, la previsión es de $1600 a fines de este año y de $1847,60 en diciembre de 2027.
+- [tn] En los salarios, la estimación es de un aumento promedio del 25,4%.
+- [tn] El artículo 1 establece que las cuentas públicas deben cerrar en equilibrio o con superávit.
+- [tn] La meta es un resultado financiero positivo del 0,2% del PBI.
+- [tn] Los gastos previstos suman $202,1 billones.
+- [tn] En la negociación parlamentaria, las partidas crecieron unos $2,6 billones frente al proyecto original.
+- [tn] Germán Martínez, jefe de bloque de Unión por la Patria, aseguró que el texto no contempla plata para las provincias, para las Pymes y comercios.
+- [tn] Germán Martínez aseguró que el texto no especifica las partidas para el sistema de discapacidad.
+- [tn] Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano recordaron que el aumento de los fondos universitarios fue el único ítem que votaron a favor en la sesión de la Cámara de Diputados.
+- [tn] Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano no acompañaron los cambios que introdujo el Senado al proyecto de Presupuesto 2027.
+- [tiempoar] La Cámara de Diputados aceptó las reformas al Presupuesto 2027 que incorporó el Senado.
+- [tiempoar] El oficialismo consiguió quórum con la colaboración de los diputados del PRO; UCR, Adelante Buenos Aires, Por Santa Cruz que forman parte del interbloque Fuerzas del Cambio, una decena de Provincias Unidas, un sector de Argentina Federal, Independencia, Producción y Trabajo, 1 Elijo Catamarca, 1 de La Neuquinidad, y 1 de Encuentro Federal.
+- [tiempoar] German Martínez justificó los motivos por los cuales su bancada decidió abstenerse en la votación sobre el Presupuesto.
+- [tiempoar] Martinez señaló que si no hubiera existido el rechazo en la Cámara de Diputados a la propuesta original de financiamiento de universidades, y si no hubiera habido esa amplia mayoría en defensa de las universidades públicas para llegar a los 11 billones, jamás se hubiera logrado el acuerdo en el Senado de la Nación.
+- [tiempoar] El proyecto sancionado en el debate estableció un presupuesto universitario dividido en dos partidas: una correspondiente a los recursos originales previstos por el Poder Ejecutivo, de 7,4 billones de pesos.
+- [lpo] El gobierno consiguió 144 votos a favor, 85 abstenciones del peronismo y el rechazo de los cuatro legisladores de izquierda, Myriam Bregman, Nicolás Del Caño, Romina Del Pla y Juan Carlos Giordano, junto a Marcela Pagano y Lourdes Arrieta.
+- [lpo] La ley de leyes volvió a Diputados, como cámara de origen del proyecto, después de las modificaciones que se acordaron en el Senado.
+- [lpo] La principal traba era el ajuste sobre las partidas para las universidades, una jurisdicción que el dictamen original del oficialismo mantenía en $7,4 billones cuando la comunidad académica, representada por el Consejo Interuniversitario Nacional (CIN), reclamaba $11 billones.
+- [lpo] La media sanción que se aprobó hace un mes llegó a las manos de los senadores con el artículo 11, referido a las partidas para las universidades, con la suma que pretendía el CIN.
+- [lpo] Patricia Bullrich y Diego Santilli pudieron quebrar la resistencia de las autoridades universitarias y llegaron a un acuerdo con los rectores para que acepten, en total, $9,3 billones.
+- [lpo] Se incorporaron $598 mil millones para los fondos de Discapacidad.
+- [lpo] Se incorporaron recursos para el INTA, el Conicet, el Senasa y el INTI por un 0,35% del valor total de las importaciones que se computen en recaudación aduanera.
+- [lpo] Se incorporó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo.
+- [ambito] El oficialismo diseñó un tratamiento exprés en la sesión.
+- [ambito] También se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante.
+- [ambito] Milei llegó al recinto después de grabar su mensaje en cadena nacional.
+- [pagina12] Diputados también sancionó el plan de gastos oficialista para el próximo año y la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI).
+- [pagina12] La oposición calificó la iniciativa como una terrible entrega de soberanía.
+- [perfil] La iniciativa se aprobó por 144 votos a favor, 6 en contra y 85 abstenciones.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 38 fin=length --
+(no parsea)
+-- DESPUES gemma-4-26b-a4b-it llamada 102 fin=stop --
+TITULAR: La Cámara de Diputados aprobó el Presupuesto 2027 con cambios en las partidas universitarias.
+COMUN (5):
+- La Cámara de Diputados aprobó el Presupuesto 2027.
+- El proyecto incluye cambios en las partidas universitarias.
+- El oficialismo contó con el apoyo de sus aliados para la aprobación.
+- El peronismo se abstuvo en la votación.
+- La izquierda votó en contra del proyecto.
+DIFERENCIAS (29):
+- [cronista] El texto que aprobó el Senado no es el que envió el Ejecutivo originalmente ni el que había aprobado Diputados.
+- [cronista] La versión que avaló la Cámara alta incluye acuerdos con los rectores de las universidades nacionales y con los gobernadores.
+- [cronista] La inflación bajaría a 18% interanual a diciembre de 2027, frente al 29% que el Gobierno proyecta para el cierre de 2026.
+- [cronista] La norma anticipa que la baja seguiría en los años siguientes, hasta 10% en 2028 y 6% en 2029.
+- [cronista] El Gobierno atribuye esa baja al equilibrio fiscal y a haber dejado de emitir dinero para financiar el gasto público, y sostiene que el superávit seguirá siendo el ancla para bajar los precios.
+- [cronista] Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial.
+- [tn] El proyecto había vuelto a la Cámara baja porque el Senado le hizo cambios la semana pasada, principalmente en las partidas universitarias, tras una fuerte negociación entre el Gobierno, los rectores y la oposición aliada.
+- [tn] El Gobierno calcula que los precios van a subir 18% entre diciembre de 2026 y diciembre de 2027, y que la economía va a crecer 4%.
+- [tn] Para el dólar oficial, la previsión es de $1600 a fines de este año y de $1847,60 en diciembre de 2027.
+- [tn] En los salarios, la estimación es de un aumento promedio del 25,4%.
+- [tn] El artículo 1 establece que las cuentas públicas deben cerrar en equilibrio o con superávit.
+- [tn] La meta es un resultado financiero positivo del 0,2% del PBI, es decir, después de pagar los intereses de la deuda.
+- [tn] Los gastos previstos suman $202,1 billones.
+- [tn] En la negociación parlamentaria, las partidas crecieron unos $2,6 billones frente al proyecto original.
+- [Germán Martínez] Si no hubiera existido el rechazo en la Cámara de Diputados a la propuesta original de financiamiento de universidades, y si no hubiera habido esa amplia mayoría en defensa de las universidades públicas para llegar a los 11 billones, jamás se hubiera logrado el acuerdo en el Senado de la Nación.
+- [Germán Martínez] El texto no contempla plata para las provincias, para las Pymes y comercios y tampoco especifica las partidas para el sistema de discapacidad.
+- [Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano] El aumento de los fondos universitarios fue el único ítem que votaron a favor en la sesión de la Cámara de Diputados y, como en la Cámara Alta se redujo ese importe, no lo hicieron en esta oportunidad.
+- [tiempoar] El oficialismo consiguió quórum con la colaboración de los diputados del PRO; UCR, Adelante Buenos Aires, Por Santa Cruz que forman parte del interbloque Fuerzas del Cambio, una decena de Provincias Unidas, un sector de Argentina Federal, Independencia, Producción y Trabajo, 1 Elijo Catamarca, 1 de La Neuquinidad, y 1 de Encuentro Federal.
+- [tiempoar] El proyecto sancionado en el debate estableció un presupuesto universitario dividido en dos partidas: una correspondiente a los recursos originales previstos por el Poder Ejecutivo, de 7,4 billones de pesos.
+- [lpo] El gobierno consiguió 144 votos a favor, 85 abstenciones del peronismo y el rechazo de los cuatro legisladores de izquierda, Myriam Bregman, Nicolás Del Caño, Romina Del Pla y Juan Carlos Giordano, junto a Marcela Pagano y Lourdes Arrieta.
+- [lpo] La principal traba era el ajuste sobre las partidas para las universidades, una jurisdicción que el dictamen original del oficialismo mantenía en $7,4 billones cuando la comunidad académica, representada por el Consejo Interuniversitario Nacional (CIN), reclamaba $11 billones.
+- [lpo] Patricia Bullrich y Diego Santilli pudieron quebrar la resistencia de las autoridades universitarias y llegaron a un acuerdo con los rectores para que acepten, en total, $9,3 billones.
+- [lpo] Se incluyeron aumentos para Discapacidad y el CENARD, incorporando $598 mil millones para los fondos de Discapacidad.
+- [lpo] Se incluyeron recursos para el INTA, el Conicet, el Senasa y el INTI por un 0,35% del valor total de las importaciones que se computen en recaudación aduanera.
+- [lpo] Se incluyó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo.
+- [ambito] El oficialismo diseñó un tratamiento exprés en la sesión.
+- [ambito] También se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante.
+- [ambito] Milei llegó al recinto después de grabar su mensaje en cadena nacional.
+- [pagina12] La oposición calificó la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI) como una “terrible entrega de soberanía”.

@@ -1,0 +1,210 @@
+{
+  "salida": {
+    "titular": "El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027.",
+    "comun": [
+      "El bono se pagará en enero de 2027.",
+      "El bono es para jubilados y pensionados.",
+      "El bono también es para los titulares de la Pensión Universal para el Adulto Mayor (PUAM).",
+      "El bono también es para los titulares de pensiones no contributivas."
+    ],
+    "diferencias": [
+      {
+        "quien": "na",
+        "texto": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      },
+      {
+        "quien": "tn",
+        "texto": "El valor del bono está congelado desde marzo de 2024."
+      },
+      {
+        "quien": "tn",
+        "texto": "El decreto fue firmado por el presidente Javier Milei, el jefe de Gabinete, Diego Santilli, y la ministra de Capital Humano, Sandra Pettovello."
+      },
+      {
+        "quien": "tn",
+        "texto": "El adicional se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores."
+      },
+      {
+        "quien": "c5n",
+        "texto": "El haber completo será para quienes perciban hasta la mínima y habrá un esquema proporcional para quienes superen ese ingreso."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El bono se pagará junto con un nuevo aumento por movilidad del 1,52% por la inflación de noviembre de 2026."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El decreto fue firmado por Javier Milei, Diego Santilli y Sandra Pettovello."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Las Pensiones No Contributivas (PNC) aumentan un 1,52% en enero de 2027."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027."
+    },
+    "C0": {
+      "original": "El bono se pagará en enero de 2027.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono se pagará en enero de 2027."
+    },
+    "C1": {
+      "original": "El bono es para jubilados y pensionados.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono es para jubilados y pensionados."
+    },
+    "C2": {
+      "original": "El bono también es para los titulares de la Pensión Universal para el Adulto Mayor (PUAM).",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono también es para los titulares de la Pensión Universal para el Adulto Mayor (PUAM)."
+    },
+    "C3": {
+      "original": "El bono también es para los titulares de pensiones no contributivas.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono también es para los titulares de pensiones no contributivas."
+    },
+    "D0": {
+      "original": {
+        "quien": "iprofesional",
+        "texto": "El bono también incluye a los titulares de pensiones no contributivas con ingresos mínimos."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D1": {
+      "original": {
+        "quien": "na",
+        "texto": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "El valor del bono está congelado desde marzo de 2024."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El valor del bono está congelado desde marzo de 2024."
+    },
+    "D3": {
+      "original": {
+        "quien": "tn",
+        "texto": "El decreto fue firmado por el presidente Javier Milei, el jefe de Gabinete, Diego Santilli, y la ministra de Capital Humano, Sandra Pettovello."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El decreto fue firmado por el presidente Javier Milei, el jefe de Gabinete, Diego Santilli, y la ministra de Capital Humano, Sandra Pettovello."
+    },
+    "D4": {
+      "original": {
+        "quien": "tn",
+        "texto": "El adicional se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El adicional se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores."
+    },
+    "D5": {
+      "original": {
+        "quien": "c5n",
+        "texto": "El haber completo será para quienes perciban hasta la mínima y habrá un esquema proporcional para quienes superen ese ingreso."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El haber completo será para quienes perciban hasta la mínima y habrá un esquema proporcional para quienes superen ese ingreso."
+    },
+    "D6": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El bono se pagará junto con un nuevo aumento por movilidad del 1,52% por la inflación de noviembre de 2026."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono se pagará junto con un nuevo aumento por movilidad del 1,52% por la inflación de noviembre de 2026."
+    },
+    "D7": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El decreto fue firmado por Javier Milei, Diego Santilli y Sandra Pettovello."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El decreto fue firmado por Javier Milei, Diego Santilli y Sandra Pettovello."
+    },
+    "D8": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Las Pensiones No Contributivas (PNC) aumentan un 1,52% en enero de 2027."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las Pensiones No Contributivas (PNC) aumentan un 1,52% en enero de 2027."
+    },
+    "D9": {
+      "original": {
+        "quien": "eldestape",
+        "texto": "El bono debería ser más del triple si se actualiza por inflación."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    }
+  }
+}

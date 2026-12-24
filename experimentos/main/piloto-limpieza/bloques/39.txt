@@ -1,0 +1,39 @@
+===== ORIGEN 39 fd9c5ee4 llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: La Cámara de Diputados aprobó el Presupuesto 2027 con los cambios introducidos por el Senado
+COMUN (3):
+- El Presupuesto 2027 fue aprobado por la Cámara de Diputados
+- El proyecto incluye cambios en los fondos para las universidades
+- El gobierno logró la aprobación del presupuesto con una amplia mayoría
+DIFERENCIAS (6):
+- [cronista] La inflación bajaría a 18% interanual a diciembre de 2027
+- [tn] La previsión es de $1600 a fines de este año y de $1847,60 en diciembre de 2027 para el dólar oficial
+- [tiempoar] Los recursos estimados para las Universidades Nacional son de 9,3 billones de pesos
+- [Germán Martínez] Si no hubiera existido el rechazo de diputados a la propuesta original sobre universidades, sin esa amplia mayoría para esa defensa, jamás se hubiera logrado el acuerdo en el Senado
+- [Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano] No acompañaron los cambios que introdujo el Senado al proyecto de Presupuesto 2027
+- [lpo] Se incluyeron aumentos para Discapacidad y el CENARD
+-- DESPUES deepseek-v4.1-flash-1214 llamada 39 fin=stop --
+TITULAR: La Cámara de Diputados aprobó el Presupuesto 2027 con los cambios introducidos por el Senado
+COMUN (3):
+- El Presupuesto 2027 fue aprobado por la Cámara de Diputados
+- El proyecto incluye cambios en los fondos para las universidades
+- El gobierno logró la aprobación del presupuesto con una amplia mayoría
+DIFERENCIAS (6):
+- [cronista] La inflación bajaría a 18% interanual a diciembre de 2027
+- [tn] La previsión es de $1600 a fines de este año y de $1847,60 en diciembre de 2027 para el dólar oficial
+- [tiempoar] Los recursos estimados para las Universidades Nacional son de 9,3 billones de pesos
+- [Germán Martínez] Si no hubiera existido el rechazo de diputados a la propuesta original sobre universidades, sin esa amplia mayoría para esa defensa, jamás se hubiera logrado el acuerdo en el Senado
+- [Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano] No acompañaron los cambios que introdujo el Senado al proyecto de Presupuesto 2027
+- [lpo] Se incluyeron aumentos para Discapacidad y el CENARD
+-- DESPUES gemma-4-26b-a4b-it llamada 103 fin=stop --
+TITULAR: La Cámara de Diputados aprobó el Presupuesto 2027 con los cambios introducidos por el Senado
+COMUN (2):
+- El Presupuesto 2027 fue aprobado por la Cámara de Diputados
+- El proyecto incluye cambios en los fondos para las universidades
+DIFERENCIAS (6):
+- [cronista] La inflación bajaría a 18% interanual a diciembre de 2027
+- [tn] La previsión es de $1600 a fines de este año y de $1847,60 en diciembre de 2027 para el dólar oficial
+- [tiempoar] Los recursos estimados para las Universidades Nacional son de 9,3 billones de pesos
+- [Germán Martínez] Si no hubiera existido el rechazo de diputados a la propuesta original sobre universidades, sin esa amplia mayoría para esa defensa, jamás se hubiera logrado el acuerdo en el Senado
+- [Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano] No acompañaron los cambios que introdujo el Senado al proyecto de Presupuesto 2027
+- [lpo] Se incluyeron aumentos para Discapacidad y el CENARD

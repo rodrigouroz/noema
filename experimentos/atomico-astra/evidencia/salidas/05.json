@@ -1,0 +1,194 @@
+{
+  "salida": {
+    "titular": "El Gobierno concretó la privatización de AySA por 340 millones de dólares",
+    "comun": [
+      "El Estado vendió el 90% de las acciones de la empresa de agua y cloacas.",
+      "La operación de privatización de AySA se ha concretado.",
+      "El Gobierno recibirá 340 millones de dólares por la venta."
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "La empresa pasará a llamarse Compañía Aguas del Plata S.A. (CAPSA)."
+      },
+      {
+        "quien": "tn",
+        "texto": "Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai como CEO."
+      },
+      {
+        "quien": "tn",
+        "texto": "La licitación contó con la participación de dos consorcios."
+      },
+      {
+        "quien": "tn",
+        "texto": "El monto exacto que ofrecerá el grupo ganador es de US$340,2 millones."
+      },
+      {
+        "quien": "Luis Caputo",
+        "texto": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional."
+      },
+      {
+        "quien": "clarin",
+        "texto": "Los nuevos dueños son empresarios como Walter Román y Mauricio Filiberti a través de un fondo neerlandés."
+      },
+      {
+        "quien": "clarin",
+        "texto": "El sector privado tendrá el servicio por los próximos 30 años."
+      },
+      {
+        "quien": "c5n",
+        "texto": "La medida representa un hito que redundará en más obras y un mejor servicio."
+      },
+      {
+        "quien": "ambito",
+        "texto": "Los fondos se destinarán a afrontar vencimientos de deuda en enero."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Gobierno concretó la privatización de AySA por 340 millones de dólares",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno concretó la privatización de AySA por 340 millones de dólares"
+    },
+    "C0": {
+      "original": "El Estado vendió el 90% de las acciones de la empresa de agua y cloacas.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Estado vendió el 90% de las acciones de la empresa de agua y cloacas."
+    },
+    "C1": {
+      "original": "La operación de privatización de AySA se ha concretado.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La operación de privatización de AySA se ha concretado."
+    },
+    "C2": {
+      "original": "El Gobierno recibirá 340 millones de dólares por la venta.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno recibirá 340 millones de dólares por la venta."
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "La empresa pasará a llamarse Compañía Aguas del Plata S.A. (CAPSA)."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La empresa pasará a llamarse Compañía Aguas del Plata S.A. (CAPSA)."
+    },
+    "D1": {
+      "original": {
+        "quien": "tn",
+        "texto": "Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai como CEO."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai como CEO."
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "La licitación contó con la participación de dos consorcios."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La licitación contó con la participación de dos consorcios."
+    },
+    "D3": {
+      "original": {
+        "quien": "tn",
+        "texto": "El monto exacto que ofrecerá el grupo ganador es de US$340,2 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El monto exacto que ofrecerá el grupo ganador es de US$340,2 millones."
+    },
+    "D4": {
+      "original": {
+        "quien": "Luis Caputo",
+        "texto": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional."
+    },
+    "D5": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Los nuevos dueños son empresarios como Walter Román y Mauricio Filiberti a través de un fondo neerlandés."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los nuevos dueños son empresarios como Walter Román y Mauricio Filiberti a través de un fondo neerlandés."
+    },
+    "D6": {
+      "original": {
+        "quien": "clarin",
+        "texto": "El sector privado tendrá el servicio por los próximos 30 años."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El sector privado tendrá el servicio por los próximos 30 años."
+    },
+    "D7": {
+      "original": {
+        "quien": "c5n",
+        "texto": "La medida representa un hito que redundará en más obras y un mejor servicio."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La medida representa un hito que redundará en más obras y un mejor servicio."
+    },
+    "D8": {
+      "original": {
+        "quien": "ambito",
+        "texto": "Los fondos se destinarán a afrontar vencimientos de deuda en enero."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los fondos se destinarán a afrontar vencimientos de deuda en enero."
+    }
+  }
+}

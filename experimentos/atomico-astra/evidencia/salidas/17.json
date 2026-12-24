@@ -1,0 +1,550 @@
+{
+  "salida": {
+    "titular": "El Gobierno confirmó el pago de un bono previsional de hasta $70.000 en enero de 2027 para jubilados y pensionados de ANSES.",
+    "comun": [
+      "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados y pensionados.",
+      "El bono se pagará en enero de 2027.",
+      "El bono alcanza a los titulares de prestaciones contributivas previsionales a cargo de ANSES.",
+      "El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM).",
+      "El bono también incluye a los titulares de pensiones no contributivas.",
+      "El bono fue oficializado mediante el Decreto 1524/2026 publicado en el Boletín Oficial.",
+      "El decreto lleva las firmas del presidente Javier Milei, el jefe de Gabinete Diego Santilli y la ministra de Capital Humano Sandra Pettovello.",
+      "El bono tendrá carácter no remunerativo.",
+      "El bono no estará sujeto a descuentos.",
+      "El bono no se computará para otros conceptos.",
+      "Cobrarán los $70.000 íntegros los titulares que, al sumar todos sus haberes previsionales vigentes, perciban un ingreso igual o inferior al haber mínimo garantizado.",
+      "El bono se pagará en enero de 2027.",
+      "Los haberes previsionales tendrán un aumento en enero por movilidad."
+    ],
+    "diferencias": [
+      {
+        "quien": "na",
+        "texto": "El cálculo contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual."
+      },
+      {
+        "quien": "tn",
+        "texto": "El bono se pagará junto con los haberes de enero de 2027."
+      },
+      {
+        "quien": "na",
+        "texto": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "quien": "na",
+        "texto": "El bono será para las personas titulares de las prestaciones contributivas previsionales a cargo de ANSES, las beneficiarias de la PUAM y las beneficiarias de pensiones no contributivas por vejez, invalidez, madres de siete hijos o más y demás pensiones no contributivas y pensiones graciables."
+      },
+      {
+        "quien": "tn",
+        "texto": "El valor del bono está congelado desde marzo de 2024."
+      },
+      {
+        "quien": "tn",
+        "texto": "Los haberes tendrán un alza de 1,5% en enero a partir de la actualización por inflación de las prestaciones previsionales."
+      },
+      {
+        "quien": "tn",
+        "texto": "En enero, la jubilación mínima llegaría a $460.603,65."
+      },
+      {
+        "quien": "tn",
+        "texto": "El decreto remarcó que el adicional se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores, evitando así que continúen perdiendo su capacidad de compra."
+      },
+      {
+        "quien": "c5n",
+        "texto": "El monto del bono sigue congelado en $70 mil."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Habrá un esquema proporcional para quienes superen el ingreso mínimo."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El bono alcanza a jubilados y pensionados del sistema contributivo a cargo de ANSES, incluidos los de regímenes nacionales anteriores, especiales derogados y cajas provinciales o municipales transferidas a la Nación."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Para cobrar el bono, la prestación debe estar vigente en el mismo mes en que se liquide."
+      },
+      {
+        "quien": "cronista",
+        "texto": "En las pensiones con varios copartícipes, se los considerará como un único titular."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Las fechas de cobro en enero de 2027 para quienes reciben la jubilación mínima son: lunes 11 de enero para DNI terminados en 0; martes 12 de enero para DNI terminados en 1; miércoles 13 de enero para DNI terminados en 2; jueves 14 de enero para DNI terminados en 3."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Las PNC tienen en enero un reajuste del 1,52%."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El aumento de precios registrado en noviembre fue del 1,5%."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Para las prestaciones que distribuye el organismo previsional se toman los porcentajes de incremento con dos decimales."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La jubilación máxima es de $3.100.037,11."
+      },
+      {
+        "quien": "eldestape",
+        "texto": "El Gobierno volvió a congelar el bono de $70.000 para jubilados en enero."
+      },
+      {
+        "quien": "eldestape",
+        "texto": "El bono debería ser más del triple si se actualiza por inflación."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Gobierno confirmó el pago de un bono previsional de hasta $70.000 en enero de 2027 para jubilados y pensionados de ANSES.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno confirmó el pago de un bono previsional de hasta $70.000 en enero de 2027 para jubilados y pensionados de ANSES."
+    },
+    "C0": {
+      "original": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados y pensionados.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados y pensionados."
+    },
+    "C1": {
+      "original": "El bono se pagará en enero de 2027.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono se pagará en enero de 2027."
+    },
+    "C2": {
+      "original": "El bono alcanza a los titulares de prestaciones contributivas previsionales a cargo de ANSES.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono alcanza a los titulares de prestaciones contributivas previsionales a cargo de ANSES."
+    },
+    "C3": {
+      "original": "El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM).",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM)."
+    },
+    "C4": {
+      "original": "El bono también incluye a los titulares de pensiones no contributivas.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono también incluye a los titulares de pensiones no contributivas."
+    },
+    "C5": {
+      "original": "El bono fue oficializado mediante el Decreto 1524/2026 publicado en el Boletín Oficial.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono fue oficializado mediante el Decreto 1524/2026 publicado en el Boletín Oficial."
+    },
+    "C6": {
+      "original": "El decreto lleva las firmas del presidente Javier Milei, el jefe de Gabinete Diego Santilli y la ministra de Capital Humano Sandra Pettovello.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El decreto lleva las firmas del presidente Javier Milei, el jefe de Gabinete Diego Santilli y la ministra de Capital Humano Sandra Pettovello."
+    },
+    "C7": {
+      "original": "El bono tendrá carácter no remunerativo.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono tendrá carácter no remunerativo."
+    },
+    "C8": {
+      "original": "El bono no estará sujeto a descuentos.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono no estará sujeto a descuentos."
+    },
+    "C9": {
+      "original": "El bono no se computará para otros conceptos.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono no se computará para otros conceptos."
+    },
+    "C10": {
+      "original": "Cobrarán los $70.000 íntegros los titulares que, al sumar todos sus haberes previsionales vigentes, perciban un ingreso igual o inferior al haber mínimo garantizado.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Cobrarán los $70.000 íntegros los titulares que, al sumar todos sus haberes previsionales vigentes, perciban un ingreso igual o inferior al haber mínimo garantizado."
+    },
+    "C11": {
+      "original": "El cálculo contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "atribuido": "na"
+    },
+    "C12": {
+      "original": "El bono se pagará junto con los haberes de enero de 2027.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "recorte literal",
+      "alerta": "complemento literal",
+      "texto": "El bono se pagará en enero de 2027.",
+      "atribuido": "tn"
+    },
+    "C13": {
+      "original": "Los haberes previsionales tendrán un aumento en enero por movilidad.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los haberes previsionales tendrán un aumento en enero por movilidad."
+    },
+    "D0": {
+      "original": {
+        "quien": "iprofesional",
+        "texto": "El beneficio también incluye a los titulares de pensiones no contributivas con ingresos mínimos."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D1": {
+      "original": {
+        "quien": "na",
+        "texto": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+    },
+    "D2": {
+      "original": {
+        "quien": "na",
+        "texto": "El bono será para las personas titulares de las prestaciones contributivas previsionales a cargo de ANSES, las beneficiarias de la PUAM y las beneficiarias de pensiones no contributivas por vejez, invalidez, madres de siete hijos o más y demás pensiones no contributivas y pensiones graciables."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono será para las personas titulares de las prestaciones contributivas previsionales a cargo de ANSES, las beneficiarias de la PUAM y las beneficiarias de pensiones no contributivas por vejez, invalidez, madres de siete hijos o más y demás pensiones no contributivas y pensiones graciables."
+    },
+    "D3": {
+      "original": {
+        "quien": "tn",
+        "texto": "El valor del bono está congelado desde marzo de 2024."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El valor del bono está congelado desde marzo de 2024."
+    },
+    "D4": {
+      "original": {
+        "quien": "tn",
+        "texto": "Los haberes tendrán un alza de 1,5% en enero a partir de la actualización por inflación de las prestaciones previsionales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los haberes tendrán un alza de 1,5% en enero a partir de la actualización por inflación de las prestaciones previsionales."
+    },
+    "D5": {
+      "original": {
+        "quien": "tn",
+        "texto": "En enero, la jubilación mínima llegaría a $460.603,65."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En enero, la jubilación mínima llegaría a $460.603,65."
+    },
+    "D6": {
+      "original": {
+        "quien": "tn",
+        "texto": "Con el bono de $70.000, el monto de la jubilación mínima asciende a $530.603,65."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D7": {
+      "original": {
+        "quien": "tn",
+        "texto": "La PUAM quedaría en $368.482,92."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D8": {
+      "original": {
+        "quien": "tn",
+        "texto": "Las PNC quedarían en $322.422,56."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D9": {
+      "original": {
+        "quien": "tn",
+        "texto": "El decreto remarcó que el adicional se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores, evitando así que continúen perdiendo su capacidad de compra."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El decreto remarcó que el adicional se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores, evitando así que continúen perdiendo su capacidad de compra."
+    },
+    "D10": {
+      "original": {
+        "quien": "c5n",
+        "texto": "El monto del bono sigue congelado en $70 mil."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El monto del bono sigue congelado en $70 mil."
+    },
+    "D11": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Habrá un esquema proporcional para quienes superen el ingreso mínimo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Habrá un esquema proporcional para quienes superen el ingreso mínimo."
+    },
+    "D12": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026."
+    },
+    "D13": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El bono alcanza a jubilados y pensionados del sistema contributivo a cargo de ANSES, incluidos los de regímenes nacionales anteriores, especiales derogados y cajas provinciales o municipales transferidas a la Nación."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono alcanza a jubilados y pensionados del sistema contributivo a cargo de ANSES, incluidos los de regímenes nacionales anteriores, especiales derogados y cajas provinciales o municipales transferidas a la Nación."
+    },
+    "D14": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Para cobrar el bono, la prestación debe estar vigente en el mismo mes en que se liquide."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Para cobrar el bono, la prestación debe estar vigente en el mismo mes en que se liquide."
+    },
+    "D15": {
+      "original": {
+        "quien": "cronista",
+        "texto": "En las pensiones con varios copartícipes, se los considerará como un único titular."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En las pensiones con varios copartícipes, se los considerará como un único titular."
+    },
+    "D16": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Las fechas de cobro en enero de 2027 para quienes reciben la jubilación mínima son: lunes 11 de enero para DNI terminados en 0; martes 12 de enero para DNI terminados en 1; miércoles 13 de enero para DNI terminados en 2; jueves 14 de enero para DNI terminados en 3."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las fechas de cobro en enero de 2027 para quienes reciben la jubilación mínima son: lunes 11 de enero para DNI terminados en 0; martes 12 de enero para DNI terminados en 1; miércoles 13 de enero para DNI terminados en 2; jueves 14 de enero para DNI terminados en 3."
+    },
+    "D17": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Las PNC tienen en enero un reajuste del 1,52%."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las PNC tienen en enero un reajuste del 1,52%."
+    },
+    "D18": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El aumento de precios registrado en noviembre fue del 1,5%."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El aumento de precios registrado en noviembre fue del 1,5%."
+    },
+    "D19": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Para las prestaciones que distribuye el organismo previsional se toman los porcentajes de incremento con dos decimales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Para las prestaciones que distribuye el organismo previsional se toman los porcentajes de incremento con dos decimales."
+    },
+    "D20": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "La jubilación mínima con aumento es de $460.694,40 y con el bono totaliza $530.694,40."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D21": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "La jubilación máxima es de $3.100.037,11."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La jubilación máxima es de $3.100.037,11."
+    },
+    "D22": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "La PUAM con aumento es de $368.555,52 y con el bono totaliza $438.555,52."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D23": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Las PNC por invalidez o vejez con aumento son de $322.486,08 y con el bono totalizan $392.486,08."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D24": {
+      "original": {
+        "quien": "eldestape",
+        "texto": "El Gobierno volvió a congelar el bono de $70.000 para jubilados en enero."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno volvió a congelar el bono de $70.000 para jubilados en enero."
+    },
+    "D25": {
+      "original": {
+        "quien": "eldestape",
+        "texto": "El bono debería ser más del triple si se actualiza por inflación."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono debería ser más del triple si se actualiza por inflación."
+    }
+  }
+}

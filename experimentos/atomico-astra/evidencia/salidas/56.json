@@ -1,0 +1,140 @@
+{
+  "salida": {
+    "titular": "Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio",
+    "comun": [
+      "Jorge Bocacci murió a los 81 años.",
+      "Jorge Bocacci fue el histórico presentador de Titanes en el Ring.",
+      "Jorge Bocacci fue un referente del tango en la radio.",
+      "Jorge Bocacci estaba internado tras atravesar problemas de salud."
+    ],
+    "diferencias": [
+      {
+        "quien": "clarin",
+        "texto": "Jorge Bocacci estaba internado en la ciudad de Mar de Ajó."
+      },
+      {
+        "quien": "c5n",
+        "texto": "La trayectoria de Jorge Bocacci abarca más de medio siglo."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Jorge Bocacci murió este martes."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Jorge Bocacci estaba internado en el Hospital de Mar de Ajó desde hacía semanas."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Jorge Bocacci llegó a la popularidad junto a Martín Karadagián."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio"
+    },
+    "C0": {
+      "original": "Jorge Bocacci murió a los 81 años.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jorge Bocacci murió a los 81 años."
+    },
+    "C1": {
+      "original": "Jorge Bocacci fue el histórico presentador de Titanes en el Ring.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jorge Bocacci fue el histórico presentador de Titanes en el Ring."
+    },
+    "C2": {
+      "original": "Jorge Bocacci fue un referente del tango en la radio.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jorge Bocacci fue un referente del tango en la radio."
+    },
+    "C3": {
+      "original": "Jorge Bocacci estaba internado tras atravesar problemas de salud.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jorge Bocacci estaba internado tras atravesar problemas de salud."
+    },
+    "D0": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Jorge Bocacci estaba internado en la ciudad de Mar de Ajó."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jorge Bocacci estaba internado en la ciudad de Mar de Ajó."
+    },
+    "D1": {
+      "original": {
+        "quien": "c5n",
+        "texto": "La trayectoria de Jorge Bocacci abarca más de medio siglo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La trayectoria de Jorge Bocacci abarca más de medio siglo."
+    },
+    "D2": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Jorge Bocacci murió este martes."
+      },
+      "estados": [
+        "solo_un_medio",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jorge Bocacci murió este martes."
+    },
+    "D3": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Jorge Bocacci estaba internado en el Hospital de Mar de Ajó desde hacía semanas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jorge Bocacci estaba internado en el Hospital de Mar de Ajó desde hacía semanas."
+    },
+    "D4": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Jorge Bocacci llegó a la popularidad junto a Martín Karadagián."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jorge Bocacci llegó a la popularidad junto a Martín Karadagián."
+    }
+  }
+}

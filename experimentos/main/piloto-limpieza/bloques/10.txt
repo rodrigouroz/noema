@@ -1,0 +1,43 @@
+===== ORIGEN 10 aafb829e llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: AySA pasa a manos privadas después de 20 años de gestión estatal
+COMUN (5):
+- La empresa de agua del AMBA pasó a manos privadas después de una licitación
+- El consorcio Compañía Aguas del Plata SA (CAPSA) asumió la conducción de la empresa
+- El nuevo operador se comprometió a invertir USD 2000 millones para el período 2027-2031
+- La concesión se firmó por 30 años, con opción a otros 10
+- El 10% de la empresa sigue en manos de los trabajadores
+DIFERENCIAS (5):
+- [cronista] El ministro de Economía, Luis Caputo, destacó que el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones
+- [lanacion] Del total de aportes del Estado, US$3600 millones se giraron en los años de Malena Galmarini
+- [pagina12] La cifra de 340,2 millones de dólares resulta llamativa si se la compara con el fallo del Ciadi de 2015, cuando la Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés
+- [lanacion] El presidente será Emilio Basavilbaso, que ocupa el lugar que deja Alejo Maxit
+- [lanacion] El día a día quedará a cargo de Maximiliano Kassai, el CEO, con pasado en Walmart, Danone, DirecTV y Prosegur Alarms
+-- DESPUES deepseek-v4.1-flash-1214 llamada 10 fin=stop --
+TITULAR: AySA pasa a manos privadas después de 20 años de gestión estatal
+COMUN (5):
+- La empresa de agua del AMBA pasó a manos privadas después de una licitación
+- El consorcio Compañía Aguas del Plata SA (CAPSA) asumió la conducción de la empresa
+- El nuevo operador se comprometió a invertir USD 2000 millones para el período 2027-2031
+- La concesión se firmó por 30 años, con opción a otros 10
+- El 10% de la empresa sigue en manos de los trabajadores
+DIFERENCIAS (5):
+- [Luis Caputo] El ministro de Economía destacó que el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones
+- [lanacion] Del total de aportes del Estado, US$3600 millones se giraron en los años de Malena Galmarini
+- [pagina12] La cifra de 340,2 millones de dólares resulta llamativa si se la compara con el fallo del Ciadi de 2015, cuando la Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés
+- [lanacion] El presidente será Emilio Basavilbaso, que ocupa el lugar que deja Alejo Maxit
+- [lanacion] El día a día quedará a cargo de Maximiliano Kassai, el CEO, con pasado en Walmart, Danone, DirecTV y Prosegur Alarms
+-- DESPUES gemma-4-26b-a4b-it llamada 74 fin=stop --
+TITULAR: AySA pasa a manos privadas después de 20 años de gestión estatal
+COMUN (5):
+- La empresa de agua del AMBA pasó a manos privadas después de una licitación
+- El consorcio Compañía Aguas del Plata SA (CAPSA) asumió la conducción de la empresa
+- El nuevo operador se comprometió a invertir USD 2000 millones para el período 2027-2031
+- La concesión se firmó por 30 años, con opción a otros 10
+- El 10% de la empresa sigue en manos de los trabajadores
+DIFERENCIAS (5):
+- [cronista] El ministro de Economía, Luis Caputo, destacó que el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA)
+- [lanacion] Del total de aportes del Estado, US$3600 millones se giraron en los años de Malena Galmarini
+- [pagina12] La cifra de 340,2 millones de dólares resulta llamativa si se la compara con el fallo del Ciadi de 2015, cuando la Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés
+- [lanacion] El presidente será Emilio Basavilbaso, que ocupa el lugar que deja Alejo Maxit
+- [lanacion] El día a día quedará a cargo de Maximiliano Kassai, el CEO, con pasado en Walmart, Danone, DirecTV y Prosegur Alarms

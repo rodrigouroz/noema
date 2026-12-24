@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:05:41.672Z",
+    "slug": "glm-4.7-flash-nothink",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "cluster": "2754aecc",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 18182,
+    "input_tokens": 1540,
+    "output_tokens": 1499,
+    "total_tokens": 3039,
+    "est_usd": 0.00069277,
+    "est_neurons": 62.979090909090914,
+    "shape": "choices_message_content",
+    "reasoning_len": 0,
+    "finish_reason": "stop",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "verbatim_12_count": 1,
+    "max_run_len": 12
+  },
+  "extracted_text": "```json\n{\n  \"headline\": \"El Estado vendió el 90% de Aysa y recibió 340 millones de dólares\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"El Estado transfirió el 90% de las acciones de la empresa de agua y saneamiento Aysa a un consorcio privado.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\",\n        \"https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html\",\n        \"https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895\"\n      ]\n    },\n    {\n      \"text\": \"El consorcio privado que ganó la licitación pagó 340,2 millones de dólares por la operación.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\",\n        \"https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html\",\n        \"https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895\"\n      ]\n    },\n    {\n      \"text\": \"Los fondos provenientes de la venta se destinarán a pagar vencimientos de deuda en enero.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\",\n        \"https://www.iprofesional.com/economia/473118-privatizacion-aysa-dio-estado-340-millones-asi-usaran-fondos-diciembre-2026\",\n        \"https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895\"\n      ]\n    },\n    {\n      \"text\": \"El Estado conservará las funciones de regulación y control del servicio de agua.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\",\n        \"https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"Ministerio de Economía\",\n      \"claim\": \"El proceso de privatización de AySA culminó con la venta de las acciones estatales.\",\n      \"sourceUrl\": \"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\"\n    },\n    {\n      \"source\": \"Ministerio de Economía\",\n      \"claim\": \"El sector privado asumirá la operación y las obligaciones del servicio.\",\n      \"sourceUrl\": \"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\"\n    },\n    {\n      \"source\": \"Ministerio de Economía\",\n      \"claim\": \"La privatización es un paso más en el programa de privatizaciones del Gobierno Nacional.\",\n      \"sourceUrl\": \"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\"\n    },\n    {\n      \"source\": \"Ministerio de Economía\",\n      \"claim\": \"La venta representa un hito que redundará en más obras y un mejor servicio.\",\n      \"sourceUrl\": \"https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852\"\n    },\n    {\n      \"source\": \"Aysa\",\n      \"claim\": \"La empresa se llamará Compañía Aguas del Plata S.A. (CAPSA).\",\n      \"sourceUrl\": \"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.iprofesional.com/economia/473118-privatizacion-aysa-dio-estado-340-millones-asi-usaran-fondos-diciembre-2026\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852\",\n      \"tone\": \"favorable\"\n    },\n    {\n      \"url\": \"https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895\",\n      \"tone\": \"descriptivo\"\n    }\n  ]\n}\n```",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1540,
+    "completion_tokens": 1499,
+    "total_tokens": 3039,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 63.03360366821289
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852",
+        "span": "representa un hito que redundara en mas obras y un mejor servicio",
+        "field_text": "La venta representa un hito que redundará en más obras y un mejor servicio."
+      }
+    ],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 12,
+    "max_run_span": "representa un hito que redundara en mas obras y un mejor servicio",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 4,
+      "favorable": 1
+    },
+    "output": {
+      "headline": "El Estado vendió el 90% de Aysa y recibió 340 millones de dólares",
+      "sharedFacts": [
+        {
+          "text": "El Estado transfirió el 90% de las acciones de la empresa de agua y saneamiento Aysa a un consorcio privado.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/",
+            "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+            "https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895"
+          ]
+        },
+        {
+          "text": "El consorcio privado que ganó la licitación pagó 340,2 millones de dólares por la operación.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/",
+            "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+            "https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895"
+          ]
+        },
+        {
+          "text": "Los fondos provenientes de la venta se destinarán a pagar vencimientos de deuda en enero.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/",
+            "https://www.iprofesional.com/economia/473118-privatizacion-aysa-dio-estado-340-millones-asi-usaran-fondos-diciembre-2026",
+            "https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895"
+          ]
+        },
+        {
+          "text": "El Estado conservará las funciones de regulación y control del servicio de agua.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/",
+            "https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Ministerio de Economía",
+          "claim": "El proceso de privatización de AySA culminó con la venta de las acciones estatales.",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/"
+        },
+        {
+          "source": "Ministerio de Economía",
+          "claim": "El sector privado asumirá la operación y las obligaciones del servicio.",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/"
+        },
+        {
+          "source": "Ministerio de Economía",
+          "claim": "La privatización es un paso más en el programa de privatizaciones del Gobierno Nacional.",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/"
+        },
+        {
+          "source": "Ministerio de Economía",
+          "claim": "La venta representa un hito que redundará en más obras y un mejor servicio.",
+          "sourceUrl": "https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852"
+        },
+        {
+          "source": "Aysa",
+          "claim": "La empresa se llamará Compañía Aguas del Plata S.A. (CAPSA).",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.iprofesional.com/economia/473118-privatizacion-aysa-dio-estado-340-millones-asi-usaran-fondos-diciembre-2026",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852",
+          "tone": "favorable"
+        },
+        {
+          "url": "https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

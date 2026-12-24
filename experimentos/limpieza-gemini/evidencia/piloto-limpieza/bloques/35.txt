@@ -1,0 +1,70 @@
+===== ORIGEN 35 7c48c59d mistral-small-3.1-24b-instruct =====
+-- ANTES --
+TITULAR: El dólar oficial y el dólar blue cotizan estables este miércoles 23 de diciembre.
+COMUN (2):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta.
+- El dólar blue cotiza a $1685 para la compra y $1705 para la venta.
+DIFERENCIAS (17):
+- [cronista] El dólar blue baja $5 en la tercera rueda de la semana.
+- [cronista] El dólar oficial acumula una suba de $25 en lo que va de diciembre.
+- [cronista] El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta.
+- [cronista] La brecha entre el dólar blue y el oficial es de 3,32%.
+- [cronista] El dólar tarjeta para servicios digitales y turismo queda a $2151,50.
+- [cronista] El dólar mayorista está lejos del tope de la banda cambiaria que el BCRA fija hoy en $2021,49.
+- [cronista] Desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación.
+- [cronista] El Banco Central (BCRA) continúa comprando dólares como parte del plan de acumulación de reservas.
+- [lanacion] El dólar oficial cerró ayer a $1605 para la compra y $1655 para la venta.
+- [clarin] El dólar mayorista opera a $1628.
+- [clarin] El dólar MEP cotiza a $1664,22.
+- [clarin] El dólar CCL cotiza a $1757,68.
+- [clarin] El dólar Cripto cotiza a $1737,29.
+- [clarin] El dólar blue aumentó $175 u 11,44% en lo que va del año.
+- [clarin] El dólar blue cerró noviembre a $1680.
+- [clarin] El dólar blue cerró 2025 a $1530.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 35 fin=stop --
+TITULAR: El dólar oficial y el dólar blue cotizan estables este miércoles 23 de diciembre.
+COMUN (2):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta.
+- El dólar blue cotiza a $1685 para la compra y $1705 para la venta.
+DIFERENCIAS (17):
+- [cronista] El dólar blue baja $5 en la tercera rueda de la semana.
+- [cronista] El dólar oficial acumula una suba de $25 en lo que va de diciembre.
+- [cronista] El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta.
+- [cronista] La brecha entre el dólar blue y el oficial es de 3,32%.
+- [cronista] El dólar tarjeta para servicios digitales y turismo queda a $2151,50.
+- [cronista] El dólar mayorista está lejos del tope de la banda cambiaria que el BCRA fija hoy en $2021,49.
+- [cronista] Desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación.
+- [cronista] El Banco Central (BCRA) continúa comprando dólares como parte del plan de acumulación de reservas.
+- [lanacion] El dólar oficial cerró ayer a $1605 para la compra y $1655 para la venta.
+- [tn] El dólar mayorista opera a $1628.
+- [tn] El dólar MEP cotiza a $1664,22.
+- [tn] El dólar CCL cotiza a $1757,68.
+- [tn] El dólar Cripto cotiza a $1737,29.
+- [tn] El dólar blue aumentó $175 u 11,44% en lo que va del año.
+- [tn] El dólar blue cerró noviembre a $1680.
+- [tn] El dólar blue cerró 2025 a $1530.
+-- DESPUES gemma-4-26b-a4b-it llamada 99 fin=stop --
+TITULAR: El dólar oficial y el dólar blue cotizan este miércoles 23 de diciembre.
+COMUN (2):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta.
+- El dólar blue cotiza a $1685 para la compra y $1705 para la venta.
+DIFERENCIAS (17):
+- [cronista] El dólar blue baja $5 en la tercera rueda de la semana.
+- [cronista] El dólar oficial acumula una suba de $25 en lo que va de diciembre.
+- [cronista] El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta.
+- [cronista] La brecha entre el dólar blue y el oficial es de 3,32%.
+- [cronista] El dólar tarjeta para servicios digitales y turismo queda a $2151,50.
+- [cronista] El dólar mayorista está lejos del tope de la banda cambiaria que el BCRA fija hoy en $2021,49.
+- [cronista] Desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación.
+- [cronista] El Banco Central (BCRA) continúa comprando dólares como parte del plan de acumulación de reservas.
+- [lanacion] El dólar oficial cerró ayer a $1605 para la compra y $1655 para la venta.
+- [tn] El dólar mayorista opera a $1628.
+- [tn] El dólar MEP cotiza a $1664,22.
+- [tn] El dólar CCL cotiza a $1757,68.
+- [tn] El dólar Cripto cotiza a $1737,29.
+- [tn] El dólar blue aumentó $175 u 11,44% en lo que va del año.
+- [tn] El dólar blue cerró noviembre a $1680.
+- [tn] El dólar blue cerró 2025 a $1530.

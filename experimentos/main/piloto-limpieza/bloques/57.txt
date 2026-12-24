@@ -1,0 +1,40 @@
+===== ORIGEN 57 797abecf mistral-small-3.1-24b-instruct =====
+-- ANTES --
+TITULAR: Condenan a seis profesionales por la muerte de Diego Maradona
+COMUN (4):
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a seis profesionales por la muerte de Diego Maradona.
+- Leopoldo Luque, el neurocirujano y médico personal de Maradona, recibió una condena de diez años de prisión.
+- Agustina Cosachov, la psiquiatra, fue condenada a nueve años de prisión.
+- Nancy Forlini, la coordinadora de Swiss Medical, recibió una pena de ocho años de prisión.
+DIFERENCIAS (5):
+- [tiempoar] El tribunal rechazó los pedidos de detención inmediata de aquellos condenados con pena mayor a los tres años.
+- [ambito] El proceso llevó más de 8 meses.
+- [tiempoar] El tribunal también dictó veredictos condenatorios contra el psicólogo Carlos Díaz, el coordinador de enfermería Mariano Perroni y el enfermero Carlos Almirón.
+- [pagina12] Según el fallo, seis días antes de la muerte ya había señales: taquicardia, hinchazón, días en cama.
+- [lanacion] El vínculo entre Luque y Maradona comenzó años atrás.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 57 fin=stop --
+TITULAR: Condenan a seis profesionales por la muerte de Diego Maradona
+COMUN (4):
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a seis profesionales por la muerte de Diego Maradona.
+- Leopoldo Luque, el neurocirujano y médico personal de Maradona, recibió una condena de diez años de prisión.
+- Agustina Cosachov, la psiquiatra, fue condenada a nueve años de prisión.
+- Nancy Forlini, la coordinadora de Swiss Medical, recibió una pena de ocho años de prisión.
+DIFERENCIAS (5):
+- [tiempoar] El tribunal rechazó los pedidos de detención inmediata de aquellos condenados con pena mayor a los tres años.
+- [ambito] El proceso llevó más de 8 meses.
+- [tiempoar] El tribunal también dictó veredictos condenatorios contra el psicólogo Carlos Díaz, el coordinador de enfermería Mariano Perroni y el enfermero Carlos Almirón.
+- [pagina12] Según el fallo, seis días antes de la muerte ya había señales: taquicardia, hinchazón, días en cama.
+- [lanacion] El vínculo entre Luque y Maradona comenzó años atrás.
+-- DESPUES gemma-4-26b-a4b-it llamada 121 fin=stop --
+TITULAR: Condenan a seis profesionales por la muerte de Diego Maradona
+COMUN (4):
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a seis profesionales por la muerte de Diego Maradona.
+- Leopoldo Luque, el neurocirujano y médico personal de Maradona, recibió una condena de diez años de prisión.
+- Agustina Cosachov, la psiquiatra, fue condenada a nueve años de prisión.
+- Nancy Forlini, la coordinadora de Swiss Medical, recibió una pena de ocho años de prisión.
+DIFERENCIAS (5):
+- [tiempoar] El tribunal rechazó los pedidos de detención inmediata de aquellos condenados con pena mayor a los tres años.
+- [ambito] El proceso llevó más de 8 meses.
+- [tiempoar] El tribunal también dictó veredictos condenatorios contra el psicólogo Carlos Díaz, el coordinador de enfermería Mariano Perroni y el enfermero Carlos Almirón.
+- [pagina12] Según el fallo, seis días antes de la muerte ya había señales: taquicardia, hinchazón, días en cama.
+- [lanacion] El vínculo entre Luque y Maradona comenzó años atrás.

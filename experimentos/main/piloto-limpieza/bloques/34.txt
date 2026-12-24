@@ -1,0 +1,60 @@
+===== ORIGEN 34 7c48c59d gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: Cotización del dólar oficial y blue este miércoles 23 de diciembre
+COMUN (2):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.
+- El dólar blue se ubica en $1705 para la venta.
+DIFERENCIAS (14):
+- [cronista] El dólar blue cotiza a $1685 para la compra.
+- [cronista] La brecha entre el blue y el oficial es de 3,32%.
+- [cronista] El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026 ($1530).
+- [cronista] La brecha entre el blue y el oficial es de 3,02%.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta.
+- [cronista] Durante noviembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre.
+- [cronista] Durante diciembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre.
+- [tn] El dólar blue opera a $1685 para la compra.
+- [tn] El dólar blue aumentó $175 (11,44%) en lo que va del año.
+- [tn] El dólar mayorista opera a $1628.
+- [tn] El dólar mayorista subió un 11,89% en lo que va del año.
+- [tn] Cotizaciones de otros dólares: MEP $1664,22; CCL $1757,68; Cripto $1737,29.
+- [tn] El dólar blue cerró enero de 2026 a $1470.
+- [tn] El dólar blue cerró el año 2025 a $1530.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 34 fin=stop --
+TITULAR: Cotización del dólar oficial y blue este miércoles 23 de diciembre
+COMUN (2):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.
+- El dólar blue se ubica en $1705 para la venta.
+DIFERENCIAS (14):
+- [cronista] El dólar blue cotiza a $1685 para la compra.
+- [cronista] La brecha entre el blue y el oficial es de 3,32%.
+- [cronista] El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026 ($1530).
+- [cronista] La brecha entre el blue y el oficial es de 3,02%.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta.
+- [cronista] Durante noviembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre.
+- [cronista] Durante diciembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre.
+- [tn] El dólar blue opera a $1685 para la compra.
+- [tn] El dólar blue aumentó $175 (11,44%) en lo que va del año.
+- [tn] El dólar mayorista opera a $1628.
+- [tn] El dólar mayorista subió un 11,89% en lo que va del año.
+- [tn] Cotizaciones de otros dólares: MEP $1664,22; CCL $1757,68; Cripto $1737,29.
+- [tn] El dólar blue cerró enero de 2026 a $1470.
+- [tn] El dólar blue cerró el año 2025 a $1530.
+-- DESPUES gemma-4-26b-a4b-it llamada 98 fin=stop --
+TITULAR: Cotización del dólar oficial y blue este miércoles 23 de diciembre
+COMUN (2):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.
+- El dólar blue se ubica en $1705 para la venta.
+DIFERENCIAS (13):
+- [cronista] El dólar blue cotiza a $1685 para la compra.
+- [cronista] La brecha entre el blue y el oficial es de 3,32%.
+- [cronista] El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026 ($1530).
+- [cronista] La brecha entre el blue y el oficial es de 3,02%.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta.
+- [cronista] Durante diciembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre.
+- [tn] El dólar blue opera a $1685 para la compra.
+- [tn] El dólar blue aumentó $175 (11,44%) en lo que va del año.
+- [tn] El dólar mayorista opera a $1628.
+- [tn] El dólar mayorista subió un 11,89% en lo que va del año.
+- [tn] Cotizaciones de otros dólares: MEP $1664,22; CCL $1757,68; Cripto $1737,29.
+- [tn] El dólar blue cerró enero de 2026 a $1470.
+- [tn] El dólar blue cerró el año 2025 a $1530.

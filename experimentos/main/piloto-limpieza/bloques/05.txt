@@ -1,0 +1,49 @@
+===== ORIGEN 5 2754aecc gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: El Gobierno concretó la privatización de AySA por 340 millones de dólares
+COMUN (3):
+- El Estado vendió el 90% de las acciones de la empresa de agua y cloacas.
+- La operación de privatización de AySA se ha concretado.
+- El Gobierno recibirá 340 millones de dólares por la venta.
+DIFERENCIAS (9):
+- [tn] La empresa pasará a llamarse Compañía Aguas del Plata S.A. (CAPSA).
+- [tn] Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai como CEO.
+- [tn] El monto exacto que recibirá el Tesoro es de US$340,2 millones.
+- [tn] El comprador es el grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl.
+- [Luis Caputo] Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional.
+- [clarin] Los empresarios Walter Román y Mauricio Filiberti, a través de un fondo neerlandés, gestionarán el servicio por los próximos 30 años.
+- [iprofesional] Los recursos se destinarán a aliviar obligaciones financieras inmediatas.
+- [c5n] La medida representa un hito que redundará en más obras y un mejor servicio.
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 5 fin=stop --
+TITULAR: El Gobierno concretó la privatización de AySA por 340 millones de dólares
+COMUN (3):
+- El Estado vendió el 90% de las acciones de la empresa de agua y cloacas.
+- La operación de privatización de AySA se ha concretado.
+- El Gobierno recibirá 340 millones de dólares por la venta.
+DIFERENCIAS (9):
+- [tn] La empresa pasará a llamarse Compañía Aguas del Plata S.A. (CAPSA).
+- [tn] Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai como CEO.
+- [tn] El monto exacto que recibirá el Tesoro es de US$340,2 millones.
+- [tn] El comprador es el grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl.
+- [Luis Caputo] Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional.
+- [clarin] Los empresarios Walter Román y Mauricio Filiberti, a través de un fondo neerlandés, gestionarán el servicio por los próximos 30 años.
+- [iprofesional] Los recursos se destinarán a aliviar obligaciones financieras inmediatas.
+- [c5n] La medida representa un hito que redundará en más obras y un mejor servicio.
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero.
+-- DESPUES gemma-4-26b-a4b-it llamada 69 fin=stop --
+TITULAR: El Gobierno concretó la privatización de AySA por 340 millones de dólares
+COMUN (3):
+- El Estado vendió el 90% de las acciones de la empresa de agua y cloacas.
+- La operación de privatización de AySA se ha concretado.
+- El Gobierno recibirá 340 millones de dólares por la venta.
+DIFERENCIAS (9):
+- [tn] La empresa pasará a llamarse Compañía Aguas del Plata S.A. (CAPSA).
+- [tn] Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai como CEO.
+- [tn] El monto exacto que recibirá el Tesoro es de US$340,2 millones.
+- [tn] El comprador es el grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl.
+- [Luis Caputo] Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional.
+- [clarin] Los empresarios Walter Román y Mauricio Filiberti, a través de un fondo neerlandés, gestionarán el servicio por los próximos 30 años.
+- [iprofesional] Los recursos se destinarán a aliviar obligaciones financieras inmediatas.
+- [c5n] La medida representa un hito que redundará en más obras y un mejor servicio.
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero.

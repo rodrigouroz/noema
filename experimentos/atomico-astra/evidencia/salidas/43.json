@@ -1,0 +1,146 @@
+{
+  "salida": {
+    "titular": "Senadores de La Libertad Avanza almorzaron con guitarra en El Tropezón tras la sesión fallida del Senado",
+    "comun": [
+      "Los senadores de La Libertad Avanza almorzaron en el bodegón El Tropezón, ubicado a la vuelta del Congreso.",
+      "La sesión del Senado en la que se iba a tratar el acuerdo comercial con Estados Unidos no alcanzó el quórum necesario.",
+      "Patricia Bullrich no participó del almuerzo de los senadores libertarios en El Tropezón."
+    ],
+    "diferencias": [
+      {
+        "quien": "lpo",
+        "texto": "En el almuerzo se sirvieron Negronis, Fernet con Coca, Aperoles y caipirinhas."
+      },
+      {
+        "quien": "lpo",
+        "texto": "El senador Joaquín Benegas Lynch tocó la guitarra para interpretar unas zambas."
+      },
+      {
+        "quien": "lpo",
+        "texto": "El senador Agustín Monteverde publicó un video en el que todo el bloque interpreta una versión de 'Zamba por vos', de Alfredo Zitarrosa."
+      },
+      {
+        "quien": "fuentes de Casa de Gobierno",
+        "texto": "Dijeron a LPO que Patricia Bullrich 'jugó mal, a media máquina como viene haciendo'."
+      },
+      {
+        "quien": "libertarios",
+        "texto": "Dijeron a LPO, sobre la ausencia de Bullrich, que 'no existen los almuerzos gratis'."
+      },
+      {
+        "quien": "eldestape",
+        "texto": "Patricia Bullrich reunió a su equipo con regalos tras la sesión caída."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Senadores de La Libertad Avanza almorzaron con guitarra en El Tropezón tras la sesión fallida del Senado",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Senadores de La Libertad Avanza almorzaron con guitarra en El Tropezón tras la sesión fallida del Senado"
+    },
+    "C0": {
+      "original": "Los senadores de La Libertad Avanza almorzaron en el bodegón El Tropezón, ubicado a la vuelta del Congreso.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los senadores de La Libertad Avanza almorzaron en el bodegón El Tropezón, ubicado a la vuelta del Congreso."
+    },
+    "C1": {
+      "original": "La sesión del Senado en la que se iba a tratar el acuerdo comercial con Estados Unidos no alcanzó el quórum necesario.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La sesión del Senado en la que se iba a tratar el acuerdo comercial con Estados Unidos no alcanzó el quórum necesario."
+    },
+    "C2": {
+      "original": "Patricia Bullrich no participó del almuerzo de los senadores libertarios en El Tropezón.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Patricia Bullrich no participó del almuerzo de los senadores libertarios en El Tropezón."
+    },
+    "D0": {
+      "original": {
+        "quien": "lpo",
+        "texto": "En el almuerzo se sirvieron Negronis, Fernet con Coca, Aperoles y caipirinhas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En el almuerzo se sirvieron Negronis, Fernet con Coca, Aperoles y caipirinhas."
+    },
+    "D1": {
+      "original": {
+        "quien": "lpo",
+        "texto": "El senador Joaquín Benegas Lynch tocó la guitarra para interpretar unas zambas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El senador Joaquín Benegas Lynch tocó la guitarra para interpretar unas zambas."
+    },
+    "D2": {
+      "original": {
+        "quien": "lpo",
+        "texto": "El senador Agustín Monteverde publicó un video en el que todo el bloque interpreta una versión de 'Zamba por vos', de Alfredo Zitarrosa."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El senador Agustín Monteverde publicó un video en el que todo el bloque interpreta una versión de 'Zamba por vos', de Alfredo Zitarrosa."
+    },
+    "D3": {
+      "original": {
+        "quien": "fuentes de Casa de Gobierno",
+        "texto": "Dijeron a LPO que Patricia Bullrich 'jugó mal, a media máquina como viene haciendo'."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Dijeron a LPO que Patricia Bullrich 'jugó mal, a media máquina como viene haciendo'."
+    },
+    "D4": {
+      "original": {
+        "quien": "libertarios",
+        "texto": "Dijeron a LPO, sobre la ausencia de Bullrich, que 'no existen los almuerzos gratis'."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Dijeron a LPO, sobre la ausencia de Bullrich, que 'no existen los almuerzos gratis'."
+    },
+    "D5": {
+      "original": {
+        "quien": "eldestape",
+        "texto": "Patricia Bullrich reunió a su equipo con regalos tras la sesión caída."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Patricia Bullrich reunió a su equipo con regalos tras la sesión caída."
+    }
+  }
+}

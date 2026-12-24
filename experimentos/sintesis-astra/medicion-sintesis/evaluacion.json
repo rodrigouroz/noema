@@ -1,0 +1,2097 @@
+[
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "aafb829e",
+    "intento": 0,
+    "archivo": "70b-aafb829e-0.json",
+    "tokens": {
+      "prompt_tokens": 2178,
+      "completion_tokens": 851,
+      "total_tokens": 3029,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 232.37152099609375
+    },
+    "inicio": 1798034031.3416033,
+    "ms": 23494,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A1",
+        "cronista",
+        14,
+        "el nuevo operador debera ejecutar un plan de accion obligatorio de 2",
+        29
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "aafb829e",
+    "intento": 0,
+    "archivo": "8b-aafb829e-0.json",
+    "tokens": {
+      "prompt_tokens": 2177,
+      "completion_tokens": 4096,
+      "total_tokens": 6273,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 151.78472900390625
+    },
+    "inicio": 1798034056.684247,
+    "ms": 23318,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "aafb829e",
+    "intento": 0,
+    "archivo": "mistral-aafb829e-0.json",
+    "tokens": {
+      "prompt_tokens": 2172,
+      "completion_tokens": 1475,
+      "total_tokens": 3647,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 143.7044677734375
+    },
+    "inicio": 1798034056.6823,
+    "ms": 24549,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A1",
+        "cronista",
+        14,
+        "el nuevo operador debera ejecutar un plan de accion obligatorio de 2",
+        29
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "f48edad7",
+    "intento": 0,
+    "archivo": "70b-f48edad7-0.json",
+    "tokens": {
+      "prompt_tokens": 1333,
+      "completion_tokens": 539,
+      "total_tokens": 1872,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 145.93807983398438
+    },
+    "inicio": 1798034066.538475,
+    "ms": 18485,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "H1",
+        "tn",
+        12,
+        "de la base naval estadounidense de la bahia de guantanamo en cuba",
+        29
+      ],
+      [
+        "A1",
+        "tn",
+        28,
+        "las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de cuba en",
+        28
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "2754aecc",
+    "intento": 0,
+    "archivo": "8b-2754aecc-0.json",
+    "tokens": {
+      "prompt_tokens": 1781,
+      "completion_tokens": 4096,
+      "total_tokens": 5877,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 150.15377807617188
+    },
+    "inicio": 1798034066.537541,
+    "ms": 19073,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "2754aecc",
+    "intento": 0,
+    "archivo": "70b-2754aecc-0.json",
+    "tokens": {
+      "prompt_tokens": 1782,
+      "completion_tokens": 611,
+      "total_tokens": 2393,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 172.6578369140625
+    },
+    "inicio": 1798034066.5345905,
+    "ms": 19613,
+    "estado": 200,
+    "razon": "OK",
+    "sin": "OK",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "6692d760",
+    "intento": 0,
+    "archivo": "8b-6692d760-0.json",
+    "tokens": {
+      "prompt_tokens": 4904,
+      "completion_tokens": 4096,
+      "total_tokens": 9000,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 163.01605224609375
+    },
+    "inicio": 1798034066.5330818,
+    "ms": 23634,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "2754aecc",
+    "intento": 0,
+    "archivo": "mistral-2754aecc-0.json",
+    "tokens": {
+      "prompt_tokens": 1885,
+      "completion_tokens": 1509,
+      "total_tokens": 3394,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 136.2726593017578
+    },
+    "inicio": 1798034066.5363514,
+    "ms": 25007,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "H1",
+        "tn",
+        14,
+        "del 90 de las acciones de agua y saneamientos argentinos aysa a",
+        20
+      ],
+      [
+        "H2",
+        "tn",
+        14,
+        "integrado por rowing arcos saneamento e participacoes sa phx aqua ar bv",
+        21
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "f48edad7",
+    "intento": 0,
+    "archivo": "mistral-f48edad7-0.json",
+    "tokens": {
+      "prompt_tokens": 1340,
+      "completion_tokens": 872,
+      "total_tokens": 2212,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 86.7393798828125
+    },
+    "inicio": 1798034085.0246806,
+    "ms": 14880,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A1",
+        "tn",
+        21,
+        "el presidente estadounidense donald trump habia declarado que algo muy espectacular y",
+        21
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "f48edad7",
+    "intento": 0,
+    "archivo": "8b-f48edad7-0.json",
+    "tokens": {
+      "prompt_tokens": 1332,
+      "completion_tokens": 4096,
+      "total_tokens": 5428,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 148.30455017089844
+    },
+    "inicio": 1798034085.6112828,
+    "ms": 26256,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "c26acb22",
+    "intento": 0,
+    "archivo": "8b-c26acb22-0.json",
+    "tokens": {
+      "prompt_tokens": 3400,
+      "completion_tokens": 4096,
+      "total_tokens": 7496,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 156.8217315673828
+    },
+    "inicio": 1798034099.9060113,
+    "ms": 26389,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "c26acb22",
+    "intento": 0,
+    "archivo": "mistral-c26acb22-0.json",
+    "tokens": {
+      "prompt_tokens": 3628,
+      "completion_tokens": 2153,
+      "total_tokens": 5781,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 224.3468017578125
+    },
+    "inicio": 1798034091.5451128,
+    "ms": 37214,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "H1",
+        "na",
+        16,
+        "el gobierno confirmo el pago de un bono extraordinario previsional de hasta",
+        22
+      ],
+      [
+        "H1",
+        "eldestape",
+        16,
+        "el gobierno confirmo el pago de un bono extraordinario previsional de hasta",
+        22
+      ],
+      [
+        "H7",
+        "tn",
+        20,
+        "firmado por el presidente javier milei el jefe de gabinete diego santilli",
+        27
+      ],
+      [
+        "A1",
+        "iprofesional",
+        12,
+        "puam y a los titulares de pensiones no contributivas con ingresos minimos",
+        27
+      ],
+      [
+        "A2",
+        "c5n",
+        20,
+        "el haber completo sera para quienes perciban hasta la minima y habra",
+        20
+      ],
+      [
+        "A3",
+        "lanacion",
+        15,
+        "un incremento del 1 52 en concordancia con el aumento de precios",
+        25
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "6692d760",
+    "intento": 0,
+    "archivo": "mistral-6692d760-0.json",
+    "tokens": {
+      "prompt_tokens": 4806,
+      "completion_tokens": 4096,
+      "total_tokens": 8902,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 359.9949035644531
+    },
+    "inicio": 1798034066.5310218,
+    "ms": 68721,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "911d6b30",
+    "intento": 0,
+    "archivo": "70b-911d6b30-0.json",
+    "tokens": {
+      "prompt_tokens": 2608,
+      "completion_tokens": 1018,
+      "total_tokens": 3626,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 278.0411071777344
+    },
+    "inicio": 1798034111.8686876,
+    "ms": 31381,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "H3",
+        "tn",
+        14,
+        "el proyecto abarca una superficie de 463 kilometros cuadrados en la provincia",
+        14
+      ],
+      [
+        "A1",
+        "cronista",
+        18,
+        "tercer proyecto que impulsa ypf bajo el rigi para el desarrollo de",
+        22
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "c26acb22",
+    "intento": 0,
+    "archivo": "70b-c26acb22-0.json",
+    "tokens": {
+      "prompt_tokens": 3401,
+      "completion_tokens": 1917,
+      "total_tokens": 5318,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 483.3085632324219
+    },
+    "inicio": 1798034086.1482906,
+    "ms": 60527,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "H2",
+        "tn",
+        13,
+        "tambien se otorgara a titulares de la pension universal para el adulto",
+        25
+      ],
+      [
+        "H6",
+        "na",
+        21,
+        "titulares de las prestaciones contributivas previsionales a cargo de la anses las",
+        51
+      ],
+      [
+        "H6",
+        "na",
+        23,
+        "y las beneficiarias de pensiones no contributivas por vejez invalidez madres de",
+        51
+      ],
+      [
+        "H6",
+        "lanacion",
+        16,
+        "por vejez invalidez madres de siete hijos o mas y demas pensiones",
+        51
+      ],
+      [
+        "H9",
+        "na",
+        21,
+        "titulares de las prestaciones contributivas previsionales a cargo de la anses las",
+        51
+      ],
+      [
+        "H9",
+        "na",
+        22,
+        "y las beneficiarias de pensiones no contributivas por vejez invalidez madres de",
+        51
+      ],
+      [
+        "H9",
+        "lanacion",
+        15,
+        "por vejez invalidez madres de siete hijos o mas y demas pensiones",
+        51
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "911d6b30",
+    "intento": 0,
+    "archivo": "mistral-911d6b30-0.json",
+    "tokens": {
+      "prompt_tokens": 2825,
+      "completion_tokens": 1652,
+      "total_tokens": 4477,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 173.45587158203125
+    },
+    "inicio": 1798034128.7599535,
+    "ms": 28765,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "H1",
+        "cronista",
+        12,
+        "solicitud de adhesion al regimen de incentivo para grandes inversiones rigi para",
+        36
+      ],
+      [
+        "H1",
+        "lanacion",
+        13,
+        "una solicitud de adhesion al regimen de incentivo para grandes inversiones rigi",
+        36
+      ],
+      [
+        "H1",
+        "tn",
+        24,
+        "solicitud de adhesion al regimen de incentivo para grandes inversiones rigi para",
+        36
+      ],
+      [
+        "H5",
+        "cronista",
+        12,
+        "alcanzaria una meseta de 110 000 barriles diarios entre 2030 y 2050",
+        16
+      ],
+      [
+        "H5",
+        "tn",
+        16,
+        "la produccion de petroleo alcanzaria una meseta de 110 000 barriles diarios",
+        16
+      ],
+      [
+        "A2",
+        "tn",
+        26,
+        "la construccion de una planta de tratamiento de crudo cuatro plantas compresoras",
+        29
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "911d6b30",
+    "intento": 0,
+    "archivo": "8b-911d6b30-0.json",
+    "tokens": {
+      "prompt_tokens": 2607,
+      "completion_tokens": 4096,
+      "total_tokens": 6703,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 153.5557098388672
+    },
+    "inicio": 1798034135.252619,
+    "ms": 23827,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "27817b2c",
+    "intento": 0,
+    "archivo": "70b-27817b2c-0.json",
+    "tokens": {
+      "prompt_tokens": 2921,
+      "completion_tokens": 818,
+      "total_tokens": 3739,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 245.42703247070312
+    },
+    "inicio": 1798034143.251223,
+    "ms": 24639,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A1",
+        "lanacion",
+        12,
+        "reduce costos operativos y da herramientas para que la flota nacional crezca",
+        14
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "aafb829e",
+    "intento": 0,
+    "archivo": "scout-aafb829e-0.json",
+    "tokens": null,
+    "inicio": 1798034056.6819282,
+    "error": "ReadTimeout",
+    "ms": 120130,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "27817b2c",
+    "intento": 0,
+    "archivo": "8b-27817b2c-0.json",
+    "tokens": {
+      "prompt_tokens": 2920,
+      "completion_tokens": 4096,
+      "total_tokens": 7016,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 154.84481811523438
+    },
+    "inicio": 1798034159.080892,
+    "ms": 20449,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "27817b2c",
+    "intento": 0,
+    "archivo": "mistral-27817b2c-0.json",
+    "tokens": {
+      "prompt_tokens": 2947,
+      "completion_tokens": 1409,
+      "total_tokens": 4356,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 165.076171875
+    },
+    "inicio": 1798034157.5260966,
+    "ms": 22908,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A2",
+        "perfil",
+        13,
+        "los gremios maritimos rechazan la reforma por su impacto en el empleo",
+        13
+      ],
+      [
+        "A3",
+        "pagina12",
+        12,
+        "la iniciativa flexibiliza las reglas del transporte de cargas entre puertos nacionales",
+        12
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "6692d760",
+    "intento": 0,
+    "archivo": "70b-6692d760-0.json",
+    "tokens": null,
+    "inicio": 1798034066.5302827,
+    "ms": 120102,
+    "estado": 408,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "6692d760",
+    "intento": 0,
+    "archivo": "scout-6692d760-0.json",
+    "tokens": null,
+    "inicio": 1798034066.53075,
+    "error": "ReadTimeout",
+    "ms": 120130,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "2754aecc",
+    "intento": 0,
+    "archivo": "scout-2754aecc-0.json",
+    "tokens": null,
+    "inicio": 1798034066.5355325,
+    "error": "ReadTimeout",
+    "ms": 120125,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "f48edad7",
+    "intento": 0,
+    "archivo": "scout-f48edad7-0.json",
+    "tokens": null,
+    "inicio": 1798034066.5428107,
+    "error": "ReadTimeout",
+    "ms": 120124,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "c26acb22",
+    "intento": 0,
+    "archivo": "scout-c26acb22-0.json",
+    "tokens": null,
+    "inicio": 1798034090.1682146,
+    "error": "ReadTimeout",
+    "ms": 120119,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "dcf173e8",
+    "intento": 0,
+    "archivo": "8b-dcf173e8-0.json",
+    "tokens": {
+      "prompt_tokens": 2703,
+      "completion_tokens": 4096,
+      "total_tokens": 6799,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 153.9510955810547
+    },
+    "inicio": 1798034186.6337597,
+    "ms": 26947,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "dcf173e8",
+    "intento": 0,
+    "archivo": "mistral-dcf173e8-0.json",
+    "tokens": {
+      "prompt_tokens": 2950,
+      "completion_tokens": 2421,
+      "total_tokens": 5371,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 216.26565551757812
+    },
+    "inicio": 1798034180.4352944,
+    "ms": 40250,
+    "estado": 200,
+    "razon": "Insufficient sources",
+    "sin": "Insufficient sources",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "f48edad7",
+    "intento": 1,
+    "archivo": "70b-f48edad7-1.json",
+    "tokens": {
+      "prompt_tokens": 1409,
+      "completion_tokens": 543,
+      "total_tokens": 1952,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 148.78404235839844
+    },
+    "inicio": 1798034203.5056713,
+    "ms": 17791,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "H1",
+        "tn",
+        12,
+        "de la base naval estadounidense de la bahia de guantanamo en cuba",
+        34
+      ],
+      [
+        "A1",
+        "tn",
+        28,
+        "las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de cuba en",
+        28
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "27817b2c",
+    "intento": 1,
+    "archivo": "70b-27817b2c-1.json",
+    "tokens": {
+      "prompt_tokens": 2997,
+      "completion_tokens": 814,
+      "total_tokens": 3811,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 246.63453674316406
+    },
+    "inicio": 1798034203.5086412,
+    "ms": 23809,
+    "estado": 200,
+    "razon": "OK",
+    "sin": "OK",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "fd9c5ee4",
+    "intento": 0,
+    "archivo": "mistral-fd9c5ee4-0.json",
+    "tokens": {
+      "prompt_tokens": 3725,
+      "completion_tokens": 2531,
+      "total_tokens": 6256,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 246.52322387695312
+    },
+    "inicio": 1798034186.6672785,
+    "ms": 44134,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A5",
+        "lpo",
+        13,
+        "una partida extra de 45 mil millones para el ente nacional de",
+        18
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "911d6b30",
+    "intento": 1,
+    "archivo": "70b-911d6b30-1.json",
+    "tokens": {
+      "prompt_tokens": 2684,
+      "completion_tokens": 955,
+      "total_tokens": 3639,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 267.1651306152344
+    },
+    "inicio": 1798034203.5097497,
+    "ms": 28277,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A1",
+        "cronista",
+        18,
+        "tercer proyecto que impulsa ypf bajo el rigi para el desarrollo de",
+        22
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "fd9c5ee4",
+    "intento": 0,
+    "archivo": "8b-fd9c5ee4-0.json",
+    "tokens": {
+      "prompt_tokens": 3714,
+      "completion_tokens": 4096,
+      "total_tokens": 7810,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 158.11495971679688
+    },
+    "inicio": 1798034210.287377,
+    "ms": 21578,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "aafb829e",
+    "intento": 1,
+    "archivo": "70b-aafb829e-1.json",
+    "tokens": {
+      "prompt_tokens": 2254,
+      "completion_tokens": 884,
+      "total_tokens": 3138,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 241.15684509277344
+    },
+    "inicio": 1798034203.505167,
+    "ms": 31259,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "H4",
+        "na",
+        16,
+        "el concesionario tendra a su cargo la operacion el mantenimiento las inversiones",
+        26
+      ],
+      [
+        "A1",
+        "cronista",
+        14,
+        "el nuevo operador debera ejecutar un plan de accion obligatorio de 2",
+        18
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "911d6b30",
+    "intento": 0,
+    "archivo": "scout-911d6b30-0.json",
+    "tokens": null,
+    "inicio": 1798034126.295753,
+    "error": "ReadTimeout",
+    "ms": 120119,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "7c48c59d",
+    "intento": 0,
+    "archivo": "8b-7c48c59d-0.json",
+    "tokens": {
+      "prompt_tokens": 3526,
+      "completion_tokens": 4096,
+      "total_tokens": 7622,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 157.34066772460938
+    },
+    "inicio": 1798034231.8664036,
+    "ms": 25368,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "e1449a2f",
+    "intento": 0,
+    "archivo": "70b-e1449a2f-0.json",
+    "tokens": {
+      "prompt_tokens": 1543,
+      "completion_tokens": 490,
+      "total_tokens": 2033,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 141.50282287597656
+    },
+    "inicio": 1798034246.4154825,
+    "ms": 16143,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A1",
+        "tiempoar",
+        23,
+        "el fenomeno de el nino mas intenso desde que comenzaron los registros",
+        23
+      ],
+      [
+        "A2",
+        "perfil",
+        19,
+        "en argentina anticipan mas lluvias y rios crecidos en el litoral y",
+        19
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "27817b2c",
+    "intento": 0,
+    "archivo": "scout-27817b2c-0.json",
+    "tokens": null,
+    "inicio": 1798034146.6759155,
+    "error": "ReadTimeout",
+    "ms": 120104,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "e1449a2f",
+    "intento": 0,
+    "archivo": "mistral-e1449a2f-0.json",
+    "tokens": {
+      "prompt_tokens": 1464,
+      "completion_tokens": 727,
+      "total_tokens": 2191,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 83.37124633789062
+    },
+    "inicio": 1798034262.560113,
+    "ms": 13292,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "H1",
+        "tiempoar",
+        12,
+        "temperaturas del oceano pacifico frente a las costas de ecuador y peru",
+        39
+      ],
+      [
+        "H1",
+        "tiempoar",
+        12,
+        "anomalias diarias de hasta nueve grados por encima de los valores habituales",
+        39
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "6692d760",
+    "intento": 2,
+    "archivo": "70b-6692d760-2.json",
+    "tokens": {
+      "prompt_tokens": 4919,
+      "completion_tokens": 2816,
+      "total_tokens": 7735,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 707.9100952148438
+    },
+    "inicio": 1798034203.5104232,
+    "ms": 78172,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A1",
+        "tn",
+        15,
+        "de la corte suprema de justicia de la nacion condiciona el escenario",
+        17
+      ],
+      [
+        "A1",
+        "na",
+        15,
+        "de la corte suprema de justicia de la nacion condiciona el escenario",
+        17
+      ],
+      [
+        "A3",
+        "tiempoar",
+        18,
+        "se ejecuto por medio de la declaracion de inconstitucionalidad de la clausula",
+        29
+      ],
+      [
+        "A5",
+        "pagina12",
+        14,
+        "inconstitucional la clausula transitoria promovida por la reforma de la carta magna",
+        31
+      ],
+      [
+        "A7",
+        "na",
+        13,
+        "gildo insfran reacciono ante la decision tomada por la corte suprema de",
+        16
+      ],
+      [
+        "A10",
+        "lanacion",
+        13,
+        "gildo insfran se pronuncio tras el fallo de la corte suprema de",
+        23
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "e1449a2f",
+    "intento": 0,
+    "archivo": "8b-e1449a2f-0.json",
+    "tokens": {
+      "prompt_tokens": 1542,
+      "completion_tokens": 4096,
+      "total_tokens": 5638,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 149.16944885253906
+    },
+    "inicio": 1798034266.7800906,
+    "ms": 19024,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "dcf173e8",
+    "intento": 0,
+    "archivo": "70b-dcf173e8-0.json",
+    "tokens": {
+      "prompt_tokens": 2704,
+      "completion_tokens": 4096,
+      "total_tokens": 6800,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 910.9920043945312
+    },
+    "inicio": 1798034167.8917007,
+    "ms": 118495,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "00f4950a",
+    "intento": 0,
+    "archivo": "70b-00f4950a-0.json",
+    "tokens": {
+      "prompt_tokens": 1133,
+      "completion_tokens": 701,
+      "total_tokens": 1834,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 173.78302001953125
+    },
+    "inicio": 1798034275.852742,
+    "ms": 21215,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A1",
+        "lpo",
+        12,
+        "fastidio con patricia bullrich por no haber conseguido el quorum para sesionar",
+        17
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "fd9c5ee4",
+    "intento": 0,
+    "archivo": "70b-fd9c5ee4-0.json",
+    "tokens": {
+      "prompt_tokens": 3715,
+      "completion_tokens": 4096,
+      "total_tokens": 7811,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 937.9530029296875
+    },
+    "inicio": 1798034186.6611152,
+    "ms": 112498,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "dcf173e8",
+    "intento": 0,
+    "archivo": "scout-dcf173e8-0.json",
+    "tokens": null,
+    "inicio": 1798034179.5308304,
+    "error": "ReadTimeout",
+    "ms": 120128,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "7c48c59d",
+    "intento": 0,
+    "archivo": "mistral-7c48c59d-0.json",
+    "tokens": {
+      "prompt_tokens": 3798,
+      "completion_tokens": 4096,
+      "total_tokens": 7894,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 327.8638916015625
+    },
+    "inicio": 1798034230.8026042,
+    "ms": 70946,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "00f4950a",
+    "intento": 0,
+    "archivo": "mistral-00f4950a-0.json",
+    "tokens": {
+      "prompt_tokens": 1151,
+      "completion_tokens": 1154,
+      "total_tokens": 2305,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 94.95242309570312
+    },
+    "inicio": 1798034286.3880253,
+    "ms": 18353,
+    "estado": 200,
+    "razon": "OK",
+    "sin": "OK",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "fd9c5ee4",
+    "intento": 0,
+    "archivo": "scout-fd9c5ee4-0.json",
+    "tokens": null,
+    "inicio": 1798034186.6617787,
+    "error": "ReadTimeout",
+    "ms": 120124,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "ecabf4c2",
+    "intento": 0,
+    "archivo": "70b-ecabf4c2-0.json",
+    "tokens": {
+      "prompt_tokens": 1578,
+      "completion_tokens": 436,
+      "total_tokens": 2014,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 131.376708984375
+    },
+    "inicio": 1798034299.1606402,
+    "ms": 11602,
+    "estado": 200,
+    "razon": "OK",
+    "sin": "OK",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "611828a6",
+    "intento": 0,
+    "archivo": "70b-611828a6-0.json",
+    "tokens": {
+      "prompt_tokens": 1524,
+      "completion_tokens": 35,
+      "total_tokens": 1559,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 47.809715270996094
+    },
+    "inicio": 1798034310.6788383,
+    "ms": 1604,
+    "estado": 200,
+    "razon": "Missing tones",
+    "sin": "Missing tones",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "8ff0792b",
+    "intento": 0,
+    "archivo": "70b-8ff0792b-0.json",
+    "tokens": {
+      "prompt_tokens": 2075,
+      "completion_tokens": 60,
+      "total_tokens": 2135,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 67.62373352050781
+    },
+    "inicio": 1798034310.683102,
+    "ms": 2281,
+    "estado": 200,
+    "razon": "Schema: sharedFacts.0.urls.0 (invalid_format)",
+    "sin": "Schema: sharedFacts.0.urls.0 (invalid_format)",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "00f4950a",
+    "intento": 0,
+    "archivo": "8b-00f4950a-0.json",
+    "tokens": {
+      "prompt_tokens": 1132,
+      "completion_tokens": 4096,
+      "total_tokens": 5228,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 147.4808349609375
+    },
+    "inicio": 1798034297.0687644,
+    "ms": 18840,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "ecabf4c2",
+    "intento": 0,
+    "archivo": "mistral-ecabf4c2-0.json",
+    "tokens": {
+      "prompt_tokens": 1566,
+      "completion_tokens": 931,
+      "total_tokens": 2497,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 96.92214965820312
+    },
+    "inicio": 1798034301.7494128,
+    "ms": 15462,
+    "estado": 200,
+    "razon": "OK",
+    "sin": "OK",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "c26acb22",
+    "intento": 1,
+    "archivo": "70b-c26acb22-1.json",
+    "tokens": {
+      "prompt_tokens": 3477,
+      "completion_tokens": 4096,
+      "total_tokens": 7573,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 931.6061401367188
+    },
+    "inicio": 1798034203.5069506,
+    "ms": 114366,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "28302f27",
+    "intento": 0,
+    "archivo": "70b-28302f27-0.json",
+    "tokens": {
+      "prompt_tokens": 859,
+      "completion_tokens": 299,
+      "total_tokens": 1158,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 84.14431762695312
+    },
+    "inicio": 1798034310.673278,
+    "ms": 8478,
+    "estado": 200,
+    "razon": "OK",
+    "sin": "OK",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "beecff0c",
+    "intento": 0,
+    "archivo": "70b-beecff0c-0.json",
+    "tokens": {
+      "prompt_tokens": 1571,
+      "completion_tokens": 446,
+      "total_tokens": 2017,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 133.2380828857422
+    },
+    "inicio": 1798034310.676743,
+    "ms": 12271,
+    "estado": 200,
+    "razon": "OK",
+    "sin": "OK",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "6b4bfeb3",
+    "intento": 0,
+    "archivo": "70b-6b4bfeb3-0.json",
+    "tokens": {
+      "prompt_tokens": 800,
+      "completion_tokens": 501,
+      "total_tokens": 1301,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 123.94160461425781
+    },
+    "inicio": 1798034310.670849,
+    "ms": 14889,
+    "estado": 200,
+    "razon": "OK",
+    "sin": "OK",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "45bf11b5",
+    "intento": 0,
+    "archivo": "70b-45bf11b5-0.json",
+    "tokens": {
+      "prompt_tokens": 1171,
+      "completion_tokens": 523,
+      "total_tokens": 1694,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 138.34103393554688
+    },
+    "inicio": 1798034310.674699,
+    "ms": 15600,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A1",
+        "pagina12",
+        22,
+        "la medida esta orientada a reducir el costo fiscal de las compras",
+        22
+      ],
+      [
+        "A2",
+        "cronista",
+        31,
+        "el beneficio comprende los bienes detallados y tambien los incluidos en las",
+        31
+      ],
+      [
+        "A3",
+        "perfil",
+        43,
+        "la medida quedo formalizada mediante el decreto 1518 2026 y esta vinculada",
+        43
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "d0376fea",
+    "intento": 0,
+    "archivo": "70b-d0376fea-0.json",
+    "tokens": {
+      "prompt_tokens": 2091,
+      "completion_tokens": 510,
+      "total_tokens": 2601,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 160.2128143310547
+    },
+    "inicio": 1798034312.2833848,
+    "ms": 14002,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A1",
+        "tn",
+        19,
+        "la medida rige para estos 20 casos ya que la corte evito",
+        19
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "7bb6ce1c",
+    "intento": 0,
+    "archivo": "70b-7bb6ce1c-0.json",
+    "tokens": {
+      "prompt_tokens": 1144,
+      "completion_tokens": 680,
+      "total_tokens": 1824,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 169.7754364013672
+    },
+    "inicio": 1798034310.6778972,
+    "ms": 19144,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A1",
+        "cronista",
+        25,
+        "el movimiento estuvo explicado principalmente por el crecimiento de los compromisos de",
+        25
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "f12db42d",
+    "intento": 0,
+    "archivo": "mistral-f12db42d-0.json",
+    "tokens": {
+      "prompt_tokens": 1141,
+      "completion_tokens": 851,
+      "total_tokens": 1992,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 79.33580017089844
+    },
+    "inicio": 1798034315.9099064,
+    "ms": 14577,
+    "estado": 200,
+    "razon": "OK",
+    "sin": "OK",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "7c48c59d",
+    "intento": 0,
+    "archivo": "70b-7c48c59d-0.json",
+    "tokens": {
+      "prompt_tokens": 3527,
+      "completion_tokens": 4096,
+      "total_tokens": 7623,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 932.9395141601562
+    },
+    "inicio": 1798034213.5818582,
+    "ms": 119714,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "879e9354",
+    "intento": 0,
+    "archivo": "70b-879e9354-0.json",
+    "tokens": {
+      "prompt_tokens": 1666,
+      "completion_tokens": 726,
+      "total_tokens": 2392,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 193.11700439453125
+    },
+    "inicio": 1798034312.9649062,
+    "ms": 20623,
+    "estado": 200,
+    "razon": "OK",
+    "sin": "OK",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "49ff4885",
+    "intento": 0,
+    "archivo": "70b-49ff4885-0.json",
+    "tokens": {
+      "prompt_tokens": 2004,
+      "completion_tokens": 837,
+      "total_tokens": 2841,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 224.86407470703125
+    },
+    "inicio": 1798034310.6731398,
+    "ms": 23180,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A1",
+        "tn",
+        15,
+        "la probabilidad de precipitaciones aumentara a un rango de entre el 40",
+        15
+      ],
+      [
+        "A3",
+        "na",
+        12,
+        "se esperan valores de precipitacion acumulada de entre 40 y 70 milimetros",
+        12
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "f12db42d",
+    "intento": 0,
+    "archivo": "70b-f12db42d-0.json",
+    "tokens": {
+      "prompt_tokens": 1052,
+      "completion_tokens": 1042,
+      "total_tokens": 2094,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 241.46153259277344
+    },
+    "inicio": 1798034306.7863567,
+    "ms": 28630,
+    "estado": 200,
+    "razon": "OK",
+    "sin": "OK",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "e70d1afd",
+    "intento": 0,
+    "archivo": "70b-e70d1afd-0.json",
+    "tokens": {
+      "prompt_tokens": 1548,
+      "completion_tokens": 1000,
+      "total_tokens": 2548,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 246.08688354492188
+    },
+    "inicio": 1798034310.670446,
+    "ms": 27542,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "H1",
+        "lanacion",
+        15,
+        "el pronostico anticipa una temperatura minima de 24 c y una maxima",
+        21
+      ],
+      [
+        "H1",
+        "cronista",
+        13,
+        "el pronostico anticipa una temperatura minima de 24 c y una maxima",
+        21
+      ],
+      [
+        "H2",
+        "lanacion",
+        15,
+        "se espera un descenso de la temperatura con una maxima cercana a",
+        20
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "588f719b",
+    "intento": 0,
+    "archivo": "70b-588f719b-0.json",
+    "tokens": {
+      "prompt_tokens": 2480,
+      "completion_tokens": 975,
+      "total_tokens": 3455,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 265.8210144042969
+    },
+    "inicio": 1798034310.6756856,
+    "ms": 28321,
+    "estado": 200,
+    "razon": "Insufficient sources",
+    "sin": "Insufficient sources",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "f12db42d",
+    "intento": 0,
+    "archivo": "8b-f12db42d-0.json",
+    "tokens": {
+      "prompt_tokens": 1051,
+      "completion_tokens": 4096,
+      "total_tokens": 5147,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 147.14723205566406
+    },
+    "inicio": 1798034317.2127087,
+    "ms": 22156,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "7c48c59d",
+    "intento": 0,
+    "archivo": "scout-7c48c59d-0.json",
+    "tokens": null,
+    "inicio": 1798034220.6866848,
+    "error": "ReadTimeout",
+    "ms": 120125,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "ecabf4c2",
+    "intento": 0,
+    "archivo": "8b-ecabf4c2-0.json",
+    "tokens": {
+      "prompt_tokens": 1577,
+      "completion_tokens": 4096,
+      "total_tokens": 5673,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 149.3135986328125
+    },
+    "inicio": 1798034304.7419572,
+    "ms": 47979,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "797abecf",
+    "intento": 0,
+    "archivo": "8b-797abecf-0.json",
+    "tokens": {
+      "prompt_tokens": 2732,
+      "completion_tokens": 4096,
+      "total_tokens": 6828,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 154.07052612304688
+    },
+    "inicio": 1798034339.3699975,
+    "ms": 22019,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "797abecf",
+    "intento": 0,
+    "archivo": "mistral-797abecf-0.json",
+    "tokens": {
+      "prompt_tokens": 2648,
+      "completion_tokens": 1579,
+      "total_tokens": 4227,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 164.12820434570312
+    },
+    "inicio": 1798034335.4168942,
+    "ms": 27384,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "H4",
+        "tiempoar",
+        14,
+        "la medica nancy edith forlini responsable del area de cuidados domiciliarios de",
+        23
+      ],
+      [
+        "A1",
+        "tiempoar",
+        18,
+        "el tribunal rechazo los pedidos de detencion inmediata de aquellos condenados con",
+        18
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "14c31d5b",
+    "intento": 0,
+    "archivo": "70b-14c31d5b-0.json",
+    "tokens": {
+      "prompt_tokens": 3073,
+      "completion_tokens": 1148,
+      "total_tokens": 4221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 317.0662536621094
+    },
+    "inicio": 1798034340.8115473,
+    "ms": 30699,
+    "estado": 200,
+    "razon": "Insufficient sources",
+    "sin": "Insufficient sources",
+    "coincidencias": [],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "e1449a2f",
+    "intento": 0,
+    "archivo": "scout-e1449a2f-0.json",
+    "tokens": null,
+    "inicio": 1798034257.2357314,
+    "error": "ReadTimeout",
+    "ms": 120112,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "caso": "14c31d5b",
+    "intento": 0,
+    "archivo": "8b-14c31d5b-0.json",
+    "tokens": {
+      "prompt_tokens": 3072,
+      "completion_tokens": 4096,
+      "total_tokens": 7168,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 155.47084045410156
+    },
+    "inicio": 1798034362.8023043,
+    "ms": 25644,
+    "estado": 200,
+    "razon": "Invalid JSON",
+    "sin": "Invalid JSON",
+    "coincidencias": [],
+    "fin": "length"
+  },
+  {
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "caso": "14c31d5b",
+    "intento": 0,
+    "archivo": "mistral-14c31d5b-0.json",
+    "tokens": {
+      "prompt_tokens": 3208,
+      "completion_tokens": 2227,
+      "total_tokens": 5435,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "neurons": 214.69497680664062
+    },
+    "inicio": 1798034361.3907282,
+    "ms": 36293,
+    "estado": 200,
+    "razon": "Verbatim excerpt",
+    "sin": "OK",
+    "coincidencias": [
+      [
+        "A3",
+        "tn",
+        20,
+        "uno de los ultimos puentes vivos entre el hollywood clasico la renovacion",
+        22
+      ]
+    ],
+    "fin": "stop"
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "00f4950a",
+    "intento": 0,
+    "archivo": "scout-00f4950a-0.json",
+    "tokens": null,
+    "inicio": 1798034285.8052106,
+    "error": "ReadTimeout",
+    "ms": 120122,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "ecabf4c2",
+    "intento": 0,
+    "archivo": "scout-ecabf4c2-0.json",
+    "tokens": null,
+    "inicio": 1798034299.6594493,
+    "error": "ReadTimeout",
+    "ms": 120124,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "f12db42d",
+    "intento": 0,
+    "archivo": "scout-f12db42d-0.json",
+    "tokens": null,
+    "inicio": 1798034310.7635286,
+    "error": "ReadTimeout",
+    "ms": 120092,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "caso": "797abecf",
+    "intento": 0,
+    "archivo": "70b-797abecf-0.json",
+    "tokens": null,
+    "inicio": 1798034330.4878743,
+    "ms": 120080,
+    "estado": 408,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "797abecf",
+    "intento": 0,
+    "archivo": "scout-797abecf-0.json",
+    "tokens": null,
+    "inicio": 1798034333.2969434,
+    "error": "ReadTimeout",
+    "ms": 120129,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  },
+  {
+    "modelo": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "caso": "14c31d5b",
+    "intento": 0,
+    "archivo": "scout-14c31d5b-0.json",
+    "tokens": null,
+    "inicio": 1798034352.7220736,
+    "error": "ReadTimeout",
+    "ms": 120124,
+    "razon": "Generation failed",
+    "sin": "Generation failed",
+    "coincidencias": []
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "salida": {
+    "titular": "Senadores de La Libertad Avanza y del oficialismo almorzaron en El Tropezón tras la sesión fallida en el Senado.",
+    "comun": [
+      "Los senadores de La Libertad Avanza se fueron a tomar tragos y tocar la guitarra a un restaurante tras la sesión fallida.",
+      "El bloque oficialista almorzó en El Tropezón.",
+      "Patricia Bullrich no estuvo en el almuerzo en El Tropezón."
+    ],
+    "diferencias": [
+      {
+        "quien": "lpo",
+        "texto": "El bloque oficialista almorzó en El Tropezón. Hubo Negronis, Fernet, Aperol y caipirinhas."
+      },
+      {
+        "quien": "lpo",
+        "texto": "El entrerriano Joaquín Benegas Lynch se animó con la guitarra para tocar unas zambas."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Agustín Monteverde, senador por la Capital, publicó un video en el que todo el bloque interpreta una alegre versión de Zamba por vos, un clásico de Alfredo Zitarrosa."
+      },
+      {
+        "quien": "lpo",
+        "texto": "En la Rosada no ocultaban el fastidio con Patricia Bullrich por no haber conseguido el quórum para sesionar."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Los libertarios recordaron la célebre frase de Milton Friedman, uno de los máximos referentes liberales de Javier Milei."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "El bloque de senadores de La Libertad Avanza decidió ahogar las penas de no alcanzar el quórum necesario para tratar el Acuerdo Comercial con Estados Unidos entre tragos y guitarreada en el bodegón El Tropezón, a la vuelta del Congreso."
+      },
+      {
+        "quien": "eldestape",
+        "texto": "Patricia Bullrich reunió a su equipo con regalos."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Senadores de La Libertad Avanza y del oficialismo almorzaron en El Tropezón tras la sesión fallida en el Senado.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Senadores de La Libertad Avanza y del oficialismo almorzaron en El Tropezón tras la sesión fallida en el Senado."
+    },
+    "C0": {
+      "original": "Los senadores de La Libertad Avanza se fueron a tomar tragos y tocar la guitarra a un restaurante tras la sesión fallida.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los senadores de La Libertad Avanza se fueron a tomar tragos y tocar la guitarra a un restaurante tras la sesión fallida."
+    },
+    "C1": {
+      "original": "El bloque oficialista almorzó en El Tropezón.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bloque oficialista almorzó en El Tropezón."
+    },
+    "C2": {
+      "original": "Patricia Bullrich no estuvo en el almuerzo en El Tropezón.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Patricia Bullrich no estuvo en el almuerzo en El Tropezón."
+    },
+    "D0": {
+      "original": {
+        "quien": "lpo",
+        "texto": "El bloque oficialista almorzó en El Tropezón. Hubo Negronis, Fernet, Aperol y caipirinhas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bloque oficialista almorzó en El Tropezón. Hubo Negronis, Fernet, Aperol y caipirinhas."
+    },
+    "D1": {
+      "original": {
+        "quien": "lpo",
+        "texto": "El entrerriano Joaquín Benegas Lynch se animó con la guitarra para tocar unas zambas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El entrerriano Joaquín Benegas Lynch se animó con la guitarra para tocar unas zambas."
+    },
+    "D2": {
+      "original": {
+        "quien": "lpo",
+        "texto": "Agustín Monteverde, senador por la Capital, publicó un video en el que todo el bloque interpreta una alegre versión de Zamba por vos, un clásico de Alfredo Zitarrosa."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Agustín Monteverde, senador por la Capital, publicó un video en el que todo el bloque interpreta una alegre versión de Zamba por vos, un clásico de Alfredo Zitarrosa."
+    },
+    "D3": {
+      "original": {
+        "quien": "lpo",
+        "texto": "En la Rosada no ocultaban el fastidio con Patricia Bullrich por no haber conseguido el quórum para sesionar."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En la Rosada no ocultaban el fastidio con Patricia Bullrich por no haber conseguido el quórum para sesionar."
+    },
+    "D4": {
+      "original": {
+        "quien": "lpo",
+        "texto": "Los libertarios recordaron la célebre frase de Milton Friedman, uno de los máximos referentes liberales de Javier Milei."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los libertarios recordaron la célebre frase de Milton Friedman, uno de los máximos referentes liberales de Javier Milei."
+    },
+    "D5": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "El bloque de senadores de La Libertad Avanza decidió ahogar las penas de no alcanzar el quórum necesario para tratar el Acuerdo Comercial con Estados Unidos entre tragos y guitarreada en el bodegón El Tropezón, a la vuelta del Congreso."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bloque de senadores de La Libertad Avanza decidió ahogar las penas de no alcanzar el quórum necesario para tratar el Acuerdo Comercial con Estados Unidos entre tragos y guitarreada en el bodegón El Tropezón, a la vuelta del Congreso."
+    },
+    "D6": {
+      "original": {
+        "quien": "eldestape",
+        "texto": "Patricia Bullrich reunió a su equipo con regalos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Patricia Bullrich reunió a su equipo con regalos."
+    }
+  }
+}

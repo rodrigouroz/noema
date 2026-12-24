@@ -1,0 +1,178 @@
+{
+  "salida": {
+    "titular": "El Gobierno concretó la privatización de AySA y recibirá US$340 millones.",
+    "comun": [
+      "El Gobierno concretó la privatización de AySA.",
+      "El Estado vendió el 90% de las acciones de AySA.",
+      "El Gobierno recibirá US$340 millones por la privatización de AySA."
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)."
+      },
+      {
+        "quien": "tn",
+        "texto": "Emilio Basavilbaso fue designado como Presidente y Maximiliano Kassai como CEO."
+      },
+      {
+        "quien": "tn",
+        "texto": "El ministro de Economía, Luis Caputo, celebró la privatización en redes sociales."
+      },
+      {
+        "quien": "clarin",
+        "texto": "Los nuevos dueños son empresarios, entre ellos Walter Román y Mauricio Filiberti."
+      },
+      {
+        "quien": "clarin",
+        "texto": "Los nuevos dueños asumirán el servicio por los próximos 30 años."
+      },
+      {
+        "quien": "iprofesional",
+        "texto": "Los fondos se destinarán a aliviar obligaciones financieras inmediatas."
+      },
+      {
+        "quien": "c5n",
+        "texto": "El Ministerio de Economía señaló que la privatización redundará en más obras y un mejor servicio."
+      },
+      {
+        "quien": "ambito",
+        "texto": "Los fondos se destinarán a afrontar vencimientos de deuda en enero."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Gobierno concretó la privatización de AySA y recibirá US$340 millones.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno concretó la privatización de AySA y recibirá US$340 millones."
+    },
+    "C0": {
+      "original": "El Gobierno concretó la privatización de AySA.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno concretó la privatización de AySA."
+    },
+    "C1": {
+      "original": "El Estado vendió el 90% de las acciones de AySA.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Estado vendió el 90% de las acciones de AySA."
+    },
+    "C2": {
+      "original": "El Gobierno recibirá US$340 millones por la privatización de AySA.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno recibirá US$340 millones por la privatización de AySA."
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)."
+    },
+    "D1": {
+      "original": {
+        "quien": "tn",
+        "texto": "Emilio Basavilbaso fue designado como Presidente y Maximiliano Kassai como CEO."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Emilio Basavilbaso fue designado como Presidente y Maximiliano Kassai como CEO."
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "El ministro de Economía, Luis Caputo, celebró la privatización en redes sociales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El ministro de Economía, Luis Caputo, celebró la privatización en redes sociales."
+    },
+    "D3": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Los nuevos dueños son empresarios, entre ellos Walter Román y Mauricio Filiberti."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los nuevos dueños son empresarios, entre ellos Walter Román y Mauricio Filiberti."
+    },
+    "D4": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Los nuevos dueños asumirán el servicio por los próximos 30 años."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los nuevos dueños asumirán el servicio por los próximos 30 años."
+    },
+    "D5": {
+      "original": {
+        "quien": "iprofesional",
+        "texto": "Los fondos se destinarán a aliviar obligaciones financieras inmediatas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los fondos se destinarán a aliviar obligaciones financieras inmediatas."
+    },
+    "D6": {
+      "original": {
+        "quien": "c5n",
+        "texto": "El Ministerio de Economía señaló que la privatización redundará en más obras y un mejor servicio."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Ministerio de Economía señaló que la privatización redundará en más obras y un mejor servicio."
+    },
+    "D7": {
+      "original": {
+        "quien": "ambito",
+        "texto": "Los fondos se destinarán a afrontar vencimientos de deuda en enero."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los fondos se destinarán a afrontar vencimientos de deuda en enero."
+    }
+  }
+}

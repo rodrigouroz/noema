@@ -1,0 +1,29 @@
+===== ORIGEN 23 dcf173e8 llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: El dólar oficial y el dólar blue cotizan con estabilidad en la segunda rueda de la semana
+COMUN (2):
+- El dólar oficial cotiza estable en la segunda rueda de la semana
+- El dólar blue sube en la jornada cambiaria de este martes
+DIFERENCIAS (4):
+- [cronista] El dólar oficial hoy martes 22 de diciembre cotiza estable a $ 1605 para la compra y $ 1655 para la venta
+- [lanacion] El dólar oficial cotizó este martes a $1605 para la compra y $1655 para la venta
+- [lanacion] El dólar blue operó a $1685,00 para la compra y $1705,00 para la venta
+- [cronista] El dólar blue hoy martes 22 de diciembre sube $ 5 y se ofrece a $ 1690 para la compra y $ 1710 para la venta
+-- DESPUES deepseek-v4.1-flash-1214 llamada 23 fin=stop --
+TITULAR: El dólar oficial cotiza estable y el dólar blue sube en la jornada cambiaria de este martes
+COMUN (2):
+- El dólar oficial cotiza estable en la segunda rueda de la semana
+- El dólar blue sube en la jornada cambiaria de este martes
+DIFERENCIAS (4):
+- [cronista] El dólar oficial hoy martes 22 de diciembre cotiza estable a $ 1605 para la compra y $ 1655 para la venta
+- [lanacion] El dólar oficial cotizó este martes a $1605 para la compra y $1655 para la venta
+- [lanacion] El dólar blue operó a $1685,00 para la compra y $1705,00 para la venta
+- [cronista] El dólar blue hoy martes 22 de diciembre sube $ 5 y se ofrece a $ 1690 para la compra y $ 1710 para la venta
+-- DESPUES gemma-4-26b-a4b-it llamada 87 fin=stop --
+TITULAR: El dólar oficial y el dólar blue cotizan este martes 22 de diciembre
+COMUN (2):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta
+- El dólar tarjeta para servicios digitales y turismo se ubicó en $2151,50
+DIFERENCIAS (2):
+- [cronista] El dólar blue hoy martes 22 de diciembre sube $ 5 y se ofrece a $ 1690 para la compra y $ 1710 para la venta
+- [lanacion] El dólar blue operó a $1685,00 para la compra y $1705,00 para la venta

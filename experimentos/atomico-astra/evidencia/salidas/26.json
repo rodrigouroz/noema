@@ -1,0 +1,155 @@
+{
+  "salida": {
+    "titular": "YPF y Shell presentaron una solicitud de RIGI para un proyecto en Vaca Muerta",
+    "comun": [
+      "El proyecto se desarrollará en las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta",
+      "La inversión prevista es de US$23.068 millones entre 2026 y 2051",
+      "El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén",
+      "La producción de petróleo alcanzará una meseta de 110.000 barriles diarios entre 2030 y 2050",
+      "La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030",
+      "El proyecto prevé la perforación de 1163 pozos"
+    ],
+    "diferencias": [
+      {
+        "quien": "TN",
+        "texto": "El proyecto generará aproximadamente 4200 puestos de trabajo directos"
+      },
+      {
+        "quien": "Horacio Marín, presidente y CEO de YPF",
+        "texto": "La petrolera tiene en carpeta proyectos bajo el RIGI por US$189.000 millones"
+      },
+      {
+        "quien": "Iprofesional",
+        "texto": "El consorcio proyecta exportaciones por US$52.325 millones entre 2026 y 2051"
+      },
+      {
+        "quien": "Lanacion",
+        "texto": "Las iniciativas abarcan cinco áreas de la formación no convencional y prevén inversiones por unos US$44.000 millones en un horizonte de 26 años"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "YPF y Shell presentaron una solicitud de RIGI para un proyecto en Vaca Muerta",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "YPF y Shell presentaron una solicitud de RIGI para un proyecto en Vaca Muerta"
+    },
+    "C0": {
+      "original": "El proyecto se desarrollará en las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto se desarrollará en las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta"
+    },
+    "C1": {
+      "original": "La inversión prevista es de US$23.068 millones entre 2026 y 2051",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La inversión prevista es de US$23.068 millones entre 2026 y 2051"
+    },
+    "C2": {
+      "original": "El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén"
+    },
+    "C3": {
+      "original": "La producción de petróleo alcanzará una meseta de 110.000 barriles diarios entre 2030 y 2050",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La producción de petróleo alcanzará una meseta de 110.000 barriles diarios entre 2030 y 2050"
+    },
+    "C4": {
+      "original": "La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030"
+    },
+    "C5": {
+      "original": "El proyecto prevé la perforación de 1163 pozos",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto prevé la perforación de 1163 pozos"
+    },
+    "D0": {
+      "original": {
+        "quien": "Cronista",
+        "texto": "El proyecto generará exportaciones por US$52.325 millones y contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión"
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D1": {
+      "original": {
+        "quien": "TN",
+        "texto": "El proyecto generará aproximadamente 4200 puestos de trabajo directos"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto generará aproximadamente 4200 puestos de trabajo directos"
+    },
+    "D2": {
+      "original": {
+        "quien": "Horacio Marín, presidente y CEO de YPF",
+        "texto": "La petrolera tiene en carpeta proyectos bajo el RIGI por US$189.000 millones"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La petrolera tiene en carpeta proyectos bajo el RIGI por US$189.000 millones"
+    },
+    "D3": {
+      "original": {
+        "quien": "Iprofesional",
+        "texto": "El consorcio proyecta exportaciones por US$52.325 millones entre 2026 y 2051"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El consorcio proyecta exportaciones por US$52.325 millones entre 2026 y 2051"
+    },
+    "D4": {
+      "original": {
+        "quien": "Lanacion",
+        "texto": "Las iniciativas abarcan cinco áreas de la formación no convencional y prevén inversiones por unos US$44.000 millones en un horizonte de 26 años"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las iniciativas abarcan cinco áreas de la formación no convencional y prevén inversiones por unos US$44.000 millones en un horizonte de 26 años"
+    }
+  }
+}

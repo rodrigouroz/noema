@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "ts": "2026-12-23T13:59:53.887Z",
+    "slug": "granite-4.0-micro",
+    "model": "@cf/ibm-granite/granite-4.0-h-micro",
+    "cluster": "aafb829e",
+    "attempt": 1,
+    "mode": "messages",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 36810,
+    "input_tokens": 2048,
+    "output_tokens": 1227,
+    "total_tokens": 3275,
+    "est_usd": 0.00017224000000000002,
+    "est_neurons": 15.658181818181822,
+    "shape": "choices_message_content",
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "verbatim_12_count": 7,
+    "max_run_len": 15,
+    "error": null
+  },
+  "extracted_text": "{\n  \"headline\": \"Aysa regresa a manos privadas con inversión de US$2,000 millones\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"Aysa, empresa de agua del Área Metropolitana de Buenos Aires, fue transferida a un consorcio privado integrado por Rowing y Transclor.\",\n      \"urls\": [\"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\",\"https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/\"]\n    },\n    {\n      \"text\": \"El nuevo operador, Compañía Aguas del Plata S.A. (CAPSA), se comprometió a invertir US$2,000 millones en obras de infraestructura entre 2027 y 2031.\",\n      \"urls\": [\"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\",\"https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/\"]\n    },\n    {\n      \"text\": \"Emilio Basavilbaso será presidente y Maximiliano Kassai CEO de la empresa tras la adquisición por US$340 millones.\",\n      \"urls\": [\"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\",\"https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/\"]\n    },\n    {\n      \"text\": \"La concesión tiene 30 años con opción a otra de 10 años, con metas de inversión y mejora de servicios.\",\n      \"urls\": [\"https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/\",\"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\"]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"Cronista\",\n      \"claim\": \"El consorcio integrado por grupo Rowing y Transclor tomó posesión de la empresa que tiene más de 10 millones de usuarios en el AMBA.\",\n      \"sourceUrl\": \"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\"\n    },\n    {\n      \"source\": \"La Nación\",\n      \"claim\": \"El nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones para el AMBA.\",\n      \"sourceUrl\": \"https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/\"\n    },\n    {\n      \"source\": \"Noticias Argentinas\",\n      \"claim\": \"CAPSA tendrá como presidente a Emilio Basavilbaso y a Maximiliano Kassai.\",\n      \"sourceUrl\": \"https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448\"\n    },\n    {\n      \"source\": \"Pagina12\",\n      \"claim\": \"El contrato establece una concesión por 30 años con opción a otra de 10.\",\n      \"sourceUrl\": \"https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/\",\n      \"tone\": \"descriptivo\"\n    }\n  ]\n}",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2048,
+    "completion_tokens": 1227,
+    "total_tokens": 3275,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 15.621591567993164
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "tomo posesion de la empresa que tiene mas de 10 millones de",
+        "field_text": "El consorcio integrado por grupo Rowing y Transclor tomó posesión de la empresa que tiene más de 10 millones de usuarios en el AMBA."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "posesion de la empresa que tiene mas de 10 millones de usuarios",
+        "field_text": "El consorcio integrado por grupo Rowing y Transclor tomó posesión de la empresa que tiene más de 10 millones de usuarios en el AMBA."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "de la empresa que tiene mas de 10 millones de usuarios en",
+        "field_text": "El consorcio integrado por grupo Rowing y Transclor tomó posesión de la empresa que tiene más de 10 millones de usuarios en el AMBA."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "la empresa que tiene mas de 10 millones de usuarios en el",
+        "field_text": "El consorcio integrado por grupo Rowing y Transclor tomó posesión de la empresa que tiene más de 10 millones de usuarios en el AMBA."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "el nuevo operador debera ejecutar un plan de accion obligatorio de 2",
+        "field_text": "El nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones para el AMBA."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "nuevo operador debera ejecutar un plan de accion obligatorio de 2 89",
+        "field_text": "El nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones para el AMBA."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "operador debera ejecutar un plan de accion obligatorio de 2 89 billones",
+        "field_text": "El nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones para el AMBA."
+      }
+    ],
+    "verbatim_15": [
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "tomo posesion de la empresa que tiene mas de 10 millones de usuarios en el",
+        "field_text": "El consorcio integrado por grupo Rowing y Transclor tomó posesión de la empresa que tiene más de 10 millones de usuarios en el AMBA."
+      }
+    ],
+    "verbatim_20": [],
+    "max_run_len": 15,
+    "max_run_span": "tomo posesion de la empresa que tiene mas de 10 millones de usuarios en el",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 4
+    },
+    "output": {
+      "headline": "Aysa regresa a manos privadas con inversión de US$2,000 millones",
+      "sharedFacts": [
+        {
+          "text": "Aysa, empresa de agua del Área Metropolitana de Buenos Aires, fue transferida a un consorcio privado integrado por Rowing y Transclor.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+            "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+          ]
+        },
+        {
+          "text": "El nuevo operador, Compañía Aguas del Plata S.A. (CAPSA), se comprometió a invertir US$2,000 millones en obras de infraestructura entre 2027 y 2031.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+            "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+          ]
+        },
+        {
+          "text": "Emilio Basavilbaso será presidente y Maximiliano Kassai CEO de la empresa tras la adquisición por US$340 millones.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+            "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+          ]
+        },
+        {
+          "text": "La concesión tiene 30 años con opción a otra de 10 años, con metas de inversión y mejora de servicios.",
+          "urls": [
+            "https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/",
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Cronista",
+          "claim": "El consorcio integrado por grupo Rowing y Transclor tomó posesión de la empresa que tiene más de 10 millones de usuarios en el AMBA.",
+          "sourceUrl": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/"
+        },
+        {
+          "source": "La Nación",
+          "claim": "El nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones para el AMBA.",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+        },
+        {
+          "source": "Noticias Argentinas",
+          "claim": "CAPSA tendrá como presidente a Emilio Basavilbaso y a Maximiliano Kassai.",
+          "sourceUrl": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+        },
+        {
+          "source": "Pagina12",
+          "claim": "El contrato establece una concesión por 30 años con opción a otra de 10.",
+          "sourceUrl": "https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  },
+  "api_errors": null
+}

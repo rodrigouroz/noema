@@ -1,0 +1,120 @@
+{
+  "salida": {
+    "titular": "El Gobierno argentino busca cubrir el pago de la deuda de enero mediante diversas fuentes de financiamiento, incluyendo un swap con China.",
+    "comun": [
+      "El Gobierno argentino necesita cubrir un vencimiento de deuda en enero.",
+      "El Tesoro ha identificado recursos para cubrir una parte del vencimiento.",
+      "Se ha activado una parte del swap con China."
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "Se ha activado una parte del swap con China para respaldar la estabilidad financiera."
+      },
+      {
+        "quien": "tn",
+        "texto": "El Gobierno ya reunió fondos por más del 80% del vencimiento con los bonistas."
+      },
+      {
+        "quien": "tn",
+        "texto": "El objetivo es saldar los US$4400 millones que vencen con los acreedores privados."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El total pedido (u$s 5000 millones) cubre el bache de la falta de emisión de títulos locales en dólares."
+      },
+      {
+        "quien": "Federico Furiase",
+        "texto": "Para que no hubiera duda alguna respecto a la capacidad de pago, es que dijimos que si ese fuera el caso, podríamos reemplazar ese refinanciamiento con el swap chino."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Gobierno argentino busca cubrir el pago de la deuda de enero mediante diversas fuentes de financiamiento, incluyendo un swap con China.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno argentino busca cubrir el pago de la deuda de enero mediante diversas fuentes de financiamiento, incluyendo un swap con China."
+    },
+    "C0": {
+      "original": "El Gobierno argentino necesita cubrir un vencimiento de deuda en enero.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno argentino necesita cubrir un vencimiento de deuda en enero."
+    },
+    "C1": {
+      "original": "El Tesoro ha identificado recursos para cubrir una parte del vencimiento.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Tesoro ha identificado recursos para cubrir una parte del vencimiento."
+    },
+    "C2": {
+      "original": "Se ha activado una parte del swap con China para respaldar la estabilidad financiera.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "recorte literal",
+      "alerta": "complemento literal",
+      "texto": "Se ha activado una parte del swap con China.",
+      "atribuido": "cronista"
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "El Gobierno ya reunió fondos por más del 80% del vencimiento con los bonistas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno ya reunió fondos por más del 80% del vencimiento con los bonistas."
+    },
+    "D1": {
+      "original": {
+        "quien": "tn",
+        "texto": "El objetivo es saldar los US$4400 millones que vencen con los acreedores privados."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El objetivo es saldar los US$4400 millones que vencen con los acreedores privados."
+    },
+    "D2": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El total pedido (u$s 5000 millones) cubre el bache de la falta de emisión de títulos locales en dólares."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El total pedido (u$s 5000 millones) cubre el bache de la falta de emisión de títulos locales en dólares."
+    },
+    "D3": {
+      "original": {
+        "quien": "Federico Furiase",
+        "texto": "Para que no hubiera duda alguna respecto a la capacidad de pago, es que dijimos que si ese fuera el caso, podríamos reemplazar ese refinanciamiento con el swap chino."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Para que no hubiera duda alguna respecto a la capacidad de pago, es que dijimos que si ese fuera el caso, podríamos reemplazar ese refinanciamiento con el swap chino."
+    }
+  }
+}

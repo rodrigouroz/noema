@@ -1,0 +1,58 @@
+===== ORIGEN 28 911d6b30 gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: YPF y sus socios presentaron una solicitud de RIGI por más de 23.000 millones de dólares para Vaca Muerta
+COMUN (6):
+- YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al RIGI para desarrollar las áreas La Escalonada y Rincón la Ceniza.
+- El proyecto contempla una inversión de 23.068 millones de dólares entre 2026 y 2051.
+- La iniciativa se desarrollará mediante una unión transitoria integrada por Shell Argentina (45%), YPF (25%), Pluspetrol (20%) y Gas y Petróleo del Neuquén (10%).
+- Se prevé la perforación de 1.163 pozos durante la vida del proyecto.
+- La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050.
+- La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030.
+DIFERENCIAS (9):
+- [perfil] Estima que el proyecto generará exportaciones por USD 52.325 millones.
+- [cronista] Prevé generar 4200 puestos de trabajo directos.
+- [cronista] Indica que es el tercer proyecto que impulsa YPF bajo el RIGI para la zona norte de Vaca Muerta.
+- [cronista] Menciona que las tres iniciativas de YPF representan inversiones por aproximadamente u$s 44.000 millones durante los próximos 26 años.
+- [Horacio Marín] Anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por u$s 189.000 millones, incluidas las expansiones, frente a los u$s 130.000 millones que ya había presentado hasta ese momento.
+- [lanacion] Detalla que la superficie de 463 kilómetros cuadrados se divide en 242 para La Escalonada y 221 para Rincón de la Ceniza.
+- [iprofesional] Menciona que el consorcio proyecta exportaciones por u$s 52.325 millones.
+- [tn] El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión.
+- [tn] Estima la generación de aproximadamente 4200 puestos de trabajo.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 28 fin=stop --
+TITULAR: YPF y sus socios presentaron una solicitud de RIGI por más de 23.000 millones de dólares para Vaca Muerta
+COMUN (6):
+- YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al RIGI para desarrollar las áreas La Escalonada y Rincón la Ceniza.
+- El proyecto contempla una inversión de 23.068 millones de dólares entre 2026 y 2051.
+- La iniciativa se desarrollará mediante una unión transitoria integrada por Shell Argentina (45%), YPF (25%), Pluspetrol (20%) y Gas y Petróleo del Neuquén (10%).
+- Se prevé la perforación de 1.163 pozos durante la vida del proyecto.
+- La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050.
+- La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030.
+DIFERENCIAS (9):
+- [perfil] Estima que el proyecto generará exportaciones por USD 52.325 millones.
+- [cronista] Prevé generar 4200 puestos de trabajo directos.
+- [cronista] Indica que es el tercer proyecto que impulsa YPF bajo el RIGI para la zona norte de Vaca Muerta.
+- [cronista] Menciona que las tres iniciativas de YPF representan inversiones por aproximadamente u$s 44.000 millones durante los próximos 26 años.
+- [Horacio Marín] Anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por u$s 189.000 millones, incluidas las expansiones, frente a los u$s 130.000 millones que ya había presentado hasta ese momento.
+- [lanacion] Detalla que la superficie de 463 kilómetros cuadrados se divide en 242 para La Escalonada y 221 para Rincón de la Ceniza.
+- [iprofesional] Menciona que el consorcio proyecta exportaciones por u$s 52.325 millones.
+- [tn] El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión.
+- [tn] Estima la generación de aproximadamente 4200 puestos de trabajo.
+-- DESPUES gemma-4-26b-a4b-it llamada 92 fin=stop --
+TITULAR: YPF y sus socios presentaron una solicitud de RIGI por más de 23.000 millones de dólares para Vaca Muerta
+COMUN (6):
+- YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al RIGI para desarrollar las áreas La Escalonada y Rincón la Ceniza.
+- El proyecto contempla una inversión de 23.068 millones de dólares entre 2026 y 2051.
+- La iniciativa se desarrollará mediante una unión transitoria integrada por Shell Argentina (45%), YPF (25%), Pluspetrol (20%) y Gas y Petróleo del Neuquén (10%).
+- Se prevé la perforación de 1.163 pozos durante la vida del proyecto.
+- La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050.
+- La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030.
+DIFERENCIAS (9):
+- [perfil] Estima que el proyecto generará exportaciones por USD 52.325 millones.
+- [cronista] Prevé generar 4200 puestos de trabajo directos.
+- [cronista] Indica que es el tercer proyecto que impulsa YPF bajo el RIGI para la zona norte de Vaca Muerta.
+- [cronista] Menciona que las tres iniciativas de YPF representan inversiones por aproximadamente u$s 44.000 millones durante los próximos 26 años.
+- [Horacio Marín] Anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por u$s 189.000 millones, incluidas las expansiones, frente a los u$s 130.000 millones que ya había presentado hasta ese momento.
+- [lanacion] Detalla que la superficie de 463 kilómetros cuadrados se divide en 242 para La Escalonada y 221 para Rincón de la Ceniza.
+- [iprofesional] Menciona que el consorcio proyecta exportaciones por u$s 52.325 millones.
+- [tn] El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión.
+- [tn] Estima la generación de aproximadamente 4200 puestos de trabajo.

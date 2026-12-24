@@ -1,0 +1,372 @@
+{
+  "salida": {
+    "titular": "La Cámara de Diputados aprobó el Presupuesto 2027 con cambios en las partidas universitarias.",
+    "comun": [
+      "La Cámara de Diputados aprobó el Presupuesto 2027.",
+      "El proyecto incluye cambios en las partidas universitarias.",
+      "El peronismo se abstuvo en la votación.",
+      "La izquierda votó en contra del proyecto."
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El proyecto prevé una inflación del 18% interanual a diciembre de 2027."
+      },
+      {
+        "quien": "tn",
+        "texto": "El proyecto prevé una inflación del 18% entre diciembre de 2026 y diciembre de 2027."
+      },
+      {
+        "quien": "tn",
+        "texto": "El proyecto prevé un crecimiento económico del 4% para 2027."
+      },
+      {
+        "quien": "tn",
+        "texto": "El proyecto prevé un dólar oficial de $1847,60 a fines de 2027."
+      },
+      {
+        "quien": "tn",
+        "texto": "El proyecto prevé un aumento promedio de salarios del 25,4%."
+      },
+      {
+        "quien": "tn",
+        "texto": "El proyecto establece un resultado financiero positivo del 0,2% del PBI."
+      },
+      {
+        "quien": "tn",
+        "texto": "Los gastos previstos suman $202,1 billones."
+      },
+      {
+        "quien": "tn",
+        "texto": "Las partidas crecieron unos $2,6 billones frente al proyecto original."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Las Universidades Nacionales tendrán recursos estimados en 9,3 billones de pesos."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El oficialismo consiguió quórum con la colaboración de varios bloques."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El presidente del bloque de Unión por la Patria, Germán Martínez, justificó la abstención de su bancada."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Se incluyeron aumentos para Discapacidad y el CENARD."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Se incorporaron $598 mil millones para los fondos de Discapacidad."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Se incorporaron recursos para el INTA, el Conicet, el Senasa y el INTI."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Se incorporó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo."
+      },
+      {
+        "quien": "lpo",
+        "texto": "La izquierda votó en contra del proyecto junto a Marcela Pagano y Lourdes Arrieta."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Diputados también sancionó la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI)."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "La oposición calificó la iniciativa del Súper RIGI como una “terrible entrega de soberanía”."
+      },
+      {
+        "quien": "perfil",
+        "texto": "El proyecto establece que las Universidades Nacionales tendrán recursos estimados en 9,3 billones de pesos."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "La Cámara de Diputados aprobó el Presupuesto 2027 con cambios en las partidas universitarias.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Cámara de Diputados aprobó el Presupuesto 2027 con cambios en las partidas universitarias."
+    },
+    "C0": {
+      "original": "La Cámara de Diputados aprobó el Presupuesto 2027.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Cámara de Diputados aprobó el Presupuesto 2027."
+    },
+    "C1": {
+      "original": "El proyecto incluye cambios en las partidas universitarias.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto incluye cambios en las partidas universitarias."
+    },
+    "C2": {
+      "original": "El oficialismo contó con el apoyo de sus aliados para la aprobación.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "C3": {
+      "original": "El peronismo se abstuvo en la votación.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El peronismo se abstuvo en la votación."
+    },
+    "C4": {
+      "original": "La izquierda votó en contra del proyecto.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La izquierda votó en contra del proyecto."
+    },
+    "D0": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El proyecto prevé una inflación del 18% interanual a diciembre de 2027."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto prevé una inflación del 18% interanual a diciembre de 2027."
+    },
+    "D1": {
+      "original": {
+        "quien": "tn",
+        "texto": "El proyecto prevé una inflación del 18% entre diciembre de 2026 y diciembre de 2027."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto prevé una inflación del 18% entre diciembre de 2026 y diciembre de 2027."
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "El proyecto prevé un crecimiento económico del 4% para 2027."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto prevé un crecimiento económico del 4% para 2027."
+    },
+    "D3": {
+      "original": {
+        "quien": "tn",
+        "texto": "El proyecto prevé un dólar oficial de $1847,60 a fines de 2027."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto prevé un dólar oficial de $1847,60 a fines de 2027."
+    },
+    "D4": {
+      "original": {
+        "quien": "tn",
+        "texto": "El proyecto prevé un aumento promedio de salarios del 25,4%."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto prevé un aumento promedio de salarios del 25,4%."
+    },
+    "D5": {
+      "original": {
+        "quien": "tn",
+        "texto": "El proyecto establece un resultado financiero positivo del 0,2% del PBI."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto establece un resultado financiero positivo del 0,2% del PBI."
+    },
+    "D6": {
+      "original": {
+        "quien": "tn",
+        "texto": "Los gastos previstos suman $202,1 billones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los gastos previstos suman $202,1 billones."
+    },
+    "D7": {
+      "original": {
+        "quien": "tn",
+        "texto": "Las partidas crecieron unos $2,6 billones frente al proyecto original."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las partidas crecieron unos $2,6 billones frente al proyecto original."
+    },
+    "D8": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Las Universidades Nacionales tendrán recursos estimados en 9,3 billones de pesos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las Universidades Nacionales tendrán recursos estimados en 9,3 billones de pesos."
+    },
+    "D9": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El oficialismo consiguió quórum con la colaboración de varios bloques."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El oficialismo consiguió quórum con la colaboración de varios bloques."
+    },
+    "D10": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El presidente del bloque de Unión por la Patria, Germán Martínez, justificó la abstención de su bancada."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El presidente del bloque de Unión por la Patria, Germán Martínez, justificó la abstención de su bancada."
+    },
+    "D11": {
+      "original": {
+        "quien": "lpo",
+        "texto": "Se incluyeron aumentos para Discapacidad y el CENARD."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Se incluyeron aumentos para Discapacidad y el CENARD."
+    },
+    "D12": {
+      "original": {
+        "quien": "lpo",
+        "texto": "Se incorporaron $598 mil millones para los fondos de Discapacidad."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Se incorporaron $598 mil millones para los fondos de Discapacidad."
+    },
+    "D13": {
+      "original": {
+        "quien": "lpo",
+        "texto": "Se incorporaron recursos para el INTA, el Conicet, el Senasa y el INTI."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Se incorporaron recursos para el INTA, el Conicet, el Senasa y el INTI."
+    },
+    "D14": {
+      "original": {
+        "quien": "lpo",
+        "texto": "Se incorporó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Se incorporó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo."
+    },
+    "D15": {
+      "original": {
+        "quien": "lpo",
+        "texto": "La izquierda votó en contra del proyecto junto a Marcela Pagano y Lourdes Arrieta."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La izquierda votó en contra del proyecto junto a Marcela Pagano y Lourdes Arrieta."
+    },
+    "D16": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Diputados también sancionó la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI)."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Diputados también sancionó la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI)."
+    },
+    "D17": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "La oposición calificó la iniciativa del Súper RIGI como una “terrible entrega de soberanía”."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La oposición calificó la iniciativa del Súper RIGI como una “terrible entrega de soberanía”."
+    },
+    "D18": {
+      "original": {
+        "quien": "perfil",
+        "texto": "El proyecto establece que las Universidades Nacionales tendrán recursos estimados en 9,3 billones de pesos."
+      },
+      "estados": [
+        "solo_un_medio",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto establece que las Universidades Nacionales tendrán recursos estimados en 9,3 billones de pesos."
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "salida": {
+    "titular": "Estados Unidos realiza ejercicios militares cerca de Cuba en medio de aumento de tensión bilateral",
+    "comun": [
+      "El Comando Sur de Estados Unidos está realizando ejercicios de entrenamiento marítimo y anfibio en el Caribe",
+      "Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo"
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes"
+      },
+      {
+        "quien": "tn",
+        "texto": "El presidente cubano, Miguel Díaz-Canel, prometió el infierno en la tierra a cualquier posible agresor"
+      },
+      {
+        "quien": "tn",
+        "texto": "Los ejercicios de entrenamiento incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas de Estados Unidos contra todas las amenazas hemisféricas, incluidos los narcoterroristas"
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Cuba descarta la salida de sus principales dirigentes de la isla"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Estados Unidos realiza ejercicios militares cerca de Cuba en medio de aumento de tensión bilateral",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Estados Unidos realiza ejercicios militares cerca de Cuba en medio de aumento de tensión bilateral"
+    },
+    "C0": {
+      "original": "El Comando Sur de Estados Unidos está realizando ejercicios de entrenamiento marítimo y anfibio en el Caribe",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Comando Sur de Estados Unidos está realizando ejercicios de entrenamiento marítimo y anfibio en el Caribe"
+    },
+    "C1": {
+      "original": "Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo"
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "Las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de Cuba, en una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder"
+      },
+      "estados": [
+        "sin_respaldo",
+        "parcial"
+      ],
+      "accion": "pendiente"
+    },
+    "D1": {
+      "original": {
+        "quien": "tn",
+        "texto": "El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes"
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "El presidente cubano, Miguel Díaz-Canel, prometió el infierno en la tierra a cualquier posible agresor"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El presidente cubano, Miguel Díaz-Canel, prometió el infierno en la tierra a cualquier posible agresor"
+    },
+    "D3": {
+      "original": {
+        "quien": "tn",
+        "texto": "Los ejercicios de entrenamiento incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas de Estados Unidos contra todas las amenazas hemisféricas, incluidos los narcoterroristas"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los ejercicios de entrenamiento incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas de Estados Unidos contra todas las amenazas hemisféricas, incluidos los narcoterroristas"
+    },
+    "D4": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Cuba descarta la salida de sus principales dirigentes de la isla"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Cuba descarta la salida de sus principales dirigentes de la isla"
+    }
+  }
+}

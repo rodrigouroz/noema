@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "ts": "2026-12-23T13:58:49.964Z",
+    "slug": "gemma-4-26b",
+    "model": "@cf/google/gemma-4-26b-a4b-it",
+    "cluster": "aafb829e",
+    "attempt": 1,
+    "mode": "messages",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 92878,
+    "input_tokens": 1902,
+    "output_tokens": 4096,
+    "total_tokens": 5998,
+    "est_usd": 0.001419,
+    "est_neurons": 129,
+    "shape": "choices_message_content",
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "verbatim_12_count": 0,
+    "max_run_len": 0,
+    "error": null
+  },
+  "extracted_text": "",
+  "reasoning_len": 11875,
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 1902,
+    "completion_tokens": 4096,
+    "total_tokens": 5998,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 129
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": false,
+    "schema_ok": false,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 0,
+    "max_run_span": "",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {},
+    "output": null
+  },
+  "api_errors": null
+}

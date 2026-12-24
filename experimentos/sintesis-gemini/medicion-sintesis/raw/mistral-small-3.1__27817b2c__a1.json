@@ -1,0 +1,418 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:07:00.363Z",
+    "slug": "mistral-small-3.1",
+    "model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "cluster": "27817b2c",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 26970,
+    "input_tokens": 2519,
+    "output_tokens": 1603,
+    "total_tokens": 4122,
+    "est_usd": 0.001773834,
+    "est_neurons": 161.25763636363638,
+    "shape": "response_obj",
+    "reasoning_len": 0,
+    "finish_reason": null,
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "verbatim_12_count": 18,
+    "max_run_len": 17
+  },
+  "extracted_text": {
+    "headline": "Diputados aprobó la reforma de cabotaje y marina mercante",
+    "sharedFacts": [
+      {
+        "text": "La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante que permite la apertura del cabotaje a embarcaciones de bandera extranjera.",
+        "urls": [
+          "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+          "https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales"
+        ]
+      },
+      {
+        "text": "La Cámara de Diputados aprobó la reforma con 137 votos afirmativos, 102 negativos y 2 abstenciones.",
+        "urls": [
+          "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+          "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/"
+        ]
+      },
+      {
+        "text": "La iniciativa fue impulsada por el ministro de Desregulación y Transformación del Estado, Federico Sturzenegger, y Alejandro Cacace.",
+        "urls": [
+          "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+          "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/"
+        ]
+      },
+      {
+        "text": "La reforma habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales.",
+        "urls": [
+          "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+          "https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales"
+        ]
+      },
+      {
+        "text": "La ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros.",
+        "urls": [
+          "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+          "https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/"
+        ]
+      }
+    ],
+    "attributedClaims": [
+      {
+        "source": "Cronista",
+        "claim": "Las críticas de los gremios marítimos volvieron a poner en discusión el alcance de la iniciativa.",
+        "sourceUrl": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/"
+      },
+      {
+        "source": "Perfil",
+        "claim": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.",
+        "sourceUrl": "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy"
+      },
+      {
+        "source": "La Nación",
+        "claim": "El sector agroindustrial celebró la ley, pero pidió cuidar la competencia leal de la bandera local.",
+        "sourceUrl": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/"
+      }
+    ],
+    "tones": [
+      {
+        "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.ambito.com/politica/diputados-reformo-el-regimen-cabotaje-y-la-marina-mercante-que-impacto-puede-tener-las-provincias-n6358823",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/",
+        "tone": "descriptivo"
+      }
+    ]
+  },
+  "reasoning_len": 0,
+  "finish_reason": null,
+  "usage": {
+    "prompt_tokens": 2519,
+    "completion_tokens": 1603,
+    "total_tokens": 4122,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 161.2279052734375
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "sharedFacts[2].text",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+        "span": "el ministro de desregulacion y transformacion del estado federico sturzenegger y alejandro",
+        "field_text": "La iniciativa fue impulsada por el ministro de Desregulación y Transformación del Estado, Federico Sturzenegger, y Alejandro Cacace."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[2].text",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+        "span": "ministro de desregulacion y transformacion del estado federico sturzenegger y alejandro cacace",
+        "field_text": "La iniciativa fue impulsada por el ministro de Desregulación y Transformación del Estado, Federico Sturzenegger, y Alejandro Cacace."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[3].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+        "span": "habilita a los buques de bandera extranjera a transportar mercaderias entre puertos",
+        "field_text": "La reforma habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[3].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+        "span": "a los buques de bandera extranjera a transportar mercaderias entre puertos argentinos",
+        "field_text": "La reforma habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[3].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+        "span": "los buques de bandera extranjera a transportar mercaderias entre puertos argentinos en",
+        "field_text": "La reforma habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[3].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+        "span": "buques de bandera extranjera a transportar mercaderias entre puertos argentinos en igualdad",
+        "field_text": "La reforma habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[3].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+        "span": "de bandera extranjera a transportar mercaderias entre puertos argentinos en igualdad de",
+        "field_text": "La reforma habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[3].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+        "span": "bandera extranjera a transportar mercaderias entre puertos argentinos en igualdad de condiciones",
+        "field_text": "La reforma habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[4].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "contempla beneficios impositivos para los operadores nacionales y una simplificacion de los",
+        "field_text": "La ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[4].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "beneficios impositivos para los operadores nacionales y una simplificacion de los tramites",
+        "field_text": "La ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[4].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "impositivos para los operadores nacionales y una simplificacion de los tramites aduaneros",
+        "field_text": "La ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+        "span": "las criticas de los gremios maritimos volvieron a poner en discusion el",
+        "field_text": "Las críticas de los gremios marítimos volvieron a poner en discusión el alcance de la iniciativa."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+        "span": "criticas de los gremios maritimos volvieron a poner en discusion el alcance",
+        "field_text": "Las críticas de los gremios marítimos volvieron a poner en discusión el alcance de la iniciativa."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+        "span": "de los gremios maritimos volvieron a poner en discusion el alcance de",
+        "field_text": "Las críticas de los gremios marítimos volvieron a poner en discusión el alcance de la iniciativa."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+        "span": "los gremios maritimos volvieron a poner en discusion el alcance de la",
+        "field_text": "Las críticas de los gremios marítimos volvieron a poner en discusión el alcance de la iniciativa."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+        "span": "gremios maritimos volvieron a poner en discusion el alcance de la iniciativa",
+        "field_text": "Las críticas de los gremios marítimos volvieron a poner en discusión el alcance de la iniciativa."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "perfil",
+        "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy",
+        "span": "los gremios maritimos rechazan la reforma por su impacto en el empleo",
+        "field_text": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "perfil",
+        "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy",
+        "span": "gremios maritimos rechazan la reforma por su impacto en el empleo nacional",
+        "field_text": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional."
+      }
+    ],
+    "verbatim_15": [
+      {
+        "n": 15,
+        "field": "sharedFacts[3].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+        "span": "habilita a los buques de bandera extranjera a transportar mercaderias entre puertos argentinos en igualdad",
+        "field_text": "La reforma habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales."
+      },
+      {
+        "n": 15,
+        "field": "sharedFacts[3].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+        "span": "a los buques de bandera extranjera a transportar mercaderias entre puertos argentinos en igualdad de",
+        "field_text": "La reforma habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales."
+      },
+      {
+        "n": 15,
+        "field": "sharedFacts[3].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+        "span": "los buques de bandera extranjera a transportar mercaderias entre puertos argentinos en igualdad de condiciones",
+        "field_text": "La reforma habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+        "span": "las criticas de los gremios maritimos volvieron a poner en discusion el alcance de la",
+        "field_text": "Las críticas de los gremios marítimos volvieron a poner en discusión el alcance de la iniciativa."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+        "span": "criticas de los gremios maritimos volvieron a poner en discusion el alcance de la iniciativa",
+        "field_text": "Las críticas de los gremios marítimos volvieron a poner en discusión el alcance de la iniciativa."
+      }
+    ],
+    "verbatim_20": [],
+    "max_run_len": 17,
+    "max_run_span": "habilita a los buques de bandera extranjera a transportar mercaderias entre puertos argentinos en igualdad de condiciones",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 7
+    },
+    "output": {
+      "headline": "Diputados aprobó la reforma de cabotaje y marina mercante",
+      "sharedFacts": [
+        {
+          "text": "La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante que permite la apertura del cabotaje a embarcaciones de bandera extranjera.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+            "https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales"
+          ]
+        },
+        {
+          "text": "La Cámara de Diputados aprobó la reforma con 137 votos afirmativos, 102 negativos y 2 abstenciones.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+            "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/"
+          ]
+        },
+        {
+          "text": "La iniciativa fue impulsada por el ministro de Desregulación y Transformación del Estado, Federico Sturzenegger, y Alejandro Cacace.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+            "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/"
+          ]
+        },
+        {
+          "text": "La reforma habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales.",
+          "urls": [
+            "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+            "https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales"
+          ]
+        },
+        {
+          "text": "La ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros.",
+          "urls": [
+            "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+            "https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Cronista",
+          "claim": "Las críticas de los gremios marítimos volvieron a poner en discusión el alcance de la iniciativa.",
+          "sourceUrl": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/"
+        },
+        {
+          "source": "Perfil",
+          "claim": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.",
+          "sourceUrl": "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy"
+        },
+        {
+          "source": "La Nación",
+          "claim": "El sector agroindustrial celebró la ley, pero pidió cuidar la competencia leal de la bandera local.",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.ambito.com/politica/diputados-reformo-el-regimen-cabotaje-y-la-marina-mercante-que-impacto-puede-tener-las-provincias-n6358823",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

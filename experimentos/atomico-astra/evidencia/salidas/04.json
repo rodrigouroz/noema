@@ -1,0 +1,146 @@
+{
+  "salida": {
+    "titular": "La Corte Suprema de Justicia declaró inconstitucional la cláusula que permitía a Gildo Insfrán postularse para un noveno mandato como gobernador de Formosa",
+    "comun": [
+      "La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa",
+      "La decisión impide que Gildo Insfrán se presente a elecciones para un noveno mandato consecutivo en 2027",
+      "La cláusula transitoria cuarta había sido incorporada en la reforma de 2025 y establecía que el actual mandato de Insfrán sería considerado como el primero"
+    ],
+    "diferencias": [
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino"
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos"
+      },
+      {
+        "quien": "tn",
+        "texto": "El procurador general interino de la Nación, Eduardo Casal, dictaminara en contra de la posibilidad de una nueva reelección del mandatario formoseño"
+      },
+      {
+        "quien": "lpo",
+        "texto": "La Corte Suprema volteó el intento de Gildo Insfrán de ir por su noveno mandato en Formosa al declarar inconstitucional una cláusula de la Constitución provincial que lo habilitaba a volver a presentarse"
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El jefe de los fiscales recordó que la Corte ya en 2024 había declarado inconstitucional otro artículo de la Constitución provincial que permitía la reelección indefinida"
+      },
+      {
+        "quien": "perfil",
+        "texto": "Tras el fallo de la Corte Suprema, Gildo Insfran podría impulsar a su hija para gobernar Formosa"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "La Corte Suprema de Justicia declaró inconstitucional la cláusula que permitía a Gildo Insfrán postularse para un noveno mandato como gobernador de Formosa",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema de Justicia declaró inconstitucional la cláusula que permitía a Gildo Insfrán postularse para un noveno mandato como gobernador de Formosa"
+    },
+    "C0": {
+      "original": "La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa"
+    },
+    "C1": {
+      "original": "La decisión impide que Gildo Insfrán se presente a elecciones para un noveno mandato consecutivo en 2027",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La decisión impide que Gildo Insfrán se presente a elecciones para un noveno mandato consecutivo en 2027"
+    },
+    "C2": {
+      "original": "La cláusula transitoria cuarta había sido incorporada en la reforma de 2025 y establecía que el actual mandato de Insfrán sería considerado como el primero",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La cláusula transitoria cuarta había sido incorporada en la reforma de 2025 y establecía que el actual mandato de Insfrán sería considerado como el primero"
+    },
+    "D0": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino"
+    },
+    "D1": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos"
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "El procurador general interino de la Nación, Eduardo Casal, dictaminara en contra de la posibilidad de una nueva reelección del mandatario formoseño"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El procurador general interino de la Nación, Eduardo Casal, dictaminara en contra de la posibilidad de una nueva reelección del mandatario formoseño"
+    },
+    "D3": {
+      "original": {
+        "quien": "lpo",
+        "texto": "La Corte Suprema volteó el intento de Gildo Insfrán de ir por su noveno mandato en Formosa al declarar inconstitucional una cláusula de la Constitución provincial que lo habilitaba a volver a presentarse"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema volteó el intento de Gildo Insfrán de ir por su noveno mandato en Formosa al declarar inconstitucional una cláusula de la Constitución provincial que lo habilitaba a volver a presentarse"
+    },
+    "D4": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El jefe de los fiscales recordó que la Corte ya en 2024 había declarado inconstitucional otro artículo de la Constitución provincial que permitía la reelección indefinida"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El jefe de los fiscales recordó que la Corte ya en 2024 había declarado inconstitucional otro artículo de la Constitución provincial que permitía la reelección indefinida"
+    },
+    "D5": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Tras el fallo de la Corte Suprema, Gildo Insfran podría impulsar a su hija para gobernar Formosa"
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Tras el fallo de la Corte Suprema, Gildo Insfran podría impulsar a su hija para gobernar Formosa"
+    }
+  }
+}

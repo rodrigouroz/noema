@@ -1,0 +1,46 @@
+===== ORIGEN 47 e1449a2f gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: El fenómeno de El Niño presenta un calentamiento marcado en el Pacífico y se aproxima a su punto de máxima intensidad
+COMUN (2):
+- Se registra un calentamiento en el océano Pacífico.
+- El fenómeno de El Niño se encuentra cerca de alcanzar su pico de intensidad.
+DIFERENCIAS (9):
+- [tiempoar] Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú.
+- [tiempoar] Los organismos meteorológicos internacionales advierten que las consecuencias del fenómeno continuarán durante buena parte de 2027.
+- [tiempoar] Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos.
+- [tiempoar] En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales.
+- [perfil] El pico máximo del fenómeno se alcanzará en enero.
+- [perfil] En Argentina se anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA.
+- [Inti Bonomo] El pico va a ser en diciembre.
+- [Inti Bonomo] La presencia persistente de nubes reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas.
+- [Inti Bonomo] El calentamiento del océano puede modificar la circulación atmosférica y favorecer la llegada de humedad al centro de la Argentina.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 47 fin=stop --
+TITULAR: El fenómeno de El Niño presenta un calentamiento marcado en el Pacífico y se aproxima a su punto de máxima intensidad
+COMUN (2):
+- Se registra un calentamiento en el océano Pacífico.
+- El fenómeno de El Niño se encuentra cerca de alcanzar su pico de intensidad.
+DIFERENCIAS (9):
+- [tiempoar] Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú.
+- [tiempoar] Los organismos meteorológicos internacionales advierten que las consecuencias del fenómeno continuarán durante buena parte de 2027.
+- [tiempoar] Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos.
+- [tiempoar] En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales.
+- [perfil] El pico máximo del fenómeno se alcanzará en enero.
+- [perfil] En Argentina se anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA.
+- [Inti Bonomo] El pico va a ser en diciembre.
+- [Inti Bonomo] La presencia persistente de nubes reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas.
+- [Inti Bonomo] El calentamiento del océano puede modificar la circulación atmosférica y favorecer la llegada de humedad al centro de la Argentina.
+-- DESPUES gemma-4-26b-a4b-it llamada 111 fin=stop --
+TITULAR: El fenómeno de El Niño presenta un calentamiento marcado en el Pacífico y se aproxima a su punto de máxima intensidad
+COMUN (2):
+- Se registra un calentamiento en el océano Pacífico.
+- El fenómeno de El Niño se encuentra cerca de alcanzar su pico de intensidad.
+DIFERENCIAS (9):
+- [tiempoar] Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú.
+- [tiempoar] Los organismos meteorológicos internacionales advierten que las consecuencias del fenómeno continuarán durante buena parte de 2027.
+- [tiempoar] Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos.
+- [tiempoar] En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales.
+- [perfil] El pico máximo del fenómeno se alcanzará en enero.
+- [perfil] En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA.
+- [Inti Bonomo] El pico va a ser en diciembre.
+- [Inti Bonomo] La presencia persistente de nubes reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas.
+- [Inti Bonomo] El calentamiento del océano puede modificar la circulación atmosférica y favorecer la llegada de humedad al centro de la Argentina.

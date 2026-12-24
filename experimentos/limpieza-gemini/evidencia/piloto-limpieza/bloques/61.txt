@@ -1,0 +1,52 @@
+===== ORIGEN 61 14c31d5b llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: Murió Clint Eastwood, leyenda de Hollywood, a los 96 años
+COMUN (4):
+- Clint Eastwood murió a los 96 años
+- Fue un actor y director estadounidense
+- Tenía una carrera de más de seis décadas en la industria cinematográfica
+- Falleció en California
+DIFERENCIAS (9):
+- [tn] Murió en su casa de Carmel, California
+- [cronista] Murió por causas naturales
+- [cronista] Dirigió el drama judicial Jurado N°2 en 2024
+- [pagina12] Tuvo más de 11 nominaciones a los premios Oscar
+- [perfil] Falleció en su rancho de California por causas naturales
+- [c5n] Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby
+- [cronista] Ganó cuatro premios Oscar: dos por la producción y dirección del wéstern Sin perdón y otros dos por desempeñar las mismas funciones en Million Dollar Baby
+- [c5n] La familia sugirió canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado
+- [Susie Arons, portavoz de la familia] El actor murió en su rancho de Carmel, California
+-- DESPUES deepseek-v4.1-flash-1214 llamada 61 fin=stop --
+TITULAR: Murió Clint Eastwood, leyenda de Hollywood, a los 96 años
+COMUN (4):
+- Clint Eastwood murió a los 96 años
+- Fue un actor y director estadounidense
+- Tenía una carrera de más de seis décadas en la industria cinematográfica
+- Falleció en California
+DIFERENCIAS (9):
+- [tn] Murió en su casa de Carmel, California
+- [cronista] Murió por causas naturales
+- [cronista] Dirigió el drama judicial Jurado N°2 en 2024
+- [pagina12] Tuvo más de 11 nominaciones a los premios Oscar
+- [perfil] Falleció en su rancho de California por causas naturales
+- [c5n] Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby
+- [cronista] Ganó cuatro premios Oscar: dos por la producción y dirección del wéstern Sin perdón y otros dos por desempeñar las mismas funciones en Million Dollar Baby
+- [c5n] La familia sugirió canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado
+- [Susie Arons, portavoz de la familia] El actor murió en su rancho de Carmel, California
+-- DESPUES gemma-4-26b-a4b-it llamada 125 fin=stop --
+TITULAR: Murió Clint Eastwood, leyenda de Hollywood, a los 96 años
+COMUN (4):
+- Clint Eastwood murió a los 96 años
+- Fue un actor y director estadounidense
+- Tenía una carrera de más de seis décadas en la industria cinematográfica
+- Falleció en California
+DIFERENCIAS (9):
+- [tn] Murió en su casa de Carmel, California
+- [cronista] Murió por causas naturales
+- [cronista] Dirigió el drama judicial Jurado N°2 en 2024
+- [pagina12] Tuvo más de 11 nominaciones a los premios Oscar
+- [perfil] Falleció en su rancho de California por causas naturales
+- [c5n] Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby
+- [cronista] Ganó cuatro premios Oscar: dos por la producción y dirección del wéstern Sin perdón y otros dos por desempeñar las mismas funciones en Million Dollar Baby
+- [c5n] La familia sugirió canalizar las muestras de afecto hacia organizaciones benéficas y confirmó que el funeral será privado
+- [Susie Arons, portavoz de la familia] El actor murió en su rancho de Carmel, California

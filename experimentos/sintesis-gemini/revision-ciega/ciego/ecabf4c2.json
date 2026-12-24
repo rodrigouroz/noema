@@ -1,0 +1,67 @@
+{
+  "caso": "ecabf4c2",
+  "notas": [
+    {
+      "nota": 1,
+      "medio": "perfil",
+      "fragmentos": {
+        "1": "El puente chino de Caputo: el swap salva enero, pero el mercado teme que Beijing cobre primero",
+        "2": "Sin acceso al mercado voluntario para renovar deuda, Economía apela al acuerdo de monedas con Beijing para liberar divisas líquidas.",
+        "3": "El contraste con las gestiones en Washington, las alertas por la independencia del BCRA y la incógnita sobre los vencimientos de julio.",
+        "4": "Leer más"
+      }
+    },
+    {
+      "nota": 2,
+      "medio": "tn",
+      "fragmentos": {
+        "1": "El Gobierno se encamina a cubrir el pago de la deuda de enero y ya reunió fondos por más del 80% del vencimiento con los bonistas",
+        "2": "A menos de tres semanas del primer gran vencimiento de deuda de 2027, el Gobierno acelera las gestiones para llegar al 9 de enero con los dólares necesarios para pagarles a los bonistas .",
+        "3": "Por eso, sumó distintas fuentes de financiamiento y ya tiene identificados recursos que, en conjunto, permitirían cubrir más del 80% de los compromisos previstos para esa fecha .",
+        "4": "La estrategia combina fondos que ya están depositados en las cuentas del Tesoro, ingresos por la privatización de AySA, un nuevo crédito de la Corporación Andina de Fomento (CAF) y la activación de una parte del swap con China.",
+        "5": "El objetivo es saldar los US$4400 millones que vencen con los acreedores privados.",
+        "6": "Según los datos de la consultora Outlier , al 17 de diciembre el Tesoro tenía depósitos en dólares por US$1663 millones .",
+        "7": "Esa posición ya contempla el ingreso de los fondos asociados al desembolso de casi US$900 millones que el FMI liberó tras la aprobación de la tercera revisión del acuerdo.",
+        "8": "“Los datos del balance diario del BCRA muestran que el jueves 17/12 tuvimos una suba de US$840 millones en los depósitos en divisas del Tesoro , compatible con el mencionado desembolso, quedando el stock en US$1663 millones ”, indicaron en esa firma.",
+        "9": "A ese monto se suman los US$340 millones por la privatización de Agua y Saneamientos Argentinos (AySA) y un crédito por US$250 millones aprobado por la CAF.",
+        "10": "Ese desembolso está previsto para el 28 de diciembre.",
+        "11": "Sin embargo, antes de afrontar el compromiso con los bonistas, el"
+      }
+    },
+    {
+      "nota": 3,
+      "medio": "cronista",
+      "fragmentos": {
+        "1": "La calculadora de Caputo: ¿está cubierto el vencimiento de enero?",
+        "2": "La activación del swap, los desembolsos de organismos y las privatizaciones ayudaron al Tesoro a acercarse a la meta de u$s 4500 millones que debe pagar en los próximos días.",
+        "3": "En las últimas semanas el Gobierno concretó anuncios para limpiar la incertidumbre del programa financiero.",
+        "4": "El ingreso de los fondos del Swap con China y la liquidez aportada por un organismo de crédito se sumaron como fuentes de financiamiento para el primer vencimiento del año.",
+        "5": "El Banco Central anunció esta semana la activación de u$s 1788 millones del swap con China que se usarían para “respaldar la estabilidad financiera y brindar mayor previsibilidad en función de los pagos que deberá afrontar el BCRA el próximo mes de enero como agente financiero del Gobierno Nacional”.",
+        "6": "Esto explica que los fondos se usarán para cubrir parte de los vencimientos por u$s 4500 millones que enfrentará el Tesoro en los primeros días de enero solo a bonistas .",
+        "7": "El total pedido (u$s 5000 millones) cubre el bache de la falta de emisión de títulos locales en dólares.",
+        "8": "“Lo que se hizo fue ejecutar un tercio del tramo de u$s 5 mil millones ya activados y que, de acuerdo a lo estipulado por contrato, pueden tomarse como de libre disponibilidad.",
+        "9": "Esto viene en respuesta a los que argumentaban que el programa financiero del 2027 no cuadraba porque incluía 5 mil millones de refinanciamiento de deuda local en dólares que no iba a ser posible de refinanciar.",
+        "10": "Para que no hubiera duda alguna respecto a la capacidad de pago, es que dijimos que si ese fuera el caso, podríamos reemplazar ese refinanciamiento con el swap chino”, explicó el secretario de Finanzas, Federico Furiase.",
+        "11": "A eso se sumó el anuncio del mi"
+      }
+    }
+  ],
+  "salidas": {
+    "A": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"El Gobierno argentino ha asegurado fondos para cubrir más del 80% del vencimiento de deuda de enero, que asciende a aproximadamente US$4400 millones.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 6,\n          \"nota\": 2\n        },\n        {\n          \"fragmento\": 7,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"El Tesoro cuenta con US$1663 millones en depósitos en dólares, que incluyen un desembolso del FMI de casi US$900 millones.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 1,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 5,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"El Gobierno activó US$1788 millones del swap con China para respaldar la estabilidad financiera y cubrir parte de los vencimientos de enero.\"\n    }\n  ],\n  \"titular\": \"El Gobierno argentino asegura tener fondos para cubrir el 80% del vencimiento de deuda de enero\",\n  \"versiones\": [\n    {\n      \"fragmento\": 10,\n      \"nota\": 3,\n      \"texto\": \"El secretario de Finanzas, Federico Furiase, explicó que el swap chino puede ser utilizado para reemplazar el refinanciamiento de deuda local en dólares.\",\n      \"vocero\": \"Federico Furiase\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    },
+    "B": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"El Gobierno reúne fondos para cubrir el vencimiento de deuda en enero, con más del 80% del monto necesario\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 6,\n          \"nota\": 2\n        },\n        {\n          \"fragmento\": 8,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"El Tesoro tiene depósitos en dólares por US$1663 millones, según la consultora Outlier\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 5,\n          \"nota\": 2\n        },\n        {\n          \"fragmento\": 5,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"El Gobierno activó un swap con China por US$1788 millones para respaldar la estabilidad financiera\"\n    }\n  ],\n  \"titular\": \"Gobierno reúne fondos para cubrir vencimiento de deuda en enero\",\n  \"versiones\": [\n    {\n      \"fragmento\": 5,\n      \"nota\": 2,\n      \"texto\": \"El objetivo es saldar los US$4400 millones que vencen con los acreedores privados\",\n      \"vocero\": \"Gobierno\"\n    },\n    {\n      \"fragmento\": 7,\n      \"nota\": 3,\n      \"texto\": \"El total pedido cubre el bache de la falta de emisión de títulos locales en dólares\",\n      \"vocero\": \"Federico Furiase, secretario de Finanzas\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    },
+    "C": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 1,\n          \"nota\": 2\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"El Gobierno se encamina a cubrir el pago de la deuda de enero y ya reunió fondos por más del 80% del vencimiento con los bonistas, según informó TN.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 4,\n          \"nota\": 2\n        },\n        {\n          \"fragmento\": 4,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"La estrategia combina fondos depositados en el Tesoro, ingresos por la privatización de AySA, un nuevo crédito de la CAF y la activación de una parte del swap con China, informó TN.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 5,\n          \"nota\": 3\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        }\n      ],\n      \"texto\": \"El Banco Central anunció la activación de US$1788 millones del swap con China para respaldar la estabilidad financiera y los pagos de enero, según El Cronista.\"\n    }\n  ],\n  \"titular\": \"El Gobierno cubre más del 80% del vencimiento de deuda de enero con fondos del Tesoro, privatización de AySA, crédito de la CAF y swap con China\",\n  \"versiones\": [\n    {\n      \"fragmento\": 5,\n      \"nota\": 2,\n      \"texto\": \"El vencimiento con bonistas es de US$4400 millones.\",\n      \"vocero\": \"TN\"\n    },\n    {\n      \"fragmento\": 6,\n      \"nota\": 3,\n      \"texto\": \"El vencimiento con bonistas es de US$4500 millones.\",\n      \"vocero\": \"El Cronista\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    },
+    "D": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"medio\": \"perfil\",\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 4,\n          \"medio\": \"cronista\",\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"El Gobierno utiliza la activación del swap con China y otros recursos para afrontar los pagos de deuda de enero.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 3,\n          \"medio\": \"tn\",\n          \"nota\": 2\n        },\n        {\n          \"fragmento\": 2,\n          \"medio\": \"cronista\",\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"El Tesoro cuenta con recursos que permitirían cubrir más del 80% de los compromisos previstos para el vencimiento de enero.\"\n    }\n  ],\n  \"titular\": \"El Gobierno busca cubrir los vencimientos de deuda de enero con el swap de China y otros fondos\",\n  \"versiones\": [\n    {\n      \"fragmento\": 5,\n      \"nota\": 2,\n      \"texto\": \"El monto total de los vencimientos con bonistas para los primeros días de enero se sitúa entre los US$4400 millones y US$4500 millones.\",\n      \"vocero\": \"fuentes de tn\"\n    },\n    {\n      \"fragmento\": 6,\n      \"nota\": 3,\n      \"texto\": \"El monto total de los vencimientos con bonistas para los primeros días de enero se sitúa en US$4500 millones.\",\n      \"vocero\": \"cronista\"\n    },\n    {\n      \"fragmento\": 10,\n      \"nota\": 3,\n      \"texto\": \"El swap con China puede reemplazar el refinanciamiento de deuda local en dólares para asegurar la capacidad de pago.\",\n      \"vocero\": \"Federico Furiase, secretario de Finanzas\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:04:17.443Z",
+    "slug": "gemma-4-26b-nothink",
+    "model": "@cf/google/gemma-4-26b-a4b-it",
+    "cluster": "2754aecc",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 22311,
+    "input_tokens": 1594,
+    "output_tokens": 1158,
+    "total_tokens": 2752,
+    "est_usd": 0.0005068,
+    "est_neurons": 46.07272727272727,
+    "shape": "choices_message_content",
+    "reasoning_len": 0,
+    "finish_reason": "stop",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "verbatim_12_count": 0,
+    "max_run_len": 10
+  },
+  "extracted_text": "```json\n{\n  \"headline\": \"El Estado argentino vendió el 90% de las acciones de AySA por 340 millones de dólares\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"El Gobierno nacional completó la transferencia del 90% de las acciones de la empresa de agua y saneamiento AySA a un consorcio privado por un monto de 340,2 millones de dólares.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\",\n        \"https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"TN\",\n      \"claim\": \"La nueva denominación de la firma será Compañía Aguas del Plata S.A. (CAPSA) y contará con Emilio Basavilbaso como presidente.\",\n      \"sourceUrl\": \"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\"\n    },\n    {\n      \"source\": \"Clarín\",\n      \"claim\": \"El grupo de inversores que incluye a Walter Román y Mauricio Filiberti gestionará el servicio durante un periodo de 30 años.\",\n      \"sourceUrl\": \"https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html\"\n    },\n    {\n      \"source\": \"iProfesional\",\n      \"claim\": \"Los recursos obtenidos por la transacción se utilizarán para mitigar las obligaciones financieras del Tesoro.\",\n      \"sourceUrl\": \"https://www.iprofesional.com/economia/473118-privatizacion-aysa-dio-estado-340-millones-asi-usaran-fondos-diciembre-2026\"\n    },\n    {\n      \"source\": \"C5N\",\n      \"claim\": \"El Ministerio de Economía sostiene que esta medida permitirá incrementar la inversión en obras y mejorar la prestación del servicio.\",\n      \"sourceUrl\": \"https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852\"\n    },\n    {\n      \"source\": \"Ámbito\",\n      \"claim\": \"El dinero recaudado se empleará para cumplir con los pagos de deuda programados para el mes de enero.\",\n      \"sourceUrl\": \"https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.iprofesional.com/economia/473118-privatizacion-aysa-dio-estado-340-millones-asi-usaran-fondos-diciembre-2026\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852\",\n      \"tone\": \"favorable\"\n    },\n    {\n      \"url\": \"https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895\",\n      \"tone\": \"descriptivo\"\n    }\n  ]\n}\n```",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1594,
+    "completion_tokens": 1158,
+    "total_tokens": 2752,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 46.07272720336914
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 10,
+    "max_run_span": "90 de las acciones de la empresa de agua y",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 4,
+      "favorable": 1
+    },
+    "output": {
+      "headline": "El Estado argentino vendió el 90% de las acciones de AySA por 340 millones de dólares",
+      "sharedFacts": [
+        {
+          "text": "El Gobierno nacional completó la transferencia del 90% de las acciones de la empresa de agua y saneamiento AySA a un consorcio privado por un monto de 340,2 millones de dólares.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/",
+            "https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "TN",
+          "claim": "La nueva denominación de la firma será Compañía Aguas del Plata S.A. (CAPSA) y contará con Emilio Basavilbaso como presidente.",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/"
+        },
+        {
+          "source": "Clarín",
+          "claim": "El grupo de inversores que incluye a Walter Román y Mauricio Filiberti gestionará el servicio durante un periodo de 30 años.",
+          "sourceUrl": "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html"
+        },
+        {
+          "source": "iProfesional",
+          "claim": "Los recursos obtenidos por la transacción se utilizarán para mitigar las obligaciones financieras del Tesoro.",
+          "sourceUrl": "https://www.iprofesional.com/economia/473118-privatizacion-aysa-dio-estado-340-millones-asi-usaran-fondos-diciembre-2026"
+        },
+        {
+          "source": "C5N",
+          "claim": "El Ministerio de Economía sostiene que esta medida permitirá incrementar la inversión en obras y mejorar la prestación del servicio.",
+          "sourceUrl": "https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852"
+        },
+        {
+          "source": "Ámbito",
+          "claim": "El dinero recaudado se empleará para cumplir con los pagos de deuda programados para el mes de enero.",
+          "sourceUrl": "https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.iprofesional.com/economia/473118-privatizacion-aysa-dio-estado-340-millones-asi-usaran-fondos-diciembre-2026",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852",
+          "tone": "favorable"
+        },
+        {
+          "url": "https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

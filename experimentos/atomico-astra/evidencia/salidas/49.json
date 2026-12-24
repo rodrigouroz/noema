@@ -1,0 +1,313 @@
+{
+  "salida": {
+    "titular": "El Gobierno reúne fondos para cubrir el vencimiento de deuda de enero con bonistas mediante el swap con China, un crédito de la CAF y la privatización de AySA.",
+    "comun": [
+      "El Gobierno busca cubrir el vencimiento de deuda de enero con acreedores privados.",
+      "La estrategia de financiamiento incluye la activación de una parte del swap con China.",
+      "La estrategia de financiamiento incluye un crédito de la Corporación Andina de Fomento (CAF).",
+      "La estrategia de financiamiento incluye ingresos por la privatización de AySA."
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El Banco Central anunció la activación de una parte del swap con China."
+      },
+      {
+        "quien": "tn",
+        "texto": "El vencimiento con los bonistas es de US$4400 millones."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El vencimiento con los bonistas es de US$4500 millones."
+      },
+      {
+        "quien": "tn",
+        "texto": "Al 17 de diciembre el Tesoro tenía depósitos en dólares por US$1663 millones, según la consultora Outlier."
+      },
+      {
+        "quien": "tn",
+        "texto": "Los fondos asociados al desembolso de casi US$900 millones que el FMI liberó tras la aprobación de la tercera revisión del acuerdo ya están contemplados en la posición de depósitos."
+      },
+      {
+        "quien": "tn",
+        "texto": "Los ingresos por la privatización de AySA son de US$340 millones."
+      },
+      {
+        "quien": "tn",
+        "texto": "El crédito aprobado por la CAF es de US$250 millones y su desembolso está previsto para el 28 de diciembre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Banco Central activó US$1788 millones del swap con China."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El total pedido del swap con China es de US$5000 millones."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Banco Central anunció que los fondos del swap se usarían para respaldar la estabilidad financiera y brindar mayor previsibilidad en función de los pagos que deberá afrontar el BCRA en enero como agente financiero del Gobierno Nacional."
+      },
+      {
+        "quien": "Federico Furiase",
+        "texto": "Se ejecutó un tercio del tramo de US$5000 millones ya activados que, según el contrato, pueden tomarse como de libre disponibilidad."
+      },
+      {
+        "quien": "Federico Furiase",
+        "texto": "La activación del swap responde a quienes argumentaban que el programa financiero de 2027 no cuadraba porque incluía US$5000 millones de refinanciamiento de deuda local en dólares que no iba a ser posible de refinanciar."
+      },
+      {
+        "quien": "Federico Furiase",
+        "texto": "Si no fuera posible el refinanciamiento, podrían reemplazarlo con el swap chino."
+      },
+      {
+        "quien": "perfil",
+        "texto": "El mercado teme que Beijing cobre primero."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Economía apela al acuerdo de monedas con Beijing para liberar divisas líquidas ante la falta de acceso al mercado voluntario para renovar deuda."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Existen alertas por la independencia del BCRA y una incógnita sobre los vencimientos de julio."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Gobierno reúne fondos para cubrir el vencimiento de deuda de enero con bonistas mediante el swap con China, un crédito de la CAF y la privatización de AySA.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno reúne fondos para cubrir el vencimiento de deuda de enero con bonistas mediante el swap con China, un crédito de la CAF y la privatización de AySA."
+    },
+    "C0": {
+      "original": "El Gobierno busca cubrir el vencimiento de deuda de enero con acreedores privados.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno busca cubrir el vencimiento de deuda de enero con acreedores privados."
+    },
+    "C1": {
+      "original": "La estrategia de financiamiento incluye la activación de una parte del swap con China.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La estrategia de financiamiento incluye la activación de una parte del swap con China."
+    },
+    "C2": {
+      "original": "La estrategia de financiamiento incluye un crédito de la Corporación Andina de Fomento (CAF).",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La estrategia de financiamiento incluye un crédito de la Corporación Andina de Fomento (CAF)."
+    },
+    "C3": {
+      "original": "La estrategia de financiamiento incluye ingresos por la privatización de AySA.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La estrategia de financiamiento incluye ingresos por la privatización de AySA."
+    },
+    "C4": {
+      "original": "El Banco Central anunció la activación de una parte del swap con China.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "atribuido": "cronista"
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "El vencimiento con los bonistas es de US$4400 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El vencimiento con los bonistas es de US$4400 millones."
+    },
+    "D1": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El vencimiento con los bonistas es de US$4500 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El vencimiento con los bonistas es de US$4500 millones."
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "Al 17 de diciembre el Tesoro tenía depósitos en dólares por US$1663 millones, según la consultora Outlier."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Al 17 de diciembre el Tesoro tenía depósitos en dólares por US$1663 millones, según la consultora Outlier."
+    },
+    "D3": {
+      "original": {
+        "quien": "tn",
+        "texto": "Los fondos asociados al desembolso de casi US$900 millones que el FMI liberó tras la aprobación de la tercera revisión del acuerdo ya están contemplados en la posición de depósitos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los fondos asociados al desembolso de casi US$900 millones que el FMI liberó tras la aprobación de la tercera revisión del acuerdo ya están contemplados en la posición de depósitos."
+    },
+    "D4": {
+      "original": {
+        "quien": "tn",
+        "texto": "Los ingresos por la privatización de AySA son de US$340 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los ingresos por la privatización de AySA son de US$340 millones."
+    },
+    "D5": {
+      "original": {
+        "quien": "tn",
+        "texto": "El crédito aprobado por la CAF es de US$250 millones y su desembolso está previsto para el 28 de diciembre."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El crédito aprobado por la CAF es de US$250 millones y su desembolso está previsto para el 28 de diciembre."
+    },
+    "D6": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El Banco Central activó US$1788 millones del swap con China."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Banco Central activó US$1788 millones del swap con China."
+    },
+    "D7": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El total pedido del swap con China es de US$5000 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El total pedido del swap con China es de US$5000 millones."
+    },
+    "D8": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El Banco Central anunció que los fondos del swap se usarían para respaldar la estabilidad financiera y brindar mayor previsibilidad en función de los pagos que deberá afrontar el BCRA en enero como agente financiero del Gobierno Nacional."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Banco Central anunció que los fondos del swap se usarían para respaldar la estabilidad financiera y brindar mayor previsibilidad en función de los pagos que deberá afrontar el BCRA en enero como agente financiero del Gobierno Nacional."
+    },
+    "D9": {
+      "original": {
+        "quien": "Federico Furiase",
+        "texto": "Se ejecutó un tercio del tramo de US$5000 millones ya activados que, según el contrato, pueden tomarse como de libre disponibilidad."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Se ejecutó un tercio del tramo de US$5000 millones ya activados que, según el contrato, pueden tomarse como de libre disponibilidad."
+    },
+    "D10": {
+      "original": {
+        "quien": "Federico Furiase",
+        "texto": "La activación del swap responde a quienes argumentaban que el programa financiero de 2027 no cuadraba porque incluía US$5000 millones de refinanciamiento de deuda local en dólares que no iba a ser posible de refinanciar."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La activación del swap responde a quienes argumentaban que el programa financiero de 2027 no cuadraba porque incluía US$5000 millones de refinanciamiento de deuda local en dólares que no iba a ser posible de refinanciar."
+    },
+    "D11": {
+      "original": {
+        "quien": "Federico Furiase",
+        "texto": "Si no fuera posible el refinanciamiento, podrían reemplazarlo con el swap chino."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Si no fuera posible el refinanciamiento, podrían reemplazarlo con el swap chino."
+    },
+    "D12": {
+      "original": {
+        "quien": "perfil",
+        "texto": "El mercado teme que Beijing cobre primero."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El mercado teme que Beijing cobre primero."
+    },
+    "D13": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Economía apela al acuerdo de monedas con Beijing para liberar divisas líquidas ante la falta de acceso al mercado voluntario para renovar deuda."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Economía apela al acuerdo de monedas con Beijing para liberar divisas líquidas ante la falta de acceso al mercado voluntario para renovar deuda."
+    },
+    "D14": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Existen alertas por la independencia del BCRA y una incógnita sobre los vencimientos de julio."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Existen alertas por la independencia del BCRA y una incógnita sobre los vencimientos de julio."
+    }
+  }
+}

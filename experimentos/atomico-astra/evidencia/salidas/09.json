@@ -1,0 +1,186 @@
+{
+  "salida": {
+    "titular": "El gobierno privatizó AySA por 340 millones de dólares y la empresa pasará a manos de un consorcio privado.",
+    "comun": [
+      "El gobierno privatizó AySA por 340 millones de dólares.",
+      "El consorcio que adquirió AySA está liderado por Rowing y Transclor.",
+      "El 90% de las acciones de AySA fueron adquiridas por el consorcio.",
+      "El 10% restante de las acciones de AySA seguirá en manos de los trabajadores.",
+      "La concesión de AySA es por 30 años, con opción a prórroga por otros 10.",
+      "El nuevo operador de AySA se compromete a invertir 2000 millones de dólares entre 2027 y 2031.",
+      "Emilio Basavilbaso será el presidente de la nueva empresa y Maximiliano Kassai será el CEO."
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El proceso de privatización había sido prorrogado dos veces."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El Estado aportó 13.400 millones de dólares en subsidios a AySA en los últimos 20 años."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El nombre AySA se mantendrá."
+      },
+      {
+        "quien": "na",
+        "texto": "El nuevo operador se compromete a liderar la transformación operativa y empresarial de la compañía."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "El fallo del Ciadi de 2015 condenó a la Argentina a pagar 405 millones de dólares más intereses al grupo francés."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "El Estado entregó el servicio esencial de AySA por menos de lo que costó el juicio con Suez."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El gobierno privatizó AySA por 340 millones de dólares y la empresa pasará a manos de un consorcio privado.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El gobierno privatizó AySA por 340 millones de dólares y la empresa pasará a manos de un consorcio privado."
+    },
+    "C0": {
+      "original": "El gobierno privatizó AySA por 340 millones de dólares.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El gobierno privatizó AySA por 340 millones de dólares."
+    },
+    "C1": {
+      "original": "El consorcio que adquirió AySA está liderado por Rowing y Transclor.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El consorcio que adquirió AySA está liderado por Rowing y Transclor."
+    },
+    "C2": {
+      "original": "El 90% de las acciones de AySA fueron adquiridas por el consorcio.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El 90% de las acciones de AySA fueron adquiridas por el consorcio."
+    },
+    "C3": {
+      "original": "El 10% restante de las acciones de AySA seguirá en manos de los trabajadores.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El 10% restante de las acciones de AySA seguirá en manos de los trabajadores."
+    },
+    "C4": {
+      "original": "La concesión de AySA es por 30 años, con opción a prórroga por otros 10.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La concesión de AySA es por 30 años, con opción a prórroga por otros 10."
+    },
+    "C5": {
+      "original": "El nuevo operador de AySA se compromete a invertir 2000 millones de dólares entre 2027 y 2031.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El nuevo operador de AySA se compromete a invertir 2000 millones de dólares entre 2027 y 2031."
+    },
+    "C6": {
+      "original": "Emilio Basavilbaso será el presidente de la nueva empresa y Maximiliano Kassai será el CEO.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Emilio Basavilbaso será el presidente de la nueva empresa y Maximiliano Kassai será el CEO."
+    },
+    "D0": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El proceso de privatización había sido prorrogado dos veces."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proceso de privatización había sido prorrogado dos veces."
+    },
+    "D1": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El Estado aportó 13.400 millones de dólares en subsidios a AySA en los últimos 20 años."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Estado aportó 13.400 millones de dólares en subsidios a AySA en los últimos 20 años."
+    },
+    "D2": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El nombre AySA se mantendrá."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El nombre AySA se mantendrá."
+    },
+    "D3": {
+      "original": {
+        "quien": "na",
+        "texto": "El nuevo operador se compromete a liderar la transformación operativa y empresarial de la compañía."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El nuevo operador se compromete a liderar la transformación operativa y empresarial de la compañía."
+    },
+    "D4": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "El fallo del Ciadi de 2015 condenó a la Argentina a pagar 405 millones de dólares más intereses al grupo francés."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El fallo del Ciadi de 2015 condenó a la Argentina a pagar 405 millones de dólares más intereses al grupo francés."
+    },
+    "D5": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "El Estado entregó el servicio esencial de AySA por menos de lo que costó el juicio con Suez."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Estado entregó el servicio esencial de AySA por menos de lo que costó el juicio con Suez."
+    }
+  }
+}

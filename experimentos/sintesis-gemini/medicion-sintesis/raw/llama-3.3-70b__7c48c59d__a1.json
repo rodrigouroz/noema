@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:00:37.191Z",
+    "slug": "llama-3.3-70b",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "cluster": "7c48c59d",
+    "attempt": 1,
+    "mode": "prompt",
+    "useJsonSchema": true,
+    "http_status": 0,
+    "ok": false,
+    "latency_ms": 120002,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null,
+    "est_usd": null,
+    "est_neurons": null,
+    "shape": "api_error",
+    "exact_ok": false,
+    "exact_reason": "The operation was aborted due to timeout",
+    "verbatim_12_count": 0,
+    "max_run_len": 0,
+    "error": "The operation was aborted due to timeout"
+  },
+  "extracted_text": null,
+  "reasoning_len": 0,
+  "finish_reason": null,
+  "usage": null,
+  "audit": null,
+  "api_errors": "The operation was aborted due to timeout"
+}

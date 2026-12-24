@@ -1,0 +1,5439 @@
+[
+  {
+    "n": 1,
+    "caso": "6692d760",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "Corte Suprema declara inconstitucional cláusula que habilitaba noveno mandato de Insfrán en Formosa",
+    "hechos": [
+      {
+        "texto": "La Corte Suprema de Justicia declaró por unanimidad la inconstitucionalidad de la cláusula transitoria cuarta de la Constitución de Formosa, incorporada en la reforma de 2025, que habilitaba a Gildo Insfrán a postularse para un noveno mandato consecutivo en las elecciones de 2027.",
+        "vocero": null,
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El fallo, adoptado por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti, consideró que la cláusula vulnera el principio republicano de gobierno consagrado en la Constitución Nacional.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 9,
+            "medio": "na",
+            "fragmentos": [
+              5
+            ],
+            "puntos": 0.8824
+          },
+          {
+            "nota": 3,
+            "medio": "tiempoar",
+            "fragmentos": [
+              5,
+              7,
+              11,
+              13
+            ],
+            "puntos": 0.8235
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Insfrán cuestionó la decisión y afirmó que condiciona el escenario electoral de 2027 con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 12,
+            "medio": "lanacion",
+            "fragmentos": [
+              1,
+              7,
+              8
+            ],
+            "puntos": 0.9412
+          },
+          {
+            "nota": 9,
+            "medio": "na",
+            "fragmentos": [
+              1,
+              3,
+              7
+            ],
+            "puntos": 0.9412
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 2,
+    "caso": "6692d760",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "La Corte Suprema declaró inconstitucional la cláusula que habilitaba la reelección de Gildo Insfrán en Formosa",
+    "hechos": [
+      {
+        "texto": "La Corte Suprema de Justicia declaró la inconstitucionalidad de la cláusula transitoria cuarta de la Constitución de Formosa, la cual permitía al gobernador Gildo Insfrán postularse para un noveno mandato consecutivo en las elecciones de 2027.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 9,
+            "medio": "na",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.9545
+          },
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              2,
+              8
+            ],
+            "puntos": 0.7727
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El fallo unánime de los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti sostuvo que la disposición vulneraba el principio republicano de gobierno y la Constitución Nacional.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 9,
+            "medio": "na",
+            "fragmentos": [
+              5
+            ],
+            "puntos": 0.8125
+          },
+          {
+            "nota": 3,
+            "medio": "tiempoar",
+            "fragmentos": [
+              3,
+              5,
+              11
+            ],
+            "puntos": 0.75
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La decisión de la Corte Suprema condiciona el escenario electoral de 2027 y sienta un peligroso precedente para el federalismo argentino con argumentos de naturaleza política.",
+        "vocero": "Gildo Insfrán",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "La cláusula transitoria fue incorporada en la reforma de 2025 para considerar el mandato actual como el primero y permitir la reelección.",
+        "vocero": "Allegados al oficialismo provincial",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      0.8182
+    ]
+  },
+  {
+    "n": 3,
+    "caso": "6692d760",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "La Corte Suprema impide a Gildo Insfrán postularse para un noveno mandato en Formosa",
+    "hechos": [
+      {
+        "texto": "La Corte Suprema de Justicia falló contra Gildo Insfrán y determinó que no podrá competir por un noveno mandato consecutivo en las elecciones de 2027.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 9,
+            "medio": "na",
+            "fragmentos": [
+              3,
+              5
+            ],
+            "puntos": 0.8125
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La decisión se basó en la inconstitucionalidad de la Cláusula Transitoria Cuarta de la Constitución de Formosa, incorporada durante la reforma de 2025.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "tiempoar",
+            "fragmentos": [
+              6,
+              7
+            ],
+            "puntos": 0.8462
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              4
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 3,
+            "medio": "tiempoar",
+            "fragmentos": [
+              1,
+              3,
+              9,
+              10
+            ],
+            "puntos": 0.7692
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La decisión de la Corte Suprema condiciona el escenario electoral de 2027.",
+        "vocero": "Gildo Insfrán",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "La Corte Suprema declaró inconstitucional la cláusula transitoria que habilitaba a Insfrán a postularse para un noveno mandato.",
+        "vocero": "Gildo Insfrán",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1,
+        3
+      ],
+      0.8
+    ]
+  },
+  {
+    "n": 4,
+    "caso": "6692d760",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Corte Suprema falla contra Gildo Insfrán y le impide postularse para noveno mandato en Formosa",
+    "hechos": [
+      {
+        "texto": "La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa que permitía a Gildo Insfrán postularse para un noveno mandato consecutivo",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 9,
+            "medio": "na",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 3,
+            "medio": "tiempoar",
+            "fragmentos": [
+              1,
+              3,
+              6,
+              10
+            ],
+            "puntos": 0.9444
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El fallo se produjo después de que el procurador general interino de la Nación, Eduardo Casal, dictaminara en contra de la posibilidad de una nueva reelección del mandatario formoseño",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              4
+            ],
+            "puntos": 0.875
+          },
+          {
+            "nota": 3,
+            "medio": "tiempoar",
+            "fragmentos": [
+              1,
+              3,
+              9,
+              10
+            ],
+            "puntos": 0.6875
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La decisión de la Corte Suprema fue unánime y consideró que la cláusula transitoria atentaba contra el principio republicano de gobierno consagrado en la Constitución Nacional",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "tiempoar",
+            "fragmentos": [
+              1,
+              3,
+              5,
+              7,
+              11
+            ],
+            "puntos": 0.8571
+          },
+          {
+            "nota": 2,
+            "medio": "lpo",
+            "fragmentos": [
+              3,
+              6
+            ],
+            "puntos": 0.7857
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La decisión de la Corte Suprema condiciona el escenario electoral de 2027",
+        "vocero": "Gildo Insfrán",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino",
+        "vocero": "Gildo Insfrán",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1,
+        3
+      ],
+      0.8333
+    ]
+  },
+  {
+    "n": 5,
+    "caso": "2754aecc",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "El Gobierno concretó la privatización de AySA por US$340 millones",
+    "hechos": [
+      {
+        "texto": "El Gobierno nacional concretó la venta del 90% de las acciones de Agua y Saneamientos Argentinos (AySA) al sector privado.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              6
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "clarin",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 0.7692
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La operación generará ingresos por US$340 millones que se destinarán a cubrir vencimientos de deuda.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              4
+            ],
+            "puntos": 0.8333
+          },
+          {
+            "nota": 3,
+            "medio": "iprofesional",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 0.75
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La venta representa un hito que redundará en más obras y un mejor servicio.",
+        "vocero": "Ministerio de Economía",
+        "evidencia": [
+          {
+            "nota": 4,
+            "medio": "c5n",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional.",
+        "vocero": "Luis Caputo",
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              8
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1,
+        2
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 6,
+    "caso": "2754aecc",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "El Gobierno concretó la privatización de Aysa y recibirá US$340 millones",
+    "hechos": [
+      {
+        "texto": "El Gobierno concretó la privatización de Aysa y vendió el 90% de las acciones a manos privadas.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              6
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 5,
+            "medio": "ambito",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 0.9091
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El Estado recibirá US$340 millones por la venta de Aysa, que se destinarán a cubrir vencimientos de deuda.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              6
+            ],
+            "puntos": 0.9286
+          },
+          {
+            "nota": 3,
+            "medio": "iprofesional",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 0.9286
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El sector privado asumirá la operación y las obligaciones establecidas en el contrato, mientras que el Estado conservará las funciones de regulación y control del servicio.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              7
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La privatización de Aysa le permitirá al Tesoro incorporar US$340,2 millones, el monto que ofreció el grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl.",
+        "vocero": "Fuentes de la compañía",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional.",
+        "vocero": "Luis Caputo",
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              8
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1,
+        2
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 7,
+    "caso": "2754aecc",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Gobierno concreta privatización de Aysa por US$340 millones",
+    "hechos": [
+      {
+        "texto": "El Gobierno concretó la privatización de Aysa y recibirá US$340 millones",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 3,
+            "medio": "iprofesional",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El Estado vendió el 90% de las acciones de la empresa de agua y cloacas",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "clarin",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              5,
+              6
+            ],
+            "puntos": 0.9
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Los fondos se destinarán a afrontar vencimientos de deuda",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "ambito",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La privatización de Aysa le permitirá al Tesoro incorporar US$340,2 millones",
+        "vocero": "Ministerio de Economía",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "La privatización de AySA ya es un hecho: los nuevos dueños pagaron cash US$ 340 millones",
+        "vocero": "Empresarios",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 8,
+    "caso": "2754aecc",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "El Gobierno concretó la privatización de AySA y recibirá US$340 millones",
+    "hechos": [
+      {
+        "texto": "El Gobierno concretó la privatización de AySA y recibirá US$340 millones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 3,
+            "medio": "iprofesional",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El Estado transfirió el 90% de las acciones de la compañía a un consorcio privado.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "ambito",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 1,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              3,
+              6
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "Los fondos se destinarán a cubrir vencimientos de deuda en enero.",
+        "vocero": "ámbito",
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "ambito",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.875
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El Tesoro nacional recibirá recursos frescos tras la venta mayoritaria de Aysa, destinados a aliviar obligaciones financieras inmediatas.",
+        "vocero": "iProfesional",
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "iprofesional",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 9,
+    "caso": "aafb829e",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "AySA pasa a manos privadas tras ser vendida por u$s 340 millones",
+    "hechos": [
+      {
+        "texto": "El Gobierno concretó la privatización de AySA, la empresa de agua del Área Metropolitana de Buenos Aires (AMBA), por u$s 340 millones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              1,
+              2,
+              5
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "La concesión de AySA fue adjudicada a Compañía Aguas del Plata SA (CAPSA) por 30 años, con opción a una prórroga de otros 10 años.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "na",
+            "fragmentos": [
+              5,
+              7
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              3,
+              4
+            ],
+            "puntos": 0.8333
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "CAPSA se comprometió a invertir u$s 2.000 millones en el período 2027-2031 para la expansión y mejora del servicio.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "na",
+            "fragmentos": [
+              3,
+              8
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              4,
+              10
+            ],
+            "puntos": 0.7857
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El ministro de Economía, Luis Caputo, destacó que el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA.",
+        "vocero": "Luis Caputo",
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              10
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El presidente de CAPSA será Emilio Basavilbaso, quien ocupó el lugar que deja Alejo Maxit.",
+        "vocero": "NA",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 10,
+    "caso": "aafb829e",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "AySA pasa a manos privadas con un plan de inversión de u$s 2000 millones",
+    "hechos": [
+      {
+        "texto": "El Gobierno concretó la privatización de la empresa de agua del AMBA por u$s 340 millones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "Compañía Aguas del Plata SA (CAPSA) asume con un compromiso de inversión de u$s 2000 millones para el período 2027-2031.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              4
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 3,
+            "medio": "na",
+            "fragmentos": [
+              2,
+              3,
+              8
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El consorcio integrado por grupo Rowing del empresario Walter Román y Transclor de Mauricio Filiberti tomó posesión de la empresa que tiene más de 10 millones de usuarios en el Área Metropolitana de Buenos Aires (AMBA).",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              5
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA",
+        "vocero": "Luis Caputo",
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              10
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El anuncio suena a gesto, pero es casi lo mismo que ya le exigían los pliegos",
+        "vocero": "Fuente de la empresa",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 11,
+    "caso": "aafb829e",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "AySA pasó a manos privadas: CAPSA asumió la concesión por 30 años con compromiso de inversión de US$2.000 millones",
+    "hechos": [
+      {
+        "texto": "Compañía Aguas del Plata SA (CAPSA), consorcio integrado por Rowing y Transclor, asumió la conducción de AySA tras pagar US$340,2 millones por el 90% de las acciones, mientras el 10% restante quedó en manos de los trabajadores.",
+        "vocero": null,
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "La concesión se firmó por 30 años con opción a otros 10, y el nuevo operador se comprometió a invertir US$2.000 millones en el período 2027-2031.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "lanacion",
+            "fragmentos": [
+              9
+            ],
+            "puntos": 0.9444
+          },
+          {
+            "nota": 3,
+            "medio": "na",
+            "fragmentos": [
+              3,
+              5,
+              7,
+              8
+            ],
+            "puntos": 0.9444
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Emilio Basavilbaso será el presidente de la empresa y Maximiliano Kassai el CEO.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "na",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "lanacion",
+            "fragmentos": [
+              11,
+              15,
+              16
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 12,
+    "caso": "aafb829e",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "El Gobierno privatizó el 90% de AySA por u$s 340 millones",
+    "hechos": [
+      {
+        "texto": "El consorcio Compañía Aguas del Plata SA (CAPSA), integrado por el grupo Rowing y Transclor, adquirió el 90% de las acciones de AySA por un monto de u$s 340 millones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              3,
+              4,
+              5
+            ],
+            "puntos": 0.9048
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "La nueva concesión se estableció por un período de 30 años, con la posibilidad de una prórroga por 10 años adicionales.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              3,
+              4,
+              8
+            ],
+            "puntos": 0.8889
+          },
+          {
+            "nota": 3,
+            "medio": "na",
+            "fragmentos": [
+              1,
+              7,
+              8
+            ],
+            "puntos": 0.7778
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El nuevo operador asumió un compromiso de inversión de u$s 2.000 millones para el período 2027-2031.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "na",
+            "fragmentos": [
+              3,
+              5,
+              8
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              4,
+              10,
+              11
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA.",
+        "vocero": "Luis Caputo",
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              10
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 13,
+    "caso": "f48edad7",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Estados Unidos realiza ejercicios militares cerca de Cuba",
+    "hechos": [
+      {
+        "texto": "Estados Unidos anunció ejercicios militares cerca de Cuba en pleno aumento de la tensión bilateral",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 4,
+            "medio": "pagina12",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 0.7143
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El Comando Sur confirmó que desarrolla una serie de entrenamientos marítimos y anfibios en aguas del Caribe",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.75
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              3
+            ],
+            "puntos": 0.9
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado 'el infierno en la tierra' a cualquier posible agresor",
+        "vocero": "Miguel Díaz-Canel",
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              6
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El presidente estadounidense, Donald Trump, había declarado que 'algo muy espectacular y positivo' ocurriría en Cuba en los próximos dos años",
+        "vocero": "Donald Trump",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      0.875
+    ]
+  },
+  {
+    "n": 14,
+    "caso": "f48edad7",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "EE.UU. realiza ejercicios militares en el Caribe cerca de Cuba en medio de la tensión bilateral",
+    "hechos": [
+      {
+        "texto": "El Comando Sur de Estados Unidos confirmó que lleva a cabo una serie de entrenamientos marítimos y anfibios en aguas del Caribe, incluso en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              1,
+              2,
+              3
+            ],
+            "puntos": 0.9545
+          },
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              3
+            ],
+            "puntos": 0.9091
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Un portavoz del mando militar estadounidense no precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              3,
+              4
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 15,
+    "caso": "f48edad7",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "Estados Unidos realiza ejercicios militares cerca de Cuba en un contexto de tensión bilateral",
+    "hechos": [
+      {
+        "texto": "El Comando Sur de Estados Unidos confirmó la realización de maniobras de entrenamiento marítimo y anfibio en aguas del Caribe, específicamente en las inmediaciones de la base naval de la bahía de Guantánamo.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              1,
+              2,
+              3
+            ],
+            "puntos": 0.9
+          },
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.8
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Las actividades militares incluyen interdicción marítima, recuperación de personal y evacuación de heridos para fortalecer capacidades contra amenazas hemisféricas.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              7
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "Los ejercicios son una muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder.",
+        "vocero": "tn",
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 0.9
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El presidente cubano prometió el infierno en la tierra a cualquier posible agresor.",
+        "vocero": "Miguel Díaz-Canel",
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              6
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 16,
+    "caso": "f48edad7",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral",
+    "hechos": [
+      {
+        "texto": "El Comando Sur de Estados Unidos confirmó que desarrolla una serie de entrenamientos marítimos y anfibios en aguas del Caribe, cerca de la base naval de Guantánamo.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              1,
+              2,
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 0.8333
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Las maniobras incluyen interdicción marítima, recuperación de personal y evacuación de heridos.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              7
+            ],
+            "puntos": 0.8889
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado “el infierno en la tierra” a cualquier posible agresor.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              6
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El presidente estadounidense, Donald Trump, había declarado que “algo muy espectacular y positivo” ocurriría en Cuba en los próximos dos años, o quizá “antes”, cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana.",
+        "vocero": "Donald Trump",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El ejército de Estados Unidos no precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana.",
+        "vocero": "Portavoz del Comando Sur",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 17,
+    "caso": "c26acb22",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "Gobierno confirmó bono de hasta $70.000 para jubilados y pensionados en enero de 2027",
+    "hechos": [
+      {
+        "texto": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas que cobran a través de la ANSES, que se abonará en enero de 2027.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.96
+          },
+          {
+            "nota": 3,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              4,
+              6,
+              7
+            ],
+            "puntos": 0.84
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El bono también alcanza a beneficiarios de la PUAM y a titulares de pensiones no contributivas por vejez, invalidez, madres de siete hijos o más y demás pensiones no contributivas y graciables.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              5
+            ],
+            "puntos": 0.9286
+          },
+          {
+            "nota": 5,
+            "medio": "cronista",
+            "fragmentos": [
+              7,
+              8,
+              9
+            ],
+            "puntos": 0.9286
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Cobrarán los $70.000 íntegros los titulares que, al sumar todos sus haberes previsionales vigentes, perciban un ingreso igual o inferior al haber mínimo garantizado, mientras que quienes superen ese ingreso accederán a una suma menor.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              4,
+              6
+            ],
+            "puntos": 0.96
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El bono se pagará junto con un aumento por movilidad del 1,5% en enero, con lo que la jubilación mínima llegaría a $460.603,65 y, con el bono de $70.000, ascendería a $530.603,65; la PUAM quedaría en $368.482,92 y las PNC en $322.422,56.",
+        "vocero": "TN",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026.",
+        "vocero": "Cronista",
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "cronista",
+            "fragmentos": [
+              6
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Las PNC reciben en enero un incremento del 1,52%, en concordancia con el aumento de precios de noviembre, que fue del 1,5%; la jubilación mínima queda en $460.694,40 con bono de $70.000 (total $530.694,40), la PUAM en $368.555,52 con bono (total $438.555,52) y las PNC de invalidez o vejez en $322.486,08 con bono (total $392.486,08).",
+        "vocero": "La Nación",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 18,
+    "caso": "c26acb22",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "El Gobierno oficializó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027",
+    "hechos": [
+      {
+        "texto": "El Gobierno nacional confirmó mediante el Decreto 1524/2026 el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de pensiones no contributivas de la ANSES en enero de 2027.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              3,
+              4
+            ],
+            "puntos": 0.96
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El beneficio alcanzará a beneficiarios de la PUAM, pensiones no contributivas por vejez, invalidez, madres de siete hijos o más y otras pensiones graciables.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "cronista",
+            "fragmentos": [
+              7,
+              8,
+              9
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              5
+            ],
+            "puntos": 0.8333
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Los titulares que perciban un ingreso igual o inferior al haber mínimo garantizado cobrarán el monto íntegro de $70.000.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              4,
+              6
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 4,
+            "medio": "c5n",
+            "fragmentos": [
+              1,
+              2,
+              3
+            ],
+            "puntos": 0.75
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El bono de $70.000 se mantiene congelado desde marzo de 2024.",
+        "vocero": "tn",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El Gobierno volvió a congelar el bono de $70.000 para jubilados en enero, cuando debería ser más del triple.",
+        "vocero": "eldestape",
+        "evidencia": [
+          {
+            "nota": 7,
+            "medio": "eldestape",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 0.9286
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 19,
+    "caso": "c26acb22",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027",
+    "hechos": [
+      {
+        "texto": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas que cobran a través de la ANSES en enero de 2027.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 3,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              4,
+              6,
+              7
+            ],
+            "puntos": 0.875
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El bono se pagará junto con los haberes del primer mes de 2027 y tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              2,
+              4,
+              6
+            ],
+            "puntos": 0.7647
+          },
+          {
+            "nota": 3,
+            "medio": "tn",
+            "fragmentos": [
+              6,
+              7,
+              11
+            ],
+            "puntos": 0.7059
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El bono completo de $70.000 será para quienes perciban un ingreso igual o inferior al haber mínimo garantizado.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              4,
+              5,
+              6
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 4,
+            "medio": "c5n",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 0.8
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM) y a los titulares de pensiones no contributivas con ingresos mínimos.",
+        "vocero": "iprofesional",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El decreto aclaró que el cálculo contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual.",
+        "vocero": "NA",
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              7
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El bono se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores.",
+        "vocero": "TN",
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "tn",
+            "fragmentos": [
+              12
+            ],
+            "puntos": 0.8889
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 20,
+    "caso": "c26acb22",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Gobierno confirmó pago de bono de hasta $70.000 para jubilados y pensionados en enero 2027",
+    "hechos": [
+      {
+        "texto": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados y pensionados en enero 2027",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 5,
+            "medio": "cronista",
+            "fragmentos": [
+              2,
+              3,
+              7
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM) y a los titulares de pensiones no contributivas con ingresos mínimos",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              5,
+              6
+            ],
+            "puntos": 0.9167
+          },
+          {
+            "nota": 6,
+            "medio": "lanacion",
+            "fragmentos": [
+              3,
+              7
+            ],
+            "puntos": 0.8333
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El monto del bono se pagará junto con los haberes del primer mes de 2027 y no estará sujeto a descuentos ni se computará para otros conceptos",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "tn",
+            "fragmentos": [
+              6,
+              9,
+              11
+            ],
+            "puntos": 0.8
+          },
+          {
+            "nota": 2,
+            "medio": "na",
+            "fragmentos": [
+              2,
+              4,
+              6
+            ],
+            "puntos": 0.7333
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El bono debería ser más del triple si se actualiza por inflación",
+        "vocero": "Eldestape",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 21,
+    "caso": "dcf173e8",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta este martes 22 de diciembre",
+    "hechos": [
+      {
+        "texto": "El dólar oficial se ubicó en $1605 para la compra y $1655 para la venta en la jornada de este martes 22 de diciembre.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              5,
+              6
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.8947
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar tarjeta para servicios digitales y turismo se mantiene en $2151,50.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              9
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El dólar blue operó a $1690 para la compra y $1710 para la venta.",
+        "vocero": "cronista",
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              10
+            ],
+            "puntos": 0.9231
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar blue operó a $1685 para la compra y $1705 para la venta.",
+        "vocero": "lanacion",
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              5
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      0.9444
+    ]
+  },
+  {
+    "n": 22,
+    "caso": "dcf173e8",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "El dólar oficial y el blue subieron este martes 22 de diciembre",
+    "hechos": [
+      {
+        "texto": "El dólar oficial cotizó este martes 22 de diciembre a $1605 para la compra y $1655 para la venta.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              3,
+              5
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              10
+            ],
+            "puntos": 0.9412
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "La brecha cambiaria entre el dólar oficial y el blue es de 3,32%.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              2,
+              13
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 23,
+    "caso": "dcf173e8",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Dólar oficial y blue cotizan con estabilidad y suba",
+    "hechos": [
+      {
+        "texto": "El dólar oficial cotiza estable a $1605 para la compra y $1655 para la venta",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.9286
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar blue sube $5 y se ofrece a $1690 para la compra y $1710 para la venta",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              10
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "La brecha entre el blue y el oficial es de 3,32%",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              13
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El dólar oficial cotizó a $1655 en el Banco Nación",
+        "vocero": "Lanacion",
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar blue se ubicó en los $1705 para la misma operación",
+        "vocero": "Lanacion",
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      0.7143
+    ]
+  },
+  {
+    "n": 24,
+    "caso": "dcf173e8",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "Dólar oficial estable a $1655 y blue a $1705, con brecha de 3,32%",
+    "hechos": [
+      {
+        "texto": "El dólar oficial cotizó estable a $1605 para la compra y $1655 para la venta el martes 22 de diciembre.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              3,
+              5
+            ],
+            "puntos": 0.9474
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar blue operó a $1685 para la compra y $1705 para la venta, con una brecha de 3,32% frente al oficial.",
+        "vocero": null,
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El dólar blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta.",
+        "vocero": "cronista",
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              10
+            ],
+            "puntos": 0.9412
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar blue operó a $1685 para la compra y $1705 para la venta.",
+        "vocero": "lanacion",
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              5
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 25,
+    "caso": "911d6b30",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "YPF y socios presentan proyecto de USD 23.068 millones en Vaca Muerta",
+    "hechos": [
+      {
+        "texto": "YPF, Shell, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al Régimen de Incentivo para Grandes Inversiones (RIGI) para desarrollar las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 5,
+            "medio": "tn",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El proyecto contempla una inversión de USD 23.068 millones entre 2026 y 2051.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              4
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              1,
+              4
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El proyecto prevé la perforación de 1.163 pozos y la generación de 4.200 puestos de trabajo directos.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              2,
+              10
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 5,
+            "medio": "tn",
+            "fragmentos": [
+              12,
+              13
+            ],
+            "puntos": 0.8182
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El proyecto estima que generará exportaciones por USD 52.325 millones.",
+        "vocero": "YPF",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El proyecto estima que generará exportaciones por más de USD 52.000 millones.",
+        "vocero": "YPF",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1,
+        2
+      ],
+      0.9091
+    ]
+  },
+  {
+    "n": 26,
+    "caso": "911d6b30",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "YPF y socios presentan proyecto en Vaca Muerta con inversión de USD 23.068 millones",
+    "hechos": [
+      {
+        "texto": "YPF y socios presentaron un proyecto en Vaca Muerta con una inversión de USD 23.068 millones",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              2,
+              4
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              1,
+              4
+            ],
+            "puntos": 0.9231
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El proyecto prevé la generación de exportaciones por USD 52.325 millones",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "tn",
+            "fragmentos": [
+              3,
+              11,
+              13
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 4,
+            "medio": "iprofesional",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 0.7778
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "tn",
+            "fragmentos": [
+              4
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              3,
+              4,
+              9
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050",
+        "vocero": "YPF",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030",
+        "vocero": "YPF",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 27,
+    "caso": "911d6b30",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "YPF y socios presentaron solicitud al RIGI por US$23.068 millones para dos áreas de Vaca Muerta",
+    "hechos": [
+      {
+        "texto": "YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al RIGI para desarrollar las áreas La Escalonada y Rincón la Ceniza, en Vaca Muerta, con una inversión prevista de US$23.068 millones entre 2026 y 2051.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              3,
+              4
+            ],
+            "puntos": 0.9643
+          },
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              3,
+              4
+            ],
+            "puntos": 0.9643
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El proyecto abarca 463 kilómetros cuadrados en Neuquén y será desarrollado mediante una unión transitoria integrada por Shell Argentina (45%), YPF (25%), Pluspetrol (20%) y Gas y Petróleo del Neuquén (10%).",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "tn",
+            "fragmentos": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "puntos": 0.963
+          },
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              9
+            ],
+            "puntos": 0.9259
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Las compañías prevén perforar 1163 pozos y alcanzar una meseta de producción de petróleo de 110.000 barriles diarios entre 2030 y 2050, con exportaciones proyectadas por US$52.325 millones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "tn",
+            "fragmentos": [
+              9,
+              11,
+              12
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 28,
+    "caso": "911d6b30",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "YPF y sus socios solicitaron adhesión al RIGI por USD 23.068 millones para desarrollar áreas en Vaca Muerta",
+    "hechos": [
+      {
+        "texto": "YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al Régimen de Incentivo para Grandes Inversiones (RIGI) para el desarrollo de las áreas La Escalonada y Rincón la Ceniza, en Vaca Muerta, con una inversión prevista de USD 23.068 millones entre 2026 y 2051.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              3,
+              4
+            ],
+            "puntos": 0.9677
+          },
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              3,
+              4
+            ],
+            "puntos": 0.9677
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El proyecto, que se ejecutará mediante una Unión Transitoria con participaciones de Shell Argentina (45%), YPF (25%), Pluspetrol (20%) y Gas y Petróleo del Neuquén (10%), contempla la perforación de 1.163 pozos y una superficie de 463 kilómetros cuadrados.",
+        "vocero": null,
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "Las estimaciones proyectan una producción de petróleo con una meseta de 110.000 barriles diarios entre 2030 y 2050, una extracción de gas asociado de 11,7 millones de metros cúbicos diarios a partir de 2030 y exportaciones por USD 52.325 millones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "tn",
+            "fragmentos": [
+              9,
+              10,
+              11
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      0.9286
+    ]
+  },
+  {
+    "n": 29,
+    "caso": "27817b2c",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Diputados aprueban reforma de Marina Mercante y cabotaje",
+    "hechos": [
+      {
+        "texto": "La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante que impulsa el Gobierno nacional",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "lanacion",
+            "fragmentos": [
+              2,
+              3
+            ],
+            "puntos": 0.9
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La reforma habilita a los buques de bandera extranjera a competir con la flota nacional en el transporte marítimo y fluvial dentro del país",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "lanacion",
+            "fragmentos": [
+              3,
+              4
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "La propuesta reunió 137 votos afirmativos, 102 rechazos y dos abstenciones",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "lanacion",
+            "fragmentos": [
+              5
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              2,
+              5
+            ],
+            "puntos": 0.9
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El Gobierno busca bajar costos logísticos",
+        "vocero": "Gobierno",
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "perfil",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional",
+        "vocero": "Gremios marítimos",
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "perfil",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      0.6667
+    ]
+  },
+  {
+    "n": 30,
+    "caso": "27817b2c",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "Diputados convirtió en ley la reforma de cabotaje y Marina Mercante que abre el transporte a buques extranjeros",
+    "hechos": [
+      {
+        "texto": "La Cámara de Diputados aprobó este martes con 137 votos afirmativos, 102 negativos y 2 abstenciones la reforma de la ley de Marina Mercante y cabotaje que impulsa el Gobierno nacional.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              3,
+              5
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "lanacion",
+            "fragmentos": [
+              2,
+              3,
+              5
+            ],
+            "puntos": 0.95
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La nueva ley habilita a embarcaciones de bandera extranjera a operar en el transporte marítimo y fluvial entre puertos argentinos.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 6,
+            "medio": "lanacion",
+            "fragmentos": [
+              6,
+              7,
+              11
+            ],
+            "puntos": 0.9167
+          },
+          {
+            "nota": 3,
+            "medio": "iprofesional",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 0.6667
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La iniciativa contempla beneficios impositivos para operadores nacionales y una simplificación de los trámites aduaneros.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 6,
+            "medio": "lanacion",
+            "fragmentos": [
+              7
+            ],
+            "puntos": 0.8889
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "Los promotores del proyecto sostienen que se abaratarían costos logísticos al habilitar la circulación de buques con banderas extranjeras.",
+        "vocero": "promotores del proyecto",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El Gobierno busca bajar costos logísticos, pero los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.",
+        "vocero": "gremios marítimos",
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "perfil",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Desde Ciara-CEC celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca.",
+        "vocero": "Ciara-CEC",
+        "evidencia": [
+          {
+            "nota": 6,
+            "medio": "lanacion",
+            "fragmentos": [
+              8
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1,
+        2
+      ],
+      0.75
+    ]
+  },
+  {
+    "n": 31,
+    "caso": "27817b2c",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "Diputados aprobó la reforma de la Marina Mercante que habilita el cabotaje a buques extranjeros",
+    "hechos": [
+      {
+        "texto": "La Cámara de Diputados sancionó la nueva ley de Cabotaje, Marina Mercante y Admisión Temporaria con 137 votos afirmativos, 102 negativos y 2 abstenciones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 6,
+            "medio": "lanacion",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              1,
+              3,
+              5,
+              6
+            ],
+            "puntos": 0.8889
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La normativa permite que embarcaciones de bandera extranjera realicen el transporte de mercaderías entre puertos argentinos.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 6,
+            "medio": "lanacion",
+            "fragmentos": [
+              6,
+              11
+            ],
+            "puntos": 0.7
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La apertura del cabotaje a buques extranjeros busca abaratar los costos logísticos.",
+        "vocero": "Promotores del proyecto",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "La reforma es celebrada porque abre el cabotaje, reduce costos operativos y brinda herramientas para el crecimiento de la flota nacional.",
+        "vocero": "Ciara-CEC",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "La medida es rechazada por su impacto en el empleo nacional.",
+        "vocero": "Gremios marítimos",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 32,
+    "caso": "27817b2c",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "Diputados aprobó la reforma de Sturzenegger a la Marina Mercante",
+    "hechos": [
+      {
+        "texto": "La Cámara de Diputados aprobó este martes la reforma de la ley de Marina Mercante que permite la apertura del cabotaje a embarcaciones de bandera extranjera.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.9375
+          },
+          {
+            "nota": 2,
+            "medio": "lanacion",
+            "fragmentos": [
+              2,
+              3,
+              10
+            ],
+            "puntos": 0.8125
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La iniciativa obtuvo 137 votos afirmativos, 102 negativos y 2 abstenciones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              5,
+              6
+            ],
+            "puntos": 0.8889
+          },
+          {
+            "nota": 2,
+            "medio": "lanacion",
+            "fragmentos": [
+              5,
+              8
+            ],
+            "puntos": 0.8889
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El oficialismo y los bloques que responden a los gobernadores reunieron los votos necesarios para aprobar la reforma.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 0.9167
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La reforma busca abaratar costos logísticos al habilitar la circulación de buques con banderas extranjeras.",
+        "vocero": "Los promotores del proyecto",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.",
+        "vocero": "Los gremios marítimos",
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "perfil",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      0.8571
+    ]
+  },
+  {
+    "n": 33,
+    "caso": "7c48c59d",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "Dólar oficial cotiza estable a $1655 y el blue se ofrece a $1705 este miércoles 23 de diciembre",
+    "hechos": [
+      {
+        "texto": "El dólar oficial cotiza estable a $1605 para la compra y $1655 para la venta en el Banco Nación este miércoles 23 de diciembre.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              6
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 11,
+            "medio": "tn",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 0.9524
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar blue se ofrece a $1685 para la compra y $1705 para la venta en la Ciudad de Buenos Aires este miércoles 23 de diciembre.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 11,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 0.9524
+          },
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.8571
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La brecha entre el blue y el oficial es de 3,32%.",
+        "vocero": "cronista",
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              9
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false,
+        "conflicto": true
+      },
+      {
+        "texto": "La brecha entre el blue y el oficial es de 3,02%.",
+        "vocero": "cronista",
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "cronista",
+            "fragmentos": [
+              13
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false,
+        "conflicto": true
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1,
+        2
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 34,
+    "caso": "7c48c59d",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta este miércoles 23 de diciembre",
+    "hechos": [
+      {
+        "texto": "El dólar oficial opera este miércoles 23 de diciembre a $1605 para la compra y $1655 para la venta en las pantallas del Banco Nación.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 11,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              5
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              6
+            ],
+            "puntos": 0.9524
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar blue se ofrece a $1685 para la compra y $1705 para la venta en la jornada de este miércoles.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.9375
+          },
+          {
+            "nota": 11,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 0.875
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar tarjeta para servicios digitales y turismo se mantiene en $2151,50.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              10
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      0.9444
+    ]
+  },
+  {
+    "n": 35,
+    "caso": "7c48c59d",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "El dólar blue baja $5 y se ofrece a $1705 para la venta este miércoles 23 de diciembre",
+    "hechos": [
+      {
+        "texto": "El dólar blue bajó $5 este miércoles 23 de diciembre y se ofrece a $1685 para la compra y $1705 para la venta.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.9545
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El dólar oficial cotiza estable a $1605 para la compra y $1655 para la venta en el Banco Nación.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              6
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 11,
+            "medio": "tn",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 0.9375
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar mayorista se ubica en $1651,70 para la venta, aún lejos del tope de la banda cambiaria que el BCRA fija hoy en $2021,49.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              11
+            ],
+            "puntos": 0.9524
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La brecha entre el dólar blue y el oficial es de 3,32%.",
+        "vocero": "Cronista",
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              9
+            ],
+            "puntos": 0.8571
+          }
+        ],
+        "pasa": false,
+        "conflicto": true
+      },
+      {
+        "texto": "La brecha entre el dólar blue y el oficial es de 3,02%.",
+        "vocero": "Cronista",
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "cronista",
+            "fragmentos": [
+              13
+            ],
+            "puntos": 0.8571
+          }
+        ],
+        "pasa": false,
+        "conflicto": true
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 36,
+    "caso": "7c48c59d",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Dólar blue y oficial: cotizaciones del miércoles 23 de diciembre",
+    "hechos": [
+      {
+        "texto": "El dólar blue cotiza a $1685 para la compra y $1705 para la venta",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 11,
+            "medio": "tn",
+            "fragmentos": [
+              3,
+              21
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar oficial cotiza estable a $1605 para la compra y $1655 para la venta",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              6
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 11,
+            "medio": "tn",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 0.9286
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La brecha entre el dólar blue y el oficial es de 3,32%",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              1,
+              9
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El dólar blue se ubica $25 por encima del valor en el que arrancó diciembre",
+        "vocero": "Cronista",
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              4
+            ],
+            "puntos": 0.8462
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El dólar oficial acumula una suba de $25 en lo que va de diciembre",
+        "vocero": "Cronista",
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "cronista",
+            "fragmentos": [
+              7
+            ],
+            "puntos": 0.8
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 37,
+    "caso": "fd9c5ee4",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "Diputados convirtió en ley el Presupuesto 2027 con un aumento en las partidas universitarias",
+    "hechos": [
+      {
+        "texto": "La Cámara de Diputados aprobó este martes el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 4,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              4
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El proyecto sancionado establece recursos para las universidades nacionales por un total de 9,3 billones de pesos.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "tiempoar",
+            "fragmentos": [
+              3,
+              8
+            ],
+            "puntos": 0.8182
+          },
+          {
+            "nota": 5,
+            "medio": "lpo",
+            "fragmentos": [
+              4,
+              6,
+              7,
+              8
+            ],
+            "puntos": 0.8182
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El Gobierno proyecta una inflación del 18% interanual para diciembre de 2027.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "cronista",
+            "fragmentos": [
+              7
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              7,
+              9,
+              10,
+              13
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El acuerdo en el Senado fue posible gracias al rechazo previo de Diputados a la propuesta original de financiamiento universitario.",
+        "vocero": "Germán Martínez, presidente del bloque de Unión por la Patria",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El aumento de los fondos universitarios fue el único ítem que votaron a favor, pero no lo hicieron esta vez porque en el Senado se redujo el importe.",
+        "vocero": "Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027.",
+        "vocero": "FocusEconomics",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 38,
+    "caso": "fd9c5ee4",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "Diputados aprobó el Presupuesto 2027 con ajustes en universidades y equilibrio fiscal",
+    "hechos": [
+      {
+        "texto": "La Cámara de Diputados aprobó este martes el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 4,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              4
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que alcanzará los 9,3 billones de pesos.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 4,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 0.9091
+          },
+          {
+            "nota": 5,
+            "medio": "lpo",
+            "fragmentos": [
+              2,
+              7,
+              8
+            ],
+            "puntos": 0.8182
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El Gobierno proyecta una inflación del 18% interanual para diciembre de 2027 y un crecimiento económico del 4%.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              7,
+              9,
+              10,
+              13,
+              15
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El peronismo se abstuvo en la votación del Presupuesto 2027.",
+        "vocero": "German Martínez",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El Frente de Izquierda votó en contra del Presupuesto 2027.",
+        "vocero": "Myriam Bregman",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 39,
+    "caso": "fd9c5ee4",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Diputados aprueba Presupuesto 2027 con cambios en fondos para universidades",
+    "hechos": [
+      {
+        "texto": "La Cámara de Diputados aprobó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 4,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              4
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 9,
+            "medio": "perfil",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 0.9231
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El proyecto incluye un aumento en los fondos para las universidades, que alcanza los 9,3 billones de pesos",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 4,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              3,
+              8
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 5,
+            "medio": "lpo",
+            "fragmentos": [
+              2,
+              4,
+              7,
+              8
+            ],
+            "puntos": 0.9
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El Gobierno proyecta una inflación del 18% para 2027 y un crecimiento económico del 4%",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              7,
+              9,
+              10,
+              15
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El proyecto de Presupuesto 2027 no contempla 'plata para las provincias, para las Pymes y comercios' y no especifica las partidas para el sistema de discapacidad",
+        "vocero": "Germán Martínez",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El aumento de los fondos universitarios fue el único ítem que votaron a favor en la sesión de la Cámara de Diputados",
+        "vocero": "Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano",
+        "evidencia": [
+          {
+            "nota": 4,
+            "medio": "tn",
+            "fragmentos": [
+              9
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1,
+        2
+      ],
+      0.7143
+    ]
+  },
+  {
+    "n": 40,
+    "caso": "fd9c5ee4",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "Diputados convirtió en ley el Presupuesto 2027 con 144 votos a favor y cambios en fondos universitarios",
+    "hechos": [
+      {
+        "texto": "La Cámara de Diputados convirtió en ley este martes el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              3
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El texto sancionado incluye un aumento en las partidas para las universidades nacionales, que totalizan 9,3 billones de pesos.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 5,
+            "medio": "lpo",
+            "fragmentos": [
+              2,
+              6,
+              7
+            ],
+            "puntos": 0.8462
+          },
+          {
+            "nota": 4,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              3,
+              7
+            ],
+            "puntos": 0.7692
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 41,
+    "caso": "00f4950a",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "Senadores de La Libertad Avanza y oficialistas se reunieron en bodegones tras sesión fallida",
+    "hechos": [
+      {
+        "texto": "Los senadores de La Libertad Avanza se reunieron en un bodegón tras la sesión fallida en la que no pudieron aprobar el acuerdo comercial con EEUU.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "lpo",
+            "fragmentos": [
+              3,
+              4
+            ],
+            "puntos": 0.9286
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El bloque oficialista almorzó en El Tropezón, donde consumieron diversas bebidas alcohólicas.",
+        "vocero": null,
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "Patricia Bullrich no asistió al almuerzo del bloque oficialista.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "lpo",
+            "fragmentos": [
+              2,
+              8,
+              9
+            ],
+            "puntos": 0.875
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "Los senadores libertarios tocaron la guitarra y cantaron zambas.",
+        "vocero": "Joaquín Benegas Lynch",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El bloque oficialista consumió Negronis, Fernet con Coca, Aperoles y caipirinhas.",
+        "vocero": "Fuentes de Casa de Gobierno",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "Patricia Bullrich no asistió al almuerzo del bloque oficialista.",
+        "vocero": "Senadores libertarios",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 42,
+    "caso": "00f4950a",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Senadores de La Libertad Avanza celebran con tragos y guitarra tras sesión fallida",
+    "hechos": [
+      {
+        "texto": "Los senadores de La Libertad Avanza se fueron a tomar tragos y cantar zambas después de la sesión fallida",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "lpo",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 0.9167
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El bloque oficialista almorzó en El Tropezón con Negronis, Fernet, Aperol y caipirinhas",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "lpo",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "Patricia Bullrich no se sumó a la ronda de tragos y guitarreada de su bloque",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "pagina12",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 1,
+            "medio": "lpo",
+            "fragmentos": [
+              2,
+              3,
+              8
+            ],
+            "puntos": 0.75
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "Jugó mal, a media máquina como viene haciendo",
+        "vocero": "Fuentes de Casa de Gobierno",
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "lpo",
+            "fragmentos": [
+              8
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "No existen los almuerzos gratis",
+        "vocero": "Libertarios",
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "lpo",
+            "fragmentos": [
+              9
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 43,
+    "caso": "00f4950a",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "Senadores libertarios se reunieron en un bodegón tras la sesión fallida por el acuerdo comercial con EE.UU.",
+    "hechos": [
+      {
+        "texto": "Los senadores de La Libertad Avanza se reunieron en el bodegón El Tropezón, a la vuelta del Congreso, después de que no alcanzara el quórum para tratar el acuerdo comercial con Estados Unidos.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "pagina12",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 0.8824
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "En el encuentro hubo tragos y una guitarreada, y la jefa del bloque, Patricia Bullrich, no participó.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "pagina12",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 0.7
+          },
+          {
+            "nota": 1,
+            "medio": "lpo",
+            "fragmentos": [
+              2,
+              3,
+              8
+            ],
+            "puntos": 0.7
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 44,
+    "caso": "00f4950a",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "Senadores de La Libertad Avanza almorzaron en un bodegón tras la caída de la sesión en el Senado",
+    "hechos": [
+      {
+        "texto": "Los senadores de La Libertad Avanza almorzaron en el restaurante El Tropezón, ubicado cerca del Congreso, tras no alcanzar el quórum para tratar el acuerdo comercial con Estados Unidos.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "pagina12",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 0.7222
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "Durante el encuentro en el bodegón hubo consumo de bebidas como Negronis, fernet, aperol y caipirinhas, además de una actividad con guitarras.",
+        "vocero": null,
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "Patricia Bullrich no participó del almuerzo de los senadores.",
+        "vocero": "Desconocido",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "Patricia Bullrich, señalada por la fallida sesión, no se sumó a la ronda.",
+        "vocero": "Desconocido",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "Fuentes de Casa de Gobierno manifestaron fastidio con Bullrich por no haber conseguido el quórum, afirmando que 'jugó mal, a media máquina'.",
+        "vocero": "Fuentes de Casa de Gobierno",
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "lpo",
+            "fragmentos": [
+              8
+            ],
+            "puntos": 0.8571
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 45,
+    "caso": "e1449a2f",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "El Niño alcanza su pico máximo",
+    "hechos": [
+      {
+        "texto": "El Niño más intenso de los últimos 76 años alcanza su pico",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El fenómeno se prolongará durante 2027",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El pico va a ser en diciembre",
+        "vocero": "Inti Bonomo",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El Niño alcanzará su pico máximo en enero",
+        "vocero": "No especificado",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 46,
+    "caso": "e1449a2f",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "El Niño más intenso en 76 años se acerca a su pico con anomalías de hasta nueve grados en el Pacífico",
+    "hechos": [
+      {
+        "texto": "El fenómeno de El Niño más intenso desde 1950 se aproxima a su punto de máxima intensidad, con anomalías diarias de temperatura de hasta nueve grados en el Pacífico frente a Ecuador y Perú.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              3,
+              4
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "Los organismos meteorológicos internacionales advierten que las consecuencias del fenómeno continuarán durante buena parte de 2027, incluso después de que comience a debilitarse.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              4
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El pico de intensidad de El Niño se alcanzará en diciembre, según un pronóstico sujeto a cambios, y sus efectos se prolongarán durante los primeros meses de 2027.",
+        "vocero": "Inti Bonomo, licenciado en Ciencias Ambientales",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El Niño alcanzará su pico máximo en enero.",
+        "vocero": "Perfil",
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "perfil",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 47,
+    "caso": "e1449a2f",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "El fenómeno de El Niño registra un calentamiento intenso en el Pacífico y se aproxima a su pico máximo",
+    "hechos": [
+      {
+        "texto": "Las temperaturas del Pacífico ecuatorial frente a las costas de Ecuador y Perú registraron anomalías de hasta nueve grados respecto a los valores habituales.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              4,
+              6
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El fenómeno de El Niño se aproxima a su punto de máxima intensidad y sus efectos podrían prolongarse durante parte de 2027.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "lanacion",
+            "fragmentos": [
+              2,
+              6,
+              7,
+              8
+            ],
+            "puntos": 0.75
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El pico de intensidad del fenómeno ocurrirá en diciembre.",
+        "vocero": "Inti Bonomo",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 48,
+    "caso": "e1449a2f",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "El Niño alcanza su pico máximo en diciembre con anomalías de hasta nueve grados en el Pacífico",
+    "hechos": [
+      {
+        "texto": "El Niño, el fenómeno climático que altera la temperatura del Pacífico ecuatorial y la circulación atmosférica, alcanzó su pico máximo en diciembre.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              1,
+              3,
+              5,
+              9
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados por encima de los valores habituales frente a las costas de Ecuador y Perú.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              4,
+              9
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "Los organismos internacionales advierten que las consecuencias del fenómeno continuarán durante buena parte de 2027.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              4
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El Niño alcanzará su pico máximo en enero.",
+        "vocero": "Perfil",
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "perfil",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El pico del fenómeno será en diciembre.",
+        "vocero": "Inti Bonomo",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 49,
+    "caso": "ecabf4c2",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "El Gobierno cubre más del 80% del vencimiento de deuda de enero con fondos del Tesoro, privatización de AySA, crédito de la CAF y swap con China",
+    "hechos": [
+      {
+        "texto": "El Gobierno se encamina a cubrir el pago de la deuda de enero y ya reunió fondos por más del 80% del vencimiento con los bonistas, según informó TN.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 0.8947
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "La estrategia combina fondos depositados en el Tesoro, ingresos por la privatización de AySA, un nuevo crédito de la CAF y la activación de una parte del swap con China, informó TN.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              4
+            ],
+            "puntos": 0.8889
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El Banco Central anunció la activación de US$1788 millones del swap con China para respaldar la estabilidad financiera y los pagos de enero, según El Cronista.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "cronista",
+            "fragmentos": [
+              5
+            ],
+            "puntos": 0.9474
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El vencimiento con bonistas es de US$4400 millones.",
+        "vocero": "TN",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El vencimiento con bonistas es de US$4500 millones.",
+        "vocero": "El Cronista",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 50,
+    "caso": "ecabf4c2",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "El Gobierno busca cubrir los vencimientos de deuda de enero con el swap de China y otros fondos",
+    "hechos": [
+      {
+        "texto": "El Gobierno utiliza la activación del swap con China y otros recursos para afrontar los pagos de deuda de enero.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              4,
+              11
+            ],
+            "puntos": 0.7143
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El Tesoro cuenta con recursos que permitirían cubrir más del 80% de los compromisos previstos para el vencimiento de enero.",
+        "vocero": null,
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El monto total de los vencimientos con bonistas para los primeros días de enero se sitúa entre los US$4400 millones y US$4500 millones.",
+        "vocero": "fuentes de tn",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El monto total de los vencimientos con bonistas para los primeros días de enero se sitúa en US$4500 millones.",
+        "vocero": "cronista",
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "cronista",
+            "fragmentos": [
+              6
+            ],
+            "puntos": 0.7857
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El swap con China puede reemplazar el refinanciamiento de deuda local en dólares para asegurar la capacidad de pago.",
+        "vocero": "Federico Furiase, secretario de Finanzas",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 51,
+    "caso": "ecabf4c2",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "El Gobierno argentino asegura tener fondos para cubrir el 80% del vencimiento de deuda de enero",
+    "hechos": [
+      {
+        "texto": "El Gobierno argentino ha asegurado fondos para cubrir más del 80% del vencimiento de deuda de enero, que asciende a aproximadamente US$4400 millones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              5,
+              9
+            ],
+            "puntos": 0.8421
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El Tesoro cuenta con US$1663 millones en depósitos en dólares, que incluyen un desembolso del FMI de casi US$900 millones.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              4,
+              7,
+              8
+            ],
+            "puntos": 0.9231
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El Gobierno activó US$1788 millones del swap con China para respaldar la estabilidad financiera y cubrir parte de los vencimientos de enero.",
+        "vocero": null,
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El secretario de Finanzas, Federico Furiase, explicó que el swap chino puede ser utilizado para reemplazar el refinanciamiento de deuda local en dólares.",
+        "vocero": "Federico Furiase",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 52,
+    "caso": "ecabf4c2",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Gobierno reúne fondos para cubrir vencimiento de deuda en enero",
+    "hechos": [
+      {
+        "texto": "El Gobierno reúne fondos para cubrir el vencimiento de deuda en enero, con más del 80% del monto necesario",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              2,
+              9
+            ],
+            "puntos": 0.9286
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El Tesoro tiene depósitos en dólares por US$1663 millones, según la consultora Outlier",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              3,
+              6
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El Gobierno activó un swap con China por US$1788 millones para respaldar la estabilidad financiera",
+        "vocero": null,
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El objetivo es saldar los US$4400 millones que vencen con los acreedores privados",
+        "vocero": "Gobierno",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El total pedido cubre el bache de la falta de emisión de títulos locales en dólares",
+        "vocero": "Federico Furiase, secretario de Finanzas",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 53,
+    "caso": "f12db42d",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "Murió Jorge Bocacci, presentador de Titanes en el Ring y referente del tango",
+    "hechos": [
+      {
+        "texto": "Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango, falleció a los 81 años.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 0.9091
+          },
+          {
+            "nota": 4,
+            "medio": "perfil",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 0.7273
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El locutor se encontraba internado en la ciudad de Mar de Ajó debido a problemas de salud.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.6667
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      0.8889
+    ]
+  },
+  {
+    "n": 54,
+    "caso": "f12db42d",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio",
+    "hechos": [
+      {
+        "texto": "Murió Jorge Bocacci a los 81 años.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 4,
+            "medio": "perfil",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Bocacci estaba internado en Mar de Ajó.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El periodista y locutor tenía una trayectoria de más de medio siglo.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "c5n",
+            "fragmentos": [
+              2,
+              3
+            ],
+            "puntos": 0.6667
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "Bocacci atravesaba un delicado cuadro de salud.",
+        "vocero": "C5N",
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "c5n",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 0.8
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El animador sufría de algunos problemas de salud.",
+        "vocero": "Perfil",
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "perfil",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El locutor estaba internado debido a un delicado cuadro médico.",
+        "vocero": "Perfil",
+        "evidencia": [
+          {
+            "nota": 4,
+            "medio": "perfil",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 55,
+    "caso": "f12db42d",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Murió Jorge Bocacci, histórico presentador de Titanes en el Ring",
+    "hechos": [
+      {
+        "texto": "Jorge Bocacci murió a los 81 años",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 4,
+            "medio": "perfil",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Estaba internado en la ciudad de Mar de Ajó debido a problemas de salud",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.875
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 56,
+    "caso": "f12db42d",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "Murió Jorge Bocacci, histórico presentador de Titanes en el Ring, a los 81 años",
+    "hechos": [
+      {
+        "texto": "Murió Jorge Bocacci, el histórico presentador de Titanes en el Ring y referente del tango en la radio, a los 81 años.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 4,
+            "medio": "perfil",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 0.75
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Bocacci estaba internado en el Hospital de Mar de Ajó tras atravesar problemas de salud.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "clarin",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 0.8889
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 57,
+    "caso": "797abecf",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "Condenan a seis profesionales por la muerte de Diego Maradona",
+    "hechos": [
+      {
+        "texto": "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a seis profesionales por la muerte de Diego Maradona.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              2,
+              3,
+              8
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 4,
+            "medio": "tn",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 0.8571
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El neurocirujano Leopoldo Luque recibió una pena de diez años de prisión e inhabilitación por diez años para ejercer la medicina.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              3,
+              5
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "La psiquiatra Agustina Cosachov fue condenada a nueve años de prisión e inhabilitación por nueve años.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              5
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 4,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 0.875
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La coordinadora de Swiss Medical, Nancy Forlini, recibió una pena de ocho años de prisión y ocho años de inhabilitación.",
+        "vocero": "Tribunal Oral en lo Criminal N° 7 de San Isidro",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El psicólogo Carlos Díaz fue condenado a cuatro años de prisión y cinco de inhabilitación.",
+        "vocero": "Tribunal Oral en lo Criminal N° 7 de San Isidro",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El coordinador de enfermeros Mariano Perroni fue sentenciado a tres años de prisión y cinco de inhabilitación.",
+        "vocero": "Tribunal Oral en lo Criminal N° 7 de San Isidro",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El enfermero Carlos Almirón fue condenado a tres años de prisión.",
+        "vocero": "Tribunal Oral en lo Criminal N° 7 de San Isidro",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 58,
+    "caso": "797abecf",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Condenan a Leopoldo Luque a 10 años de prisión por la muerte de Diego Maradona",
+    "hechos": [
+      {
+        "texto": "Leopoldo Luque fue condenado a 10 años de prisión por la muerte de Diego Maradona",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 4,
+            "medio": "tn",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La psiquiatra Agustina Cosachov fue condenada a 9 años de prisión",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              5
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 4,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La coordinadora médica Nancy Forlini fue condenada a 8 años de prisión",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              2,
+              5
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La familia de Maradona celebra las condenas a los seis acusados",
+        "vocero": "Familia de Maradona",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El tribunal rechazó los pedidos de detención inmediata de aquellos condenados con pena mayor a los tres años",
+        "vocero": "Tribunal Oral en lo Criminal N° 7 de San Isidro",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 59,
+    "caso": "797abecf",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "Condenaron a seis acusados por la muerte de Diego Maradona; Luque recibió diez años de prisión",
+    "hechos": [
+      {
+        "texto": "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis acusados por la muerte de Diego Maradona, entre ellos el neurocirujano Leopoldo Luque, quien recibió diez años de prisión.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              1,
+              2,
+              3,
+              9
+            ],
+            "puntos": 0.9091
+          },
+          {
+            "nota": 4,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 0.8182
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La psiquiatra Agustina Cosachov fue condenada a nueve años de prisión y la médica Nancy Forlini a ocho años, mientras que el psicólogo Carlos Díaz recibió cuatro años y el coordinador de enfermería Mariano Perroni tres años.",
+        "vocero": null,
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El tribunal rechazó los pedidos de detención inmediata de los condenados con penas mayores a tres años.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              7
+            ],
+            "puntos": 0.9
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 60,
+    "caso": "797abecf",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "Condenaron a seis profesionales por la muerte de Diego Maradona",
+    "hechos": [
+      {
+        "texto": "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a Leopoldo Luque a diez años de prisión e inhabilitación por homicidio simple con dolo eventual.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              3,
+              4
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 6,
+            "medio": "lanacion",
+            "fragmentos": [
+              3,
+              5
+            ],
+            "puntos": 0.9412
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Entre los condenados se encuentran la psiquiatra Agustina Cosachov con nueve años de prisión, Nancy Forlini con ocho años, Carlos Díaz con cuatro años, Mariano Perroni con tres años y el enfermero Carlos Almirón con tres años.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "tiempoar",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 0.8947
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "La sentencia fue dictada de forma unánime por los jueces Alberto Gaig, Alberto Ortolani y Pablo Rolón.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 3,
+            "medio": "tiempoar",
+            "fragmentos": [
+              7,
+              9,
+              10
+            ],
+            "puntos": 0.9091
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [],
+    "candidata": false,
+    "apoyo_titular": null
+  },
+  {
+    "n": 61,
+    "caso": "14c31d5b",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "titular": "Murió Clint Eastwood a los 96 años",
+    "hechos": [
+      {
+        "texto": "Clint Eastwood murió a los 96 años",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 1,
+            "medio": "c5n",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              1
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La muerte de Clint Eastwood fue confirmada por su familia",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              5
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 1,
+            "medio": "c5n",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 0.8571
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Clint Eastwood falleció en su casa de Carmel, California",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 10,
+            "medio": "cronista",
+            "fragmentos": [
+              3,
+              4,
+              5
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 0.8571
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "Clint Eastwood murió por causas naturales",
+        "vocero": "Susie Arons, portavoz de la familia",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "Clint Eastwood falleció en su rancho de California",
+        "vocero": "Fuente no especificada",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 62,
+    "caso": "14c31d5b",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "titular": "Murió Clint Eastwood a los 96 años",
+    "hechos": [
+      {
+        "texto": "Clint Eastwood murió a los 96 años en California.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 4,
+            "medio": "eldestape",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La muerte fue confirmada por una vocera de la familia.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 10,
+            "medio": "cronista",
+            "fragmentos": [
+              5
+            ],
+            "puntos": 0.8333
+          },
+          {
+            "nota": 3,
+            "medio": "c5n",
+            "fragmentos": [
+              3
+            ],
+            "puntos": 0.8333
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "El funeral será privado y la familia sugirió donaciones a organizaciones benéficas.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 7,
+            "medio": "c5n",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 0.75
+          }
+        ],
+        "pasa": false
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "Falleció este martes por causas naturales en su rancho de Carmel, California.",
+        "vocero": "Susie Arons, portavoz de la familia",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "Falleció en su rancho de California por causas naturales.",
+        "vocero": "La familia",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      1.0
+    ]
+  },
+  {
+    "n": 63,
+    "caso": "14c31d5b",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "titular": "Murió el actor y director Clint Eastwood a los 96 años",
+    "hechos": [
+      {
+        "texto": "El actor y director estadounidense Clint Eastwood falleció a los 96 años en su residencia de California.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 12,
+            "medio": "perfil",
+            "fragmentos": [
+              1,
+              2
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 10,
+            "medio": "cronista",
+            "fragmentos": [
+              3,
+              4,
+              5
+            ],
+            "puntos": 1.0
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "La trayectoria de Eastwood en la industria cinematográfica se extendió por más de seis décadas.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 10,
+            "medio": "cronista",
+            "fragmentos": [
+              2,
+              6
+            ],
+            "puntos": 0.875
+          },
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              1,
+              3,
+              4
+            ],
+            "puntos": 0.75
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "El fallecimiento se produjo por causas naturales.",
+        "vocero": "Susie Arons",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": true,
+    "apoyo_titular": [
+      [
+        1
+      ],
+      0.8571
+    ]
+  },
+  {
+    "n": 64,
+    "caso": "14c31d5b",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "titular": "Murió Clint Eastwood, leyenda de Hollywood, a los 96 años",
+    "hechos": [
+      {
+        "texto": "Clint Eastwood falleció este martes 22 de diciembre a los 96 años en su casa de Carmel, California.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              2
+            ],
+            "puntos": 0.9231
+          }
+        ],
+        "pasa": false
+      },
+      {
+        "texto": "El actor y director estadounidense tenía una carrera de más de seis décadas en la industria cinematográfica.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 10,
+            "medio": "cronista",
+            "fragmentos": [
+              2,
+              3,
+              6
+            ],
+            "puntos": 0.8
+          },
+          {
+            "nota": 2,
+            "medio": "tn",
+            "fragmentos": [
+              2,
+              3,
+              4
+            ],
+            "puntos": 0.7
+          }
+        ],
+        "pasa": true
+      },
+      {
+        "texto": "Eastwood ganó cuatro premios Oscar a lo largo de su carrera.",
+        "vocero": null,
+        "evidencia": [
+          {
+            "nota": 10,
+            "medio": "cronista",
+            "fragmentos": [
+              6,
+              9
+            ],
+            "puntos": 1.0
+          },
+          {
+            "nota": 12,
+            "medio": "perfil",
+            "fragmentos": [
+              1,
+              3
+            ],
+            "puntos": 0.8571
+          }
+        ],
+        "pasa": true
+      }
+    ],
+    "versiones": [
+      {
+        "texto": "La familia de Clint Eastwood sugirió canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.",
+        "vocero": "familia",
+        "evidencia": [],
+        "pasa": false
+      },
+      {
+        "texto": "El actor murió en su rancho de Carmel, California, por causas naturales.",
+        "vocero": "Susie Arons",
+        "evidencia": [],
+        "pasa": false
+      }
+    ],
+    "candidata": false,
+    "apoyo_titular": null
+  }
+]

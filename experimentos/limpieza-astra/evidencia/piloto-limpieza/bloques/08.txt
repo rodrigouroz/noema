@@ -1,0 +1,51 @@
+===== ORIGEN 8 2754aecc deepseek-v4.1-flash-1214 =====
+-- ANTES --
+TITULAR: El Gobierno concretó la privatización de AySA y recibirá US$340 millones
+COMUN (4):
+- El Gobierno concretó la privatización de AySA tras varias postergaciones.
+- El Estado transfirió el 90% de las acciones de la compañía a manos privadas.
+- El Tesoro recibirá US$340 millones por la operación.
+- Los fondos se destinarán a cubrir vencimientos de deuda.
+DIFERENCIAS (9):
+- [tn] La firma se llamará Compañía Aguas del Plata S.A. (CAPSA).
+- [tn] Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai CEO.
+- [tn] En la licitación participaron dos consorcios.
+- [tn] El monto ofrecido fue de US$340,2 millones por el grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl.
+- [Luis Caputo] Celebró la privatización como un paso más en el programa de privatizaciones del Gobierno Nacional.
+- [clarin] Los nuevos dueños pagaron cash US$340 millones.
+- [clarin] Mediante un fondo neerlandés, los empresarios, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años.
+- [c5n] El Ministerio de Economía señaló que la operación 'representa un hito que redundará en más obras y un mejor servicio'.
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 8 fin=stop --
+TITULAR: El Gobierno concretó la privatización de AySA y recibirá US$340 millones
+COMUN (3):
+- El Gobierno concretó la privatización de AySA tras varias postergaciones.
+- El Estado transfirió el 90% de las acciones de la compañía a manos privadas.
+- El Tesoro recibirá US$340 millones por la operación.
+DIFERENCIAS (10):
+- [tn] La firma se llamará Compañía Aguas del Plata S.A. (CAPSA).
+- [tn] Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai CEO.
+- [tn] En la licitación participaron dos consorcios.
+- [tn] El monto ofrecido fue de US$340,2 millones por el grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl.
+- [Luis Caputo] Celebró la privatización como un paso más en el programa de privatizaciones del Gobierno Nacional.
+- [clarin] Los nuevos dueños pagaron cash US$340 millones.
+- [clarin] Mediante un fondo neerlandés, los empresarios, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años.
+- [c5n] El Ministerio de Economía señaló que la operación 'representa un hito que redundará en más obras y un mejor servicio'.
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero.
+- [tn] Los fondos se destinarán a cubrir vencimientos de deuda.
+-- DESPUES gemma-4-26b-a4b-it llamada 72 fin=stop --
+TITULAR: El Gobierno concretó la privatización de AySA y recibirá US$340 millones
+COMUN (3):
+- El Gobierno concretó la privatización de AySA tras varias postergaciones.
+- El Estado transfirió el 90% de las acciones de la compañía a manos privadas.
+- El Tesoro recibirá US$340 millones por la operación.
+DIFERENCIAS (9):
+- [tn] La firma se llamará Compañía Aguas del Plata S.A. (CAPSA).
+- [tn] Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai CEO.
+- [tn] En la licitación participaron dos consorcios.
+- [tn] El monto ofrecido fue de US$340,2 millones por el grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl.
+- [Luis Caputo] Celebró la privatización como un paso más en el programa de privatizaciones del Gobierno Nacional.
+- [clarin] Los nuevos dueños pagaron cash US$340 millones.
+- [clarin] Mediante un fondo neerlandés, los empresarios, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años.
+- [c5n] El Ministerio de Economía señaló que la operación 'representa un hito que redundará en más obras y un mejor servicio'.
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero.

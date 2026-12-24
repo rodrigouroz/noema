@@ -1,0 +1,224 @@
+{
+  "salida": {
+    "titular": "La empresa AySA pasó a manos privadas tras la adjudicación de su concesión a Compañía Aguas del Plata SA",
+    "comun": [
+      "El consorcio Compañía Aguas del Plata SA (CAPSA) asumió la conducción del 90% de las acciones de AySA.",
+      "El nuevo operador está integrado por el grupo Rowing y la firma Transclor.",
+      "La concesión se estableció por un período de 30 años con opción a una prórroga de 10 años más.",
+      "El plan de inversión para el período 2027-2031 asciende a 2.000 millones de dólares.",
+      "Emilio Basavilbaso fue designado presidente de la compañía y Maximiliano Kassai como CEO.",
+      "El 10% restante de las acciones permanecerá en manos de los trabajadores."
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El precio de la licitación fue de u$s 340 millones."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El precio de la licitación fue de u$s 340,2 millones."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "El precio de la licitación fue de 340,2 millones de dólares."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La empresa tiene más de 10 millones de usuarios."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "El servicio es prestado a 10,7 millones de personas."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Durante los años de Malena Galmarini, se giraron u$s 3.600 millones en aportes del Estado."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El total de subsidios estatales durante los últimos 20 años fue de u$s 13.400 millones."
+      },
+      {
+        "quien": "Luis Caputo",
+        "texto": "Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "La cifra de venta se compara con el fallo del Ciadi de 2015, donde Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "La empresa AySA pasó a manos privadas tras la adjudicación de su concesión a Compañía Aguas del Plata SA",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La empresa AySA pasó a manos privadas tras la adjudicación de su concesión a Compañía Aguas del Plata SA"
+    },
+    "C0": {
+      "original": "El consorcio Compañía Aguas del Plata SA (CAPSA) asumió la conducción del 90% de las acciones de AySA.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El consorcio Compañía Aguas del Plata SA (CAPSA) asumió la conducción del 90% de las acciones de AySA."
+    },
+    "C1": {
+      "original": "El nuevo operador está integrado por el grupo Rowing y la firma Transclor.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El nuevo operador está integrado por el grupo Rowing y la firma Transclor."
+    },
+    "C2": {
+      "original": "La concesión se estableció por un período de 30 años con opción a una prórroga de 10 años más.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La concesión se estableció por un período de 30 años con opción a una prórroga de 10 años más."
+    },
+    "C3": {
+      "original": "El plan de inversión para el período 2027-2031 asciende a 2.000 millones de dólares.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El plan de inversión para el período 2027-2031 asciende a 2.000 millones de dólares."
+    },
+    "C4": {
+      "original": "Emilio Basavilbaso fue designado presidente de la compañía y Maximiliano Kassai como CEO.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Emilio Basavilbaso fue designado presidente de la compañía y Maximiliano Kassai como CEO."
+    },
+    "C5": {
+      "original": "El 10% restante de las acciones permanecerá en manos de los trabajadores.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El 10% restante de las acciones permanecerá en manos de los trabajadores."
+    },
+    "D0": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El precio de la licitación fue de u$s 340 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El precio de la licitación fue de u$s 340 millones."
+    },
+    "D1": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El precio de la licitación fue de u$s 340,2 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El precio de la licitación fue de u$s 340,2 millones."
+    },
+    "D2": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "El precio de la licitación fue de 340,2 millones de dólares."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El precio de la licitación fue de 340,2 millones de dólares."
+    },
+    "D3": {
+      "original": {
+        "quien": "cronista",
+        "texto": "La empresa tiene más de 10 millones de usuarios."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La empresa tiene más de 10 millones de usuarios."
+    },
+    "D4": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "El servicio es prestado a 10,7 millones de personas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El servicio es prestado a 10,7 millones de personas."
+    },
+    "D5": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Durante los años de Malena Galmarini, se giraron u$s 3.600 millones en aportes del Estado."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Durante los años de Malena Galmarini, se giraron u$s 3.600 millones en aportes del Estado."
+    },
+    "D6": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El total de subsidios estatales durante los últimos 20 años fue de u$s 13.400 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El total de subsidios estatales durante los últimos 20 años fue de u$s 13.400 millones."
+    },
+    "D7": {
+      "original": {
+        "quien": "Luis Caputo",
+        "texto": "Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA."
+    },
+    "D8": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "La cifra de venta se compara con el fallo del Ciadi de 2015, donde Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La cifra de venta se compara con el fallo del Ciadi de 2015, donde Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés."
+    }
+  }
+}

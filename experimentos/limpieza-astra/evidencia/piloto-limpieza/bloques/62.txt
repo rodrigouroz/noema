@@ -1,0 +1,98 @@
+===== ORIGEN 62 14c31d5b deepseek-v4.1-flash-1214 =====
+-- ANTES --
+TITULAR: Murió Clint Eastwood a los 96 años, leyenda del cine y ganador del Oscar
+COMUN (7):
+- Clint Eastwood murió a los 96 años.
+- La información fue confirmada por una vocera o portavoz de la familia.
+- El actor y director estadounidense falleció en California.
+- Tenía una trayectoria de más de seis décadas en la industria cinematográfica.
+- Ganó cuatro premios Oscar.
+- Fue actor y director, con una carrera que abarcó tanto el frente como detrás de cámara.
+- Su muerte fue confirmada por la familia al New York Times, según tn, y por la portavoz Susie Arons según cronista.
+DIFERENCIAS (22):
+- [tn] Murió el martes 22 de diciembre en su casa de Carmel, California.
+- [tn] Nació en San Francisco el 31 de mayo de 1930.
+- [tn] Su filmografía como director se extendió hasta bien entrados sus noventa, con títulos recientes como Jurado No. 2.
+- [c5n] Vivía en California junto a su familia y llevaba varios meses retirado de los sets.
+- [c5n] La portavoz de su familia también informó las circunstancias de su fallecimiento.
+- [c5n] Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby.
+- [c5n] Sus seres queridos sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.
+- [c5n] La familia declaró: "Se habría sentido honrado".
+- [c5n] En sus últimos días dirigió y hasta actuó.
+- [c5n] Las 10 películas más icónicas incluyen Harry el sucio y Gran Torino.
+- [perfil] Falleció en su rancho de California.
+- [perfil] Falleció por causas naturales.
+- [perfil] Tuvo una carrera de siete décadas.
+- [cronista] Falleció este martes por causas naturales.
+- [cronista] Susie Arons, portavoz de la familia, precisó que murió en su rancho de Carmel, California, según Reuters.
+- [cronista] En 2024 dirigió el drama judicial Jurado N°2.
+- [cronista] Tres años antes dirigió y protagonizó Cry Macho.
+- [cronista] Ganó dos premios Oscar por la producción y dirección de Sin perdón (1992) y otros dos por desempeñar las mismas funciones en Million Dollar Baby (2004).
+- [cronista] Recibió otras siete nominaciones a los premios de la Academia y fue distinguido por el conjunto de su trayectoria.
+- [cronista] En 1986 fue elegido alcalde de Carmel, California.
+- [pagina12] Tuvo más de 11 nominaciones a los premios Oscar.
+- [c5n] Falleció este martes en su casa de Carmel-by-the-Sea acompañado de sus seres queridos.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 62 fin=stop --
+TITULAR: Murió Clint Eastwood a los 96 años, leyenda del cine y ganador del Oscar
+COMUN (6):
+- Clint Eastwood murió a los 96 años.
+- La información fue confirmada por una vocera o portavoz de la familia.
+- El actor y director estadounidense falleció en California.
+- Tenía una trayectoria de más de seis décadas en la industria cinematográfica.
+- Ganó cuatro premios Oscar.
+- Fue actor y director, con una carrera que abarcó tanto el frente como detrás de cámara.
+DIFERENCIAS (22):
+- [tn] Murió el martes 22 de diciembre en su casa de Carmel, California, según confirmaron su familia al New York Times.
+- [tn] Nació en San Francisco el 31 de mayo de 1930.
+- [tn] Su filmografía como director se extendió hasta bien entrados sus noventa, con títulos recientes como Jurado No. 2.
+- [c5n] Vivía en California junto a su familia y llevaba varios meses retirado de los sets.
+- [c5n] La portavoz de su familia también informó las circunstancias de su fallecimiento.
+- [c5n] Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby.
+- [c5n] Sus seres queridos sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.
+- [c5n] La familia declaró: "Se habría sentido honrado".
+- [c5n] En sus últimos días dirigió y hasta actuó.
+- [c5n] Las 10 películas más icónicas incluyen Harry el sucio y Gran Torino.
+- [perfil] Falleció en su rancho de California.
+- [perfil] Falleció por causas naturales.
+- [perfil] Tuvo una carrera de siete décadas.
+- [cronista] Falleció este martes por causas naturales.
+- [cronista] Susie Arons, portavoz de la familia, precisó que murió en su rancho de Carmel, California, según Reuters.
+- [cronista] En 2024 dirigió el drama judicial Jurado N°2.
+- [cronista] Tres años antes dirigió y protagonizó Cry Macho.
+- [cronista] Ganó dos premios Oscar por la producción y dirección de Sin perdón (1992) y otros dos por desempeñar las mismas funciones en Million Dollar Baby (2004).
+- [cronista] Recibió otras siete nominaciones a los premios de la Academia y fue distinguido por el conjunto de su trayectoria.
+- [cronista] En 1986 fue elegido alcalde de Carmel, California.
+- [pagina12] Tuvo más de 11 nominaciones a los premios Oscar.
+- [c5n] Falleció este martes en su casa de Carmel-by-the-Sea acompañado de sus seres queridos.
+-- DESPUES gemma-4-26b-a4b-it llamada 126 fin=stop --
+TITULAR: Murió Clint Eastwood a los 96 años, leyenda del cine y ganador del Oscar
+COMUN (6):
+- Clint Eastwood murió a los 96 años.
+- La información fue confirmada por una vocera o portavoz de la familia.
+- El actor y director estadounidense falleció en California.
+- Tenía una trayectoria de más de seis décadas en la industria cinematográfica.
+- Ganó cuatro premios Oscar.
+- Fue actor y director, con una carrera que abarcó tanto el frente como detrás de cámara.
+DIFERENCIAS (22):
+- [tn] Murió el martes 22 de diciembre en su casa de Carmel, California.
+- [tn] Nació en San Francisco el 31 de mayo de 1930.
+- [tn] Su filmografía como director se extendió hasta bien entrados sus noventa, con títulos recientes como Jurado No. 2.
+- [c5n] Vivía en California junto a su familia y llevaba varios meses retirado de los sets.
+- [c5n] La portavoz de su familia también informó las circunstancias de su fallecimiento.
+- [c5n] Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby.
+- [c5n] Sus seres queridos sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.
+- [c5n] La familia sugirió que el actor se habría sentido honrado.
+- [c5n] En sus últimos días dirigió y hasta actuó.
+- [c5n] Las 10 películas más icónicas incluyen Harry el sucio y Gran Torino.
+- [perfil] Falleció en su rancho de California.
+- [perfil] Falleció por causas naturales.
+- [perfil] Tuvo una carrera de siete décadas.
+- [cronista] Falleció este martes por causas naturales.
+- [cronista] Susie Arons, portavoz de la familia, precisó que murió en su rancho de Carmel, California, según Reuters.
+- [cronista] En 2024 dirigió el drama judicial Jurado N°2.
+- [cronista] Tres años antes dirigió y protagonizó Cry Macho.
+- [cronista] Ganó dos premios Oscar por la producción y dirección de Sin perdón (1992) y otros dos por desempeñar las mismas funciones en Million Dollar Baby (2004).
+- [cronista] Recibió otras siete nominaciones a los premios de la Academia y fue distinguido por el conjunto de su trayectoria.
+- [cronista] En 1986 fue elegido alcalde de Carmel, California.
+- [pagina12] Tuvo más de 11 nominaciones a los premios Oscar.
+- [c5n] Falleció este martes en su casa de Carmel-by-the-Sea acompañado de sus seres queridos.

@@ -1,0 +1,124 @@
+{
+  "salida": {
+    "titular": "La empresa de agua AySA pasó a manos privadas después de 20 años de gestión estatal",
+    "comun": [
+      "La empresa de agua AySA fue privatizada",
+      "El consorcio Compañía Aguas del Plata SA (CAPSA) asumió la conducción de la empresa",
+      "El 90% de las acciones de AySA fueron vendidas al consorcio CAPSA",
+      "El 10% restante de las acciones sigue en manos de los trabajadores"
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El Gobierno concretó la privatización de la empresa de agua del AMBA por u$s 340 millones"
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Del total de aportes del Estado, US$3600 millones se giraron en los años de Malena Galmarini"
+      },
+      {
+        "quien": "pagina12",
+        "texto": "La cifra resulta llamativa si se la compara con el fallo del Ciadi de 2015, cuando la Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés"
+      },
+      {
+        "quien": "Luis Caputo",
+        "texto": "Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones, equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "La empresa de agua AySA pasó a manos privadas después de 20 años de gestión estatal",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La empresa de agua AySA pasó a manos privadas después de 20 años de gestión estatal"
+    },
+    "C0": {
+      "original": "La empresa de agua AySA fue privatizada",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La empresa de agua AySA fue privatizada"
+    },
+    "C1": {
+      "original": "El consorcio Compañía Aguas del Plata SA (CAPSA) asumió la conducción de la empresa",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El consorcio Compañía Aguas del Plata SA (CAPSA) asumió la conducción de la empresa"
+    },
+    "C2": {
+      "original": "El 90% de las acciones de AySA fueron vendidas al consorcio CAPSA",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El 90% de las acciones de AySA fueron vendidas al consorcio CAPSA"
+    },
+    "C3": {
+      "original": "El 10% restante de las acciones sigue en manos de los trabajadores",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El 10% restante de las acciones sigue en manos de los trabajadores"
+    },
+    "D0": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El Gobierno concretó la privatización de la empresa de agua del AMBA por u$s 340 millones"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno concretó la privatización de la empresa de agua del AMBA por u$s 340 millones"
+    },
+    "D1": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Del total de aportes del Estado, US$3600 millones se giraron en los años de Malena Galmarini"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Del total de aportes del Estado, US$3600 millones se giraron en los años de Malena Galmarini"
+    },
+    "D2": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "La cifra resulta llamativa si se la compara con el fallo del Ciadi de 2015, cuando la Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La cifra resulta llamativa si se la compara con el fallo del Ciadi de 2015, cuando la Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés"
+    },
+    "D3": {
+      "original": {
+        "quien": "Luis Caputo",
+        "texto": "Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones, equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones, equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+===== ORIGEN 36 7c48c59d llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: El dólar oficial y el dólar blue cotizan en distintos valores en la Argentina
+COMUN (3):
+- El dólar oficial cotiza estable en las pantallas del Banco Nación
+- El dólar blue opera en el mercado informal
+- La brecha entre el dólar blue y el oficial es de varios por ciento
+DIFERENCIAS (6):
+- [cronista] El dólar blue hoy miércoles 23 de diciembre baja $ 5 en la tercera rueda de la semana y se ofrece a $ 1685 para la compra y $ 1705 para la venta
+- [cronista] La brecha entre el blue y el oficial es de 3,32%
+- [cronista] El dólar tarjeta para servicios digitales y turismo queda a $ 2151,50
+- [lanacion] El dólar oficial cerró ayer a $1605 para la compra y $1655 para la venta
+- [tn] El dólar blue opera a $1685 para la compra y a $1705 para la venta en la Ciudad de Buenos Aires
+- [tn] El dólar blue aumentó $175 u 11,44% en lo que va del año
+-- DESPUES deepseek-v4.1-flash-1214 llamada 36 fin=stop --
+TITULAR: El dólar oficial y el dólar blue cotizan en distintos valores en la Argentina
+COMUN (2):
+- El dólar oficial cotiza estable en las pantallas del Banco Nación
+- El dólar blue opera en el mercado informal
+DIFERENCIAS (6):
+- [cronista] El dólar blue hoy miércoles 23 de diciembre baja $ 5 en la tercera rueda de la semana y se ofrece a $ 1685 para la compra y $ 1705 para la venta
+- [cronista] La brecha entre el blue y el oficial es de 3,32%
+- [cronista] El dólar tarjeta para servicios digitales y turismo queda a $ 2151,50
+- [lanacion] El dólar oficial cerró ayer a $1605 para la compra y $1655 para la venta
+- [tn] El dólar blue opera a $1685 para la compra y a $1705 para la venta en la Ciudad de Buenos Aires
+- [tn] El dólar blue aumentó $175 u 11,44% en lo que va del año
+-- DESPUES gemma-4-26b-a4b-it llamada 100 fin=stop --
+TITULAR: El dólar oficial y el dólar blue cotizan en distintos valores en la Argentina
+COMUN (2):
+- El dólar oficial cotiza en las pantallas del Banco Nación
+- El dólar blue opera en el mercado informal
+DIFERENCIAS (6):
+- [cronista] El dólar blue hoy miércoles 23 de diciembre baja $ 5 en la tercera rueda de la semana y se ofrece a $ 1685 para la compra y $ 1705 para la venta
+- [cronista] La brecha entre el blue y el oficial es de 3,32%
+- [cronista] El dólar tarjeta para servicios digitales y turismo queda a $ 2151,50
+- [lanacion] El dólar oficial cerró ayer a $1605 para la compra y $1655 para la venta
+- [tn] El dólar blue opera a $1685 para la compra y a $1705 para la venta en la Ciudad de Buenos Aires
+- [tn] El dólar blue aumentó $175 u 11,44% en lo que va del año

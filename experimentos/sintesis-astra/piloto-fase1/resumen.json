@@ -1,0 +1,368 @@
+{
+  "todos": {
+    "deepseek-ai": {
+      "n": 16,
+      "http": 16,
+      "puro": 16,
+      "json": 16,
+      "truncadas": 0,
+      "estructura": 14,
+      "notas": 103,
+      "citadas": 58,
+      "p50": 2482.5,
+      "p95": 5355,
+      "tokensIn": 31931,
+      "tokensOut": 6086,
+      "neuronas": 1457.7982559204102,
+      "usd": 0.016035781,
+      "desconocido": 0,
+      "primera": 2,
+      "H": {
+        "P": 32,
+        "S": 5,
+        "C": 1,
+        "R": 2
+      },
+      "V": {
+        "S": 12,
+        "P": 6
+      },
+      "titular": 14,
+      "nucleo": 16,
+      "graves": [
+        24
+      ],
+      "aceptadas": []
+    },
+    "google": {
+      "n": 16,
+      "http": 16,
+      "puro": 0,
+      "json": 16,
+      "truncadas": 0,
+      "estructura": 12,
+      "notas": 103,
+      "citadas": 49,
+      "p50": 9322.0,
+      "p95": 15360,
+      "tokensIn": 29328,
+      "tokensOut": 6584,
+      "neuronas": 446.1818027496338,
+      "usd": 0.004908,
+      "desconocido": 0,
+      "primera": 1,
+      "H": {
+        "P": 23,
+        "S": 7,
+        "R": 8
+      },
+      "V": {
+        "P": 6,
+        "C": 2,
+        "S": 17
+      },
+      "titular": 16,
+      "nucleo": 16,
+      "graves": [
+        2,
+        50
+      ],
+      "aceptadas": [
+        5
+      ]
+    },
+    "mistralai": {
+      "n": 16,
+      "http": 16,
+      "puro": 0,
+      "json": 16,
+      "truncadas": 0,
+      "estructura": 11,
+      "notas": 103,
+      "citadas": 62,
+      "p50": 7624.0,
+      "p95": 10260,
+      "tokensIn": 30470,
+      "tokensOut": 7124,
+      "neuronas": 1330.938274383545,
+      "usd": 0.0146403212,
+      "desconocido": 0,
+      "primera": 2,
+      "H": {
+        "P": 33,
+        "S": 6,
+        "R": 7,
+        "C": 2
+      },
+      "V": {
+        "S": 22,
+        "C": 5,
+        "P": 7
+      },
+      "titular": 11,
+      "nucleo": 15,
+      "graves": [
+        3,
+        9,
+        22,
+        38,
+        41,
+        48,
+        51
+      ],
+      "aceptadas": []
+    },
+    "meta": {
+      "n": 16,
+      "http": 16,
+      "puro": 0,
+      "json": 16,
+      "truncadas": 0,
+      "estructura": 11,
+      "notas": 103,
+      "citadas": 54,
+      "p50": 5931.5,
+      "p95": 8415,
+      "tokensIn": 32631,
+      "tokensOut": 5936,
+      "neuronas": 2085.9171447753906,
+      "usd": 0.0229450885,
+      "desconocido": 0,
+      "primera": 4,
+      "H": {
+        "P": 22,
+        "S": 15,
+        "R": 7,
+        "C": 3
+      },
+      "V": {
+        "S": 17,
+        "P": 8,
+        "C": 4
+      },
+      "titular": 14,
+      "nucleo": 13,
+      "graves": [
+        7,
+        10,
+        36,
+        39,
+        45,
+        52,
+        58
+      ],
+      "aceptadas": [
+        29
+      ]
+    }
+  },
+  "sin_segundo_aysa": {
+    "deepseek-ai": {
+      "n": 15,
+      "http": 15,
+      "puro": 15,
+      "json": 15,
+      "truncadas": 0,
+      "estructura": 13,
+      "notas": 99,
+      "citadas": 55,
+      "p50": 2506,
+      "p95": 5355,
+      "tokensIn": 29927,
+      "tokensOut": 5710,
+      "neuronas": 1367.2571563720703,
+      "usd": 0.0150398289,
+      "desconocido": 0,
+      "primera": 2,
+      "H": {
+        "P": 30,
+        "S": 4,
+        "C": 1,
+        "R": 2
+      },
+      "V": {
+        "S": 12,
+        "P": 6
+      },
+      "titular": 13,
+      "nucleo": 15,
+      "graves": [
+        24
+      ],
+      "aceptadas": []
+    },
+    "google": {
+      "n": 15,
+      "http": 15,
+      "puro": 0,
+      "json": 15,
+      "truncadas": 0,
+      "estructura": 11,
+      "notas": 99,
+      "citadas": 46,
+      "p50": 9296,
+      "p95": 15360,
+      "tokensIn": 27484,
+      "tokensOut": 6108,
+      "neuronas": 416.4363498687744,
+      "usd": 0.0045808,
+      "desconocido": 0,
+      "primera": 1,
+      "H": {
+        "P": 22,
+        "S": 5,
+        "R": 8
+      },
+      "V": {
+        "P": 6,
+        "C": 2,
+        "S": 16
+      },
+      "titular": 15,
+      "nucleo": 15,
+      "graves": [
+        2,
+        50
+      ],
+      "aceptadas": [
+        5
+      ]
+    },
+    "mistralai": {
+      "n": 15,
+      "http": 15,
+      "puro": 0,
+      "json": 15,
+      "truncadas": 0,
+      "estructura": 10,
+      "notas": 99,
+      "citadas": 59,
+      "p50": 7614,
+      "p95": 10260,
+      "tokensIn": 28569,
+      "tokensOut": 6624,
+      "neuronas": 1245.0979957580566,
+      "usd": 0.0136960781,
+      "desconocido": 0,
+      "primera": 2,
+      "H": {
+        "P": 30,
+        "S": 6,
+        "R": 7,
+        "C": 2
+      },
+      "V": {
+        "S": 21,
+        "C": 4,
+        "P": 7
+      },
+      "titular": 10,
+      "nucleo": 14,
+      "graves": [
+        3,
+        22,
+        38,
+        41,
+        48,
+        51
+      ],
+      "aceptadas": []
+    },
+    "meta": {
+      "n": 15,
+      "http": 15,
+      "puro": 0,
+      "json": 15,
+      "truncadas": 0,
+      "estructura": 10,
+      "notas": 99,
+      "citadas": 52,
+      "p50": 5718,
+      "p95": 8415,
+      "tokensIn": 30599,
+      "tokensOut": 5465,
+      "neuronas": 1935.26513671875,
+      "usd": 0.0212879164,
+      "desconocido": 0,
+      "primera": 4,
+      "H": {
+        "P": 19,
+        "S": 15,
+        "R": 7,
+        "C": 3
+      },
+      "V": {
+        "S": 16,
+        "P": 8,
+        "C": 3
+      },
+      "titular": 13,
+      "nucleo": 12,
+      "graves": [
+        7,
+        36,
+        39,
+        45,
+        52,
+        58
+      ],
+      "aceptadas": [
+        29
+      ]
+    }
+  },
+  "total": {
+    "n": 64,
+    "http": 64,
+    "puro": 16,
+    "json": 64,
+    "truncadas": 0,
+    "estructura": 48,
+    "notas": 412,
+    "citadas": 223,
+    "p50": 6633.5,
+    "p95": 12180,
+    "tokensIn": 124360,
+    "tokensOut": 25730,
+    "neuronas": 5320.8354778289795,
+    "usd": 0.0585291907,
+    "desconocido": 0,
+    "primera": 9,
+    "H": {
+      "P": 110,
+      "S": 33,
+      "R": 24,
+      "C": 6
+    },
+    "V": {
+      "P": 27,
+      "C": 11,
+      "S": 68
+    },
+    "titular": 55,
+    "nucleo": 60,
+    "graves": [
+      2,
+      3,
+      7,
+      9,
+      10,
+      22,
+      24,
+      36,
+      38,
+      39,
+      41,
+      45,
+      48,
+      50,
+      51,
+      52,
+      58
+    ],
+    "aceptadas": [
+      5,
+      29
+    ]
+  }
+}

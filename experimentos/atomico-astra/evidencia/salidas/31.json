@@ -1,0 +1,210 @@
+{
+  "salida": {
+    "titular": "Diputados aprobó la reforma que habilita a buques extranjeros a realizar cabotaje en Argentina",
+    "comun": [
+      "La Cámara de Diputados sancionó la nueva ley de Marina Mercante y Cabotaje.",
+      "La normativa permite que embarcaciones de bandera extranjera operen en rutas marítimas y fluviales entre puertos argentinos.",
+      "La votación contó con 137 votos afirmativos, 102 negativos y 2 abstenciones."
+    ],
+    "diferencias": [
+      {
+        "quien": "Cronista",
+        "texto": "La iniciativa consiguió media sanción del Senado en noviembre."
+      },
+      {
+        "quien": "La Nación",
+        "texto": "Tras la aprobación del Presupuesto 2027 y el Súper RIGI, el oficialismo convirtió en ley los cambios en materia de cabotaje y marina mercante."
+      },
+      {
+        "quien": "La Nación",
+        "texto": "Es posible que Javier Milei aparezca en los palcos del recinto para festejar los triunfos obtenidos."
+      },
+      {
+        "quien": "La Nación",
+        "texto": "Resta debatir la creación de un mercado de carbono, el Régimen de Incentivos de Inversiones Relevantes (RIIR), una iniciativa para combatir el juego ilegal y cinco tratados internacionales."
+      },
+      {
+        "quien": "La Nación",
+        "texto": "La ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros."
+      },
+      {
+        "quien": "Perfil",
+        "texto": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional."
+      },
+      {
+        "quien": "Ámbito",
+        "texto": "Los promotores del proyecto sostienen que se abaratarían costos logísticos."
+      },
+      {
+        "quien": "Ciara-CEC",
+        "texto": "Celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca."
+      },
+      {
+        "quien": "Ciara-CEC",
+        "texto": "Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo."
+      },
+      {
+        "quien": "Página 12",
+        "texto": "La iniciativa flexibiliza las reglas del transporte de cargas entre puertos nacionales y contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Diputados aprobó la reforma que habilita a buques extranjeros a realizar cabotaje en Argentina",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Diputados aprobó la reforma que habilita a buques extranjeros a realizar cabotaje en Argentina"
+    },
+    "C0": {
+      "original": "La Cámara de Diputados sancionó la nueva ley de Marina Mercante y Cabotaje.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Cámara de Diputados sancionó la nueva ley de Marina Mercante y Cabotaje."
+    },
+    "C1": {
+      "original": "La normativa permite que embarcaciones de bandera extranjera operen en rutas marítimas y fluviales entre puertos argentinos.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La normativa permite que embarcaciones de bandera extranjera operen en rutas marítimas y fluviales entre puertos argentinos."
+    },
+    "C2": {
+      "original": "La votación contó con 137 votos afirmativos, 102 negativos y 2 abstenciones.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La votación contó con 137 votos afirmativos, 102 negativos y 2 abstenciones."
+    },
+    "D0": {
+      "original": {
+        "quien": "Cronista",
+        "texto": "La iniciativa consiguió media sanción del Senado en noviembre."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La iniciativa consiguió media sanción del Senado en noviembre."
+    },
+    "D1": {
+      "original": {
+        "quien": "La Nación",
+        "texto": "Tras la aprobación del Presupuesto 2027 y el Súper RIGI, el oficialismo convirtió en ley los cambios en materia de cabotaje y marina mercante."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Tras la aprobación del Presupuesto 2027 y el Súper RIGI, el oficialismo convirtió en ley los cambios en materia de cabotaje y marina mercante."
+    },
+    "D2": {
+      "original": {
+        "quien": "La Nación",
+        "texto": "Es posible que Javier Milei aparezca en los palcos del recinto para festejar los triunfos obtenidos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Es posible que Javier Milei aparezca en los palcos del recinto para festejar los triunfos obtenidos."
+    },
+    "D3": {
+      "original": {
+        "quien": "La Nación",
+        "texto": "Resta debatir la creación de un mercado de carbono, el Régimen de Incentivos de Inversiones Relevantes (RIIR), una iniciativa para combatir el juego ilegal y cinco tratados internacionales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Resta debatir la creación de un mercado de carbono, el Régimen de Incentivos de Inversiones Relevantes (RIIR), una iniciativa para combatir el juego ilegal y cinco tratados internacionales."
+    },
+    "D4": {
+      "original": {
+        "quien": "La Nación",
+        "texto": "La ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros."
+      },
+      "estados": [
+        "solo_un_medio",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros."
+    },
+    "D5": {
+      "original": {
+        "quien": "Perfil",
+        "texto": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional."
+    },
+    "D6": {
+      "original": {
+        "quien": "Ámbito",
+        "texto": "Los promotores del proyecto sostienen que se abaratarían costos logísticos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los promotores del proyecto sostienen que se abaratarían costos logísticos."
+    },
+    "D7": {
+      "original": {
+        "quien": "Ciara-CEC",
+        "texto": "Celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca."
+    },
+    "D8": {
+      "original": {
+        "quien": "Ciara-CEC",
+        "texto": "Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo."
+    },
+    "D9": {
+      "original": {
+        "quien": "Página 12",
+        "texto": "La iniciativa flexibiliza las reglas del transporte de cargas entre puertos nacionales y contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La iniciativa flexibiliza las reglas del transporte de cargas entre puertos nacionales y contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras."
+    }
+  }
+}

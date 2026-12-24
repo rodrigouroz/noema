@@ -1,0 +1,184 @@
+{
+  "salida": {
+    "titular": "El fenómeno de El Niño presenta un calentamiento marcado en el océano Pacífico.",
+    "comun": [
+      "El fenómeno de El Niño implica un calentamiento en el océano Pacífico.",
+      "El fenómeno de El Niño altera la circulación atmosférica."
+    ],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Los organismos meteorológicos internacionales advierten que las consecuencias del fenómeno continuarán durante buena parte de 2027."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales."
+      },
+      {
+        "quien": "perfil",
+        "texto": "En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA."
+      },
+      {
+        "quien": "perfil",
+        "texto": "El Niño alcanzará su pico máximo en enero."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El pico va a ser en diciembre."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "La presencia persistente de nubes reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El calentamiento del océano puede modificar la circulación atmosférica y favorecer la llegada de humedad al centro de la Argentina."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El fenómeno de El Niño presenta un calentamiento marcado en el océano Pacífico.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El fenómeno de El Niño presenta un calentamiento marcado en el océano Pacífico."
+    },
+    "C0": {
+      "original": "El fenómeno de El Niño implica un calentamiento en el océano Pacífico.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El fenómeno de El Niño implica un calentamiento en el océano Pacífico."
+    },
+    "C1": {
+      "original": "El fenómeno de El Niño altera la circulación atmosférica.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El fenómeno de El Niño altera la circulación atmosférica."
+    },
+    "D0": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú."
+    },
+    "D1": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Los organismos meteorológicos internacionales advierten que las consecuencias del fenómeno continuarán durante buena parte de 2027."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los organismos meteorológicos internacionales advierten que las consecuencias del fenómeno continuarán durante buena parte de 2027."
+    },
+    "D2": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos."
+    },
+    "D3": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales."
+    },
+    "D4": {
+      "original": {
+        "quien": "perfil",
+        "texto": "En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA."
+    },
+    "D5": {
+      "original": {
+        "quien": "perfil",
+        "texto": "El Niño alcanzará su pico máximo en enero."
+      },
+      "estados": [
+        "solo_un_medio",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Niño alcanzará su pico máximo en enero."
+    },
+    "D6": {
+      "original": {
+        "quien": "Inti Bonomo",
+        "texto": "El pico va a ser en diciembre."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El pico va a ser en diciembre."
+    },
+    "D7": {
+      "original": {
+        "quien": "Inti Bonomo",
+        "texto": "La presencia persistente de nubes reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La presencia persistente de nubes reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas."
+    },
+    "D8": {
+      "original": {
+        "quien": "Inti Bonomo",
+        "texto": "El calentamiento del océano puede modificar la circulación atmosférica y favorecer la llegada de humedad al centro de la Argentina."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El calentamiento del océano puede modificar la circulación atmosférica y favorecer la llegada de humedad al centro de la Argentina."
+    }
+  }
+}

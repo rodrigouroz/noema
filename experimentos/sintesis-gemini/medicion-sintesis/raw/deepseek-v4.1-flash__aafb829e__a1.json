@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "ts": "2026-12-23T13:59:21.436Z",
+    "slug": "deepseek-v4.1-flash",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "cluster": "aafb829e",
+    "attempt": 1,
+    "mode": "messages",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 31472,
+    "input_tokens": 2043,
+    "output_tokens": 4096,
+    "total_tokens": 6139,
+    "est_usd": 0.005528099999999999,
+    "est_neurons": 502.55454545454546,
+    "shape": "choices_message_content",
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "verbatim_12_count": 0,
+    "max_run_len": 0,
+    "error": null
+  },
+  "extracted_text": "",
+  "reasoning_len": 15578,
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 2043,
+    "completion_tokens": 4096,
+    "total_tokens": 6139,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 502.5545654296875
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": false,
+    "schema_ok": false,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 0,
+    "max_run_span": "",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {},
+    "output": null
+  },
+  "api_errors": null
+}

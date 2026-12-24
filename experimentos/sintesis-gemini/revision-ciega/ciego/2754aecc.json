@@ -1,0 +1,72 @@
+{
+  "caso": "2754aecc",
+  "notas": [
+    {
+      "nota": 1,
+      "medio": "tn",
+      "fragmentos": {
+        "1": "El Gobierno concretó la privatización de Aysa y recibirá US$340 millones para cubrir vencimientos de deuda",
+        "2": "Después de varias postergaciones, el Gobierno concretó finalmente el traspaso del 90% de las acciones de Agua y Saneamientos Argentinos (Aysa) a manos privadas.",
+        "3": "Lo confirmaron fuentes de la compañía, quienes también indicaron que a partir de ahora, la firma se llamará Compañía Aguas del Plata S.A. (CAPSA).",
+        "4": "En la firma de la operación, Aysa designó nuevas autoridades y Emilio Basavilbaso como Presidente y Maximiliano Kassai como CEO.",
+        "5": "“Tendrán a su cargo liderar la transformación operativa y empresarial de la compañía, con foco en la seguridad, la excelencia operativa, la eficiencia, la calidad del servicio, la innovación tecnológica, la sustentabilidad, la integridad y la transparencia”, indicaron en la empresa a través de un comunicado.",
+        "6": "“Culminamos hoy el proceso de privatización de AySA con la venta de la totalidad de las acciones que estaban en manos del Estado, mediante una Licitación Pública Nacional e Internacional en la que participaron dos consorcios.",
+        "7": "El sector privado asumirá la operación y las obligaciones establecidas en el contrato, mientras que el Estado conservará las funciones de regulación y control del servicio .",
+        "8": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional”, celebró el ministro de Economía, Luis Caputo, en redes sociales.",
+        "9": "La privatización de Aysa le permitirá al Tesoro incorporar US$340,2 millones , el monto que ofreció el grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl"
+      }
+    },
+    {
+      "nota": 2,
+      "medio": "clarin",
+      "fragmentos": {
+        "1": "La privatización de AySA ya es un hecho: los nuevos dueños pagaron cash US$ 340 millones",
+        "2": "Tras sucesivas demoras, finalmente el Estado vendió el 90% de las acciones de la empresa de agua y cloacas.",
+        "3": "Mediante un fondo neerlandés, los empresarios, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años."
+      }
+    },
+    {
+      "nota": 3,
+      "medio": "iprofesional",
+      "fragmentos": {
+        "1": "El Gobierno concretó la privatización de AySA y recibirá u$s340 millones para pagar deuda",
+        "2": "El Tesoro nacional recibirá recursos frescos tras la venta mayoritaria de Aysa, destinados a aliviar obligaciones financieras inmediatas"
+      }
+    },
+    {
+      "nota": 4,
+      "medio": "c5n",
+      "fragmentos": {
+        "1": "El Gobierno concretó la privatización de AySA y anunció que recibirá u$s340 millones",
+        "2": "El Ministerio de Economía anunció la finalización de la venta de las acciones estatales. \"Representa un hito que redundará en más obras y un mejor servicio\", señaló."
+      }
+    },
+    {
+      "nota": 5,
+      "medio": "ambito",
+      "fragmentos": {
+        "1": "El Gobierno concretó la venta de AySA por u$s340 millones",
+        "2": "El Estado transfirió el 90% de las acciones de la compañía al consorcio privado que ganó la licitación.",
+        "3": "Los fondos se destinarán a afrontar vencimientos de deuda en enero."
+      }
+    }
+  ],
+  "salidas": {
+    "A": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 2\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 5\n        }\n      ],\n      \"texto\": \"El Gobierno nacional concretó la venta del 90% de las acciones de Agua y Saneamientos Argentinos (AySA) al sector privado.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 1,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 1,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"La operación generará ingresos por US$340 millones que se destinarán a cubrir vencimientos de deuda.\"\n    }\n  ],\n  \"titular\": \"El Gobierno concretó la privatización de AySA por US$340 millones\",\n  \"versiones\": [\n    {\n      \"fragmento\": 2,\n      \"nota\": 4,\n      \"texto\": \"La venta representa un hito que redundará en más obras y un mejor servicio.\",\n      \"vocero\": \"Ministerio de Economía\"\n    },\n    {\n      \"fragmento\": 8,\n      \"nota\": 1,\n      \"texto\": \"Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional.\",\n      \"vocero\": \"Luis Caputo\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    },
+    "B": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 1,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 1,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"El Gobierno concretó la privatización de Aysa y recibirá US$340 millones\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"El Estado vendió el 90% de las acciones de la empresa de agua y cloacas\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 1,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 5\n        }\n      ],\n      \"texto\": \"Los fondos se destinarán a afrontar vencimientos de deuda\"\n    }\n  ],\n  \"titular\": \"Gobierno concreta privatización de Aysa por US$340 millones\",\n  \"versiones\": [\n    {\n      \"fragmento\": 9,\n      \"nota\": 1,\n      \"texto\": \"La privatización de Aysa le permitirá al Tesoro incorporar US$340,2 millones\",\n      \"vocero\": \"Ministerio de Economía\"\n    },\n    {\n      \"fragmento\": 1,\n      \"nota\": 2,\n      \"texto\": \"La privatización de AySA ya es un hecho: los nuevos dueños pagaron cash US$ 340 millones\",\n      \"vocero\": \"Empresarios\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    },
+    "C": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"El Gobierno concretó la privatización de Aysa y vendió el 90% de las acciones a manos privadas.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 1,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 5\n        }\n      ],\n      \"texto\": \"El Estado recibirá US$340 millones por la venta de Aysa, que se destinarán a cubrir vencimientos de deuda.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 7,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"El sector privado asumirá la operación y las obligaciones establecidas en el contrato, mientras que el Estado conservará las funciones de regulación y control del servicio.\"\n    }\n  ],\n  \"titular\": \"El Gobierno concretó la privatización de Aysa y recibirá US$340 millones\",\n  \"versiones\": [\n    {\n      \"fragmento\": 9,\n      \"nota\": 1,\n      \"texto\": \"La privatización de Aysa le permitirá al Tesoro incorporar US$340,2 millones, el monto que ofreció el grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl.\",\n      \"vocero\": \"Fuentes de la compañía\"\n    },\n    {\n      \"fragmento\": 8,\n      \"nota\": 1,\n      \"texto\": \"Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional.\",\n      \"vocero\": \"Luis Caputo\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    },
+    "D": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 1,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 1,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"El Gobierno concretó la privatización de AySA y recibirá US$340 millones.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 5\n        }\n      ],\n      \"texto\": \"El Estado transfirió el 90% de las acciones de la compañía a un consorcio privado.\"\n    }\n  ],\n  \"titular\": \"El Gobierno concretó la privatización de AySA y recibirá US$340 millones\",\n  \"versiones\": [\n    {\n      \"fragmento\": 3,\n      \"nota\": 5,\n      \"texto\": \"Los fondos se destinarán a cubrir vencimientos de deuda en enero.\",\n      \"vocero\": \"ámbito\"\n    },\n    {\n      \"fragmento\": 2,\n      \"nota\": 3,\n      \"texto\": \"El Tesoro nacional recibirá recursos frescos tras la venta mayoritaria de Aysa, destinados a aliviar obligaciones financieras inmediatas.\",\n      \"vocero\": \"iProfesional\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    }
+  }
+}

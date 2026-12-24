@@ -1,0 +1,115 @@
+{
+  "slug": "deepseek-v4.1-v2",
+  "cluster": "aafb829e",
+  "latency_ms": 10238,
+  "usage": {
+    "prompt_tokens": 2284,
+    "completion_tokens": 1673,
+    "total_tokens": 3957,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 244.8000030517578
+  },
+  "est_usd": 0.0026927999999999995,
+  "strict": true,
+  "parsed_ok": true,
+  "articles_exact": true,
+  "parsed": {
+    "headline": "AySA pasó a manos privadas: CAPSA asumió la concesión por 30 años con un compromiso de inversión de US$2.000 millones",
+    "sharedFacts": [
+      {
+        "text": "Compañía Aguas del Plata SA (CAPSA), consorcio integrado por Rowing (Walter Román) y Transclor (Mauricio Filiberti), asumió la conducción de AySA tras pagar US$340,2 millones por el 90% de las acciones; el 10% restante queda en manos de los trabajadores.",
+        "urls": [
+          "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/",
+          "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+        ]
+      },
+      {
+        "text": "La concesión se firmó por 30 años, con opción de prórroga por otros 10, y el Plan de Acción 2027-2031 contempla inversiones por US$2.000 millones.",
+        "urls": [
+          "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+        ]
+      },
+      {
+        "text": "Emilio Basavilbaso será presidente de la empresa y Maximiliano Kassai se desempeñará como CEO.",
+        "urls": [
+          "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+        ]
+      },
+      {
+        "text": "El traspaso se concretó en una asamblea realizada el martes 22 de diciembre, tras dos prórrogas del proceso, que inicialmente estaba previsto para el 17 de noviembre.",
+        "urls": [
+          "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+        ]
+      }
+    ],
+    "attributedClaims": [
+      {
+        "who": "Luis Caputo, ministro de Economía",
+        "outlet": "El Cronista",
+        "claim": "\"Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA\".",
+        "sourceUrl": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/"
+      },
+      {
+        "who": "La Nación (análisis propio)",
+        "outlet": "La Nación",
+        "claim": "El Estado destinó US$13.400 millones en subsidios a AySA durante los 20 años de gestión estatal.",
+        "sourceUrl": "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+      },
+      {
+        "who": "CAPSA (según Noticias Argentinas)",
+        "outlet": "Noticias Argentinas",
+        "claim": "La nueva conducción buscará \"liderar la transformación operativa y empresarial de la compañía, con foco en la seguridad, la excelencia operativa, la eficiencia, la calidad del servicio, la innovación tecnológica, la sustentabilidad, la integridad y la transparencia\".",
+        "sourceUrl": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+      },
+      {
+        "who": "Página/12 (análisis propio)",
+        "outlet": "Página/12",
+        "claim": "El precio de US$340,2 millones resulta menor que los US$405 millones más intereses que la Argentina fue condenada a pagar al grupo Suez en el fallo del Ciadi de 2015.",
+        "sourceUrl": "https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/"
+      }
+    ],
+    "articles": [
+      {
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "tone": "descriptivo",
+        "framing": "Detalla el plan de inversión, los montos y la nueva conducción de AySA tras el traspaso al sector privado.",
+        "subjectivities": [
+          "Énfasis en el ingreso de dólares al Tesoro mediante la frase \"Caputo sumó dólares\"",
+          "Omisión de críticas o antecedentes del proceso de privatización"
+        ]
+      },
+      {
+        "url": "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/",
+        "tone": "critico",
+        "framing": "Pone el acento en los subsidios estatales acumulados durante dos décadas y en los antecedentes de los nuevos directivos.",
+        "subjectivities": [
+          "Cifra destacada en el titular: \"US$13.400 millones de subsidios\"",
+          "Frase valorativa: \"El anuncio suena a gesto, pero es casi lo mismo que ya le exigían los pliegos\"",
+          "Omisión de la versión oficial sobre los motivos de la privatización"
+        ]
+      },
+      {
+        "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+        "tone": "descriptivo",
+        "framing": "Informa sobre la asunción de CAPSA, sus autoridades y los términos del contrato de concesión.",
+        "subjectivities": []
+      },
+      {
+        "url": "https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/",
+        "tone": "critico",
+        "framing": "Enmarca el traspaso como una venta por debajo del costo del fallo del Ciadi de 2015 y cuestiona el precio.",
+        "subjectivities": [
+          "Titular con carga valorativa: \"El regreso del negocio privado\"",
+          "Frase valorativa: \"La cifra resulta llamativa\"",
+          "Comparación con el fallo del Ciadi para cuestionar el monto"
+        ]
+      }
+    ]
+  },
+  "raw": "{\"headline\":\"AySA pasó a manos privadas: CAPSA asumió la concesión por 30 años con un compromiso de inversión de US$2.000 millones\",\"sharedFacts\":[{\"text\":\"Compañía Aguas del Plata SA (CAPSA), consorcio integrado por Rowing (Walter Román) y Transclor (Mauricio Filiberti), asumió la conducción de AySA tras pagar US$340,2 millones por el 90% de las acciones; el 10% restante queda en manos de los trabajadores.\",\"urls\":[\"https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/\",\"https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448\"]},{\"text\":\"La concesión se firmó por 30 años, con opción de prórroga por otros 10, y el Plan de Acción 2027-2031 contempla inversiones por US$2.000 millones.\",\"urls\":[\"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\",\"https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448\"]},{\"text\":\"Emilio Basavilbaso será presidente de la empresa y Maximiliano Kassai se desempeñará como CEO.\",\"urls\":[\"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\",\"https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/\"]},{\"text\":\"El traspaso se concretó en una asamblea realizada el martes 22 de diciembre, tras dos prórrogas del proceso, que inicialmente estaba previsto para el 17 de noviembre.\",\"urls\":[\"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\",\"https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/\"]}],\"attributedClaims\":[{\"who\":\"Luis Caputo, ministro de Economía\",\"outlet\":\"El Cronista\",\"claim\":\"\\\"Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA\\\".\",\"sourceUrl\":\"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\"},{\"who\":\"La Nación (análisis propio)\",\"outlet\":\"La Nación\",\"claim\":\"El Estado destinó US$13.400 millones en subsidios a AySA durante los 20 años de gestión estatal.\",\"sourceUrl\":\"https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/\"},{\"who\":\"CAPSA (según Noticias Argentinas)\",\"outlet\":\"Noticias Argentinas\",\"claim\":\"La nueva conducción buscará \\\"liderar la transformación operativa y empresarial de la compañía, con foco en la seguridad, la excelencia operativa, la eficiencia, la calidad del servicio, la innovación tecnológica, la sustentabilidad, la integridad y la transparencia\\\".\",\"sourceUrl\":\"https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448\"},{\"who\":\"Página/12 (análisis propio)\",\"outlet\":\"Página/12\",\"claim\":\"El precio de US$340,2 millones resulta menor que los US$405 millones más intereses que la Argentina fue condenada a pagar al grupo Suez en el fallo del Ciadi de 2015.\",\"sourceUrl\":\"https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/\"}],\"articles\":[{\"url\":\"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\",\"tone\":\"descriptivo\",\"framing\":\"Detalla el plan de inversión, los montos y la nueva conducción de AySA tras el traspaso al sector privado.\",\"subjectivities\":[\"Énfasis en el ingreso de dólares al Tesoro mediante la frase \\\"Caputo sumó dólares\\\"\",\"Omisión de críticas o antecedentes del proceso de privatización\"]},{\"url\":\"https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/\",\"tone\":\"critico\",\"framing\":\"Pone el acento en los subsidios estatales acumulados durante dos décadas y en los antecedentes de los nuevos directivos.\",\"subjectivities\":[\"Cifra destacada en el titular: \\\"US$13.400 millones de subsidios\\\"\",\"Frase valorativa: \\\"El anuncio suena a gesto, pero es casi lo mismo que ya le exigían los pliegos\\\"\",\"Omisión de la versión oficial sobre los motivos de la privatización\"]},{\"url\":\"https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448\",\"tone\":\"descriptivo\",\"framing\":\"Informa sobre la asunción de CAPSA, sus autoridades y los términos del contrato de concesión.\",\"subjectivities\":[]},{\"url\":\"https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/\",\"tone\":\"critico\",\"framing\":\"Enmarca el traspaso como una venta por debajo del costo del fallo del Ciadi de 2015 y cuestiona el precio.\",\"subjectivities\":[\"Titular con carga valorativa: \\\"El regreso del negocio privado\\\"\",\"Frase valorativa: \\\"La cifra resulta llamativa\\\"\",\"Comparación con el fallo del Ciadi para cuestionar el monto\"]}]}"
+}

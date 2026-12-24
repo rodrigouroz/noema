@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "ts": "2026-12-23T13:57:45.948Z",
+    "slug": "llama-3.3-70b",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "cluster": "27817b2c",
+    "attempt": 1,
+    "mode": "prompt",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 2335,
+    "input_tokens": 2645,
+    "output_tokens": 60,
+    "total_tokens": 2705,
+    "est_usd": 0.000910165,
+    "est_neurons": 82.74227272727273,
+    "shape": "response_obj",
+    "exact_ok": false,
+    "exact_reason": "Schema: sharedFacts.0.urls.0 (invalid_format)",
+    "verbatim_12_count": 0,
+    "max_run_len": 0,
+    "error": null
+  },
+  "extracted_text": {
+    "headline": "...",
+    "sharedFacts": [
+      {
+        "text": "...",
+        "urls": [
+          "https://...",
+          "https://..."
+        ]
+      }
+    ],
+    "attributedClaims": [
+      {
+        "source": "...",
+        "claim": "...",
+        "sourceUrl": "https://..."
+      }
+    ],
+    "tones": [
+      {
+        "url": "https://...",
+        "tone": "descriptivo"
+      }
+    ]
+  },
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2645,
+    "completion_tokens": 60,
+    "total_tokens": 2705,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 82.82431030273438
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Schema: sharedFacts.0.urls.0 (invalid_format)",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": false,
+    "schema_issues": [
+      "sharedFacts.0.urls.0 (invalid_format): Invalid URL",
+      "sharedFacts.0.urls.1 (invalid_format): Invalid URL",
+      "attributedClaims.0.sourceUrl (invalid_format): Invalid URL",
+      "tones.0.url (invalid_format): Invalid URL"
+    ],
+    "unknown_urls": [
+      {
+        "where": "sharedFacts[0]",
+        "url": "https://..."
+      },
+      {
+        "where": "sharedFacts[0]",
+        "url": "https://..."
+      },
+      {
+        "where": "attributedClaims[0]",
+        "url": "https://..."
+      }
+    ],
+    "insufficient_sources": [
+      {
+        "index": 0,
+        "text": "...",
+        "urls": [
+          "https://...",
+          "https://..."
+        ],
+        "distinct_sources": []
+      }
+    ],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 0,
+    "max_run_span": "",
+    "unexpected_tone_urls": [
+      "https://..."
+    ],
+    "missing_tone_urls": [
+      "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+      "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+      "https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales",
+      "https://www.ambito.com/politica/diputados-reformo-el-regimen-cabotaje-y-la-marina-mercante-que-impacto-puede-tener-las-provincias-n6358823",
+      "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy",
+      "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+      "https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/"
+    ],
+    "tone_counts": {
+      "descriptivo": 1
+    },
+    "output": {
+      "headline": "...",
+      "sharedFacts": [
+        {
+          "text": "...",
+          "urls": [
+            "https://...",
+            "https://..."
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "...",
+          "claim": "...",
+          "sourceUrl": "https://..."
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://...",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  },
+  "api_errors": null
+}

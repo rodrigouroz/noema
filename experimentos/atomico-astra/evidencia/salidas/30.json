@@ -1,0 +1,246 @@
+{
+  "salida": {
+    "titular": "Diputados convirtió en ley la reforma del régimen de cabotaje y Marina Mercante que habilita a buques de bandera extranjera a operar entre puertos argentinos.",
+    "comun": [
+      "La Cámara de Diputados aprobó la reforma del régimen de cabotaje y Marina Mercante.",
+      "La nueva ley habilita a embarcaciones de bandera extranjera a transportar cargas entre puertos argentinos.",
+      "La votación en Diputados fue de 137 votos afirmativos, 102 negativos y 2 abstenciones.",
+      "Los gremios marítimos rechazan la reforma."
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El proyecto había obtenido media sanción del Senado en noviembre."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El proyecto forma parte del temario de sesiones extraordinarias y fue impulsado por el ministro Federico Sturzenegger y Alejandro Cacace."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Las advertencias de los gremios sobre las implicancias de la apertura del cabotaje en materia de soberanía sobre las Islas Malvinas tuvieron impacto en las negociaciones parlamentarias."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La sesión también trató la sanción del Presupuesto 2027 y el Súper RIGI, y restaban debatir un complemento de la ley de ludopatía, cinco tratados internacionales y un régimen para industrias relevantes (RIIR)."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La votación fue conjunta de su texto en general y particular."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La nueva ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La ley se denomina Ley de Cabotaje, Marina Mercante y Admisión Temporaria."
+      },
+      {
+        "quien": "Ciara-CEC",
+        "texto": "“Desde Ciara-CEC celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca”."
+      },
+      {
+        "quien": "Ciara-CEC",
+        "texto": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "quien": "Ciara-CEC",
+        "texto": "“Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo”."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "La iniciativa contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Diputados convirtió en ley la reforma del régimen de cabotaje y Marina Mercante que habilita a buques de bandera extranjera a operar entre puertos argentinos.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Diputados convirtió en ley la reforma del régimen de cabotaje y Marina Mercante que habilita a buques de bandera extranjera a operar entre puertos argentinos."
+    },
+    "C0": {
+      "original": "La Cámara de Diputados aprobó la reforma del régimen de cabotaje y Marina Mercante.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Cámara de Diputados aprobó la reforma del régimen de cabotaje y Marina Mercante."
+    },
+    "C1": {
+      "original": "La nueva ley habilita a embarcaciones de bandera extranjera a transportar cargas entre puertos argentinos.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La nueva ley habilita a embarcaciones de bandera extranjera a transportar cargas entre puertos argentinos."
+    },
+    "C2": {
+      "original": "La votación en Diputados fue de 137 votos afirmativos, 102 negativos y 2 abstenciones.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La votación en Diputados fue de 137 votos afirmativos, 102 negativos y 2 abstenciones."
+    },
+    "C3": {
+      "original": "El proyecto había obtenido media sanción del Senado en noviembre.",
+      "estados": [
+        "solo_un_medio",
+        "ok"
+      ],
+      "accion": "atribuir"
+    },
+    "C4": {
+      "original": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "recorte literal",
+      "alerta": "complemento literal",
+      "texto": "Los gremios marítimos rechazan la reforma.",
+      "atribuido": "perfil"
+    },
+    "C5": {
+      "original": "Los promotores del proyecto sostienen que la apertura abarataría los costos logísticos.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D0": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El proyecto forma parte del temario de sesiones extraordinarias y fue impulsado por el ministro Federico Sturzenegger y Alejandro Cacace."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto forma parte del temario de sesiones extraordinarias y fue impulsado por el ministro Federico Sturzenegger y Alejandro Cacace."
+    },
+    "D1": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Las advertencias de los gremios sobre las implicancias de la apertura del cabotaje en materia de soberanía sobre las Islas Malvinas tuvieron impacto en las negociaciones parlamentarias."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las advertencias de los gremios sobre las implicancias de la apertura del cabotaje en materia de soberanía sobre las Islas Malvinas tuvieron impacto en las negociaciones parlamentarias."
+    },
+    "D2": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "La sesión también trató la sanción del Presupuesto 2027 y el Súper RIGI, y restaban debatir un complemento de la ley de ludopatía, cinco tratados internacionales y un régimen para industrias relevantes (RIIR)."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La sesión también trató la sanción del Presupuesto 2027 y el Súper RIGI, y restaban debatir un complemento de la ley de ludopatía, cinco tratados internacionales y un régimen para industrias relevantes (RIIR)."
+    },
+    "D3": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "La votación fue conjunta de su texto en general y particular."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La votación fue conjunta de su texto en general y particular."
+    },
+    "D4": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "La nueva ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros."
+      },
+      "estados": [
+        "solo_un_medio",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La nueva ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros."
+    },
+    "D5": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "La ley se denomina Ley de Cabotaje, Marina Mercante y Admisión Temporaria."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La ley se denomina Ley de Cabotaje, Marina Mercante y Admisión Temporaria."
+    },
+    "D6": {
+      "original": {
+        "quien": "Ciara-CEC",
+        "texto": "“Desde Ciara-CEC celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca”."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "“Desde Ciara-CEC celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca”."
+    },
+    "D7": {
+      "original": {
+        "quien": "Ciara-CEC",
+        "texto": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+    },
+    "D8": {
+      "original": {
+        "quien": "Ciara-CEC",
+        "texto": "“Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo”."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "“Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo”."
+    },
+    "D9": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "La iniciativa contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras."
+      },
+      "estados": [
+        "solo_un_medio",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La iniciativa contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras."
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "ts": "2026-12-23T13:55:30.928Z",
+    "slug": "llama-3.3-70b",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "cluster": "f48edad7",
+    "attempt": 1,
+    "mode": "prompt",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 1379,
+    "input_tokens": 1180,
+    "output_tokens": 35,
+    "total_tokens": 1215,
+    "est_usd": 0.000424595,
+    "est_neurons": 38.599545454545456,
+    "shape": "response_obj",
+    "exact_ok": false,
+    "exact_reason": "Missing tones",
+    "verbatim_12_count": 0,
+    "max_run_len": 3,
+    "error": null
+  },
+  "extracted_text": {
+    "headline": ", Estados Unidos realiza ejercicios militares cerca de Cuba",
+    "sharedFacts": [],
+    "attributedClaims": [],
+    "tones": []
+  },
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1180,
+    "completion_tokens": 35,
+    "total_tokens": 1215,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 38.63603591918945
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Missing tones",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 3,
+    "max_run_span": "cerca de cuba",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [
+      "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+      "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+      "https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546",
+      "https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/"
+    ],
+    "tone_counts": {},
+    "output": {
+      "headline": ", Estados Unidos realiza ejercicios militares cerca de Cuba",
+      "sharedFacts": [],
+      "attributedClaims": [],
+      "tones": []
+    }
+  },
+  "api_errors": null
+}

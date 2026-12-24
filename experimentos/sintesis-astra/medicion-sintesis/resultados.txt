@@ -1,0 +1,20 @@
+Variante | llamadas | resultados | válidas sin veto (solo v1) | p50 ms | p95 ms | con uso | tokens de entrada | tokens de salida | neuronas | algunos casos fallidos (prefijos)
+70b 16 Counter({'Verbatim excerpt': 7, 'OK': 3, 'Invalid JSON': 3, 'Generation failed': 2, 'Insufficient sources': 1}) 10 29664.5 120102 14 32548 21859 5344.8 
+70bbis 6 Counter({'Verbatim excerpt': 4, 'OK': 1, 'Invalid JSON': 1}) 5 29768.0 114366 6 17740 10108 2543.3 
+8b 16 Counter({'Invalid JSON': 16}) 0 23476.0 47979 16 40170 65536 2450.5 
+base 16 Counter({'AssertionError': 16}) 0 2066.0 5392 16 28673 710 910.1 2754,f48e,aafb,6692,c26a,911d,2781,dcf1,fd9c,7c48,e144,00f4,ecab,797a,14c3,f12d
+breve 16 Counter({'JSONDecodeError': 13, 'OK': 2, 'AssertionError': 1}) 0 9937.0 16673 16 29281 8247 2469.9 
+control 16 Counter({'OK': 16}) 0 3904.5 8713 16 29186 1644 1115.0 
+corto 16 Counter({'OK': 9, 'AssertionError': 7}) 0 3348.0 8058 16 29281 1769 1143.2 
+detalle 16 Counter({'OK': 15, 'JSONDecodeError': 1}) 0 1870.0 3390 16 7196 884 372.9 
+extra 12 Counter({'Verbatim excerpt': 5, 'OK': 4, 'Missing tones': 1, 'Schema: sharedFacts.0.urls.0 (invalid_format)': 1, 'Insufficient sources': 1}) 9 15244.5 28321 12 18933 6592 1855.0 
+ficha 16 Counter({'OK': 16}) 0 972.5 1283 16 5560 717 213.4 
+mbase 16 Counter({'AssertionError': 16}) 0 1351.0 1946 16 26717 749 889.4 2754,aafb,6692,f48e,c26a,2781,911d,fd9c,dcf1,7c48,e144,00f4,f12d,ecab,797a,14c3
+mcontrol 16 Counter({'OK': 15, 'JSONDecodeError': 1}) 0 2469.0 13359 16 27296 2452 993.9 
+mcorto 16 Counter({'OK': 15, 'AssertionError': 1}) 0 2840.0 4248 16 27437 2197 985.5 dcf1
+mdetalle 16 Counter({'OK': 14, 'AssertionError': 2}) 0 1230.0 1838 16 6440 952 253.3 
+mistral 16 Counter({'Verbatim excerpt': 10, 'OK': 3, 'Invalid JSON': 2, 'Insufficient sources': 1}) 13 26195.5 70946 16 41254 29683 2813.6 
+mprueba 16 Counter({'OK': 9, 'AssertionError': 7}) 0 2770.0 4446 16 27309 1876 965.2 
+prueba 16 Counter({'OK': 10, 'AssertionError': 6}) 0 6326.0 11990 16 29217 3049 1403.6 
+scout 16 Counter({'Generation failed': 16}) 0 120124.0 120130 0 0 0 0 
+Total de llamadas y neuronas informadas 274 26722.736095905304

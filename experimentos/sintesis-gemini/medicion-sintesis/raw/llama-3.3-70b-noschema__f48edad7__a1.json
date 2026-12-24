@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:03:05.029Z",
+    "slug": "llama-3.3-70b-noschema",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "cluster": "f48edad7",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 12971,
+    "input_tokens": 1214,
+    "output_tokens": 863,
+    "total_tokens": 2077,
+    "est_usd": 0.002300041,
+    "est_neurons": 209.09463636363637,
+    "shape": "response_str",
+    "reasoning_len": 0,
+    "finish_reason": null,
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "verbatim_12_count": 16,
+    "max_run_len": 21
+  },
+  "extracted_text": "```json\n{\n  \"headline\": \"Estados Unidos realiza ejercicios militares cerca de Cuba\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"El Comando Sur de Estados Unidos está llevando a cabo ejercicios de entrenamiento marítimo y anfibio en el Caribe\",\n      \"urls\": [\n        \"https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html\",\n        \"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\"\n      ]\n    },\n    {\n      \"text\": \"Las maniobras se están llevando a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo\",\n      \"urls\": [\n        \"https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html\",\n        \"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"tn\",\n      \"claim\": \"Las fuerzas militares estadounidenses están ejerciendo presión sobre el gobierno cubano para que abandone el poder\",\n      \"sourceUrl\": \"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\"\n    },\n    {\n      \"source\": \"eldestape\",\n      \"claim\": \"El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años\",\n      \"sourceUrl\": \"https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\",\n      \"tone\": \"critico\"\n    },\n    {\n      \"url\": \"https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546\",\n      \"tone\": \"alarmista\"\n    },\n    {\n      \"url\": \"https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/\",\n      \"tone\": \"descriptivo\"\n    }\n  ]\n}\n```",
+  "reasoning_len": 0,
+  "finish_reason": null,
+  "usage": {
+    "prompt_tokens": 1214,
+    "completion_tokens": 863,
+    "total_tokens": 2077,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 209.12155151367188
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "sharedFacts[1].text",
+        "source_id": "clarin",
+        "url": "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+        "span": "a cabo en las inmediaciones de la base naval estadounidense de la",
+        "field_text": "Las maniobras se están llevando a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[1].text",
+        "source_id": "clarin",
+        "url": "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+        "span": "cabo en las inmediaciones de la base naval estadounidense de la bahia",
+        "field_text": "Las maniobras se están llevando a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[1].text",
+        "source_id": "clarin",
+        "url": "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+        "span": "en las inmediaciones de la base naval estadounidense de la bahia de",
+        "field_text": "Las maniobras se están llevando a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[1].text",
+        "source_id": "clarin",
+        "url": "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+        "span": "las inmediaciones de la base naval estadounidense de la bahia de guantanamo",
+        "field_text": "Las maniobras se están llevando a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[1].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "en las inmediaciones de la base naval estadounidense de la bahia de",
+        "field_text": "Las maniobras se están llevando a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[1].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "las inmediaciones de la base naval estadounidense de la bahia de guantanamo",
+        "field_text": "Las maniobras se están llevando a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "el presidente estadounidense donald trump habia declarado que algo muy espectacular y",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "presidente estadounidense donald trump habia declarado que algo muy espectacular y positivo",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "estadounidense donald trump habia declarado que algo muy espectacular y positivo ocurriria",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "donald trump habia declarado que algo muy espectacular y positivo ocurriria en",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "trump habia declarado que algo muy espectacular y positivo ocurriria en cuba",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "habia declarado que algo muy espectacular y positivo ocurriria en cuba en",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "declarado que algo muy espectacular y positivo ocurriria en cuba en los",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "que algo muy espectacular y positivo ocurriria en cuba en los proximos",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "algo muy espectacular y positivo ocurriria en cuba en los proximos dos",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "muy espectacular y positivo ocurriria en cuba en los proximos dos anos",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      }
+    ],
+    "verbatim_15": [
+      {
+        "n": 15,
+        "field": "sharedFacts[1].text",
+        "source_id": "clarin",
+        "url": "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+        "span": "a cabo en las inmediaciones de la base naval estadounidense de la bahia de guantanamo",
+        "field_text": "Las maniobras se están llevando a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "el presidente estadounidense donald trump habia declarado que algo muy espectacular y positivo ocurriria en",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "presidente estadounidense donald trump habia declarado que algo muy espectacular y positivo ocurriria en cuba",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "estadounidense donald trump habia declarado que algo muy espectacular y positivo ocurriria en cuba en",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "donald trump habia declarado que algo muy espectacular y positivo ocurriria en cuba en los",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "trump habia declarado que algo muy espectacular y positivo ocurriria en cuba en los proximos",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "habia declarado que algo muy espectacular y positivo ocurriria en cuba en los proximos dos",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "declarado que algo muy espectacular y positivo ocurriria en cuba en los proximos dos anos",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      }
+    ],
+    "verbatim_20": [
+      {
+        "n": 20,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "el presidente estadounidense donald trump habia declarado que algo muy espectacular y positivo ocurriria en cuba en los proximos dos",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "presidente estadounidense donald trump habia declarado que algo muy espectacular y positivo ocurriria en cuba en los proximos dos anos",
+        "field_text": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años"
+      }
+    ],
+    "max_run_len": 21,
+    "max_run_span": "el presidente estadounidense donald trump habia declarado que algo muy espectacular y positivo ocurriria en cuba en los proximos dos anos",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 2,
+      "critico": 1,
+      "alarmista": 1
+    },
+    "output": {
+      "headline": "Estados Unidos realiza ejercicios militares cerca de Cuba",
+      "sharedFacts": [
+        {
+          "text": "El Comando Sur de Estados Unidos está llevando a cabo ejercicios de entrenamiento marítimo y anfibio en el Caribe",
+          "urls": [
+            "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+            "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/"
+          ]
+        },
+        {
+          "text": "Las maniobras se están llevando a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo",
+          "urls": [
+            "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+            "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "tn",
+          "claim": "Las fuerzas militares estadounidenses están ejerciendo presión sobre el gobierno cubano para que abandone el poder",
+          "sourceUrl": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/"
+        },
+        {
+          "source": "eldestape",
+          "claim": "El presidente estadounidense Donald Trump había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años",
+          "sourceUrl": "https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+          "tone": "critico"
+        },
+        {
+          "url": "https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546",
+          "tone": "alarmista"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+===== ORIGEN 53 f12db42d gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: Falleció Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango
+COMUN (3):
+- Murió Jorge Bocacci, reconocido por su labor en Titanes en el Ring y su trayectoria en la difusión del tango.
+- El fallecido tenía 81 años.
+- Bocacci se encontraba internado debido a problemas de salud.
+DIFERENCIAS (4):
+- [clarin] Estaba internado en la ciudad de Mar de Ajó.
+- [c5n] Su trayectoria abarca más de medio siglo.
+- [perfil] Estaba internado en el Hospital de Mar de Ajó desde hacía semanas.
+- [perfil] Llegó a la popularidad junto a Martín Karadagián.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 53 fin=stop --
+TITULAR: Falleció Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango
+COMUN (3):
+- Murió Jorge Bocacci, reconocido por su labor en Titanes en el Ring y su trayectoria en la difusión del tango.
+- El fallecido tenía 81 años.
+- Bocacci se encontraba internado debido a problemas de salud.
+DIFERENCIAS (4):
+- [clarin] Estaba internado en la ciudad de Mar de Ajó.
+- [c5n] Su trayectoria abarca más de medio siglo.
+- [perfil] Estaba internado en el Hospital de Mar de Ajó desde hacía semanas.
+- [perfil] Llegó a la popularidad junto a Martín Karadagián.
+-- DESPUES gemma-4-26b-a4b-it llamada 117 fin=stop --
+TITULAR: Falleció Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango
+COMUN (3):
+- Murió Jorge Bocacci, reconocido por su labor en Titanes en el Ring y su trayectoria en la difusión del tango.
+- El fallecido tenía 81 años.
+- Bocacci se encontraba internado debido a problemas de salud.
+DIFERENCIAS (4):
+- [clarin] Estaba internado en la ciudad de Mar de Ajó.
+- [c5n] Su trayectoria abarca más de medio siglo.
+- [perfil] Estaba internado en el Hospital de Mar de Ajó desde hacía semanas.
+- [perfil] Llegó a la popularidad junto a Martín Karadagián.

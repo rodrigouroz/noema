@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "ts": "2026-12-23T13:59:26.757Z",
+    "slug": "qwen3.8-27b",
+    "model": "@cf/qwen/qwen3.8-27b",
+    "cluster": "aafb829e",
+    "attempt": 1,
+    "mode": "messages",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 103034,
+    "input_tokens": 1948,
+    "output_tokens": 4096,
+    "total_tokens": 6044,
+    "est_usd": 0.013983800000000001,
+    "est_neurons": 1271.2545454545457,
+    "shape": "choices_message_content",
+    "exact_ok": false,
+    "exact_reason": "Missing response",
+    "verbatim_12_count": 0,
+    "max_run_len": 0,
+    "error": null
+  },
+  "extracted_text": null,
+  "reasoning_len": 13944,
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 1948,
+    "completion_tokens": 4096,
+    "total_tokens": 6044,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 1271.2545166015625
+  },
+  "audit": null,
+  "api_errors": null
+}

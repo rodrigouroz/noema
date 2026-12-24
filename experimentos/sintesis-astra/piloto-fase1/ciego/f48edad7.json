@@ -1,0 +1,64 @@
+{
+  "caso": "f48edad7",
+  "notas": [
+    {
+      "nota": 1,
+      "medio": "clarin",
+      "fragmentos": {
+        "1": "Estados Unidos anunció ejercicios militares cerca de Cuba en pleno aumento de la tensión bilateral",
+        "2": "El Comando Sur confirmó que desarrolla una serie de entrenamientos marítimos y anfibios en aguas del Caribe.",
+        "3": "Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo."
+      }
+    },
+    {
+      "nota": 2,
+      "medio": "tn",
+      "fragmentos": {
+        "1": "Fuerzas militares de EE.UU. realizan ejercicios cerca de Cuba en medio de la creciente tensión con el gobierno de Díaz-Canel",
+        "2": "Las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de Cuba, en una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder.",
+        "3": "Lo informó este martes el ejército de Estados Unidos “El Comando Sur de Estados Unidos está realizando una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe, incluso en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo , en Cuba”, declaró un portavoz del mando militar en un comunicado.",
+        "4": "Sin embargo, no precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana.",
+        "5": "El presidente estadounidense, Donald Trump , había declarado que “ algo muy espectacular y positivo ” ocurriría en Cuba en los próximos dos años, o quizá “antes”, cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana.",
+        "6": "En respuesta, el presidente cubano, Miguel Díaz-Canel , prometió el sábado “ el infierno en la tierra ” a cualquier posible agresor.",
+        "7": "Cómo son los ejercicios militares Los ejercicios de entrenamiento incluyen “interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas” de Estados Unidos “contra todas las amenazas hemisféricas, incluidos los narcoterroristas”, añadió el portavoz.",
+        "8": "La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución.",
+        "9": "La base naval de"
+      }
+    },
+    {
+      "nota": 3,
+      "medio": "eldestape",
+      "fragmentos": {
+        "1": "Estados Unidos refuerza Guantánamo y hace maniobras cerca de Cuba en medio de amenazas de Trump",
+        "2": "Comando Sur de Estados Unidos.",
+        "3": "El anuncio sobre las operaciones cerca de Cuba."
+      }
+    },
+    {
+      "nota": 4,
+      "medio": "pagina12",
+      "fragmentos": {
+        "1": "EE.UU. realiza ejercicios militares cerca de Cuba en pleno aumento de la tensión",
+        "2": "El Comando Sur confirmó que sus tropas hacen maniobras de entrenamiento en las inmediaciones de Guantánamo, mientras Cuba descarta la salida de sus principales dirigentes de la isla."
+      }
+    }
+  ],
+  "salidas": {
+    "A": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 1,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 1,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"Estados Unidos anunció ejercicios militares cerca de Cuba en pleno aumento de la tensión bilateral\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"El Comando Sur confirmó que desarrolla una serie de entrenamientos marítimos y anfibios en aguas del Caribe\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 3,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo\"\n    }\n  ],\n  \"titular\": \"Estados Unidos realiza ejercicios militares cerca de Cuba\",\n  \"versiones\": [\n    {\n      \"fragmento\": 6,\n      \"nota\": 2,\n      \"texto\": \"El presidente cubano, Miguel Díaz-Canel, prometió el sábado 'el infierno en la tierra' a cualquier posible agresor\",\n      \"vocero\": \"Miguel Díaz-Canel\"\n    },\n    {\n      \"fragmento\": 5,\n      \"nota\": 2,\n      \"texto\": \"El presidente estadounidense, Donald Trump, había declarado que 'algo muy espectacular y positivo' ocurriría en Cuba en los próximos dos años\",\n      \"vocero\": \"Donald Trump\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    },
+    "B": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"El Comando Sur de Estados Unidos confirmó que lleva a cabo una serie de entrenamientos marítimos y anfibios en aguas del Caribe, incluso en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 4,\n          \"nota\": 2\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 4\n        }\n      ],\n      \"texto\": \"Un portavoz del mando militar estadounidense no precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana.\"\n    }\n  ],\n  \"titular\": \"EE.UU. realiza ejercicios militares en el Caribe cerca de Cuba en medio de la tensión bilateral\",\n  \"versiones\": []\n}",
+      "estado": "recibida"
+    },
+    "C": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"medio\": \"clarin\",\n          \"nota\": 1\n        },\n        {\n          \"medio\": \"tn\",\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"El Comando Sur de Estados Unidos confirmó la realización de maniobras de entrenamiento marítimo y anfibio en aguas del Caribe, específicamente en las inmediaciones de la base naval de la bahía de Guantánamo.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"medio\": \"tn\",\n          \"nota\": 2\n        },\n        {\n          \"medio\": \"pagina12\",\n          \"nota\": 4\n        }\n      ],\n      \"texto\": \"Las actividades militares incluyen interdicción marítima, recuperación de personal y evacuación de heridos para fortalecer capacidades contra amenazas hemisféricas.\"\n    }\n  ],\n  \"titular\": \"Estados Unidos realiza ejercicios militares cerca de Cuba en un contexto de tensión bilateral\",\n  \"versiones\": [\n    {\n      \"fragmento\": 2,\n      \"nota\": 2,\n      \"texto\": \"Los ejercicios son una muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder.\",\n      \"vocero\": \"tn\"\n    },\n    {\n      \"fragmento\": 6,\n      \"nota\": 2,\n      \"texto\": \"El presidente cubano prometió el infierno en la tierra a cualquier posible agresor.\",\n      \"vocero\": \"Miguel Díaz-Canel\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    },
+    "D": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 4\n        }\n      ],\n      \"texto\": \"El Comando Sur de Estados Unidos confirmó que desarrolla una serie de entrenamientos marítimos y anfibios en aguas del Caribe, cerca de la base naval de Guantánamo.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 7,\n          \"nota\": 2\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"Las maniobras incluyen interdicción marítima, recuperación de personal y evacuación de heridos.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 6,\n          \"nota\": 2\n        },\n        {\n          \"fragmento\": 1,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"El presidente cubano, Miguel Díaz-Canel, prometió el sábado “el infierno en la tierra” a cualquier posible agresor.\"\n    }\n  ],\n  \"titular\": \"Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral\",\n  \"versiones\": [\n    {\n      \"fragmento\": 5,\n      \"nota\": 2,\n      \"texto\": \"El presidente estadounidense, Donald Trump, había declarado que “algo muy espectacular y positivo” ocurriría en Cuba en los próximos dos años, o quizá “antes”, cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana.\",\n      \"vocero\": \"Donald Trump\"\n    },\n    {\n      \"fragmento\": 4,\n      \"nota\": 2,\n      \"texto\": \"El ejército de Estados Unidos no precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana.\",\n      \"vocero\": \"Portavoz del Comando Sur\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+===== ORIGEN 21 dcf173e8 gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: Cotización del dólar oficial y blue este martes 22 de diciembre
+COMUN (2):
+- El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.
+- El dólar tarjeta para servicios digitales y turismo se ubicó en $2151,50.
+DIFERENCIAS (8):
+- [cronista] El dólar blue cotiza a $1690 para la compra y $1710 para la venta.
+- [cronista] El dólar blue subió $5 al comienzo de la semana.
+- [cronista] El dólar mayorista se ubicó en $1651,70 para la venta.
+- [cronista] La brecha entre el blue y el oficial es del 3,32%.
+- [lanacion] El dólar blue operó a $1685 para la compra y $1705 para la venta.
+- [lanacion] El dólar mayorista cotizó a $1628,00.
+- [lanacion] El CCL alcanzó los $1759,48 y el MEP se posicionó en $1664,28 para la venta.
+- [lanacion] El euro registró valores de $1705,00 para la compra y $1815,00 para la venta.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 21 fin=stop --
+TITULAR: Cotización del dólar oficial y blue este martes 22 de diciembre
+COMUN (2):
+- El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.
+- El dólar tarjeta para servicios digitales y turismo se ubicó en $2151,50.
+DIFERENCIAS (8):
+- [cronista] El dólar blue cotiza a $1690 para la compra y $1710 para la venta.
+- [cronista] El dólar blue subió $5 al comienzo de la semana.
+- [cronista] El dólar mayorista se ubicó en $1651,70 para la venta.
+- [cronista] La brecha entre el blue y el oficial es del 3,32%.
+- [lanacion] El dólar blue operó a $1685 para la compra y $1705 para la venta.
+- [lanacion] El dólar mayorista cotizó a $1628,00.
+- [lanacion] El CCL alcanzó los $1759,48 y el MEP se posicionó en $1664,28 para la venta.
+- [lanacion] El euro registró valores de $1705,00 para la compra y $1815,00 para la venta.
+-- DESPUES gemma-4-26b-a4b-it llamada 85 fin=stop --
+TITULAR: Cotización del dólar oficial y blue este martes 22 de diciembre
+COMUN (2):
+- El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.
+- El dólar tarjeta para servicios digitales y turismo se ubicó en $2151,50.
+DIFERENCIAS (8):
+- [cronista] El dólar blue cotiza a $1690 para la compra y $1710 para la venta.
+- [cronista] El dólar blue subió $5 al comienzo de la semana.
+- [cronista] El dólar mayorista se ubicó en $1651,70 para la venta.
+- [cronista] La brecha entre el blue y el oficial es del 3,32%.
+- [lanacion] El dólar blue operó a $1685 para la compra y $1705 para la venta.
+- [lanacion] El dólar mayorista cotizó a $1628,00.
+- [lanacion] El CCL alcanzó los $1759,48 y el MEP se posicionó en $1664,28 para la venta.
+- [lanacion] El euro registró valores de $1705,00 para la compra y $1815,00 para la venta.

@@ -1,0 +1,65 @@
+1 D18 conservar {'quien': 'na', 'texto': 'La decisión de la Corte alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado por la cláusula para competir por un terc 
+1 D22 conservar {'quien': 'perfil', 'texto': 'La sentencia bloquea cualquier enroque con el vicegobernador Eber Solis hasta 2031.'} 
+2 D2 conservar {'quien': 'NA', 'texto': 'La decisión también alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado para competir por un tercer mandato consecuti 
+11 C2 conservar El consorcio pagó 340,2 millones de dólares por el 90% de las acciones de AySA. 
+11 D1 conservar {'quien': 'cronista', 'texto': 'La empresa tiene más de 10 millones de usuarios en el Área Metropolitana de Buenos Aires (AMBA).'} 
+11 D17 conservar {'quien': 'pagina12', 'texto': 'La cifra de 340,2 millones de dólares resulta llamativa si se la compara con el fallo del Ciadi de 2015, cuando la Argentina fue 
+11 D18 conservar {'quien': 'pagina12', 'texto': 'El Estado entregó un servicio esencial para 10,7 millones de personas por menos de lo que costó aquel juicio.'} 
+12 C2 conservar La concesión se estableció por un período de 30 años con opción a una prórroga de 10 años más. 
+12 D1 conservar {'quien': 'lanacion', 'texto': 'El precio de la licitación fue de u$s 340,2 millones.'} 
+12 D2 conservar {'quien': 'pagina12', 'texto': 'El precio de la licitación fue de 340,2 millones de dólares.'} 
+12 D3 conservar {'quien': 'cronista', 'texto': 'La empresa tiene más de 10 millones de usuarios.'} 
+12 D4 conservar {'quien': 'pagina12', 'texto': 'El servicio es prestado a 10,7 millones de personas.'} 
+17 C12 recorte literal El bono se pagará junto con los haberes de enero de 2027. El bono se pagará en enero de 2027.
+17 D12 conservar {'quien': 'cronista', 'texto': 'El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026.'} 
+19 D6 conservar {'quien': 'cronista', 'texto': 'El bono se pagará junto con un nuevo aumento por movilidad del 1,52% por la inflación de noviembre de 2026.'} 
+20 C1 recorte literal El bono se pagará junto con los haberes del primer mes de 2027 El bono se pagará en el primer mes de 2027
+20 D2 conservar {'quien': 'cronista', 'texto': 'El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026'} 
+21 T conservar Cotización del dólar oficial y blue este martes 22 de diciembre 
+22 T reemplazo desde común El dólar oficial y el blue subieron este martes 22 de diciembre. El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.
+22 C1 atribuir El dólar blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta. 
+23 T conservar El dólar oficial y el dólar blue cotizan en distintos valores este martes 22 de diciembre 
+23 C1 conservar El dólar blue opera a un valor superior al dólar oficial 
+24 T reemplazo desde común El dólar oficial cotizó a $1605 para la compra y $1655 para la venta, mientras que el dólar blue se ubicó en torno a $1705 para la venta. El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.
+24 C1 pendiente El dólar blue operó a $1705 para la venta. 
+29 D0 conservar {'quien': 'cronista', 'texto': 'La iniciativa consiguió media sanción del Senado en noviembre'} 
+30 C3 atribuir El proyecto había obtenido media sanción del Senado en noviembre. 
+30 C4 recorte literal Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional. Los gremios marítimos rechazan la reforma.
+30 D1 conservar {'quien': 'cronista', 'texto': 'Las advertencias de los gremios sobre las implicancias de la apertura del cabotaje en materia de soberanía sobre las Islas Malvi 
+31 D0 conservar {'quien': 'Cronista', 'texto': 'La iniciativa consiguió media sanción del Senado en noviembre.'} 
+31 D5 conservar {'quien': 'Perfil', 'texto': 'Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.'} 
+32 D0 conservar {'quien': 'cronista', 'texto': 'La iniciativa consiguió media sanción del Senado en noviembre.'} 
+32 D3 conservar {'quien': 'perfil', 'texto': 'El Gobierno busca bajar costos logísticos, pero los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.'} 
+33 T conservar El dólar oficial cotiza a $1605 para la compra y $1655 para la venta, y el blue a $1705 para la venta. 
+33 C1 conservar El dólar blue se ofrece a $1705 para la venta. 
+33 C3 conservar El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026. 
+33 C5 atribuir El dólar oficial se ubica $175 por encima del valor al que concluyó 2025. 
+34 C1 conservar El dólar blue se ubica en $1705 para la venta. 
+35 C1 conservar El dólar blue cotiza a $1685 para la compra y $1705 para la venta. 
+45 T reemplazo desde común El Niño alcanza su pico y tendrá impacto en la Argentina El calentamiento del océano Pacífico ecuatorial es una característica del fenómeno
+45 D2 conservar {'quien': 'Inti Bonomo', 'texto': 'El pico va a ser en diciembre'} 
+46 T reemplazo desde común El Niño alcanzará su pico máximo y sus efectos se prolongarán durante 2027 El calentamiento del océano Pacífico ecuatorial altera la circulación atmosférica.
+46 C0 pendiente El fenómeno de El Niño se aproxima a su punto de máxima intensidad. 
+46 D6 pendiente {'quien': 'perfil', 'texto': 'El Niño alcanzará su pico máximo en enero.'} 
+46 D8 conservar {'quien': 'Inti Bonomo', 'texto': 'El pico de El Niño va a ser en diciembre.'} 
+46 D11 conservar {'quien': 'Inti Bonomo', 'texto': 'Las consecuencias de El Niño no desaparecerían inmediatamente después de alcanzar su máximo.'} 
+47 D5 conservar {'quien': 'perfil', 'texto': 'El Niño alcanzará su pico máximo en enero.'} 
+47 D6 conservar {'quien': 'Inti Bonomo', 'texto': 'El pico va a ser en diciembre.'} 
+48 T reemplazo desde común El Niño alcanza su pico de intensidad y se prolongará durante 2027. El Niño implica un calentamiento del Pacífico ecuatorial.
+48 D5 conservar {'quien': 'Inti Bonomo', 'texto': 'El pico del fenómeno será en diciembre.'} 
+50 D0 conservar {'quien': 'tn', 'texto': 'El Gobierno ya reunió fondos que permitirían cubrir más del 80% del vencimiento.'} 
+51 C1 atribuir El Gobierno tiene fondos para cubrir más del 80% del vencimiento de deuda de enero. 
+51 D1 conservar {'quien': 'tn', 'texto': 'El Gobierno tiene fondos por más del 80% del vencimiento de enero.'} 
+52 D0 conservar {'quien': 'tn', 'texto': 'El Gobierno ya reunió fondos por más del 80% del vencimiento con los bonistas.'} 
+57 C2 conservar Agustina Cosachov, la psiquiatra, fue condenada a nueve años de prisión. 
+57 C3 conservar Nancy Forlini, la coordinadora de Swiss Medical, recibió una pena de ocho años de prisión. 
+58 C1 conservar La psiquiatra Agustina Cosachov fue condenada a 9 años de prisión 
+58 C2 conservar La médica Nancy Forlini fue condenada a 8 años de prisión 
+59 T conservar La Justicia de San Isidro condenó a los seis acusados por la muerte de Diego Maradona, con penas de 10 años para Leopoldo Luque y 9 para Agustina Cosachov. 
+59 C2 conservar Agustina Cosachov fue condenada a nueve años de prisión. 
+59 C3 conservar Nancy Forlini fue condenada a ocho años de prisión. 
+59 C11 pendiente Cosachov y Forlini fueron halladas culpables de homicidio simple con dolo eventual. 
+59 D1 conservar {'quien': 'tiempoar', 'texto': 'Cosachov recibió nueve años de inhabilitación.'} 
+59 D2 conservar {'quien': 'tiempoar', 'texto': 'Forlini recibió ocho años de inhabilitación.'} 
+60 C2 conservar Agustina Cosachov fue condenada a nueve años de prisión. 
+60 C3 conservar Nancy Forlini recibió una pena de ocho años de prisión. 

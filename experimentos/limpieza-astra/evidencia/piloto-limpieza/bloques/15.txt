@@ -1,0 +1,40 @@
+===== ORIGEN 15 f48edad7 gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en un contexto de creciente tensión bilateral
+COMUN (3):
+- El Comando Sur de Estados Unidos confirmó la realización de maniobras de entrenamiento marítimo y anfibio en el Caribe.
+- Los ejercicios militares se llevan a cabo en las inmediaciones de la base naval de la bahía de Guantánamo.
+- Las maniobras se desarrollan en un periodo de aumento de la tensión entre Estados Unidos y Cuba.
+DIFERENCIAS (6):
+- [TN] Las operaciones son una muestra de presión para que los gobernantes cubanos abandonen el poder.
+- [Portavoz del Comando Sur] Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos para fortalecer capacidades contra amenazas como el narcoterrorismo.
+- [TN] No se precisó si las operaciones están relacionadas con una posible acción militar contra La Habana.
+- [Donald Trump] Declaró que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años o antes respecto a la posibilidad de derrocar a los dirigentes.
+- [Miguel Díaz-Canel] Prometió el infierno en la tierra a cualquier posible agresor.
+- [Página/12] Cuba descarta la salida de sus principales dirigentes de la isla.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 15 fin=stop --
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en un contexto de creciente tensión bilateral
+COMUN (3):
+- El Comando Sur de Estados Unidos confirmó la realización de maniobras de entrenamiento marítimo y anfibio en el Caribe.
+- Los ejercicios militares se llevan a cabo en las inmediaciones de la base naval de la bahía de Guantánamo.
+- Las maniobras se desarrollan en un periodo de aumento de la tensión entre Estados Unidos y Cuba.
+DIFERENCIAS (6):
+- [TN] Las operaciones son una muestra de presión para que los gobernantes cubanos abandonen el poder.
+- [Portavoz del Comando Sur] Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos para fortalecer capacidades contra amenazas como el narcoterrorismo.
+- [TN] No se precisó si las operaciones están relacionadas con una posible acción militar contra La Habana.
+- [Donald Trump] Declaró que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años o antes respecto a la posibilidad de derrocar a los dirigentes.
+- [Miguel Díaz-Canel] Prometió el infierno en la tierra a cualquier posible agresor.
+- [Página/12] Cuba descarta la salida de sus principales dirigentes de la isla.
+-- DESPUES gemma-4-26b-a4b-it llamada 79 fin=stop --
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en un contexto de creciente tensión bilateral
+COMUN (3):
+- El Comando Sur de Estados Unidos confirmó la realización de maniobras de entrenamiento marítimo y anfibio en el Caribe.
+- Los ejercicios militares se llevan a cabo en las inmediaciones de la base naval de la bahía de Guantánamo.
+- Las maniobras se desarrollan en un periodo de aumento de la tensión entre Estados Unidos y Cuba.
+DIFERENCIAS (6):
+- [TN] Las operaciones son una muestra de presión para que los gobernantes cubanos abandonen el poder.
+- [Portavoz del Comando Sur] Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos para fortalecer capacidades contra amenazas como el narcoterrorismo.
+- [TN] No se precisó si las operaciones están relacionadas con una posible acción militar contra La Habana.
+- [Donald Trump] Declaró que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años o antes respecto a la posibilidad de derrocar a los dirigentes.
+- [Miguel Díaz-Canel] Prometió el infierno en la tierra a cualquier posible agresor.
+- [Página/12] Cuba descarta la salida de sus principales dirigentes de la isla.

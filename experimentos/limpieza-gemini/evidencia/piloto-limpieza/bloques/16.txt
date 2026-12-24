@@ -1,0 +1,39 @@
+===== ORIGEN 16 f48edad7 mistral-small-3.1-24b-instruct =====
+-- ANTES --
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral.
+COMUN (2):
+- El Comando Sur de Estados Unidos está realizando ejercicios de entrenamiento marítimo y anfibio en el Caribe.
+- Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo.
+DIFERENCIAS (7):
+- [clarin] El Comando Sur confirmó que desarrolla una serie de entrenamientos marítimos y anfibios en aguas del Caribe.
+- [tn] Las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de Cuba, en una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder.
+- [tn] El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes, cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana.
+- [tn] El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor.
+- [tn] Los ejercicios de entrenamiento incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas de Estados Unidos contra todas las amenazas hemisféricas, incluidos los narcoterroristas.
+- [tn] La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución.
+- [pagina12] Cuba descarta la salida de sus principales dirigentes de la isla.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 16 fin=stop --
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral.
+COMUN (2):
+- El Comando Sur de Estados Unidos está realizando ejercicios de entrenamiento marítimo y anfibio en el Caribe.
+- Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo.
+DIFERENCIAS (7):
+- [clarin] El Comando Sur confirmó que desarrolla una serie de entrenamientos marítimos y anfibios en aguas del Caribe.
+- [tn] Las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de Cuba, en una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder.
+- [tn] El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes, cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana.
+- [tn] El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor.
+- [tn] Los ejercicios de entrenamiento incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas de Estados Unidos contra todas las amenazas hemisféricas, incluidos los narcoterroristas.
+- [tn] La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución.
+- [pagina12] Cuba descarta la salida de sus principales dirigentes de la isla.
+-- DESPUES gemma-4-26b-a4b-it llamada 80 fin=stop --
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral.
+COMUN (2):
+- El Comando Sur de Estados Unidos está realizando ejercicios de entrenamiento marítimo y anfibio en el Caribe.
+- Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo.
+DIFERENCIAS (6):
+- [tn] Las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de Cuba, en una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder.
+- [tn] El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes, cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana.
+- [tn] El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor.
+- [tn] Los ejercicios de entrenamiento incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas de Estados Unidos contra todas las amenazas hemisféricas, incluidos los narcoterroristas.
+- [tn] La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución.
+- [pagina12] Cuba descarta la salida de sus principales dirigentes de la isla.

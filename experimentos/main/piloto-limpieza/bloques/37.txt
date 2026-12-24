@@ -1,0 +1,61 @@
+===== ORIGEN 37 fd9c5ee4 gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: La Cámara de Diputados convirtió en ley el Presupuesto 2027 con cambios en las partidas universitarias
+COMUN (4):
+- La Cámara de Diputados aprobó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones.
+- El proyecto incluye modificaciones acordadas en el Senado respecto a los fondos destinados a las universidades nacionales.
+- El peronismo (Unión por la Patria) se abstuvo de votar la iniciativa.
+- El Frente de Izquierda votó en contra del proyecto.
+DIFERENCIAS (12):
+- [tn] El proyecto prevé un crecimiento económico del 4% y una inflación del 18% para diciembre de 2027.
+- [cronista] Un relevamiento de FocusEconomics prevé una inflación de 22,4% para diciembre de 2027.
+- [tn] El dólar oficial se estima en $1600 para fines de este año y de $1847,60 en diciembre de 2027.
+- [tn] La meta de resultado financiero es un superávit del 0,2% del PBI.
+- [tn] Los gastos previstos suman $202,1 billones.
+- [tiempoar] El presupuesto universitario tendrá recursos estimados en 9,3 billones de pesos.
+- [lpo] El acuerdo para las universidades fue gestionado por Patricia Bullrich y Diego Santilli.
+- [lpo] Se incorporaron $598 mil millones para fondos de Discapacidad.
+- [lpo] Se incluyó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo (CENARD).
+- [Germán Martínez] Afirmó que si no hubiera existido el rechazo previo a la propuesta original de financiamiento de universidades, no se habría logrado el acuerdo en el Senado, y sostuvo que el texto no contempla fondos para provincias, pymes, comercios ni discapacidad.
+- [Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano] Recordaron que el aumento de fondos universitarios fue el único ítem que votaron a favor en la sesión anterior y que, al reducirse el importe en la Cámara Alta, no votaron a favor en esta oportunidad.
+- [pagina12] Calificó la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI) como una 'terrible entrega de soberanía'.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 37 fin=stop --
+TITULAR: La Cámara de Diputados convirtió en ley el Presupuesto 2027 con cambios en las partidas universitarias
+COMUN (4):
+- La Cámara de Diputados aprobó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones.
+- El proyecto incluye modificaciones acordadas en el Senado respecto a los fondos destinados a las universidades nacionales.
+- El peronismo (Unión por la Patria) se abstuvo de votar la iniciativa.
+- El Frente de Izquierda votó en contra del proyecto.
+DIFERENCIAS (12):
+- [tn] El proyecto prevé un crecimiento económico del 4% y una inflación del 18% para diciembre de 2027.
+- [cronista] Un relevamiento de FocusEconomics prevé una inflación de 22,4% para diciembre de 2027.
+- [tn] El dólar oficial se estima en $1600 para fines de este año y de $1847,60 en diciembre de 2027.
+- [tn] La meta de resultado financiero es un superávit del 0,2% del PBI.
+- [tn] Los gastos previstos suman $202,1 billones.
+- [tiempoar] El presupuesto universitario tendrá recursos estimados en 9,3 billones de pesos.
+- [lpo] El acuerdo para las universidades fue gestionado por Patricia Bullrich y Diego Santilli.
+- [lpo] Se incorporaron $598 mil millones para fondos de Discapacidad.
+- [lpo] Se incluyó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo (CENARD).
+- [Germán Martínez] Afirmó que si no hubiera existido el rechazo previo a la propuesta original de financiamiento de universidades, no se habría logrado el acuerdo en el Senado, y sostuvo que el texto no contempla fondos para provincias, pymes, comercios ni discapacidad.
+- [Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano] Recordaron que el aumento de fondos universitarios fue el único ítem que votaron a favor en la sesión anterior y que, al reducirse el importe en la Cámara Alta, no votaron a favor en esta oportunidad.
+- [pagina12] Calificó la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI) como una 'terrible entrega de soberanía'.
+-- DESPUES gemma-4-26b-a4b-it llamada 101 fin=stop --
+TITULAR: La Cámara de Diputados convirtió en ley el Presupuesto 2027 con cambios en las partidas universitarias
+COMUN (4):
+- La Cámara de Diputados aprobó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones.
+- El proyecto incluye modificaciones acordadas en el Senado respecto a los fondos destinados a las universidades nacionales.
+- El peronismo (Unión por la Patria) se abstuvo de votar la iniciativa.
+- El Frente de Izquierda votó en contra del proyecto.
+DIFERENCIAS (12):
+- [tn] El proyecto prevé un crecimiento económico del 4% y una inflación del 18% para diciembre de 2027.
+- [cronista] Un relevamiento de FocusEconomics prevé una inflación de 22,4% para diciembre de 2027.
+- [tn] El dólar oficial se estima en $1600 para fines de este año y de $1847,60 en diciembre de 2027.
+- [tn] La meta de resultado financiero es un superávit del 0,2% del PBI.
+- [tn] Los gastos previstos suman $202,1 billones.
+- [tiempoar] El presupuesto universitario tendrá recursos estimados en 9,3 billones de pesos.
+- [lpo] El acuerdo para las universidades fue gestionado por Patricia Bullrich y Diego Santilli.
+- [lpo] Se incorporaron $598 mil millones para fondos de Discapacidad.
+- [lpo] Se incluyó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo (CENARD).
+- [Germán Martínez] Afirmó que si no hubiera existido el rechazo previo a la propuesta original de financiamiento de universidades, no se habría logrado el acuerdo en el Senado, y sostuvo que el texto no contempla fondos para provincias, pymes, comercios ni discapacidad.
+- [Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano] Recordaron que el aumento de fondos universitarios fue el único ítem que votaron a favor en la sesión anterior y que, al reducirse el importe en la Cámara Alta, no votaron a favor en esta oportunidad.
+- [pagina12] Calificó la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI) como una 'terrible entrega de soberanía'.

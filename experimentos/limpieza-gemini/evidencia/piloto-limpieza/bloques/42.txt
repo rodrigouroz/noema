@@ -1,0 +1,34 @@
+===== ORIGEN 42 00f4950a llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: Senadores de La Libertad Avanza celebran con tragos y música después de sesión fallida en el Senado
+COMUN (3):
+- Los senadores de La Libertad Avanza se fueron a tomar tragos y tocar la guitarra después de la sesión fallida en el Senado
+- El bloque oficialista almorzó en El Tropezón
+- Patricia Bullrich no se sumó a la ronda de tragos y música con su bloque
+DIFERENCIAS (4):
+- [lpo] Corrieron Negronis, Fernet con Coca, Aperoles y caipirinhas
+- [lpo] Jugó mal, a media máquina como viene haciendo
+- [lpo] No existen los almuerzos gratis
+- [eldestape] Patricia Bullrich reunió a su equipo con regalos
+-- DESPUES deepseek-v4.1-flash-1214 llamada 42 fin=stop --
+TITULAR: Senadores de La Libertad Avanza celebran con tragos y música después de sesión fallida en el Senado
+COMUN (3):
+- Los senadores de La Libertad Avanza se fueron a tomar tragos y tocar la guitarra después de la sesión fallida en el Senado
+- El bloque oficialista almorzó en El Tropezón
+- Patricia Bullrich no se sumó a la ronda de tragos y música con su bloque
+DIFERENCIAS (4):
+- [lpo] Corrieron Negronis, Fernet con Coca, Aperoles y caipirinhas
+- [fuentes de Casa de Gobierno] Jugó mal, a media máquina como viene haciendo
+- [libertarios] No existen los almuerzos gratis
+- [eldestape] Patricia Bullrich reunió a su equipo con regalos
+-- DESPUES gemma-4-26b-a4b-it llamada 106 fin=stop --
+TITULAR: Senadores de La Libertad Avanza celebran con tragos y música después de sesión fallida en el Senado
+COMUN (3):
+- Los senadores de La Libertad Avanza se fueron a tomar tragos y tocar la guitarra después de la sesión fallida en el Senado
+- El bloque oficialista almorzó en El Tropezón
+- Patricia Bullrich no se sumó a la ronda de tragos y música con su bloque
+DIFERENCIAS (4):
+- [lpo] Corrieron Negronis, Fernet con Coca, Aperoles y caipirinhas
+- [fuentes de Casa de Gobierno] Jugó mal, a media máquina como viene haciendo
+- [los libertarios] No existen los almuerzos gratis
+- [eldestape] Patricia Bullrich reunió a su equipo con regalos

@@ -1,0 +1,240 @@
+{
+  "salida": {
+    "titular": "YPF y Shell presentaron un proyecto de inversión de USD 23.068 millones en Vaca Muerta.",
+    "comun": [
+      "YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al Régimen de Incentivo para Grandes Inversiones (RIGI) para el desarrollo de las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta.",
+      "El proyecto prevé una inversión de USD 23.068 millones entre 2026 y 2051.",
+      "El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén.",
+      "La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050.",
+      "La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030.",
+      "El proyecto prevé la perforación de 1163 pozos en Vaca Muerta."
+    ],
+    "diferencias": [
+      {
+        "quien": "Perfil",
+        "texto": "El proyecto estima que generará exportaciones por USD 52.325 millones."
+      },
+      {
+        "quien": "Cronista",
+        "texto": "El proyecto prevé generar 4200 puestos de trabajo directos."
+      },
+      {
+        "quien": "Cronista",
+        "texto": "Es el tercer proyecto que impulsa YPF bajo el RIGI para el desarrollo de la zona norte de Vaca Muerta."
+      },
+      {
+        "quien": "Cronista",
+        "texto": "En conjunto, las tres iniciativas representan inversiones por aproximadamente USD 44.000 millones durante los próximos 26 años."
+      },
+      {
+        "quien": "Cronista",
+        "texto": "El presidente y CEO de YPF, Horacio Marín, anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por USD 189.000 millones."
+      },
+      {
+        "quien": "Cronista",
+        "texto": "El nuevo proyecto será desarrollado a través de una Unión Transitoria integrada por Shell Argentina (45%), YPF (25%), Pluspetrol (20%) y Gas y Petróleo del Neuquén (10%)."
+      },
+      {
+        "quien": "La Nación",
+        "texto": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "quien": "La Nación",
+        "texto": "Las dos áreas están ubicadas en Neuquén y abarcan una superficie de 463 kilómetros cuadrados, de los cuales 242 corresponden a La Escalonada y 221 a Rincón de la Ceniza."
+      },
+      {
+        "quien": "iProfesional",
+        "texto": "El consorcio proyecta exportaciones por USD 52.325 millones entre 2026 y 2051 en Neuquén."
+      },
+      {
+        "quien": "TN",
+        "texto": "El desarrollo también contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "YPF y Shell presentaron un proyecto de inversión de USD 23.068 millones en Vaca Muerta.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "YPF y Shell presentaron un proyecto de inversión de USD 23.068 millones en Vaca Muerta."
+    },
+    "C0": {
+      "original": "YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al Régimen de Incentivo para Grandes Inversiones (RIGI) para el desarrollo de las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al Régimen de Incentivo para Grandes Inversiones (RIGI) para el desarrollo de las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta."
+    },
+    "C1": {
+      "original": "El proyecto prevé una inversión de USD 23.068 millones entre 2026 y 2051.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto prevé una inversión de USD 23.068 millones entre 2026 y 2051."
+    },
+    "C2": {
+      "original": "El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén."
+    },
+    "C3": {
+      "original": "La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050."
+    },
+    "C4": {
+      "original": "La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030."
+    },
+    "C5": {
+      "original": "El proyecto prevé la perforación de 1163 pozos en Vaca Muerta.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto prevé la perforación de 1163 pozos en Vaca Muerta."
+    },
+    "D0": {
+      "original": {
+        "quien": "Perfil",
+        "texto": "El proyecto estima que generará exportaciones por USD 52.325 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto estima que generará exportaciones por USD 52.325 millones."
+    },
+    "D1": {
+      "original": {
+        "quien": "Cronista",
+        "texto": "El proyecto prevé generar 4200 puestos de trabajo directos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto prevé generar 4200 puestos de trabajo directos."
+    },
+    "D2": {
+      "original": {
+        "quien": "Cronista",
+        "texto": "Es el tercer proyecto que impulsa YPF bajo el RIGI para el desarrollo de la zona norte de Vaca Muerta."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Es el tercer proyecto que impulsa YPF bajo el RIGI para el desarrollo de la zona norte de Vaca Muerta."
+    },
+    "D3": {
+      "original": {
+        "quien": "Cronista",
+        "texto": "En conjunto, las tres iniciativas representan inversiones por aproximadamente USD 44.000 millones durante los próximos 26 años."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En conjunto, las tres iniciativas representan inversiones por aproximadamente USD 44.000 millones durante los próximos 26 años."
+    },
+    "D4": {
+      "original": {
+        "quien": "Cronista",
+        "texto": "El presidente y CEO de YPF, Horacio Marín, anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por USD 189.000 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El presidente y CEO de YPF, Horacio Marín, anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por USD 189.000 millones."
+    },
+    "D5": {
+      "original": {
+        "quien": "Cronista",
+        "texto": "El nuevo proyecto será desarrollado a través de una Unión Transitoria integrada por Shell Argentina (45%), YPF (25%), Pluspetrol (20%) y Gas y Petróleo del Neuquén (10%)."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El nuevo proyecto será desarrollado a través de una Unión Transitoria integrada por Shell Argentina (45%), YPF (25%), Pluspetrol (20%) y Gas y Petróleo del Neuquén (10%)."
+    },
+    "D6": {
+      "original": {
+        "quien": "La Nación",
+        "texto": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+    },
+    "D7": {
+      "original": {
+        "quien": "La Nación",
+        "texto": "Las dos áreas están ubicadas en Neuquén y abarcan una superficie de 463 kilómetros cuadrados, de los cuales 242 corresponden a La Escalonada y 221 a Rincón de la Ceniza."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las dos áreas están ubicadas en Neuquén y abarcan una superficie de 463 kilómetros cuadrados, de los cuales 242 corresponden a La Escalonada y 221 a Rincón de la Ceniza."
+    },
+    "D8": {
+      "original": {
+        "quien": "iProfesional",
+        "texto": "El consorcio proyecta exportaciones por USD 52.325 millones entre 2026 y 2051 en Neuquén."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El consorcio proyecta exportaciones por USD 52.325 millones entre 2026 y 2051 en Neuquén."
+    },
+    "D9": {
+      "original": {
+        "quien": "TN",
+        "texto": "El desarrollo también contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El desarrollo también contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión."
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "salida": {
+    "titular": "El Gobierno concretó la privatización de AySA y recibirá US$340 millones",
+    "comun": [
+      "El Gobierno concretó la privatización de AySA.",
+      "El Estado vendió el 90% de las acciones de AySA.",
+      "El Tesoro recibirá US$340 millones por la operación.",
+      "Los fondos se destinarán a cubrir vencimientos de deuda."
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)."
+      },
+      {
+        "quien": "tn",
+        "texto": "Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai CEO."
+      },
+      {
+        "quien": "tn",
+        "texto": "En la licitación participaron dos consorcios."
+      },
+      {
+        "quien": "Luis Caputo",
+        "texto": "El sector privado asumirá la operación y las obligaciones establecidas en el contrato, mientras que el Estado conservará las funciones de regulación y control del servicio."
+      },
+      {
+        "quien": "Luis Caputo",
+        "texto": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional."
+      },
+      {
+        "quien": "clarin",
+        "texto": "Los empresarios Walter Román y Mauricio Filiberti quedan con el servicio por los próximos 30 años mediante un fondo neerlandés."
+      },
+      {
+        "quien": "c5n",
+        "texto": "El Ministerio de Economía señaló que la operación 'representa un hito que redundará en más obras y un mejor servicio'."
+      },
+      {
+        "quien": "ambito",
+        "texto": "Los fondos se destinarán a afrontar vencimientos de deuda en enero."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Gobierno concretó la privatización de AySA y recibirá US$340 millones",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno concretó la privatización de AySA y recibirá US$340 millones"
+    },
+    "C0": {
+      "original": "El Gobierno concretó la privatización de AySA.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno concretó la privatización de AySA."
+    },
+    "C1": {
+      "original": "El Estado vendió el 90% de las acciones de AySA.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Estado vendió el 90% de las acciones de AySA."
+    },
+    "C2": {
+      "original": "El Tesoro recibirá US$340 millones por la operación.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Tesoro recibirá US$340 millones por la operación."
+    },
+    "C3": {
+      "original": "Los fondos se destinarán a cubrir vencimientos de deuda.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los fondos se destinarán a cubrir vencimientos de deuda."
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)."
+    },
+    "D1": {
+      "original": {
+        "quien": "tn",
+        "texto": "Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai CEO."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai CEO."
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "En la licitación participaron dos consorcios."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En la licitación participaron dos consorcios."
+    },
+    "D3": {
+      "original": {
+        "quien": "Luis Caputo",
+        "texto": "El sector privado asumirá la operación y las obligaciones establecidas en el contrato, mientras que el Estado conservará las funciones de regulación y control del servicio."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El sector privado asumirá la operación y las obligaciones establecidas en el contrato, mientras que el Estado conservará las funciones de regulación y control del servicio."
+    },
+    "D4": {
+      "original": {
+        "quien": "Luis Caputo",
+        "texto": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional."
+    },
+    "D5": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Los empresarios Walter Román y Mauricio Filiberti quedan con el servicio por los próximos 30 años mediante un fondo neerlandés."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los empresarios Walter Román y Mauricio Filiberti quedan con el servicio por los próximos 30 años mediante un fondo neerlandés."
+    },
+    "D6": {
+      "original": {
+        "quien": "c5n",
+        "texto": "El Ministerio de Economía señaló que la operación 'representa un hito que redundará en más obras y un mejor servicio'."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Ministerio de Economía señaló que la operación 'representa un hito que redundará en más obras y un mejor servicio'."
+    },
+    "D7": {
+      "original": {
+        "quien": "ambito",
+        "texto": "Los fondos se destinarán a afrontar vencimientos de deuda en enero."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los fondos se destinarán a afrontar vencimientos de deuda en enero."
+    }
+  }
+}

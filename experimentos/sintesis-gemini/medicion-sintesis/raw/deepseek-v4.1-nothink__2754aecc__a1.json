@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:03:00.520Z",
+    "slug": "deepseek-v4.1-nothink",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "cluster": "2754aecc",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 8450,
+    "input_tokens": 1631,
+    "output_tokens": 1390,
+    "total_tokens": 3021,
+    "est_usd": 0.0021573,
+    "est_neurons": 196.11818181818182,
+    "shape": "choices_message_content",
+    "reasoning_len": 0,
+    "finish_reason": "stop",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "verbatim_12_count": 6,
+    "max_run_len": 16
+  },
+  "extracted_text": "{\"headline\":\"El Gobierno concretó la privatización de AySA y recibirá US$340 millones para cubrir vencimientos de deuda\",\"sharedFacts\":[{\"text\":\"El Estado transfirió el 90% de las acciones de AySA a un consorcio privado que ganó la licitación, según confirmaron fuentes de la compañía y el Ministerio de Economía.\",\"urls\":[\"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\",\"https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html\",\"https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895\"]},{\"text\":\"La operación le permitirá al Tesoro nacional incorporar US$340,2 millones, monto ofrecido por el consorcio adjudicatario.\",\"urls\":[\"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\",\"https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html\",\"https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852\",\"https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895\"]},{\"text\":\"Los fondos obtenidos se destinarán a afrontar vencimientos de deuda del Tesoro, según indicaron las coberturas.\",\"urls\":[\"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\",\"https://www.iprofesional.com/economia/473118-privatizacion-aysa-dio-estado-340-millones-asi-usaran-fondos-diciembre-2026\",\"https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895\"]},{\"text\":\"El sector privado asumirá la operación y las obligaciones del contrato, mientras el Estado conservará las funciones de regulación y control del servicio, según el Ministerio de Economía.\",\"urls\":[\"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\",\"https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852\"]}],\"attributedClaims\":[{\"source\":\"TN\",\"claim\":\"La firma pasará a llamarse Compañía Aguas del Plata S.A. (CAPSA) y Emilio Basavilbaso fue designado presidente y Maximiliano Kassai CEO.\",\"sourceUrl\":\"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\"},{\"source\":\"Clarín\",\"claim\":\"Los nuevos dueños, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años mediante un fondo neerlandés.\",\"sourceUrl\":\"https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html\"},{\"source\":\"C5N\",\"claim\":\"El Ministerio de Economía señaló que la operación representa un hito que redundará en más obras y un mejor servicio.\",\"sourceUrl\":\"https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852\"},{\"source\":\"Ámbito\",\"claim\":\"Los fondos se destinarán a afrontar vencimientos de deuda en enero.\",\"sourceUrl\":\"https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895\"}],\"tones\":[{\"url\":\"https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.iprofesional.com/economia/473118-privatizacion-aysa-dio-estado-340-millones-asi-usaran-fondos-diciembre-2026\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852\",\"tone\":\"favorable\"},{\"url\":\"https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895\",\"tone\":\"descriptivo\"}]}",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1631,
+    "completion_tokens": 1390,
+    "total_tokens": 3021,
+    "prompt_tokens_details": {
+      "cached_tokens": 192
+    },
+    "neurons": 190.98654174804688
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "clarin",
+        "url": "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+        "span": "entre ellos walter roman y mauricio filiberti quedan con el servicio por",
+        "field_text": "Los nuevos dueños, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años mediante un fondo neerlandés."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "clarin",
+        "url": "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+        "span": "ellos walter roman y mauricio filiberti quedan con el servicio por los",
+        "field_text": "Los nuevos dueños, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años mediante un fondo neerlandés."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "clarin",
+        "url": "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+        "span": "walter roman y mauricio filiberti quedan con el servicio por los proximos",
+        "field_text": "Los nuevos dueños, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años mediante un fondo neerlandés."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "clarin",
+        "url": "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+        "span": "roman y mauricio filiberti quedan con el servicio por los proximos 30",
+        "field_text": "Los nuevos dueños, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años mediante un fondo neerlandés."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "clarin",
+        "url": "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+        "span": "y mauricio filiberti quedan con el servicio por los proximos 30 anos",
+        "field_text": "Los nuevos dueños, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años mediante un fondo neerlandés."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852",
+        "span": "representa un hito que redundara en mas obras y un mejor servicio",
+        "field_text": "El Ministerio de Economía señaló que la operación representa un hito que redundará en más obras y un mejor servicio."
+      }
+    ],
+    "verbatim_15": [
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "clarin",
+        "url": "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+        "span": "entre ellos walter roman y mauricio filiberti quedan con el servicio por los proximos 30",
+        "field_text": "Los nuevos dueños, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años mediante un fondo neerlandés."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "clarin",
+        "url": "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+        "span": "ellos walter roman y mauricio filiberti quedan con el servicio por los proximos 30 anos",
+        "field_text": "Los nuevos dueños, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años mediante un fondo neerlandés."
+      }
+    ],
+    "verbatim_20": [],
+    "max_run_len": 16,
+    "max_run_span": "entre ellos walter roman y mauricio filiberti quedan con el servicio por los proximos 30 anos",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 4,
+      "favorable": 1
+    },
+    "output": {
+      "headline": "El Gobierno concretó la privatización de AySA y recibirá US$340 millones para cubrir vencimientos de deuda",
+      "sharedFacts": [
+        {
+          "text": "El Estado transfirió el 90% de las acciones de AySA a un consorcio privado que ganó la licitación, según confirmaron fuentes de la compañía y el Ministerio de Economía.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/",
+            "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+            "https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895"
+          ]
+        },
+        {
+          "text": "La operación le permitirá al Tesoro nacional incorporar US$340,2 millones, monto ofrecido por el consorcio adjudicatario.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/",
+            "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+            "https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852",
+            "https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895"
+          ]
+        },
+        {
+          "text": "Los fondos obtenidos se destinarán a afrontar vencimientos de deuda del Tesoro, según indicaron las coberturas.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/",
+            "https://www.iprofesional.com/economia/473118-privatizacion-aysa-dio-estado-340-millones-asi-usaran-fondos-diciembre-2026",
+            "https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895"
+          ]
+        },
+        {
+          "text": "El sector privado asumirá la operación y las obligaciones del contrato, mientras el Estado conservará las funciones de regulación y control del servicio, según el Ministerio de Economía.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/",
+            "https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "TN",
+          "claim": "La firma pasará a llamarse Compañía Aguas del Plata S.A. (CAPSA) y Emilio Basavilbaso fue designado presidente y Maximiliano Kassai CEO.",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/"
+        },
+        {
+          "source": "Clarín",
+          "claim": "Los nuevos dueños, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años mediante un fondo neerlandés.",
+          "sourceUrl": "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html"
+        },
+        {
+          "source": "C5N",
+          "claim": "El Ministerio de Economía señaló que la operación representa un hito que redundará en más obras y un mejor servicio.",
+          "sourceUrl": "https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852"
+        },
+        {
+          "source": "Ámbito",
+          "claim": "Los fondos se destinarán a afrontar vencimientos de deuda en enero.",
+          "sourceUrl": "https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/el-gobierno-concreto-la-privatizacion-de-aysa-y-recibira-us340-millones-para-cubrir-vencimientos-de-deuda/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.clarin.com/economia/privatizacion-aysa-hecho-nuevos-duenos-pagaron-cash-us-340-millones_0_RtGufyxcjB.html",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.iprofesional.com/economia/473118-privatizacion-aysa-dio-estado-340-millones-asi-usaran-fondos-diciembre-2026",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.c5n.com/politica/el-gobierno-concreto-la-privatizacion-aysa-y-anuncio-que-recibira-us340-millones-n257852",
+          "tone": "favorable"
+        },
+        {
+          "url": "https://www.ambito.com/economia/el-gobierno-concreto-la-venta-aysa-us340-millones-n6358895",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

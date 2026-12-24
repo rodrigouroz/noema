@@ -1,0 +1,55 @@
+===== ORIGEN 2 6692d760 gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: La Corte Suprema declaró inconstitucional la cláusula que permitía la reelección de Gildo Insfrán en Formosa
+COMUN (4):
+- La Corte Suprema de Justicia falló en contra del gobernador de Formosa, impidiéndole postularse para un noveno mandato consecutivo en las elecciones de 2027.
+- El máximo tribunal declaró la inconstitucionalidad de la cláusula transitoria cuarta de la Constitución de Formosa, la cual habilitaba al mandatario para permanecer en el cargo.
+- El fallo fue dictado por unanimidad por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+- La decisión judicial también afecta al vicegobernador Eber Walter Solís, quien estaba habilitado por dicha cláusula para competir por un tercer mandato consecutivo.
+DIFERENCIAS (10):
+- [LPO] El fallo adelantó que se firmaría esta semana.
+- [LPO] Sostiene que la cláusula se dictó solo para beneficiar de manera directa a Insfrán.
+- [LPO] Menciona que el fallo genera preocupación en los gobernadores Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil.
+- [Ámbito] Indica que Osvaldo Jaldo ya elevó su defensa al máximo tribunal, Gustavo Sáenz demora la definición y Raúl Jalil convive con una sucesión sin ordenarse.
+- [Clarín] Reporta que sectores del oficialismo, la UCR y el PRO celebraron el fallo.
+- [Clarín] Menciona reacciones de Patricia Bullrich y un video de Francisco Paoltroni.
+- [Clarín] Refiere que referentes del PJ estiman que el fallo afectará también a Jaldo y Sáenz.
+- [Gildo Insfrán] Afirmó que la decisión de la Corte condiciona el escenario electoral de 2027 y que posee discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino.
+- [Gildo Insfrán] Sostuvo que su prioridad actual es atender las consecuencias del fenómeno hídrico en la región y que las cuestiones electorales se discutirán el año que viene.
+- [Gabriela Neme] Advirtió que el mandatario buscará impulsar a su hija o a su hermano para gobernar la provincia.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 2 fin=stop --
+TITULAR: La Corte Suprema declaró inconstitucional la cláusula que permitía la reelección de Gildo Insfrán en Formosa
+COMUN (3):
+- La Corte Suprema de Justicia falló en contra del gobernador de Formosa, impidiéndole postularse para un noveno mandato consecutivo en las elecciones de 2027.
+- El máximo tribunal declaró la inconstitucionalidad de la cláusula transitoria cuarta de la Constitución de Formosa, la cual habilitaba al mandatario para permanecer en el cargo.
+- El fallo fue dictado por unanimidad por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+DIFERENCIAS (11):
+- [LPO] El fallo adelantó que se firmaría esta semana.
+- [LPO] Sostiene que la cláusula se dictó solo para beneficiar de manera directa a Insfrán.
+- [LPO] Menciona que el fallo genera preocupación en los gobernadores Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil.
+- [Ámbito] Indica que Osvaldo Jaldo ya elevó su defensa al máximo tribunal, Gustavo Sáenz demora la definición y Raúl Jalil convive con una sucesión sin ordenarse.
+- [Clarín] Reporta que sectores del oficialismo, la UCR y el PRO celebraron el fallo.
+- [Clarín] Menciona reacciones de Patricia Bullrich y un video de Francisco Paoltroni.
+- [Clarín] Refiere que referentes del PJ estiman que el fallo afectará también a Jaldo y Sáenz.
+- [Gildo Insfrán] Afirmó que la decisión de la Corte condiciona el escenario electoral de 2027 y que posee discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino.
+- [Gildo Insfrán] Sostuvo que su prioridad actual es atender las consecuencias del fenómeno hídrico en la región y que las cuestiones electorales se discutirán el año que viene.
+- [Gabriela Neme] Advirtió que el mandatario buscará impulsar a su hija o a su hermano para gobernar la provincia.
+- [NA] La decisión judicial también afecta al vicegobernador Eber Walter Solís, quien estaba habilitado por dicha cláusula para competir por un tercer mandato consecutivo.
+-- DESPUES gemma-4-26b-a4b-it llamada 66 fin=stop --
+TITULAR: La Corte Suprema declaró inconstitucional la cláusula que permitía la reelección de Gildo Insfrán en Formosa
+COMUN (4):
+- La Corte Suprema de Justicia falló en contra del gobernador de Formosa, impidiéndole postularse para un noveno mandato consecutivo en las elecciones de 2027.
+- El máximo tribunal declaró la inconstitucionalidad de la cláusula transitoria cuarta de la Constitución de Formosa, la cual habilitaba al mandatario para permanecer en el cargo.
+- El fallo fue dictado por unanimidad por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+- La decisión judicial también afecta al vicegobernador Eber Walter Solís, quien estaba habilitado por dicha cláusula para competir por un tercer mandato consecutivo.
+DIFERENCIAS (10):
+- [LPO] El fallo adelantó que se firmaría esta semana.
+- [LPO] Sostiene que la cláusula se dictó solo para beneficiar de manera directa a Insfrán.
+- [LPO] Menciona que el fallo genera preocupación en los gobernadores Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil.
+- [Ámbito] Indica que Osvaldo Jaldo ya elevó su defensa al máximo tribunal, Gustavo Sáenz demora la definición y Raúl Jalil convive con una sucesión sin ordenarse.
+- [Clarín] Reporta que sectores del oficialismo, la UCR y el PRO celebraron el fallo.
+- [Clarín] Menciona reacciones de Patricia Bullrich y un video de Francisco Paoltroni.
+- [Clarín] Refiere que referentes del PJ estiman que el fallo afectará también a Jaldo y Sáenz.
+- [Gildo Insfrán] Afirmó que la decisión de la Corte condiciona el escenario electoral de 2027 y que posee discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino.
+- [Gildo Insfrán] Sostuvo que su prioridad actual es atender las consecuencias del fenómeno hídrico en la región y que las cuestiones electorales se discutirán el año que viene.
+- [Gabriela Neme] Advirtió que el mandatario buscará impulsar a su hija o a su hermano para gobernar la provincia.

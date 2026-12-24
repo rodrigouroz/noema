@@ -1,0 +1,73 @@
+===== ORIGEN 1 6692d760 deepseek-v4.1-flash-1214 =====
+-- ANTES --
+TITULAR: La Corte Suprema declaró inconstitucional la cláusula que habilitaba a Gildo Insfrán a postularse para un noveno mandato como gobernador de Formosa
+COMUN (6):
+- La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa, incorporada en la reforma de 2025, que habilitaba a Gildo Insfrán a postularse para un noveno mandato consecutivo en las elecciones de 2027.
+- La decisión fue tomada por unanimidad por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+- El fallo se conoció después de que el procurador general interino de la Nación, Eduardo Casal, dictaminara en contra de la posibilidad de una nueva reelección de Insfrán.
+- En 2024 la Corte Suprema ya había declarado inconstitucional la reelección indefinida en Formosa.
+- Gildo Insfrán lleva más de tres décadas al frente del Ejecutivo provincial.
+- Insfrán cuestionó el fallo y afirmó que condiciona el escenario electoral de 2027 y que sienta un peligroso precedente para el federalismo argentino.
+DIFERENCIAS (14):
+- [lpo] El fallo preocupa a los gobernadores Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil, que enfrentan impugnaciones a sus intentos de ir por un nuevo mandato.
+- [lpo] La Corte sostuvo que la cláusula transitoria atenta contra el principio republicano de gobierno y que se dictó solo para beneficiar de manera directa a Insfrán.
+- [lpo] Jaldo y Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones.
+- [ambito] Osvaldo Jaldo ya elevó su defensa al máximo tribunal, Gustavo Sáenz demora la definición y Raúl Jalil convive con una sucesión que no termina de ordenarse.
+- [na] La decisión alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado por esa cláusula para competir por un tercer mandato consecutivo.
+- [perfil] La sentencia bloquea cualquier enroque con su vice Eber Solis hasta 2031 y obliga al peronismo provincial a definir un reemplazo luego de tres décadas.
+- [Gabriela Neme] La dirigente opositora formoseña advirtió que el mandatario buscará impulsar a su hija o a su hermano.
+- [Gildo Insfrán] Afirmó que en estos momentos todos los esfuerzos están puestos en atender las consecuencias del fenómeno hídrico que afecta a la región y en asistir a las familias damnificadas.
+- [Gildo Insfrán] Sostuvo que la decisión de la Corte se toma con discutibles argumentos de naturaleza política.
+- [Gildo Insfrán] Dijo que toda su vida defendió los intereses de la Patria y de su provincia, que nunca se doblegó ante los poderosos ni cedió ante sus presiones.
+- [Gildo Insfrán] Afirmó que en democracia el voto es soberano y el pueblo formoseño es dueño de su propio destino.
+- [Gildo Insfrán] Sostuvo que las cuestiones electorales se discutirán el año que viene.
+- [clarin] Sectores del oficialismo, de la UCR y del PRO celebraron el fallo; se mencionan mensajes de Patricia Bullrich y un video de Francisco Paoltroni.
+- [clarin] Referentes del PJ estimaron, en medio del silencio partidario, que 'los van a cagar a ellos también' respecto de los casos de Tucumán y Salta.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 1 fin=stop --
+TITULAR: La Corte Suprema declaró inconstitucional la cláusula que habilitaba a Gildo Insfrán a postularse para un noveno mandato como gobernador de Formosa
+COMUN (6):
+- La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa, incorporada en la reforma de 2025, que habilitaba a Gildo Insfrán a postularse para un noveno mandato consecutivo en las elecciones de 2027.
+- La decisión fue tomada por unanimidad por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+- El fallo se conoció después de que el procurador general interino de la Nación, Eduardo Casal, dictaminara en contra de la posibilidad de una nueva reelección de Insfrán.
+- En 2024 la Corte Suprema ya había declarado inconstitucional la reelección indefinida en Formosa.
+- Gildo Insfrán lleva más de tres décadas al frente del Ejecutivo provincial.
+- Insfrán cuestionó el fallo y afirmó que condiciona el escenario electoral de 2027 y que sienta un peligroso precedente para el federalismo argentino.
+DIFERENCIAS (14):
+- [lpo] El fallo preocupa a los gobernadores Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil, que enfrentan impugnaciones a sus intentos de ir por un nuevo mandato.
+- [lpo] La Corte sostuvo que la cláusula transitoria atenta contra el principio republicano de gobierno y que se dictó solo para beneficiar de manera directa a Insfrán.
+- [lpo] Jaldo y Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones.
+- [ambito] Osvaldo Jaldo ya elevó su defensa al máximo tribunal, Gustavo Sáenz demora la definición y Raúl Jalil convive con una sucesión que no termina de ordenarse.
+- [na] La decisión alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado por esa cláusula para competir por un tercer mandato consecutivo.
+- [perfil] La sentencia bloquea cualquier enroque con su vice Eber Solis hasta 2031 y obliga al peronismo provincial a definir un reemplazo luego de tres décadas.
+- [Gabriela Neme] La dirigente opositora formoseña advirtió que el mandatario buscará impulsar a su hija o a su hermano.
+- [Gildo Insfrán] Afirmó que en estos momentos todos los esfuerzos están puestos en atender las consecuencias del fenómeno hídrico que afecta a la región y en asistir a las familias damnificadas.
+- [Gildo Insfrán] Sostuvo que la decisión de la Corte se toma con discutibles argumentos de naturaleza política.
+- [Gildo Insfrán] Dijo que toda su vida defendió los intereses de la Patria y de su provincia, que nunca se doblegó ante los poderosos ni cedió ante sus presiones.
+- [Gildo Insfrán] Afirmó que en democracia el voto es soberano y el pueblo formoseño es dueño de su propio destino.
+- [Gildo Insfrán] Sostuvo que las cuestiones electorales se discutirán el año que viene.
+- [clarin] Sectores del oficialismo, de la UCR y del PRO celebraron el fallo; se mencionan mensajes de Patricia Bullrich y un video de Francisco Paoltroni.
+- [clarin] Referentes del PJ estimaron, en medio del silencio partidario, que 'los van a cagar a ellos también' respecto de los casos de Tucumán y Salta.
+-- DESPUES gemma-4-26b-a4b-it llamada 65 fin=stop --
+TITULAR: La Corte Suprema declaró inconstitucional la cláusula que habilitaba a Gildo Insfrán a postularse para un noveno mandato como gobernador de Formosa
+COMUN (6):
+- La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa, incorporada en la reforma de 2025, que habilitaba a Gildo Insfrán a postularse para un noveno mandato consecutivo en las elecciones de 2027.
+- La decisión fue tomada por unanimidad por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+- El fallo se conoció después de que el procurador general interino de la Nación, Eduardo Casal, dictaminara en contra de la posibilidad de una nueva reelección de Insfrán.
+- En 2024 la Corte Suprema ya había declarado inconstitucional la reelección indefinida en Formosa.
+- Gildo Insfrán lleva más de tres décadas al frente del Ejecutivo provincial.
+- Insfrán cuestionó el fallo y afirmó que condiciona el escenario electoral de 2027 y que sienta un peligroso precedente para el federalismo argentino.
+DIFERENCIAS (14):
+- [lpo] El fallo preocupa a los gobernadores Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil, que enfrentan impugnaciones a sus intentos de ir por un nuevo mandato.
+- [lpo] La Corte sostuvo que la cláusula transitoria atenta contra el principio republicano de gobierno y que se dictó solo para beneficiar de manera directa a Insfrán.
+- [lpo] Jaldo y Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones.
+- [ambito] Osvaldo Jaldo ya elevó su defensa al máximo tribunal, Gustavo Sáenz demora la definición y Raúl Jalil convive con una sucesión que no termina de ordenarse.
+- [na] La decisión alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado por esa cláusula para competir por un tercer mandato consecutivo.
+- [perfil] La sentencia bloquea cualquier enroque con su vice Eber Solis hasta 2031 y obliga al peronismo provincial a definir un reemplazo luego de tres décadas.
+- [Gabriela Neme] La dirigente opositora formoseña advirtió que el mandatario buscará impulsar a su hija o a su hermano.
+- [Gildo Insfrán] Afirmó que en estos momentos todos los esfuerzos están puestos en atender las consecuencias del fenómeno hídrico que afecta a la región y en asistir a las familias damnificadas.
+- [Gildo Insfrán] Sostuvo que la decisión de la Corte se toma con discutibles argumentos de naturaleza política.
+- [Gildo Insfrán] Dijo que toda su vida defendió los intereses de la Patria y de su provincia, que nunca se doblegó ante los poderosos ni cedió ante sus presiones.
+- [Gildo Insfrán] Afirmó que en democracia el voto es soberano y el pueblo formoseño es dueño de su propio destino.
+- [Gildo Insfrán] Sostuvo que las cuestiones electorales se discutirán el año que viene.
+- [clarin] Sectores del oficialismo, de la UCR y del PRO celebraron el fallo; se mencionan mensajes de Patricia Bullrich y un video de Francisco Paoltroni.
+- [clarin] Referentes del PJ estimaron, en medio del silencio partidario, que 'los van a cagar a ellos también' respecto de los casos de Tucumán y Salta.

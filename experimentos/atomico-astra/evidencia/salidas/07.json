@@ -1,0 +1,212 @@
+{
+  "salida": {
+    "titular": "El Gobierno concretó la privatización de Aysa y recibirá US$340 millones",
+    "comun": [
+      "El Gobierno concretó la privatización de Aysa",
+      "El Estado vendió el 90% de las acciones de la empresa"
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "El Estado conservará las funciones de regulación y control del servicio"
+      },
+      {
+        "quien": "tn",
+        "texto": "El Tesoro incorporará US$340,2 millones"
+      },
+      {
+        "quien": "clarin",
+        "texto": "Los nuevos dueños pagaron cash US$ 340 millones y quedan con el servicio por los próximos 30 años"
+      },
+      {
+        "quien": "Luis Caputo",
+        "texto": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional"
+      },
+      {
+        "quien": "tn",
+        "texto": "Emilio Basavilbaso como Presidente y Maximiliano Kassai como CEO"
+      },
+      {
+        "quien": "c5n",
+        "texto": "Representa un hito que redundará en más obras y un mejor servicio"
+      },
+      {
+        "quien": "tn",
+        "texto": "La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)"
+      },
+      {
+        "quien": "tn",
+        "texto": "El sector privado asumirá la operación y las obligaciones establecidas en el contrato"
+      },
+      {
+        "quien": "tn",
+        "texto": "Tendrán a su cargo liderar la transformación operativa y empresarial de la compañía"
+      },
+      {
+        "quien": "clarin",
+        "texto": "Los empresarios, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio"
+      },
+      {
+        "quien": "tn",
+        "texto": "El grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Gobierno concretó la privatización de Aysa y recibirá US$340 millones",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno concretó la privatización de Aysa y recibirá US$340 millones"
+    },
+    "C0": {
+      "original": "El Gobierno concretó la privatización de Aysa",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno concretó la privatización de Aysa"
+    },
+    "C1": {
+      "original": "El Estado vendió el 90% de las acciones de la empresa",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Estado vendió el 90% de las acciones de la empresa"
+    },
+    "C2": {
+      "original": "El Estado conservará las funciones de regulación y control del servicio",
+      "estados": [
+        "solo_un_medio",
+        "ok"
+      ],
+      "accion": "atribuir"
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "El Tesoro incorporará US$340,2 millones"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Tesoro incorporará US$340,2 millones"
+    },
+    "D1": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Los nuevos dueños pagaron cash US$ 340 millones y quedan con el servicio por los próximos 30 años"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los nuevos dueños pagaron cash US$ 340 millones y quedan con el servicio por los próximos 30 años"
+    },
+    "D2": {
+      "original": {
+        "quien": "Luis Caputo",
+        "texto": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional"
+    },
+    "D3": {
+      "original": {
+        "quien": "tn",
+        "texto": "Emilio Basavilbaso como Presidente y Maximiliano Kassai como CEO"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Emilio Basavilbaso como Presidente y Maximiliano Kassai como CEO"
+    },
+    "D4": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Representa un hito que redundará en más obras y un mejor servicio"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Representa un hito que redundará en más obras y un mejor servicio"
+    },
+    "D5": {
+      "original": {
+        "quien": "tn",
+        "texto": "La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)"
+    },
+    "D6": {
+      "original": {
+        "quien": "tn",
+        "texto": "El sector privado asumirá la operación y las obligaciones establecidas en el contrato"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El sector privado asumirá la operación y las obligaciones establecidas en el contrato"
+    },
+    "D7": {
+      "original": {
+        "quien": "tn",
+        "texto": "Tendrán a su cargo liderar la transformación operativa y empresarial de la compañía"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Tendrán a su cargo liderar la transformación operativa y empresarial de la compañía"
+    },
+    "D8": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Los empresarios, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los empresarios, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio"
+    },
+    "D9": {
+      "original": {
+        "quien": "tn",
+        "texto": "El grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl"
+    }
+  }
+}

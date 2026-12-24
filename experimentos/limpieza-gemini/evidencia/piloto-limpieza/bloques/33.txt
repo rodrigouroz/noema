@@ -1,0 +1,123 @@
+===== ORIGEN 33 7c48c59d deepseek-v4.1-flash-1214 =====
+-- ANTES --
+TITULAR: El dólar oficial cotiza a $1605 para la compra y $1655 para la venta, mientras que el blue se ubica en $1705 para la venta
+COMUN (7):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.
+- El dólar blue se ubica en $1705 para la venta.
+- El dólar tarjeta se sitúa en $2151,50.
+- El dólar blue se ubica $25 por encima del valor con el que arrancó diciembre.
+- El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026.
+- El dólar oficial acumula una suba de $25 en lo que va de diciembre.
+- El dólar oficial se ubica $175 por encima del valor al que concluyó 2025.
+DIFERENCIAS (30):
+- [cronista] El dólar blue baja $5 en la tercera rueda de la semana y se ofrece a $1685 para la compra y $1705 para la venta.
+- [cronista] La brecha entre el blue y el oficial es de 3,32%.
+- [cronista] La brecha entre el blue y el oficial es de 3,02%.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta.
+- [cronista] El tope de la banda cambiaria que el BCRA fija hoy es de $2021,49.
+- [cronista] Desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación.
+- [cronista] Durante diciembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre.
+- [cronista] El Banco Central continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025.
+- [tn] El dólar blue opera a $1685 para la compra y a $1705 para la venta en la Ciudad de Buenos Aires.
+- [tn] El dólar mayorista opera a $1628.
+- [tn] El dólar MEP cotiza a $1664,22.
+- [tn] El dólar CCL cotiza a $1757,68.
+- [tn] El dólar Cripto cotiza a $1737,29.
+- [tn] En lo que va del año el dólar blue aumentó $175 u 11,44%.
+- [tn] En noviembre el blue cerró a $1680.
+- [tn] En octubre el blue finalizó a $1565.
+- [tn] En septiembre el dólar blue cerró el mes en $1560.
+- [tn] En agosto el blue finalizó a $1555.
+- [tn] En julio el dólar blue cerró el mes en $1560.
+- [tn] En junio el blue cerró en $1515.
+- [tn] En mayo el blue finalizó en $1430.
+- [tn] En abril el blue cerró a $1400.
+- [tn] En marzo el blue cerró a $1410.
+- [tn] En febrero el blue finalizó el mes a $1420 y anotó una caída de $50.
+- [tn] En enero de 2026 el blue cerró a $1470.
+- [tn] En 2025 el blue acumuló una suba de $300 y cerró el año a $1530.
+- [tn] En lo que va del año el dólar mayorista subió $173 u 11,89%.
+- [lanacion] Ayer la divisa oficial cerró a $1655 en el Banco Nación, mientras que el dólar blue se ubicó en los $1705 para la misma operación.
+- [c5n] El oficial opera a $1.605 para la compra y $1.655 para la venta en el Banco Nación en la previa de las Fiestas.
+- [clarin] El precio del dólar oficial está en $1.655 para la venta en las pizarras del Banco Nación, mientras que el dólar blue se ubica en $1.705 en el mercado informal.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 33 fin=stop --
+TITULAR: El dólar oficial cotiza a $1605 para la compra y $1655 para la venta, mientras que el blue se ubica en $1705 para la venta
+COMUN (2):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.
+- El dólar blue se ubica en $1705 para la venta.
+DIFERENCIAS (34):
+- [cronista] El dólar blue baja $5 en la tercera rueda de la semana y se ofrece a $1685 para la compra y $1705 para la venta.
+- [cronista] El dólar tarjeta para servicios digitales y turismo queda a $2151,50 y se mantiene como el más caro de la plaza a causa del agregado de percepciones.
+- [cronista] El informal se ubica $25 por encima del valor en el que arrancó diciembre, tras el despegue que tuvo en noviembre (sumó $115 y cerró a $1680).
+- [cronista] Además, cotiza $175 por encima de la cotización con la que arrancó 2026 ($1530).
+- [cronista] La divisa acumula una suba de $25 en lo que va de diciembre, luego de haber cerrado noviembre a $1630 (sumó $70).
+- [cronista] En tanto, se ubica a $175 por encima del valor al que concluyó 2025 ($1480).
+- [cronista] La brecha entre el blue y el oficial es de 3,32%.
+- [cronista] La brecha entre el blue y el oficial es de 3,02%.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta, todavía lejos del tope de la banda cambiaria que el BCRA fija hoy en $2021,49.
+- [cronista] Por decisión del Gobierno, desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación.
+- [cronista] Durante diciembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre.
+- [cronista] El Banco Central (BCRA) continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025.
+- [tn] El dólar blue opera a $1685 para la compra y a $1705 para la venta en la Ciudad de Buenos Aires.
+- [tn] El dólar mayorista opera a $1628.
+- [tn] El dólar MEP cotiza a $1664,22.
+- [tn] El dólar CCL cotiza a $1757,68.
+- [tn] El dólar Cripto cotiza a $1737,29.
+- [tn] En lo que va del año el dólar blue aumentó $175 u 11,44%.
+- [tn] En noviembre el blue cerró a $1680.
+- [tn] En octubre el blue finalizó a $1565.
+- [tn] En septiembre el dólar blue cerró el mes en $1560.
+- [tn] En agosto el blue finalizó a $1555.
+- [tn] En julio el dólar blue cerró el mes en $1560.
+- [tn] En junio el blue cerró en $1515.
+- [tn] En mayo el blue finalizó en $1430.
+- [tn] En abril el blue cerró a $1400.
+- [tn] En marzo el blue cerró a $1410.
+- [tn] En febrero el blue finalizó el mes a $1420 y anotó una caída de $50.
+- [tn] En enero de 2026 el blue cerró a $1470.
+- [tn] En 2025 el blue acumuló una suba de $300 y cerró el año a $1530.
+- [tn] En lo que va del año el dólar mayorista subió $173 u 11,89%.
+- [lanacion] Ayer la divisa oficial cerró a $1655 en el Banco Nación, mientras que el dólar blue se ubicó en los $1705 para la misma operación.
+- [c5n] El oficial opera a $1.605 para la compra y $1.655 para la venta en el Banco Nación en la previa de las Fiestas.
+- [clarin] El precio del dólar oficial está en $1.655 para la venta en las pizarras del Banco Nación, mientras que el dólar blue se ubica en $1.705 en el mercado informal.
+-- DESPUES gemma-4-26b-a4b-it llamada 97 fin=stop --
+TITULAR: El dólar oficial cotiza a $1605 para la compra y $1655 para la venta, mientras que el blue se ubica en $1705 para la venta
+COMUN (3):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.
+- El dólar blue se ubica en $1705 para la venta.
+- El dólar tarjeta se sitúa en $2151,50.
+DIFERENCIAS (34):
+- [cronista] El dólar blue baja $5 en la tercera rueda de la semana y se ofrece a $1685 para la compra y $1705 para la venta.
+- [cronista] El dólar blue se ubica $25 por encima del valor en el que arrancó diciembre.
+- [cronista] El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026.
+- [cronista] La brecha entre el blue y el oficial es de 3,32%.
+- [cronista] La divisa acumula una suba de $25 en lo que va de diciembre.
+- [cronista] El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025.
+- [cronista] La brecha entre el blue y el oficial es de 3,02%.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta.
+- [cronista] El tope de la banda cambiaria que el BCRA fija hoy es de $2021,49.
+- [cronista] Desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación.
+- [cronista] Durante diciembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre.
+- [cronista] El Banco Central continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025.
+- [tn] El dólar blue opera a $1685 para la compra y a $1705 para la venta en la Ciudad de Buenos Aires.
+- [tn] El dólar mayorista opera a $1628.
+- [tn] El dólar MEP cotiza a $1664,22.
+- [tn] El dólar CCL cotiza a $1757,68.
+- [tn] El dólar Cripto cotiza a $1737,29.
+- [tn] En lo que va del año el dólar blue aumentó $175 u 11,44%.
+- [tn] En noviembre el blue cerró a $1680.
+- [tn] En octubre el blue finalizó a $1565.
+- [tn] En septiembre el dólar blue cerró el mes en $1560.
+- [tn] En agosto el blue finalizó a $1555.
+- [tn] En julio el dólar blue cerró el mes en $1560.
+- [tn] En junio el blue cerró en $1515.
+- [tn] En mayo el blue finalizó en $1430.
+- [tn] En abril el blue cerró a $1400.
+- [tn] En marzo el blue cerró a $1410.
+- [tn] En febrero el blue finalizó el mes a $1420 y anotó una caída de $50.
+- [tn] En enero de 2026 el blue cerró a $1470.
+- [tn] En 2025 el blue acumuló una suba de $300 y cerró el año a $1530.
+- [tn] En lo que va del año el dólar mayorista subió $173 u 11,89%.
+- [lanacion] Ayer la divisa oficial cerró a $1655 en el Banco Nación, mientras que el dólar blue se ubicó en los $1705 para la misma operación.
+- [c5n] El oficial opera a $1.605 para la compra y $1.655 para la venta en el Banco Nación en la previa de las Fiestas.
+- [clarin] El precio del dólar oficial está en $1.655 para la venta en las pizarras del Banco Nación, mientras que el dólar blue se ubica en $1.705 en el mercado informal.

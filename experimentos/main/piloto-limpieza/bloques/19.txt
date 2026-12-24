@@ -1,0 +1,59 @@
+===== ORIGEN 19 c26acb22 mistral-small-3.1-24b-instruct =====
+-- ANTES --
+TITULAR: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027.
+COMUN (3):
+- El bono se pagará en enero de 2027.
+- El bono es para jubilados, pensionados y titulares de pensiones no contributivas.
+- El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM).
+DIFERENCIAS (13):
+- [iprofesional] El beneficio también incluye a los titulares de pensiones no contributivas con ingresos mínimos.
+- [na] El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos.
+- [na] El decreto aclaró que el cálculo contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual.
+- [tn] El valor del bono está congelado desde marzo de 2024.
+- [tn] El decreto fue firmado por el presidente Javier Milei, el jefe de Gabinete, Diego Santilli, y la ministra de Capital Humano, Sandra Pettovello.
+- [tn] El adicional se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores.
+- [c5n] El haber completo será para quienes perciban hasta la mínima y habrá un esquema proporcional para quienes superen ese ingreso.
+- [cronista] El bono se pagará junto con un nuevo aumento por movilidad del 1,52% por la inflación de noviembre de 2026.
+- [cronista] El bono se pagará junto con un nuevo aumento por movilidad del 1,52% por la inflación de noviembre de 2026.
+- [cronista] El bono alcanza a jubilados y pensionados del sistema contributivo a cargo de ANSES, incluidos los de regímenes nacionales anteriores, especiales derogados y cajas provinciales o municipales transferidas a la Nación.
+- [cronista] En las pensiones con varios copartícipes, se los considerará como un único titular.
+- [lanacion] Las PNC reciben un incremento del 1,52%, en concordancia con el aumento de precios registrado en noviembre.
+- [eldestape] El Gobierno volvió a congelar el bono de $70.000 para jubilados en enero.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 19 fin=stop --
+TITULAR: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027.
+COMUN (3):
+- El bono se pagará en enero de 2027.
+- El bono es para jubilados, pensionados y titulares de pensiones no contributivas.
+- El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM).
+DIFERENCIAS (12):
+- [iprofesional] El beneficio también incluye a los titulares de pensiones no contributivas con ingresos mínimos.
+- [na] El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos.
+- [na] El decreto aclaró que el cálculo contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual.
+- [tn] El valor del bono está congelado desde marzo de 2024.
+- [tn] El decreto fue firmado por el presidente Javier Milei, el jefe de Gabinete, Diego Santilli, y la ministra de Capital Humano, Sandra Pettovello.
+- [tn] El adicional se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores.
+- [c5n] El haber completo será para quienes perciban hasta la mínima y habrá un esquema proporcional para quienes superen ese ingreso.
+- [cronista] El bono se pagará junto con un nuevo aumento por movilidad del 1,52% por la inflación de noviembre de 2026.
+- [cronista] El bono alcanza a jubilados y pensionados del sistema contributivo a cargo de ANSES, incluidos los de regímenes nacionales anteriores, especiales derogados y cajas provinciales o municipales transferidas a la Nación.
+- [cronista] En las pensiones con varios copartícipes, se los considerará como un único titular.
+- [lanacion] Las PNC reciben un incremento del 1,52%, en concordancia con el aumento de precios registrado en noviembre.
+- [eldestape] El Gobierno volvió a congelar el bono de $70.000 para jubilados en enero.
+-- DESPUES gemma-4-26b-a4b-it llamada 83 fin=stop --
+TITULAR: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027.
+COMUN (3):
+- El bono se pagará en enero de 2027.
+- El bono es para jubilados, pensionados y titulares de pensiones no contributivas.
+- El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM).
+DIFERENCIAS (12):
+- [iprofesional] El beneficio también incluye a los titulares de pensiones no contributivas con ingresos mínimos.
+- [na] El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos.
+- [na] El decreto aclaró que el cálculo contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual.
+- [tn] El valor está congelado desde marzo de 2024.
+- [tn] El decreto fue firmado por el presidente Javier Milei, el jefe de Gabinete, Diego Santilli, y la ministra de Capital Humano, Sandra Pettovello.
+- [tn] El adicional se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores.
+- [c5n] El haber completo será para quienes perciban hasta la mínima y habrá un esquema proporcional para quienes superen ese ingreso.
+- [cronista] El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026.
+- [cronista] El bono alcanza a jubilados y pensionados del sistema contributivo a cargo de ANSES, incluidos los de regímenes nacionales anteriores, especiales derogados y cajas provinciales o municipales transferidas a la Nación.
+- [cronista] En las pensiones con varios copartícipes, se los considerará como un único titular.
+- [lanacion] Las PNC reciben un incremento del 1,52%, en concordancia con el aumento de precios registrado en noviembre.
+- [eldestape] El Gobierno volvió a congelar el bono de $70.000 para jubilados en enero.

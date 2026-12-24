@@ -1,0 +1,43 @@
+===== ORIGEN 43 00f4950a deepseek-v4.1-flash-1214 =====
+-- ANTES --
+TITULAR: Tras la sesión fallida, los senadores libertarios almorzaron con guitarra en El Tropezón y Bullrich no se sumó
+COMUN (4):
+- Los senadores de La Libertad Avanza no lograron el quórum necesario para tratar el acuerdo comercial con Estados Unidos.
+- Tras la sesión fallida, los senadores libertarios almorzaron en el bodegón El Tropezón, a la vuelta del Congreso.
+- Durante el almuerzo hubo una guitarreada.
+- Patricia Bullrich, jefa del bloque, no se sumó al almuerzo.
+DIFERENCIAS (6):
+- [lpo] En el almuerzo se consumieron Negronis, Fernet con Coca, Aperoles y caipirinhas.
+- [lpo] El entrerriano Joaquín Benegas Lynch tocó unas zambas con la guitarra.
+- [lpo] Agustín Monteverde, senador por la Capital, publicó un video en el que todo el bloque interpreta una versión de 'Zamba por vos', un clásico de Alfredo Zitarrosa.
+- [fuentes de Casa de Gobierno] En la Rosada no ocultaban el fastidio con Patricia Bullrich por no haber conseguido el quórum para sesionar: 'Jugó mal, a media máquina como viene haciendo'.
+- [libertarios] Sobre la ausencia de Bullrich en el almuerzo, dijeron: 'No existen los almuerzos gratis', recordando una frase de Milton Friedman.
+- [eldestape] Patricia Bullrich reunió a su equipo con regalos tras la sesión caída.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 43 fin=stop --
+TITULAR: Tras la sesión fallida, los senadores libertarios almorzaron con guitarra en El Tropezón y Bullrich no se sumó
+COMUN (4):
+- Los senadores de La Libertad Avanza no lograron el quórum necesario para tratar el acuerdo comercial con Estados Unidos.
+- Tras la sesión fallida, los senadores libertarios almorzaron en el bodegón El Tropezón, a la vuelta del Congreso.
+- Durante el almuerzo hubo una guitarreada.
+- Patricia Bullrich, jefa del bloque, no se sumó al almuerzo.
+DIFERENCIAS (6):
+- [lpo] En el almuerzo se consumieron Negronis, Fernet con Coca, Aperoles y caipirinhas.
+- [lpo] El entrerriano Joaquín Benegas Lynch tocó unas zambas con la guitarra.
+- [lpo] Agustín Monteverde, senador por la Capital, publicó un video en el que todo el bloque interpreta una versión de 'Zamba por vos', un clásico de Alfredo Zitarrosa.
+- [fuentes de Casa de Gobierno] En la Rosada no ocultaban el fastidio con Patricia Bullrich por no haber conseguido el quórum para sesionar: 'Jugó mal, a media máquina como viene haciendo'.
+- [libertarios] Sobre la ausencia de Bullrich en el almuerzo, dijeron: 'No existen los almuerzos gratis', recordando una frase de Milton Friedman.
+- [eldestape] Patricia Bullrich reunió a su equipo con regalos tras la sesión caída.
+-- DESPUES gemma-4-26b-a4b-it llamada 107 fin=stop --
+TITULAR: Tras la sesión fallida, los senadores libertarios almorzaron con guitarra en El Tropezón y Bullrich no se sumó
+COMUN (4):
+- Los senadores de La Libertad Avanza no lograron el quórum necesario para tratar el acuerdo comercial con Estados Unidos.
+- Tras la sesión fallida, los senadores libertarios almorzaron en el bodegón El Tropezón, a la vuelta del Congreso.
+- Durante el almuerzo hubo una guitarreada.
+- Patricia Bullrich, jefa del bloque, no se sumó al almuerzo.
+DIFERENCIAS (6):
+- [lpo] En el almuerzo se consumieron Negronis, Fernet con Coca, Aperoles y caipirinhas.
+- [lpo] El entrerriano Joaquín Benegas Lynch tocó unas zambas con la guitarra.
+- [lpo] Agustín Monteverde, senador por la Capital, publicó un video en el que todo el bloque interpreta una versión de 'Zamba por vos', un clásico de Alfredo Zitarrosa.
+- [fuentes de Casa de Gobierno] En la Rosada no ocultaban el fastidio con Patricia Bullrich por no haber conseguido el quórum para sesionar: 'Jugó mal, a media máquina como viene haciendo'.
+- [libertarios] Sobre la ausencia de Bullrich en el almuerzo, dijeron: 'No existen los almuerzos gratis', recordando una frase de Milton Friedman.
+- [eldestape] Patricia Bullrich reunió a su equipo con regalos tras la sesión caída.

@@ -1,0 +1,208 @@
+{
+  "salida": {
+    "titular": "El Gobierno activó el swap con China para cubrir parte del vencimiento de deuda de enero.",
+    "comun": [
+      "El Gobierno activó el swap con China para obtener divisas.",
+      "El Gobierno tiene fondos para cubrir parte del vencimiento de deuda de enero."
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "El Gobierno tiene fondos para cubrir más del 80% del vencimiento de deuda de enero."
+      },
+      {
+        "quien": "perfil",
+        "texto": "El Gobierno no tiene acceso al mercado voluntario para renovar deuda."
+      },
+      {
+        "quien": "tn",
+        "texto": "El Gobierno tiene fondos por más del 80% del vencimiento de enero."
+      },
+      {
+        "quien": "tn",
+        "texto": "El Gobierno tiene fondos por US$1663 millones en depósitos en dólares."
+      },
+      {
+        "quien": "tn",
+        "texto": "El Gobierno tiene fondos por US$340 millones por la privatización de AySA."
+      },
+      {
+        "quien": "tn",
+        "texto": "El Gobierno tiene un crédito por US$250 millones aprobado por la CAF."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Gobierno tiene fondos por US$1788 millones del swap con China."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Gobierno tiene fondos para cubrir parte del vencimiento de deuda de enero."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Gobierno tiene fondos para cubrir US$4500 millones de deuda en enero."
+      },
+      {
+        "quien": "Federico Furiase",
+        "texto": "El Gobierno puede reemplazar el refinanciamiento de deuda local en dólares con el swap chino."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Gobierno activó el swap con China para cubrir parte del vencimiento de deuda de enero.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno activó el swap con China para cubrir parte del vencimiento de deuda de enero."
+    },
+    "C0": {
+      "original": "El Gobierno activó el swap con China para obtener divisas.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno activó el swap con China para obtener divisas."
+    },
+    "C1": {
+      "original": "El Gobierno tiene fondos para cubrir más del 80% del vencimiento de deuda de enero.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "alerta": "cifra sin dos medios"
+    },
+    "C2": {
+      "original": "El Gobierno tiene fondos para cubrir parte del vencimiento de deuda de enero.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno tiene fondos para cubrir parte del vencimiento de deuda de enero."
+    },
+    "D0": {
+      "original": {
+        "quien": "perfil",
+        "texto": "El Gobierno no tiene acceso al mercado voluntario para renovar deuda."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno no tiene acceso al mercado voluntario para renovar deuda."
+    },
+    "D1": {
+      "original": {
+        "quien": "tn",
+        "texto": "El Gobierno tiene fondos por más del 80% del vencimiento de enero."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno tiene fondos por más del 80% del vencimiento de enero."
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "El Gobierno tiene fondos por US$1663 millones en depósitos en dólares."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno tiene fondos por US$1663 millones en depósitos en dólares."
+    },
+    "D3": {
+      "original": {
+        "quien": "tn",
+        "texto": "El Gobierno tiene fondos por US$340 millones por la privatización de AySA."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno tiene fondos por US$340 millones por la privatización de AySA."
+    },
+    "D4": {
+      "original": {
+        "quien": "tn",
+        "texto": "El Gobierno tiene un crédito por US$250 millones aprobado por la CAF."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno tiene un crédito por US$250 millones aprobado por la CAF."
+    },
+    "D5": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El Gobierno tiene fondos por US$1788 millones del swap con China."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno tiene fondos por US$1788 millones del swap con China."
+    },
+    "D6": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El Gobierno tiene fondos para cubrir parte del vencimiento de deuda de enero."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno tiene fondos para cubrir parte del vencimiento de deuda de enero."
+    },
+    "D7": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El Gobierno tiene fondos para cubrir US$4500 millones de deuda en enero."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno tiene fondos para cubrir US$4500 millones de deuda en enero."
+    },
+    "D8": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El Gobierno tiene fondos para cubrir US$5000 millones de deuda en enero."
+      },
+      "estados": [
+        "parcial",
+        "parcial"
+      ],
+      "accion": "pendiente"
+    },
+    "D9": {
+      "original": {
+        "quien": "Federico Furiase",
+        "texto": "El Gobierno puede reemplazar el refinanciamiento de deuda local en dólares con el swap chino."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno puede reemplazar el refinanciamiento de deuda local en dólares con el swap chino."
+    }
+  }
+}

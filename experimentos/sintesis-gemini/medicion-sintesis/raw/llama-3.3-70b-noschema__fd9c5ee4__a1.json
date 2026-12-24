@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:03:39.610Z",
+    "slug": "llama-3.3-70b-noschema",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "cluster": "fd9c5ee4",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 21947,
+    "input_tokens": 3393,
+    "output_tokens": 1318,
+    "total_tokens": 4711,
+    "est_usd": 0.0039636030000000004,
+    "est_neurons": 360.32754545454554,
+    "shape": "response_str",
+    "reasoning_len": 0,
+    "finish_reason": null,
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": false,
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "verbatim_12_count": 0,
+    "max_run_len": 10
+  },
+  "extracted_text": "```json\n{\n  \"headline\": \"El Congreso aprobó el Presupuesto 2027 con cambios en fondos universitarios\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"La Cámara de Diputados aprobó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones\",\n      \"urls\": [\n        \"https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/\",\n        \"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\"\n      ]\n    },\n    {\n      \"text\": \"El Presupuesto 2027 incluye un aumento en los fondos para las universidades nacionales, que alcanza los 9,3 billones de pesos\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/\",\n        \"https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/\"\n      ]\n    },\n    {\n      \"text\": \"El gobierno proyecta una inflación del 18% para 2027, según el Presupuesto aprobado\",\n      \"urls\": [\n        \"https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/\",\n        \"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"Germán Martínez\",\n      \"claim\": \"El acuerdo en el Senado no se hubiera logrado sin el rechazo a la propuesta original de financiamiento de universidades\",\n      \"sourceUrl\": \"https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/\"\n    },\n    {\n      \"source\": \"Patricia Bullrich\",\n      \"claim\": \"El gobierno aprobó el Presupuesto en el Senado y se adjudicó el acuerdo con los rectores\",\n      \"sourceUrl\": \"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/\",\n      \"tone\": \"crítico\"\n    },\n    {\n      \"url\": \"https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz\",\n      \"tone\": \"descriptivo\"\n    }\n  ]\n}\n```",
+  "reasoning_len": 0,
+  "finish_reason": null,
+  "usage": {
+    "prompt_tokens": 3393,
+    "completion_tokens": 1318,
+    "total_tokens": 4711,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 360.41680908203125
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": false,
+    "schema_issues": [
+      "tones.7.tone (invalid_value): Invalid option: expected one of \"descriptivo\"|\"critico\"|\"favorable\"|\"alarmista\""
+    ],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 10,
+    "max_run_span": "144 votos a favor 6 en contra y 85 abstenciones",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 8,
+      "crítico": 1
+    },
+    "output": {
+      "headline": "El Congreso aprobó el Presupuesto 2027 con cambios en fondos universitarios",
+      "sharedFacts": [
+        {
+          "text": "La Cámara de Diputados aprobó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones",
+          "urls": [
+            "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+          ]
+        },
+        {
+          "text": "El Presupuesto 2027 incluye un aumento en los fondos para las universidades nacionales, que alcanza los 9,3 billones de pesos",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+            "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+          ]
+        },
+        {
+          "text": "El gobierno proyecta una inflación del 18% para 2027, según el Presupuesto aprobado",
+          "urls": [
+            "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Germán Martínez",
+          "claim": "El acuerdo en el Senado no se hubiera logrado sin el rechazo a la propuesta original de financiamiento de universidades",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/"
+        },
+        {
+          "source": "Patricia Bullrich",
+          "claim": "El gobierno aprobó el Presupuesto en el Senado y se adjudicó el acuerdo con los rectores",
+          "sourceUrl": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/",
+          "tone": "crítico"
+        },
+        {
+          "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

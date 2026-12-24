@@ -1,0 +1,46 @@
+===== ORIGEN 6 2754aecc mistral-small-3.1-24b-instruct =====
+-- ANTES --
+TITULAR: El Gobierno concretó la privatización de AySA y recibirá US$340 millones.
+COMUN (3):
+- El Gobierno concretó la privatización de AySA.
+- El Estado vendió el 90% de las acciones de la empresa de agua y cloacas.
+- El Tesoro nacional recibirá US$340 millones por la venta.
+DIFERENCIAS (8):
+- [tn] La firma se llamará Compañía Aguas del Plata S.A. (CAPSA).
+- [tn] Emilio Basavilbaso fue designado como Presidente y Maximiliano Kassai como CEO.
+- [tn] El ministro de Economía, Luis Caputo, celebró la privatización en redes sociales.
+- [clarin] Los nuevos dueños son empresarios, entre ellos Walter Román y Mauricio Filiberti.
+- [clarin] El servicio quedará en manos privadas por los próximos 30 años.
+- [iprofesional] Los recursos se destinarán a aliviar obligaciones financieras inmediatas.
+- [c5n] El Ministerio de Economía señaló que la privatización redundará en más obras y un mejor servicio.
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 6 fin=stop --
+TITULAR: El Gobierno concretó la privatización de AySA y recibirá US$340 millones.
+COMUN (3):
+- El Gobierno concretó la privatización de AySA.
+- El Estado vendió el 90% de las acciones de la empresa de agua y cloacas.
+- El Tesoro nacional recibirá US$340 millones por la venta.
+DIFERENCIAS (8):
+- [tn] La firma se llamará Compañía Aguas del Plata S.A. (CAPSA).
+- [tn] Emilio Basavilbaso fue designado como Presidente y Maximiliano Kassai como CEO.
+- [tn] El ministro de Economía, Luis Caputo, celebró la privatización en redes sociales.
+- [clarin] Los nuevos dueños son empresarios, entre ellos Walter Román y Mauricio Filiberti.
+- [clarin] El servicio quedará en manos privadas por los próximos 30 años.
+- [iprofesional] Los recursos se destinarán a aliviar obligaciones financieras inmediatas.
+- [c5n] El Ministerio de Economía señaló que la privatización redundará en más obras y un mejor servicio.
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero.
+-- DESPUES gemma-4-26b-a4b-it llamada 70 fin=stop --
+TITULAR: El Gobierno concretó la privatización de AySA y recibirá US$340 millones.
+COMUN (3):
+- El Gobierno concretó la privatización de AySA.
+- El Estado vendió el 90% de las acciones de la empresa de agua y cloacas.
+- El Tesoro nacional recibirá US$340 millones por la venta.
+DIFERENCIAS (8):
+- [tn] La firma se llamará Compañía Aguas del Plata S.A. (CAPSA).
+- [tn] Emilio Basavilbaso fue designado como Presidente y Maximiliano Kassai como CEO.
+- [tn] El ministro de Economía, Luis Caputo, celebró la privatización en redes sociales.
+- [clarin] Los nuevos dueños son empresarios, entre ellos Walter Román y Mauricio Filiberti.
+- [clarin] El servicio quedará en manos privadas por los próximos 30 años.
+- [iprofesional] Los recursos se destinarán a aliviar obligaciones financieras inmediatas.
+- [c5n] El Ministerio de Economía señaló que la privatización redundará en más obras y un mejor servicio.
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero.

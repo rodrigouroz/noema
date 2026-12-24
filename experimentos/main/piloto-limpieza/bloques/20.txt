@@ -1,0 +1,33 @@
+===== ORIGEN 20 c26acb22 llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027
+COMUN (3):
+- El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM) y a los titulares de pensiones no contributivas
+- El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos
+- El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)
+DIFERENCIAS (4):
+- [tn] La jubilación mínima llegaría a $460.603,65 con el bono de $70.000
+- [cronista] El aumento por movilidad sería del 1,52% por la inflación de noviembre de 2026
+- [lanacion] Las pensiones aumentan un 1,52%; cuáles son las cifras con el bono para el primer mes del año
+- [eldestape] El bono debería ser más del triple si se actualiza por inflación
+-- DESPUES deepseek-v4.1-flash-1214 llamada 20 fin=stop --
+TITULAR: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027
+COMUN (2):
+- El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM) y a los titulares de pensiones no contributivas
+- El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)
+DIFERENCIAS (5):
+- [tn] La jubilación mínima llegaría a $460.603,65 con el bono de $70.000
+- [cronista] El aumento por movilidad sería del 1,52% por la inflación de noviembre de 2026
+- [lanacion] Las pensiones aumentan un 1,52%; cuáles son las cifras con el bono para el primer mes del año
+- [eldestape] El bono debería ser más del triple si se actualiza por inflación
+- [na] El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos
+-- DESPUES gemma-4-26b-a4b-it llamada 84 fin=stop --
+TITULAR: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027
+COMUN (2):
+- El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM) y a los titulares de pensiones no contributivas
+- El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)
+DIFERENCIAS (4):
+- [tn] La jubilación mínima llegaría a $460.603,65 con el bono de $70.000
+- [cronista] El aumento por movilidad sería del 1,52% por la inflación de noviembre de 2026
+- [lanacion] Las pensiones aumentan un 1,52%
+- [eldestape] El bono debería ser más del triple si se actualiza por inflación

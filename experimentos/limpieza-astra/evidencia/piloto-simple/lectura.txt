@@ -1,0 +1,1195 @@
+
+===== 1 6692d760 deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: La Corte Suprema declaró inconstitucional la cláusula que habilitaba a Gildo Insfrán a postularse para un noveno mandato como gobernador de Formosa
+COMUN (6):
+- La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa, incorporada en la reforma de 2025, que habilitaba a Gildo Insfrán a postularse para un noveno mandato consecutivo en las elecciones de 2027.
+- La decisión fue tomada por unanimidad por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+- El fallo se conoció después de que el procurador general interino de la Nación, Eduardo Casal, dictaminara en contra de la posibilidad de una nueva reelección de Insfrán.
+- En 2024 la Corte Suprema ya había declarado inconstitucional la reelección indefinida en Formosa.
+- Gildo Insfrán lleva más de tres décadas al frente del Ejecutivo provincial.
+- Insfrán cuestionó el fallo y afirmó que condiciona el escenario electoral de 2027 y que sienta un peligroso precedente para el federalismo argentino.
+DIFERENCIAS (14):
+- [lpo] El fallo preocupa a los gobernadores Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil, que enfrentan impugnaciones a sus intentos de ir por un nuevo mandato.
+- [lpo] La Corte sostuvo que la cláusula transitoria atenta contra el principio republicano de gobierno y que se dictó solo para beneficiar de manera directa a Insfrán.
+- [lpo] Jaldo y Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones.
+- [ambito] Osvaldo Jaldo ya elevó su defensa al máximo tribunal, Gustavo Sáenz demora la definición y Raúl Jalil convive con una sucesión que no termina de ordenarse.
+- [na] La decisión alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado por esa cláusula para competir por un tercer mandato consecutivo.
+- [perfil] La sentencia bloquea cualquier enroque con su vice Eber Solis hasta 2031 y obliga al peronismo provincial a definir un reemplazo luego de tres décadas.
+- [Gabriela Neme] La dirigente opositora formoseña advirtió que el mandatario buscará impulsar a su hija o a su hermano.
+- [Gildo Insfrán] Afirmó que en estos momentos todos los esfuerzos están puestos en atender las consecuencias del fenómeno hídrico que afecta a la región y en asistir a las familias damnificadas.
+- [Gildo Insfrán] Sostuvo que la decisión de la Corte se toma con discutibles argumentos de naturaleza política.
+- [Gildo Insfrán] Dijo que toda su vida defendió los intereses de la Patria y de su provincia, que nunca se doblegó ante los poderosos ni cedió ante sus presiones.
+- [Gildo Insfrán] Afirmó que en democracia el voto es soberano y el pueblo formoseño es dueño de su propio destino.
+- [Gildo Insfrán] Sostuvo que las cuestiones electorales se discutirán el año que viene.
+- [clarin] Sectores del oficialismo, de la UCR y del PRO celebraron el fallo; se mencionan mensajes de Patricia Bullrich y un video de Francisco Paoltroni.
+- [clarin] Referentes del PJ estimaron, en medio del silencio partidario, que 'los van a cagar a ellos también' respecto de los casos de Tucumán y Salta.
+
+===== 2 6692d760 gemma-4-26b-a4b-it parse=ok =====
+TITULAR: La Corte Suprema declaró inconstitucional la cláusula que permitía la reelección de Gildo Insfrán en Formosa
+COMUN (4):
+- La Corte Suprema de Justicia falló en contra del gobernador de Formosa, impidiéndole postularse para un noveno mandato consecutivo en las elecciones de 2027.
+- El máximo tribunal declaró la inconstitucionalidad de la cláusula transitoria cuarta de la Constitución de Formosa, la cual habilitaba al mandatario para permanecer en el cargo.
+- El fallo fue dictado por unanimidad por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+- La decisión judicial también afecta al vicegobernador Eber Walter Solís, quien estaba habilitado por dicha cláusula para competir por un tercer mandato consecutivo.
+DIFERENCIAS (10):
+- [LPO] El fallo adelantó que se firmaría esta semana.
+- [LPO] Sostiene que la cláusula se dictó solo para beneficiar de manera directa a Insfrán.
+- [LPO] Menciona que el fallo genera preocupación en los gobernadores Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil.
+- [Ámbito] Indica que Osvaldo Jaldo ya elevó su defensa al máximo tribunal, Gustavo Sáenz demora la definición y Raúl Jalil convive con una sucesión sin ordenarse.
+- [Clarín] Reporta que sectores del oficialismo, la UCR y el PRO celebraron el fallo.
+- [Clarín] Menciona reacciones de Patricia Bullrich y un video de Francisco Paoltroni.
+- [Clarín] Refiere que referentes del PJ estiman que el fallo afectará también a Jaldo y Sáenz.
+- [Gildo Insfrán] Afirmó que la decisión de la Corte condiciona el escenario electoral de 2027 y que posee discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino.
+- [Gildo Insfrán] Sostuvo que su prioridad actual es atender las consecuencias del fenómeno hídrico en la región y que las cuestiones electorales se discutirán el año que viene.
+- [Gabriela Neme] Advirtió que el mandatario buscará impulsar a su hija o a su hermano para gobernar la provincia.
+
+===== 3 6692d760 mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: La Corte Suprema impide a Gildo Insfrán postularse para un noveno mandato como gobernador de Formosa.
+COMUN (2):
+- La Corte Suprema declaró inconstitucional la cláusula transitoria de la Constitución de Formosa que permitía a Gildo Insfrán postularse para un noveno mandato.
+- La decisión fue tomada por unanimidad por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+DIFERENCIAS (10):
+- [tn] El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño.
+- [lpo] La resolución contra Insfrán consolida la jurisprudencia de la Corte en contra de las reelecciones de los gobernadores.
+- [lpo] Osvaldo Jaldo y Gustavo Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones.
+- [tiempoar] El procurador interino Eduardo Casal dictaminó la inconstitucionalidad de la normativa.
+- [ambito] Osvaldo Jaldo ya elevó su defensa al máximo tribunal, Gustavo Sáenz demora la definición y Raúl Jalil convive con una sucesión que no termina de ordenarse.
+- [tn] Gildo Insfrán criticó el fallo de la Corte que le impide postularse para su noveno mandato: “Sienta un peligroso precedente”.
+- [na] La decisión alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado por esa cláusula para competir por un tercer mandato consecutivo.
+- [eldestape] Insfrán cuestionó el fallo de la Corte en contra de su reelección: 'El voto es soberano'.
+- [perfil] Gildo Insfran podría impulsar a su hija para gobernar Formosa.
+- [lanacion] El gobernador aseguró que actualmente su prioridad es atender las consecuencias del fenómeno hídrico que afecta a la región y asistir a las familias damnificadas.
+
+===== 4 6692d760 llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: La Corte Suprema de Justicia falló contra Gildo Insfrán y le impide postularse para un noveno mandato como gobernador de Formosa
+COMUN (3):
+- La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa que habilitaba a Gildo Insfrán a postularse para un noveno mandato
+- La decisión se tomó por unanimidad
+- La cláusula transitoria cuarta había sido incorporada en la reforma de 2025 y establecía que el mandato actual de Insfrán sería considerado como el primer período
+DIFERENCIAS (6):
+- [Gildo Insfrán] Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino
+- [tn] El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño
+- [lpo] La Corte Suprema volteó el intento de Gildo Insfrán de ir por su noveno mandato en Formosa al declarar inconstitucional una cláusula de la Constitución provincial que lo habilitaba a volver a presentarse
+- [tiempoar] El jefe de los fiscales recordó que la Corte ya en 2024 había declarado inconstitucional otro artículo de la Constitución provincial que permitía la reelección indefinida
+- [clarin] Sectores del oficialismo, de la UCR y del PRO salieron a celebrar el fallo
+- [perfil] Tras el fallo de la Corte Suprema, Gildo Insfran podría impulsar a su hija para gobernar Formosa
+
+===== 5 2754aecc gemma-4-26b-a4b-it parse=ok =====
+TITULAR: El Gobierno concretó la privatización de AySA por 340 millones de dólares
+COMUN (3):
+- El Estado vendió el 90% de las acciones de la empresa de agua y cloacas.
+- La operación de privatización de AySA se ha concretado.
+- El Gobierno recibirá 340 millones de dólares por la venta.
+DIFERENCIAS (9):
+- [tn] La empresa pasará a llamarse Compañía Aguas del Plata S.A. (CAPSA).
+- [tn] Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai como CEO.
+- [tn] El monto exacto que recibirá el Tesoro es de US$340,2 millones.
+- [tn] El comprador es el grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl.
+- [Luis Caputo] Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional.
+- [clarin] Los empresarios Walter Román y Mauricio Filiberti, a través de un fondo neerlandés, gestionarán el servicio por los próximos 30 años.
+- [iprofesional] Los recursos se destinarán a aliviar obligaciones financieras inmediatas.
+- [c5n] La medida representa un hito que redundará en más obras y un mejor servicio.
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero.
+
+===== 6 2754aecc mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: El Gobierno concretó la privatización de AySA y recibirá US$340 millones.
+COMUN (3):
+- El Gobierno concretó la privatización de AySA.
+- El Estado vendió el 90% de las acciones de la empresa de agua y cloacas.
+- El Tesoro nacional recibirá US$340 millones por la venta.
+DIFERENCIAS (8):
+- [tn] La firma se llamará Compañía Aguas del Plata S.A. (CAPSA).
+- [tn] Emilio Basavilbaso fue designado como Presidente y Maximiliano Kassai como CEO.
+- [tn] El ministro de Economía, Luis Caputo, celebró la privatización en redes sociales.
+- [clarin] Los nuevos dueños son empresarios, entre ellos Walter Román y Mauricio Filiberti.
+- [clarin] El servicio quedará en manos privadas por los próximos 30 años.
+- [iprofesional] Los recursos se destinarán a aliviar obligaciones financieras inmediatas.
+- [c5n] El Ministerio de Economía señaló que la privatización redundará en más obras y un mejor servicio.
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero.
+
+===== 7 2754aecc llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: El Gobierno concretó la privatización de Aysa y recibirá US$340 millones
+COMUN (3):
+- El Gobierno concretó la privatización de Aysa
+- El Estado vendió el 90% de las acciones de la empresa
+- El Tesoro nacional recibirá recursos frescos para aliviar obligaciones financieras inmediatas
+DIFERENCIAS (7):
+- [tn] La privatización de Aysa le permitirá al Tesoro incorporar US$340,2 millones
+- [clarin] Los empresarios, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años
+- [Luis Caputo] Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional
+- [c5n] Representa un hito que redundará en más obras y un mejor servicio
+- [tn] Aysa designó nuevas autoridades y Emilio Basavilbaso como Presidente y Maximiliano Kassai como CEO
+- [tn] La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero
+
+===== 8 2754aecc deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: El Gobierno concretó la privatización de AySA y recibirá US$340 millones
+COMUN (4):
+- El Gobierno concretó la privatización de AySA tras varias postergaciones.
+- El Estado transfirió el 90% de las acciones de la compañía a manos privadas.
+- El Tesoro recibirá US$340 millones por la operación.
+- Los fondos se destinarán a cubrir vencimientos de deuda.
+DIFERENCIAS (9):
+- [tn] La firma se llamará Compañía Aguas del Plata S.A. (CAPSA).
+- [tn] Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai CEO.
+- [tn] En la licitación participaron dos consorcios.
+- [tn] El monto ofrecido fue de US$340,2 millones por el grupo integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl.
+- [Luis Caputo] Celebró la privatización como un paso más en el programa de privatizaciones del Gobierno Nacional.
+- [clarin] Los nuevos dueños pagaron cash US$340 millones.
+- [clarin] Mediante un fondo neerlandés, los empresarios, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años.
+- [c5n] El Ministerio de Economía señaló que la operación 'representa un hito que redundará en más obras y un mejor servicio'.
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero.
+
+===== 9 aafb829e mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: AySA vuelve a manos privadas tras 20 años de gestión estatal.
+COMUN (5):
+- AySA pasó a manos privadas tras una licitación por su concesión por 30 años, con posibilidad de prórroga por otros 10.
+- El consorcio integrado por Rowing del empresario Walter Román y Transclor de Mauricio Filiberti adquirió el 90% de las acciones de AySA.
+- La empresa tendrá un compromiso de inversión de 2000 millones de dólares para el período 2027-2031.
+- El 10% restante de las acciones de AySA seguirá en manos de los trabajadores.
+- Emilio Basavilbaso será el presidente y Maximiliano Kassai el CEO de la nueva empresa.
+DIFERENCIAS (6):
+- [cronista] El Gobierno concretó la privatización de la empresa de agua del AMBA por 340 millones de dólares.
+- [lanacion] El total de aportes del Estado a AySA fue de 13.400 millones de dólares en subsidios.
+- [lanacion] Del total de aportes del Estado, 3600 millones de dólares se giraron en los años de Malena Galmarini.
+- [lanacion] El precio de la licitación fue de 340,2 millones de dólares.
+- [pagina12] El Estado entregó el servicio esencial para 10,7 millones de personas.
+- [pagina12] La cifra de la licitación resulta llamativa si se la compara con el fallo del Ciadi de 2015, cuando la Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés.
+
+===== 10 aafb829e llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: AySA pasa a manos privadas después de 20 años de gestión estatal
+COMUN (5):
+- La empresa de agua del AMBA pasó a manos privadas después de una licitación
+- El consorcio Compañía Aguas del Plata SA (CAPSA) asumió la conducción de la empresa
+- El nuevo operador se comprometió a invertir USD 2000 millones para el período 2027-2031
+- La concesión se firmó por 30 años, con opción a otros 10
+- El 10% de la empresa sigue en manos de los trabajadores
+DIFERENCIAS (5):
+- [cronista] El ministro de Economía, Luis Caputo, destacó que el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones
+- [lanacion] Del total de aportes del Estado, US$3600 millones se giraron en los años de Malena Galmarini
+- [pagina12] La cifra de 340,2 millones de dólares resulta llamativa si se la compara con el fallo del Ciadi de 2015, cuando la Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés
+- [lanacion] El presidente será Emilio Basavilbaso, que ocupa el lugar que deja Alejo Maxit
+- [lanacion] El día a día quedará a cargo de Maximiliano Kassai, el CEO, con pasado en Walmart, Danone, DirecTV y Prosegur Alarms
+
+===== 11 aafb829e deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: AySA pasó a manos privadas: el consorcio CAPSA asumió la concesión por 30 años
+COMUN (6):
+- La empresa estatal AySA pasó a manos privadas tras la asamblea que concretó el traspaso del 90% de sus acciones al consorcio Compañía Aguas del Plata SA (CAPSA), integrado por Rowing y Transclor.
+- El consorcio pagó 340,2 millones de dólares por el 90% de las acciones, mientras que el 10% restante quedó en poder de los trabajadores.
+- La concesión se firmó por 30 años, con opción a una prórroga por otros 10.
+- El nuevo operador asumió un compromiso de inversión de 2.000 millones de dólares para el período 2027-2031.
+- Emilio Basavilbaso será el presidente de la empresa y Maximiliano Kassai el CEO.
+- La empresa atiende a más de 10 millones de usuarios en el Área Metropolitana de Buenos Aires (AMBA).
+DIFERENCIAS (18):
+- [cronista] El consorcio tomó posesión tras pagar 340 millones de dólares por el 90% de las acciones.
+- [cronista] La asamblea se realizó desde las 15 y terminó cerca de las 20 de este martes.
+- [cronista] El proceso había sido prorrogado dos veces, ya que estaba previsto inicialmente para el 17 de noviembre.
+- [cronista] El Tesoro recibe esos fondos mientras se desprende de lo que hasta los últimos años representaba una demanda de recursos para sostener la compañía.
+- [Luis Caputo] “Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA”.
+- [cronista] Los nuevos dueños asumirán el compromiso de obras de mantenimiento y ampliación de la red, como la renovación de 500 kilómetros de las redes de agua y de 125 kilómetros.
+- [lanacion] Del total de aportes del Estado, US$3600 millones se giraron en los años de Malena Galmarini.
+- [lanacion] La marca AySA se mantendrá.
+- [lanacion] El presidente será Emilio Basavilbaso, que ocupa el lugar que deja Alejo Maxit.
+- [lanacion] Basavilbaso manejó la Anses durante el gobierno de Mauricio Macri y Maxit fue su número dos.
+- [lanacion] Basavilbaso es economista de la Universidad Di Tella (UTDT) y había conducido antes el Instituto de Vivienda porteño.
+- [lanacion] Después de la función pública, Basavilbaso fue consultor del Banco Mundial, director de Operaciones del Grupo Clarín y vicepresidente de Globant para servicios financieros en Estados Unidos.
+- [lanacion] Maximiliano Kassai, el CEO, tiene pasado en Walmart, Danone, DirecTV y Prosegur Alarms.
+- [na] CAPSA tendrá como objetivo "liderar la transformación operativa y empresarial de la compañía, con foco en la seguridad, la excelencia operativa, la eficiencia, la calidad del servicio, la innovación tecnológica, la sustentabilidad, la integridad y la transparencia".
+- [na] El contrato organiza la gestión a través de ciclos de cinco años, con planes de acción que deberán contemplar metas de inversión, mantenimiento, mejora y expansión de los servicios.
+- [na] El concesionario tendrá a su cargo la operación, el mantenimiento, las inversiones y la expansión.
+- [pagina12] La cifra resulta llamativa si se la compara con el fallo del Ciadi de 2015, cuando la Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés.
+- [pagina12] El Estado entregó así un servicio esencial para 10,7 millones de personas por menos de lo que costó aquel juicio.
+
+===== 12 aafb829e gemma-4-26b-a4b-it parse=ok =====
+TITULAR: El Gobierno concretó la privatización de AySA y la empresa pasó a manos de un consorcio privado
+COMUN (5):
+- El consorcio Compañía Aguas del Plata SA (CAPSA) asumió la conducción del 90% de AySA.
+- La nueva concesión tiene una duración de 30 años, con posibilidad de una prórroga por 10 años más.
+- El nuevo operador se comprometió a realizar inversiones por 2.000 millones de dólares para el período 2027-2031.
+- El 10% restante de las acciones de la empresa permanecerá en manos de los trabajadores.
+- La conducción de la empresa estará a cargo de Emilio Basavilbaso como presidente y Maximiliano Kassai como CEO.
+DIFERENCIAS (7):
+- [cronista] El precio de la licitación fue de u$s 340 millones.
+- [lanacion] El precio de la licitación fue de US$340,2 millones.
+- [lanacion] Durante veinte años, el Estado realizó aportes por US$13.400 millones en subsidios.
+- [lanacion] De los aportes estatales, US$3600 millones se giraron durante la gestión de Malena Galmarini.
+- [cronista] El ministro de Economía, Luis Caputo, destacó que el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA).
+- [pagina12] El Estado entregó el servicio para 10,7 millones de personas.
+- [pagina12] Compara el precio de venta con el fallo del Ciadi de 2015, donde Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés.
+
+===== 13 f48edad7 llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de aumento de tensión bilateral
+COMUN (2):
+- El Comando Sur de Estados Unidos está realizando una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe, cerca de la base naval estadounidense de la bahía de Guantánamo
+- Las maniobras se llevan a cabo en aguas del Caribe
+DIFERENCIAS (5):
+- [tn] Las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de Cuba, en una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder
+- [tn] El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes
+- [tn] El presidente cubano, Miguel Díaz-Canel, prometió el infierno en la tierra a cualquier posible agresor
+- [tn] Los ejercicios de entrenamiento incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas de Estados Unidos contra todas las amenazas hemisféricas, incluidos los narcoterroristas
+- [pagina12] Cuba descarta la salida de sus principales dirigentes de la isla
+
+===== 14 f48edad7 deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la creciente tensión bilateral
+COMUN (3):
+- El Comando Sur de Estados Unidos confirmó que lleva a cabo una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe.
+- Las maniobras se realizan en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.
+- El anuncio se produce en un contexto de aumento de la tensión entre Estados Unidos y Cuba.
+DIFERENCIAS (8):
+- [TN] Las fuerzas militares estadounidenses llevan a cabo los ejercicios como una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder.
+- [Portavoz del Comando Sur de Estados Unidos] El Comando Sur de Estados Unidos está realizando una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe, incluso en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.
+- [Portavoz del Comando Sur de Estados Unidos] No precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana.
+- [Donald Trump] Había declarado que "algo muy espectacular y positivo" ocurriría en Cuba en los próximos dos años, o quizá "antes", cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana.
+- [Miguel Díaz-Canel] Prometió el sábado "el infierno en la tierra" a cualquier posible agresor.
+- [Portavoz del Comando Sur de Estados Unidos] Los ejercicios incluyen "interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas" de Estados Unidos "contra todas las amenazas hemisféricas, incluidos los narcoterroristas".
+- [TN] La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución.
+- [Página 12] Cuba descarta la salida de sus principales dirigentes de la isla.
+
+===== 15 f48edad7 gemma-4-26b-a4b-it parse=ok =====
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en un contexto de creciente tensión bilateral
+COMUN (3):
+- El Comando Sur de Estados Unidos confirmó la realización de maniobras de entrenamiento marítimo y anfibio en el Caribe.
+- Los ejercicios militares se llevan a cabo en las inmediaciones de la base naval de la bahía de Guantánamo.
+- Las maniobras se desarrollan en un periodo de aumento de la tensión entre Estados Unidos y Cuba.
+DIFERENCIAS (6):
+- [TN] Las operaciones son una muestra de presión para que los gobernantes cubanos abandonen el poder.
+- [Portavoz del Comando Sur] Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos para fortalecer capacidades contra amenazas como el narcoterrorismo.
+- [TN] No se precisó si las operaciones están relacionadas con una posible acción militar contra La Habana.
+- [Donald Trump] Declaró que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años o antes respecto a la posibilidad de derrocar a los dirigentes.
+- [Miguel Díaz-Canel] Prometió el infierno en la tierra a cualquier posible agresor.
+- [Página/12] Cuba descarta la salida de sus principales dirigentes de la isla.
+
+===== 16 f48edad7 mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral.
+COMUN (2):
+- El Comando Sur de Estados Unidos está realizando ejercicios de entrenamiento marítimo y anfibio en el Caribe.
+- Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo.
+DIFERENCIAS (7):
+- [clarin] El Comando Sur confirmó que desarrolla una serie de entrenamientos marítimos y anfibios en aguas del Caribe.
+- [tn] Las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de Cuba, en una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder.
+- [tn] El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes, cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana.
+- [tn] El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor.
+- [tn] Los ejercicios de entrenamiento incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas de Estados Unidos contra todas las amenazas hemisféricas, incluidos los narcoterroristas.
+- [tn] La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución.
+- [pagina12] Cuba descarta la salida de sus principales dirigentes de la isla.
+
+===== 17 c26acb22 deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: El Gobierno confirmó el pago de un bono previsional de hasta $70.000 en enero de 2027 para jubilados, pensionados y beneficiarios de prestaciones no contributivas de ANSES
+COMUN (7):
+- El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas que cobran a través de ANSES.
+- El bono se pagará en enero de 2027 junto con los haberes de ese mes.
+- La medida fue oficializada mediante el Decreto 1524/2026 publicado en el Boletín Oficial.
+- El bono alcanza a los titulares de prestaciones contributivas previsionales a cargo de ANSES, a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM) y a los titulares de pensiones no contributivas por vejez, invalidez, madres de siete hijos o más y demás pensiones no contributivas y graciables.
+- Cobrarán los $70.000 íntegros quienes, al sumar todos sus haberes previsionales vigentes, perciban un ingreso igual o inferior al haber mínimo garantizado.
+- El decreto establece que el bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos.
+- El decreto fue firmado por el presidente Javier Milei, el jefe de Gabinete Diego Santilli y la ministra de Capital Humano Sandra Pettovello.
+DIFERENCIAS (21):
+- [iprofesional] El beneficio también incluye a los beneficiarios de la PUAM y a los titulares de pensiones no contributivas con ingresos mínimos.
+- [na] El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor.
+- [na] El cálculo contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual.
+- [tn] El valor del bono está congelado desde marzo de 2024.
+- [tn] Los haberes tendrán un alza de 1,5% en enero a partir de la actualización por inflación de las prestaciones previsionales.
+- [tn] En enero, la jubilación mínima llegaría a $460.603,65 y, con el bono de $70.000, el monto asciende a $530.603,65.
+- [tn] La PUAM quedaría en $368.482,92 y las Pensiones no Contributivas en $322.422,56.
+- [tn] El decreto remarcó que la suma se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores, evitando así que continúen perdiendo su capacidad de compra.
+- [c5n] El haber completo será para quienes perciban hasta la mínima y habrá un esquema proporcional para quienes superen ese ingreso.
+- [cronista] El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026.
+- [cronista] El bono alcanza a jubilados y pensionados del sistema contributivo a cargo de ANSES, incluidos los de regímenes nacionales anteriores, especiales derogados y cajas provinciales o municipales transferidas a la Nación.
+- [cronista] Para cobrarlo, la prestación debe estar vigente en el mismo mes en que se liquide.
+- [cronista] En las pensiones con varios copartícipes, se los considerará como un único titular.
+- [cronista] Las fechas de cobro en enero de 2027 para quienes reciben la jubilación mínima son: lunes 11 de enero para DNI terminados en 0; martes 12 para DNI terminados en 1; miércoles 13 para DNI terminados en 2; jueves 14 para DNI terminados en 3; y viernes 15 para los siguientes.
+- [lanacion] Los titulares de las PNC tienen en enero un reajuste del 1,52%, en concordancia con el aumento de precios registrado en noviembre, que fue del 1,5%.
+- [lanacion] Para las prestaciones que distribuye el organismo previsional se toman los porcentajes de incremento con dos decimales.
+- [lanacion] La jubilación mínima queda en $460.694,40 y, con el bono de $70.000, el total a cobrar es de $530.694,40.
+- [lanacion] La jubilación máxima queda en $3.100.037,11, sin bono.
+- [lanacion] La PUAM queda en $368.555,52 y, con el bono de $70.000, el total a cobrar es de $438.555,52.
+- [lanacion] Las PNC por invalidez o vejez quedan en $322.486,08 y, con el bono de $70.000, el total a cobrar es de $392.486,08.
+- [eldestape] El Gobierno volvió a congelar el bono de $70.000 para jubilados en enero y, si se actualizara por inflación, debería ser más del triple.
+
+===== 18 c26acb22 gemma-4-26b-a4b-it parse=ok =====
+TITULAR: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027
+COMUN (4):
+- El beneficio alcanzará a jubilados, pensionados, beneficiarios de la PUAM y titulares de pensiones no contributivas.
+- El pago se oficializó mediante el Decreto 1524/2026 publicado en el Boletín Oficial.
+- El bono de hasta $70.000 será para quienes perciban ingresos iguales o inferiores al haber mínimo.
+- El adicional tiene carácter no remunerativo y no estará sujeto a descuentos.
+DIFERENCIAS (5):
+- [tn] El aumento por actualización de inflación para los haberes será del 1,5%.
+- [cronista] El aumento por movilidad será del 1,52% basado en la inflación de noviembre de 2026.
+- [lanacion] Las pensiones aumentan un 1,52% y la jubilación mínima con bono llegaría a $530.694,40.
+- [tn] La jubilación mínima con bono ascendería a $530.603,65.
+- [eldestape] El bono debería ser más del triple si se actualizara por inflación.
+
+===== 19 c26acb22 mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027.
+COMUN (3):
+- El bono se pagará en enero de 2027.
+- El bono es para jubilados, pensionados y titulares de pensiones no contributivas.
+- El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM).
+DIFERENCIAS (13):
+- [iprofesional] El beneficio también incluye a los titulares de pensiones no contributivas con ingresos mínimos.
+- [na] El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos.
+- [na] El decreto aclaró que el cálculo contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual.
+- [tn] El valor del bono está congelado desde marzo de 2024.
+- [tn] El decreto fue firmado por el presidente Javier Milei, el jefe de Gabinete, Diego Santilli, y la ministra de Capital Humano, Sandra Pettovello.
+- [tn] El adicional se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores.
+- [c5n] El haber completo será para quienes perciban hasta la mínima y habrá un esquema proporcional para quienes superen ese ingreso.
+- [cronista] El bono se pagará junto con un nuevo aumento por movilidad del 1,52% por la inflación de noviembre de 2026.
+- [cronista] El bono se pagará junto con un nuevo aumento por movilidad del 1,52% por la inflación de noviembre de 2026.
+- [cronista] El bono alcanza a jubilados y pensionados del sistema contributivo a cargo de ANSES, incluidos los de regímenes nacionales anteriores, especiales derogados y cajas provinciales o municipales transferidas a la Nación.
+- [cronista] En las pensiones con varios copartícipes, se los considerará como un único titular.
+- [lanacion] Las PNC reciben un incremento del 1,52%, en concordancia con el aumento de precios registrado en noviembre.
+- [eldestape] El Gobierno volvió a congelar el bono de $70.000 para jubilados en enero.
+
+===== 20 c26acb22 llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027
+COMUN (3):
+- El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM) y a los titulares de pensiones no contributivas
+- El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos
+- El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)
+DIFERENCIAS (4):
+- [tn] La jubilación mínima llegaría a $460.603,65 con el bono de $70.000
+- [cronista] El aumento por movilidad sería del 1,52% por la inflación de noviembre de 2026
+- [lanacion] Las pensiones aumentan un 1,52%; cuáles son las cifras con el bono para el primer mes del año
+- [eldestape] El bono debería ser más del triple si se actualiza por inflación
+
+===== 21 dcf173e8 gemma-4-26b-a4b-it parse=ok =====
+TITULAR: Cotización del dólar oficial y blue este martes 22 de diciembre
+COMUN (2):
+- El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.
+- El dólar tarjeta para servicios digitales y turismo se ubicó en $2151,50.
+DIFERENCIAS (8):
+- [cronista] El dólar blue cotiza a $1690 para la compra y $1710 para la venta.
+- [cronista] El dólar blue subió $5 al comienzo de la semana.
+- [cronista] El dólar mayorista se ubicó en $1651,70 para la venta.
+- [cronista] La brecha entre el blue y el oficial es del 3,32%.
+- [lanacion] El dólar blue operó a $1685 para la compra y $1705 para la venta.
+- [lanacion] El dólar mayorista cotizó a $1628,00.
+- [lanacion] El CCL alcanzó los $1759,48 y el MEP se posicionó en $1664,28 para la venta.
+- [lanacion] El euro registró valores de $1705,00 para la compra y $1815,00 para la venta.
+
+===== 22 dcf173e8 mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: El dólar oficial y el blue subieron este martes 22 de diciembre.
+COMUN (2):
+- El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.
+- El dólar blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta.
+DIFERENCIAS (11):
+- [cronista] El dólar oficial acumula una suba de $25 en lo que va de diciembre.
+- [cronista] El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta.
+- [cronista] El dólar tarjeta para servicios digitales y turismo quedó a $2151,50.
+- [cronista] La brecha entre el blue y el oficial es de 3,32%.
+- [cronista] El dólar blue cotiza $180 por encima de la cotización con la que arrancó 2026.
+- [cronista] El dólar blue se ubica $30 por encima del valor en el que arrancó diciembre.
+- [lanacion] El dólar blue operó a $1705.
+- [lanacion] El dólar mayorista cotizó a $1628,00.
+- [lanacion] El dólar CCL alcanzó los $1759,48.
+- [lanacion] El dólar MEP se posicionó en $1664,28 para la venta.
+
+===== 23 dcf173e8 llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: El dólar oficial y el dólar blue cotizan con estabilidad en la segunda rueda de la semana
+COMUN (2):
+- El dólar oficial cotiza estable en la segunda rueda de la semana
+- El dólar blue sube en la jornada cambiaria de este martes
+DIFERENCIAS (4):
+- [cronista] El dólar oficial hoy martes 22 de diciembre cotiza estable a $ 1605 para la compra y $ 1655 para la venta
+- [lanacion] El dólar oficial cotizó este martes a $1605 para la compra y $1655 para la venta
+- [lanacion] El dólar blue operó a $1685,00 para la compra y $1705,00 para la venta
+- [cronista] El dólar blue hoy martes 22 de diciembre sube $ 5 y se ofrece a $ 1690 para la compra y $ 1710 para la venta
+
+===== 24 dcf173e8 deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: El dólar oficial cotizó a $1605 para la compra y $1655 para la venta, mientras que el blue se ubicó en torno a $1705
+COMUN (3):
+- El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.
+- El dólar blue operó a $1705 para la venta.
+- El dólar tarjeta se ubicó en $2151,50 para la venta.
+DIFERENCIAS (14):
+- [cronista] El dólar blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta.
+- [cronista] El dólar blue se ubica $30 por encima del valor en el que arrancó diciembre, tras el despegue que tuvo en noviembre (sumó $115 y cerró a $1680).
+- [cronista] El dólar blue cotiza $180 por encima de la cotización con la que arrancó 2026 ($1530).
+- [cronista] La brecha entre el blue y el oficial es de 3,32%.
+- [cronista] El dólar oficial acumula una suba de $25 en lo que va de diciembre, tras cerrar noviembre a $1630 (sumó $70).
+- [cronista] El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025 ($1480).
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta, todavía lejos del tope de la banda cambiaria que el BCRA fija hoy en $2020,08.
+- [cronista] Por decisión del Gobierno, desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación.
+- [cronista] Durante diciembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre.
+- [cronista] El Banco Central continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025.
+- [lanacion] El dólar blue operó a $1685,00 para la compra y $1705,00 para la venta.
+- [lanacion] El dólar mayorista cotizó a $1628,00.
+- [lanacion] El CCL alcanzó los $1759,48 y el MEP se posicionó en $1664,28 para la venta.
+- [lanacion] El euro registró valores de $1705,00 para la compra y $1815,00 para la venta.
+
+===== 25 911d6b30 mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: YPF y Shell presentan un proyecto de USD 23.068 millones en Vaca Muerta
+COMUN (7):
+- YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al Régimen de Incentivo para Grandes Inversiones (RIGI) para el desarrollo de las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta.
+- El proyecto prevé una inversión de USD 23.068 millones entre 2026 y 2051.
+- El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén.
+- La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050.
+- La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030.
+- Las compañías proyectan exportaciones por más de USD 52.000 millones durante toda la vida del emprendimiento.
+- El proyecto prevé la perforación de 1163 pozos en Vaca Muerta.
+DIFERENCIAS (12):
+- [Perfil] El proyecto estima que generará exportaciones por USD 52.325 millones.
+- [Cronista] La iniciativa contempla una inversión de USD 23.068 millones entre 2026 y 2051.
+- [Cronista] El proyecto generará 4200 puestos de trabajo directos.
+- [Cronista] El presidente y CEO de YPF, Horacio Marín, anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por USD 189.000 millones.
+- [Cronista] Entre las iniciativas pendientes mencionó varios desarrollos petroleros.
+- [Cronista] En conjunto, las tres iniciativas representan inversiones por aproximadamente USD 44.000 millones durante los próximos 26 años.
+- [La Nación] Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre.
+- [La Nación] La iniciativa será desarrollada a través de una unión transitoria de empresas en la que Shell Argentina tendrá una participación del 45%; YPF, del 25%; Pluspetrol, del 20%, y GyP, del 10%.
+- [La Nación] Las dos áreas están ubicadas en Neuquén y abarcan una superficie de 463 kilómetros cuadrados, de los cuales 242 corresponden a La Escalonada y 221 a Rincón de la Ceniza.
+- [iProfesional] El consorcio proyecta exportaciones por USD 52.325 millones entre 2026 y 2051 en Neuquén.
+- [TN] El desarrollo también contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión.
+- [TN] En materia de empleo, se estima la generación de aproximadamente 4200 puestos de trabajo.
+
+===== 26 911d6b30 llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: YPF y socios presentan solicitud de RIGI para proyecto en Vaca Muerta
+COMUN (6):
+- El proyecto se desarrollará en las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta
+- La inversión prevista es de US$23.068 millones entre 2026 y 2051
+- El proyecto será desarrollado a través de una unión transitoria de empresas integrada por Shell Argentina, YPF, Pluspetrol y Gas y Petróleo del Neuquén
+- La producción de petróleo alcanzará una meseta de 110.000 barriles diarios entre 2030 y 2050
+- La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030
+- El proyecto prevé la perforación de 1163 pozos
+DIFERENCIAS (3):
+- [Cronista] El proyecto generará exportaciones por US$52.325 millones y contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión
+- [TN] El proyecto generará aproximadamente 4200 puestos de trabajo directos
+- [Horacio Marín, presidente y CEO de YPF] La petrolera tiene en carpeta proyectos bajo el RIGI por US$189.000 millones
+
+===== 27 911d6b30 deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: YPF, Shell, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud al RIGI por US$23.068 millones para dos áreas de Vaca Muerta
+COMUN (9):
+- YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al Régimen de Incentivo para Grandes Inversiones (RIGI) para el desarrollo de las áreas La Escalonada y Rincón la Ceniza, en Vaca Muerta.
+- El proyecto contempla una inversión de US$23.068 millones entre 2026 y 2051.
+- La iniciativa abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén.
+- El desarrollo será llevado a cabo mediante una unión transitoria de empresas integrada por Shell Argentina (45%), YPF (25%), Pluspetrol (20%) y Gas y Petróleo del Neuquén (10%).
+- Las compañías prevén perforar 1163 pozos durante la vida del proyecto.
+- Según las estimaciones difundidas por YPF, la producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050.
+- La extracción de gas asociado llegaría a 11,7 millones de metros cúbicos diarios a partir de 2030.
+- El proyecto prevé exportaciones por US$52.325 millones durante toda la vida del emprendimiento.
+- Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado, que en conjunto representan inversiones por aproximadamente US$44.000 millones en un horizonte de 26 años.
+DIFERENCIAS (6):
+- [cronista] El proyecto prevé generar 4200 puestos de trabajo directos.
+- [tn] El desarrollo también contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión.
+- [tn] Se estima la generación de aproximadamente 4200 puestos de trabajo.
+- [lanacion] Del total de la superficie, 242 kilómetros cuadrados corresponden a La Escalonada y 221 a Rincón de la Ceniza.
+- [tn] Del total de la superficie involucrada, 242 kilómetros cuadrados corresponden a La Escalonada y otros 221 a Rincón la Ceniza.
+- [Horacio Marín] El presidente y CEO de YPF anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por US$189.000 millones, incluidas las expansiones, frente a los US$130.000 millones que ya había presentado hasta ese momento.
+
+===== 28 911d6b30 gemma-4-26b-a4b-it parse=ok =====
+TITULAR: YPF y sus socios presentaron una solicitud de RIGI por más de 23.000 millones de dólares para Vaca Muerta
+COMUN (6):
+- YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al RIGI para desarrollar las áreas La Escalonada y Rincón la Ceniza.
+- El proyecto contempla una inversión de 23.068 millones de dólares entre 2026 y 2051.
+- La iniciativa se desarrollará mediante una unión transitoria integrada por Shell Argentina (45%), YPF (25%), Pluspetrol (20%) y Gas y Petróleo del Neuquén (10%).
+- Se prevé la perforación de 1.163 pozos durante la vida del proyecto.
+- La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050.
+- La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030.
+DIFERENCIAS (9):
+- [perfil] Estima que el proyecto generará exportaciones por USD 52.325 millones.
+- [cronista] Prevé generar 4200 puestos de trabajo directos.
+- [cronista] Indica que es el tercer proyecto que impulsa YPF bajo el RIGI para la zona norte de Vaca Muerta.
+- [cronista] Menciona que las tres iniciativas de YPF representan inversiones por aproximadamente u$s 44.000 millones durante los próximos 26 años.
+- [Horacio Marín] Anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por u$s 189.000 millones, incluidas las expansiones, frente a los u$s 130.000 millones que ya había presentado hasta ese momento.
+- [lanacion] Detalla que la superficie de 463 kilómetros cuadrados se divide en 242 para La Escalonada y 221 para Rincón de la Ceniza.
+- [iprofesional] Menciona que el consorcio proyecta exportaciones por u$s 52.325 millones.
+- [tn] El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión.
+- [tn] Estima la generación de aproximadamente 4200 puestos de trabajo.
+
+===== 29 27817b2c llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante que permite la apertura del cabotaje a embarcaciones de bandera extranjera
+COMUN (3):
+- La reforma habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos
+- El oficialismo y sus aliados defendieron el proyecto con el argumento de que se abaratarían costos logísticos
+- La ley abre el transporte marítimo y fluvial entre puertos argentinos a embarcaciones de bandera extranjera
+DIFERENCIAS (5):
+- [cronista] La Cámara de Diputados aprobó el proyecto con 137 votos afirmativos, 102 negativos y 2 abstenciones
+- [lanacion] La propuesta reunió 137 votos afirmativos, 102 rechazos y dos abstenciones
+- [CIARA-CEC] Desde Ciara-CEC celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca
+- [Gobierno] El Gobierno busca bajar costos logísticos
+- [Gremios marítimos] Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional
+
+===== 30 27817b2c deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: Diputados convirtió en ley la reforma del cabotaje y la Marina Mercante que habilita a buques de bandera extranjera a operar entre puertos argentinos
+COMUN (6):
+- La Cámara de Diputados aprobó la reforma del régimen de cabotaje y Marina Mercante que impulsa el Gobierno nacional.
+- La nueva ley habilita a embarcaciones de bandera extranjera a transportar cargas entre puertos argentinos.
+- La iniciativa fue aprobada con 137 votos afirmativos, 102 negativos y 2 abstenciones.
+- El proyecto ya tenía media sanción del Senado.
+- Los promotores del proyecto sostienen que la reforma permitirá reducir costos logísticos.
+- Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.
+DIFERENCIAS (16):
+- [cronista] La iniciativa forma parte del temario de sesiones extraordinarias y fue incluida por el Ejecutivo para cerrar el año con su aprobación.
+- [cronista] El proyecto fue ideado por el ministro de Desregulación y Transformación del Estado, Federico Sturzenegger, y Alejandro Cacace.
+- [cronista] Las advertencias de los gremios sobre las implicancias de la apertura del cabotaje en materia de soberanía sobre las Islas Malvinas tuvieron impacto en las negociaciones parlamentarias.
+- [cronista] El oficialismo y los bloques que responden a los gobernadores reunieron los votos para aprobar la iniciativa.
+- [lanacion] La votación fue conjunta de su texto en general y particular.
+- [lanacion] La nueva ley habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones generales con los nacionales.
+- [lanacion] La sesión incluyó la aprobación del Presupuesto 2027 y el Súper RIGI, y restan debatir un complemento de la ley de ludopatía, cinco tratados internacionales y un régimen para industrias relevantes (RIIR).
+- [lanacion] Es posible que Javier Milei aparezca en los palcos del recinto de la Cámara baja para festejar los triunfos obtenidos en el día.
+- [lanacion] La ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros.
+- [lanacion] La ley se denomina Ley de Cabotaje, Marina Mercante y Admisión Temporaria.
+- [Ciara-CEC] “Desde Ciara-CEC celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca”.
+- [Ciara-CEC] Según estimaciones del Ieral, de la Fundación Mediterránea, actualmente mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos.
+- [Ciara-CEC] “Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo”.
+- [pagina12] La iniciativa contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras.
+- [iprofesional] La votación fue ajustada.
+- [ambito] Los promotores del proyecto sostienen que se abaratarían costos logísticos al habilitar la circulación de buques con banderas extranjeras.
+
+===== 31 27817b2c gemma-4-26b-a4b-it parse=ok =====
+TITULAR: Diputados aprobó la reforma de la ley de Marina Mercante y cabotaje que habilita a buques extranjeros
+COMUN (3):
+- La Cámara de Diputados sancionó la reforma que permite a embarcaciones de bandera extranjera realizar transporte marítimo y fluvial entre puertos argentinos.
+- La nueva normativa busca reducir los costos logísticos mediante la apertura del cabotaje.
+- La votación contó con 137 votos afirmativos, 102 negativos y 2 abstenciones.
+DIFERENCIAS (9):
+- [cronista] La iniciativa consiguió media sanción del Senado en noviembre.
+- [cronista] Las advertencias sobre las implicancias en la soberanía sobre las Islas Malvinas tuvieron impacto en las negociaciones.
+- [lanacion] Tras la aprobación del Presupuesto 2027 y el Súper RIGI, el oficialismo convirtió en ley los cambios en materia de cabotaje y marina mercante.
+- [lanacion] Resta debatir la creación de un mercado de carbono, el Régimen de Incentivos de Inversiones Relevantes (RIIR), una iniciativa contra el juego ilegal y cinco tratados internacionales.
+- [perfil] Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.
+- [lanacion] En el agro celebraron la ley, pero piden cuidar la competencia leal de la bandera local y destrabar trabas burocráticas.
+- [Ciara-CEC] Celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca.
+- [Ciara-CEC] Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo.
+- [pagina12] La iniciativa contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras.
+
+===== 32 27817b2c mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: El Congreso aprobó la reforma de Sturzenegger a la Marina Mercante, permitiendo la entrada de buques extranjeros al cabotaje.
+COMUN (2):
+- La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante que permite la entrada de buques de bandera extranjera al cabotaje.
+- La iniciativa fue aprobada con 137 votos afirmativos, 102 negativos y 2 abstenciones.
+DIFERENCIAS (16):
+- [cronista] La iniciativa consiguió media sanción del Senado en noviembre.
+- [lanacion] El oficialismo y sus aliados defendieron el proyecto con el argumento de que se abaratarían costos logísticos.
+- [ambito] Los promotores del proyecto sostienen que se abaratarían costos logísticos al habilitar la circulación de buques con banderas extranjeras.
+- [perfil] El Gobierno busca bajar costos logísticos, pero los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.
+- [lanacion] La ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros.
+- [pagina12] La iniciativa flexibiliza las reglas del transporte de cargas entre puertos nacionales.
+- [pagina12] Contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras.
+- [lanacion] Es posible que Javier Milei aparezca en los palcos del recinto de la Cámara baja para festejar los triunfos obtenidos en el día de hoy.
+- [lanacion] Resta debatir, además, la creación de un mercado de carbono, el Régimen de Incentivos de Inversiones Relevantes (RIIR) y una iniciativa para combatir el juego ilegal, complementaria a la flamante ley de ludopatía.
+- [lanacion] También cinco tratados internacionales que formaban parte del proyecto de fortalecimiento de la alianza estratégica entre la Argentina y Estados Unidos.
+- [lanacion] Los libertarios procuraron incluir en el temario la mayor cantidad de iniciativas posibles en lo que podría ser la última sesión del período de extraordinarias.
+- [lanacion] En el agro celebraron la ley, pero pidieron cuidar a la bandera local y destrabar trabas burocráticas.
+- [lanacion] La ley abre el transporte marítimo y fluvial entre puertos argentinos a embarcaciones de bandera extranjera, con el objetivo de ampliar la oferta de servicios y generar una mayor competencia.
+- [lanacion] Desde Ciara-CEC celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca.
+- [lanacion] Según la cámara, que citó estimaciones del Ieral, de la Fundación Mediterránea, actualmente mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos.
+- [lanacion] Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo.
+
+===== 33 7c48c59d deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: El dólar oficial cotiza a $1605 para la compra y $1655 para la venta, mientras que el blue se ubica en $1705 para la venta
+COMUN (7):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.
+- El dólar blue se ubica en $1705 para la venta.
+- El dólar tarjeta se sitúa en $2151,50.
+- El dólar blue se ubica $25 por encima del valor con el que arrancó diciembre.
+- El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026.
+- El dólar oficial acumula una suba de $25 en lo que va de diciembre.
+- El dólar oficial se ubica $175 por encima del valor al que concluyó 2025.
+DIFERENCIAS (30):
+- [cronista] El dólar blue baja $5 en la tercera rueda de la semana y se ofrece a $1685 para la compra y $1705 para la venta.
+- [cronista] La brecha entre el blue y el oficial es de 3,32%.
+- [cronista] La brecha entre el blue y el oficial es de 3,02%.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta.
+- [cronista] El tope de la banda cambiaria que el BCRA fija hoy es de $2021,49.
+- [cronista] Desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación.
+- [cronista] Durante diciembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre.
+- [cronista] El Banco Central continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025.
+- [tn] El dólar blue opera a $1685 para la compra y a $1705 para la venta en la Ciudad de Buenos Aires.
+- [tn] El dólar mayorista opera a $1628.
+- [tn] El dólar MEP cotiza a $1664,22.
+- [tn] El dólar CCL cotiza a $1757,68.
+- [tn] El dólar Cripto cotiza a $1737,29.
+- [tn] En lo que va del año el dólar blue aumentó $175 u 11,44%.
+- [tn] En noviembre el blue cerró a $1680.
+- [tn] En octubre el blue finalizó a $1565.
+- [tn] En septiembre el dólar blue cerró el mes en $1560.
+- [tn] En agosto el blue finalizó a $1555.
+- [tn] En julio el dólar blue cerró el mes en $1560.
+- [tn] En junio el blue cerró en $1515.
+- [tn] En mayo el blue finalizó en $1430.
+- [tn] En abril el blue cerró a $1400.
+- [tn] En marzo el blue cerró a $1410.
+- [tn] En febrero el blue finalizó el mes a $1420 y anotó una caída de $50.
+- [tn] En enero de 2026 el blue cerró a $1470.
+- [tn] En 2025 el blue acumuló una suba de $300 y cerró el año a $1530.
+- [tn] En lo que va del año el dólar mayorista subió $173 u 11,89%.
+- [lanacion] Ayer la divisa oficial cerró a $1655 en el Banco Nación, mientras que el dólar blue se ubicó en los $1705 para la misma operación.
+- [c5n] El oficial opera a $1.605 para la compra y $1.655 para la venta en el Banco Nación en la previa de las Fiestas.
+- [clarin] El precio del dólar oficial está en $1.655 para la venta en las pizarras del Banco Nación, mientras que el dólar blue se ubica en $1.705 en el mercado informal.
+
+===== 34 7c48c59d gemma-4-26b-a4b-it parse=ok =====
+TITULAR: Cotización del dólar oficial y blue este miércoles 23 de diciembre
+COMUN (2):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.
+- El dólar blue se ubica en $1705 para la venta.
+DIFERENCIAS (14):
+- [cronista] El dólar blue cotiza a $1685 para la compra.
+- [cronista] La brecha entre el blue y el oficial es de 3,32%.
+- [cronista] El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026 ($1530).
+- [cronista] La brecha entre el blue y el oficial es de 3,02%.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta.
+- [cronista] Durante noviembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre.
+- [cronista] Durante diciembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre.
+- [tn] El dólar blue opera a $1685 para la compra.
+- [tn] El dólar blue aumentó $175 (11,44%) en lo que va del año.
+- [tn] El dólar mayorista opera a $1628.
+- [tn] El dólar mayorista subió un 11,89% en lo que va del año.
+- [tn] Cotizaciones de otros dólares: MEP $1664,22; CCL $1757,68; Cripto $1737,29.
+- [tn] El dólar blue cerró enero de 2026 a $1470.
+- [tn] El dólar blue cerró el año 2025 a $1530.
+
+===== 35 7c48c59d mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: El dólar oficial y el dólar blue cotizan estables este miércoles 23 de diciembre.
+COMUN (2):
+- El dólar oficial cotiza a $1605 para la compra y $1655 para la venta.
+- El dólar blue cotiza a $1685 para la compra y $1705 para la venta.
+DIFERENCIAS (17):
+- [cronista] El dólar blue baja $5 en la tercera rueda de la semana.
+- [cronista] El dólar oficial acumula una suba de $25 en lo que va de diciembre.
+- [cronista] El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025.
+- [cronista] El dólar mayorista se ubica en $1651,70 para la venta.
+- [cronista] La brecha entre el dólar blue y el oficial es de 3,32%.
+- [cronista] El dólar tarjeta para servicios digitales y turismo queda a $2151,50.
+- [cronista] El dólar mayorista está lejos del tope de la banda cambiaria que el BCRA fija hoy en $2021,49.
+- [cronista] Desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación.
+- [cronista] El Banco Central (BCRA) continúa comprando dólares como parte del plan de acumulación de reservas.
+- [lanacion] El dólar oficial cerró ayer a $1605 para la compra y $1655 para la venta.
+- [clarin] El dólar mayorista opera a $1628.
+- [clarin] El dólar MEP cotiza a $1664,22.
+- [clarin] El dólar CCL cotiza a $1757,68.
+- [clarin] El dólar Cripto cotiza a $1737,29.
+- [clarin] El dólar blue aumentó $175 u 11,44% en lo que va del año.
+- [clarin] El dólar blue cerró noviembre a $1680.
+- [clarin] El dólar blue cerró 2025 a $1530.
+
+===== 36 7c48c59d llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: El dólar oficial y el dólar blue cotizan en distintos valores en la Argentina
+COMUN (3):
+- El dólar oficial cotiza estable en las pantallas del Banco Nación
+- El dólar blue opera en el mercado informal
+- La brecha entre el dólar blue y el oficial es de varios por ciento
+DIFERENCIAS (6):
+- [cronista] El dólar blue hoy miércoles 23 de diciembre baja $ 5 en la tercera rueda de la semana y se ofrece a $ 1685 para la compra y $ 1705 para la venta
+- [cronista] La brecha entre el blue y el oficial es de 3,32%
+- [cronista] El dólar tarjeta para servicios digitales y turismo queda a $ 2151,50
+- [lanacion] El dólar oficial cerró ayer a $1605 para la compra y $1655 para la venta
+- [tn] El dólar blue opera a $1685 para la compra y a $1705 para la venta en la Ciudad de Buenos Aires
+- [tn] El dólar blue aumentó $175 u 11,44% en lo que va del año
+
+===== 37 fd9c5ee4 gemma-4-26b-a4b-it parse=ok =====
+TITULAR: La Cámara de Diputados convirtió en ley el Presupuesto 2027 con cambios en las partidas universitarias
+COMUN (4):
+- La Cámara de Diputados aprobó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones.
+- El proyecto incluye modificaciones acordadas en el Senado respecto a los fondos destinados a las universidades nacionales.
+- El peronismo (Unión por la Patria) se abstuvo de votar la iniciativa.
+- El Frente de Izquierda votó en contra del proyecto.
+DIFERENCIAS (12):
+- [tn] El proyecto prevé un crecimiento económico del 4% y una inflación del 18% para diciembre de 2027.
+- [cronista] Un relevamiento de FocusEconomics prevé una inflación de 22,4% para diciembre de 2027.
+- [tn] El dólar oficial se estima en $1600 para fines de este año y de $1847,60 en diciembre de 2027.
+- [tn] La meta de resultado financiero es un superávit del 0,2% del PBI.
+- [tn] Los gastos previstos suman $202,1 billones.
+- [tiempoar] El presupuesto universitario tendrá recursos estimados en 9,3 billones de pesos.
+- [lpo] El acuerdo para las universidades fue gestionado por Patricia Bullrich y Diego Santilli.
+- [lpo] Se incorporaron $598 mil millones para fondos de Discapacidad.
+- [lpo] Se incluyó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo (CENARD).
+- [Germán Martínez] Afirmó que si no hubiera existido el rechazo previo a la propuesta original de financiamiento de universidades, no se habría logrado el acuerdo en el Senado, y sostuvo que el texto no contempla fondos para provincias, pymes, comercios ni discapacidad.
+- [Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano] Recordaron que el aumento de fondos universitarios fue el único ítem que votaron a favor en la sesión anterior y que, al reducirse el importe en la Cámara Alta, no votaron a favor en esta oportunidad.
+- [pagina12] Calificó la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI) como una 'terrible entrega de soberanía'.
+
+===== 38 fd9c5ee4 mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: La Cámara de Diputados aprobó el Presupuesto 2027 con cambios en las partidas universitarias.
+COMUN (5):
+- La Cámara de Diputados aprobó el Presupuesto 2027.
+- El proyecto incluye cambios en las partidas universitarias.
+- El oficialismo contó con el apoyo de sus aliados para la aprobación.
+- El peronismo se abstuvo en la votación.
+- La izquierda votó en contra del proyecto.
+DIFERENCIAS (38):
+- [cronista] El texto que aprobó el Senado no es el que envió el Ejecutivo originalmente ni el que había aprobado Diputados.
+- [cronista] La versión que avaló la Cámara alta incluye acuerdos con los rectores de las universidades nacionales y con los gobernadores.
+- [cronista] La inflación bajaría a 18% interanual a diciembre de 2027.
+- [cronista] La norma anticipa que la baja seguiría en los años siguientes, hasta 10% en 2028 y 6% en 2029.
+- [cronista] El Gobierno atribuye esa baja al equilibrio fiscal y a haber dejado de emitir dinero para financiar el gasto público.
+- [cronista] Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027.
+- [tn] El proyecto había vuelto a la Cámara baja porque el Senado le hizo cambios la semana pasada, principalmente en las partidas universitarias.
+- [tn] El Gobierno calcula que los precios van a subir 18% entre diciembre de 2026 y diciembre de 2027.
+- [tn] La economía va a crecer 4%.
+- [tn] Para el dólar oficial, la previsión es de $1600 a fines de este año y de $1847,60 en diciembre de 2027.
+- [tn] En los salarios, la estimación es de un aumento promedio del 25,4%.
+- [tn] El artículo 1 establece que las cuentas públicas deben cerrar en equilibrio o con superávit.
+- [tn] La meta es un resultado financiero positivo del 0,2% del PBI.
+- [tn] Los gastos previstos suman $202,1 billones.
+- [tn] En la negociación parlamentaria, las partidas crecieron unos $2,6 billones frente al proyecto original.
+- [tn] Germán Martínez, jefe de bloque de Unión por la Patria, aseguró que el texto no contempla plata para las provincias, para las Pymes y comercios.
+- [tn] Germán Martínez aseguró que el texto no especifica las partidas para el sistema de discapacidad.
+- [tn] Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano recordaron que el aumento de los fondos universitarios fue el único ítem que votaron a favor en la sesión de la Cámara de Diputados.
+- [tn] Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano no acompañaron los cambios que introdujo el Senado al proyecto de Presupuesto 2027.
+- [tiempoar] La Cámara de Diputados aceptó las reformas al Presupuesto 2027 que incorporó el Senado.
+- [tiempoar] El oficialismo consiguió quórum con la colaboración de los diputados del PRO; UCR, Adelante Buenos Aires, Por Santa Cruz que forman parte del interbloque Fuerzas del Cambio, una decena de Provincias Unidas, un sector de Argentina Federal, Independencia, Producción y Trabajo, 1 Elijo Catamarca, 1 de La Neuquinidad, y 1 de Encuentro Federal.
+- [tiempoar] German Martínez justificó los motivos por los cuales su bancada decidió abstenerse en la votación sobre el Presupuesto.
+- [tiempoar] Martinez señaló que si no hubiera existido el rechazo en la Cámara de Diputados a la propuesta original de financiamiento de universidades, y si no hubiera habido esa amplia mayoría en defensa de las universidades públicas para llegar a los 11 billones, jamás se hubiera logrado el acuerdo en el Senado de la Nación.
+- [tiempoar] El proyecto sancionado en el debate estableció un presupuesto universitario dividido en dos partidas: una correspondiente a los recursos originales previstos por el Poder Ejecutivo, de 7,4 billones de pesos.
+- [lpo] El gobierno consiguió 144 votos a favor, 85 abstenciones del peronismo y el rechazo de los cuatro legisladores de izquierda, Myriam Bregman, Nicolás Del Caño, Romina Del Pla y Juan Carlos Giordano, junto a Marcela Pagano y Lourdes Arrieta.
+- [lpo] La ley de leyes volvió a Diputados, como cámara de origen del proyecto, después de las modificaciones que se acordaron en el Senado.
+- [lpo] La principal traba era el ajuste sobre las partidas para las universidades, una jurisdicción que el dictamen original del oficialismo mantenía en $7,4 billones cuando la comunidad académica, representada por el Consejo Interuniversitario Nacional (CIN), reclamaba $11 billones.
+- [lpo] La media sanción que se aprobó hace un mes llegó a las manos de los senadores con el artículo 11, referido a las partidas para las universidades, con la suma que pretendía el CIN.
+- [lpo] Patricia Bullrich y Diego Santilli pudieron quebrar la resistencia de las autoridades universitarias y llegaron a un acuerdo con los rectores para que acepten, en total, $9,3 billones.
+- [lpo] Se incorporaron $598 mil millones para los fondos de Discapacidad.
+- [lpo] Se incorporaron recursos para el INTA, el Conicet, el Senasa y el INTI por un 0,35% del valor total de las importaciones que se computen en recaudación aduanera.
+- [lpo] Se incorporó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo.
+- [ambito] El oficialismo diseñó un tratamiento exprés en la sesión.
+- [ambito] También se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante.
+- [ambito] Milei llegó al recinto después de grabar su mensaje en cadena nacional.
+- [pagina12] Diputados también sancionó el plan de gastos oficialista para el próximo año y la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI).
+- [pagina12] La oposición calificó la iniciativa como una terrible entrega de soberanía.
+- [perfil] La iniciativa se aprobó por 144 votos a favor, 6 en contra y 85 abstenciones.
+
+===== 39 fd9c5ee4 llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: La Cámara de Diputados aprobó el Presupuesto 2027 con los cambios introducidos por el Senado
+COMUN (3):
+- El Presupuesto 2027 fue aprobado por la Cámara de Diputados
+- El proyecto incluye cambios en los fondos para las universidades
+- El gobierno logró la aprobación del presupuesto con una amplia mayoría
+DIFERENCIAS (6):
+- [cronista] La inflación bajaría a 18% interanual a diciembre de 2027
+- [tn] La previsión es de $1600 a fines de este año y de $1847,60 en diciembre de 2027 para el dólar oficial
+- [tiempoar] Los recursos estimados para las Universidades Nacional son de 9,3 billones de pesos
+- [Germán Martínez] Si no hubiera existido el rechazo de diputados a la propuesta original sobre universidades, sin esa amplia mayoría para esa defensa, jamás se hubiera logrado el acuerdo en el Senado
+- [Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano] No acompañaron los cambios que introdujo el Senado al proyecto de Presupuesto 2027
+- [lpo] Se incluyeron aumentos para Discapacidad y el CENARD
+
+===== 40 fd9c5ee4 deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: Diputados convirtió en ley el Presupuesto 2027 con los cambios del Senado y el aumento para las universidades
+COMUN (6):
+- La Cámara de Diputados aprobó este martes el Presupuesto 2027, que incluye los cambios introducidos por el Senado.
+- La votación fue de 144 votos a favor, 6 en contra y 85 abstenciones.
+- El peronismo se abstuvo en la votación.
+- El proyecto incluye un aumento en los fondos para las universidades nacionales acordado entre el oficialismo y los rectores.
+- El Gobierno proyecta una inflación del 18% interanual a diciembre de 2027.
+- El Presupuesto 2027 establece como meta sostener el equilibrio fiscal.
+DIFERENCIAS (23):
+- [cronista] La inflación bajaría a 10% en 2028 y 6% en 2029, según las proyecciones oficiales.
+- [cronista] Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027.
+- [cronista] La inflación pasó de 211,4% en 2023 a 117,8% en 2024 y a 31,5% en 2025, según el proyecto.
+- [tn] El Gobierno calcula que la economía crecerá 4% en 2027.
+- [tn] La previsión para el dólar oficial es de $1600 a fines de 2026 y de $1847,60 en diciembre de 2027, una suba del 15,5%.
+- [tn] La estimación de aumento promedio de los salarios es de 25,4%.
+- [tn] La meta es un resultado financiero positivo del 0,2% del PBI, después de pagar los intereses de la deuda.
+- [tn] Los gastos previstos suman $202,1 billones.
+- [tn] Las partidas crecieron unos $2,6 billones frente al proyecto original durante la negociación parlamentaria.
+- [tiempoar] Los recursos estimados para las universidades nacionales son de 9,3 billones de pesos.
+- [tiempoar] El presupuesto universitario se divide en dos partidas: una de 7,4 billones de pesos correspondiente a los recursos originales del Poder Ejecutivo y otra adicional.
+- [Germán Martínez] «Si no hubiera existido el rechazo en la Cámara de Diputados a la propuesta original de financiamiento de universidades, y si no hubiera habido esa amplia mayoría en defensa de las universidades públicas para llegar a los 11 billones, jamás se hubiera logrado el acuerdo en el Senado de la Nación».
+- [Germán Martínez] El texto no contempla «plata para las provincias, para las Pymes y comercios» y «tampoco especifica las partidas para el sistema de discapacidad».
+- [tn] Los diputados de izquierda Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano votaron en contra porque el Senado redujo el aumento de fondos universitarios que habían apoyado en Diputados.
+- [lpo] El dictamen original del oficialismo mantenía las partidas para las universidades en $7,4 billones, mientras el Consejo Interuniversitario Nacional (CIN) reclamaba $11 billones.
+- [lpo] Patricia Bullrich y Diego Santilli acordaron con los rectores que acepten en total $9,3 billones.
+- [lpo] Se incorporaron $598 mil millones para los fondos de Discapacidad.
+- [lpo] Se incorporaron recursos para el INTA, el Conicet, el Senasa y el INTI por un 0,35% del valor total de las importaciones computadas en recaudación aduanera.
+- [lpo] Se incorporó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo (CENARD).
+- [lpo] Además de los cuatro legisladores de izquierda, votaron en contra Marcela Pagano y Lourdes Arrieta.
+- [ambito] También se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante.
+- [ambito] Milei llegó al recinto después de grabar su mensaje en cadena nacional.
+- [pagina12] La oposición calificó al Súper RIGI como una «terrible entrega de soberanía».
+
+===== 41 00f4950a mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: Senadores de La Libertad Avanza y oficialistas se reunieron en restaurantes tras fallida sesión en el Senado.
+COMUN (2):
+- Los senadores de La Libertad Avanza se reunieron en un restaurante tras la fallida sesión en el Senado.
+- Patricia Bullrich no estuvo presente en la reunión de los senadores de La Libertad Avanza.
+DIFERENCIAS (9):
+- [lpo] Los senadores de La Libertad Avanza se fueron a tomar tragos y tocar la guitarra.
+- [lpo] El bloque oficialista almorzó en El Tropezón.
+- [lpo] Hubo Negronis, Fernet, Aperol y caipirinhas.
+- [lpo] Joaquín Benegas Lynch tocó la guitarra.
+- [lpo] Agustín Monteverde publicó un video del bloque interpretando una zamba.
+- [lpo] En la Rosada hubo fastidio con Patricia Bullrich por no haber conseguido el quórum.
+- [lpo] Los libertarios recordaron la frase de Milton Friedman.
+- [pagina12] Los senadores de La Libertad Avanza decidieron ahogar las penas entre tragos y guitarreada.
+- [eldestape] Patricia Bullrich reunió a su equipo con regalos.
+
+===== 42 00f4950a llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: Senadores de La Libertad Avanza celebran con tragos y música después de sesión fallida en el Senado
+COMUN (3):
+- Los senadores de La Libertad Avanza se fueron a tomar tragos y tocar la guitarra después de la sesión fallida en el Senado
+- El bloque oficialista almorzó en El Tropezón
+- Patricia Bullrich no se sumó a la ronda de tragos y música con su bloque
+DIFERENCIAS (4):
+- [lpo] Corrieron Negronis, Fernet con Coca, Aperoles y caipirinhas
+- [lpo] Jugó mal, a media máquina como viene haciendo
+- [lpo] No existen los almuerzos gratis
+- [eldestape] Patricia Bullrich reunió a su equipo con regalos
+
+===== 43 00f4950a deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: Tras la sesión fallida, los senadores libertarios almorzaron con guitarra en El Tropezón y Bullrich no se sumó
+COMUN (4):
+- Los senadores de La Libertad Avanza no lograron el quórum necesario para tratar el acuerdo comercial con Estados Unidos.
+- Tras la sesión fallida, los senadores libertarios almorzaron en el bodegón El Tropezón, a la vuelta del Congreso.
+- Durante el almuerzo hubo una guitarreada.
+- Patricia Bullrich, jefa del bloque, no se sumó al almuerzo.
+DIFERENCIAS (6):
+- [lpo] En el almuerzo se consumieron Negronis, Fernet con Coca, Aperoles y caipirinhas.
+- [lpo] El entrerriano Joaquín Benegas Lynch tocó unas zambas con la guitarra.
+- [lpo] Agustín Monteverde, senador por la Capital, publicó un video en el que todo el bloque interpreta una versión de 'Zamba por vos', un clásico de Alfredo Zitarrosa.
+- [fuentes de Casa de Gobierno] En la Rosada no ocultaban el fastidio con Patricia Bullrich por no haber conseguido el quórum para sesionar: 'Jugó mal, a media máquina como viene haciendo'.
+- [libertarios] Sobre la ausencia de Bullrich en el almuerzo, dijeron: 'No existen los almuerzos gratis', recordando una frase de Milton Friedman.
+- [eldestape] Patricia Bullrich reunió a su equipo con regalos tras la sesión caída.
+
+===== 44 00f4950a gemma-4-26b-a4b-it parse=ok =====
+TITULAR: Los senadores de La Libertad Avanza se reunieron en un restaurante tras la sesión fallida en el Senado
+COMUN (3):
+- El bloque de senadores de La Libertad Avanza almorzó en el restaurante El Tropezón tras no alcanzar el quórum para sesionar.
+- Durante el encuentro hubo música con guitarras.
+- La senadora Patricia Bullrich no participó de la reunión en el restaurante.
+DIFERENCIAS (6):
+- [LPO] El bloque oficialista consumió Negronis, Fernet, Aperol y caipirinhas.
+- [LPO] El senador Joaquín Benegas Lynch tocó la guitarra.
+- [LPO] Agustín Monteverde publicó un video del bloque interpretando 'Zamba por vos'.
+- [Fuentes de Casa de Gobierno a LPO] Manifestaron fastidio con Patricia Bullrich por no haber conseguido el quórum, afirmando que 'jugó mal, a media máquina como viene haciendo'.
+- [Senadores libertarios a LPO] Dijeron que 'no existen los almuerzos gratis'.
+- [Eldestape] Patricia Bullrich reunió a su equipo con regalos.
+
+===== 45 e1449a2f llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: El Niño alcanza su pico máximo y tendrá un impacto significativo en la Argentina y el mundo
+COMUN (3):
+- El fenómeno de El Niño se está prolongando y se espera que continúe durante 2027
+- El calentamiento del océano Pacífico ecuatorial está alterando la circulación atmosférica
+- El Niño forma parte de un ciclo climático natural que involucra cambios en la temperatura del Pacífico ecuatorial y en la circulación atmosférica
+DIFERENCIAS (4):
+- [tiempoar] Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú
+- [perfil] En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA, con ríos crecidos
+- [Inti Bonomo] El pico va a ser en diciembre
+- [lanacion] El licenciado analizó en LN+ la relación entre la nubosidad persistente y las temperaturas frescas de octubre; anticipó que sus efectos se prolongarían durante los primeros meses de 2027
+
+===== 46 e1449a2f deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: El Niño alcanzará su pico máximo en los próximos meses y sus efectos se prolongarían durante 2027
+COMUN (4):
+- El fenómeno de El Niño se aproxima a su punto de máxima intensidad.
+- Las temperaturas del océano Pacífico registraron anomalías significativas.
+- Los efectos del fenómeno continuarán durante buena parte de 2027, incluso después de que comience a debilitarse.
+- El calentamiento del océano altera la circulación atmosférica y favorece la llegada de humedad al centro de la Argentina.
+DIFERENCIAS (12):
+- [tiempoar] El Niño es el más intenso desde que comenzaron los registros modernos, en 1950.
+- [tiempoar] Las temperaturas del Pacífico frente a las costas de Ecuador y Perú registraron anomalías diarias de hasta nueve grados por encima de los valores habituales.
+- [tiempoar] Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos.
+- [tiempoar] En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales.
+- [tiempoar] Los datos surgen del último informe del Centro Internacional para la Investigación del Fenómeno de El Niño (CIIFEN), difundido en diciembre.
+- [tiempoar] La Organización Meteorológica Mundial (OMM) viene alertando desde mediados de año sobre la magnitud que alcanzaría el fenómeno durante el verano del hemisferio sur.
+- [perfil] El Niño alcanzará su pico máximo en enero.
+- [perfil] En Argentina se anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA.
+- [Inti Bonomo] El pico va a ser en diciembre.
+- [Inti Bonomo] El fenómeno seguirá creciendo y sus consecuencias no desaparecerían inmediatamente después de ese máximo.
+- [Inti Bonomo] La nubosidad persistente reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas.
+- [Inti Bonomo] El calentamiento del océano favorece el aporte de humedad hacia la región y la formación de una extensa cobertura nubosa.
+
+===== 47 e1449a2f gemma-4-26b-a4b-it parse=ok =====
+TITULAR: El fenómeno de El Niño presenta un calentamiento marcado en el Pacífico y se aproxima a su punto de máxima intensidad
+COMUN (2):
+- Se registra un calentamiento en el océano Pacífico.
+- El fenómeno de El Niño se encuentra cerca de alcanzar su pico de intensidad.
+DIFERENCIAS (9):
+- [tiempoar] Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú.
+- [tiempoar] Los organismos meteorológicos internacionales advierten que las consecuencias del fenómeno continuarán durante buena parte de 2027.
+- [tiempoar] Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos.
+- [tiempoar] En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales.
+- [perfil] El pico máximo del fenómeno se alcanzará en enero.
+- [perfil] En Argentina se anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA.
+- [Inti Bonomo] El pico va a ser en diciembre.
+- [Inti Bonomo] La presencia persistente de nubes reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas.
+- [Inti Bonomo] El calentamiento del océano puede modificar la circulación atmosférica y favorecer la llegada de humedad al centro de la Argentina.
+
+===== 48 e1449a2f mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: El Niño alcanza su pico de intensidad y se espera que sus efectos se prolonguen hasta 2027.
+COMUN (3):
+- El Niño es el fenómeno más intenso desde 1950.
+- El fenómeno se prolongará durante buena parte de 2027.
+- El Niño implica un calentamiento del Pacífico ecuatorial.
+DIFERENCIAS (9):
+- [tiempoar] Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú.
+- [tiempoar] Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos.
+- [tiempoar] En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales.
+- [tiempoar] La Organización Meteorológica Mundial (OMM) viene alertando sobre la magnitud que alcanzaría el fenómeno durante el verano del hemisferio sur.
+- [perfil] En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA.
+- [lanacion] Inti Bonomo, experto en Ciencias Ambientales, anticipó que el pico del fenómeno será en diciembre.
+- [lanacion] Bonomo explicó que la nubosidad persistente y las temperaturas frescas de octubre están relacionadas con los efectos de El Niño.
+- [lanacion] Bonomo señaló que El Niño implica un calentamiento de una parte del océano que altera procesos oceánicos y atmosféricos.
+- [lanacion] Bonomo explicó que esos cambios favorecen el aporte de humedad hacia el centro de la Argentina y la formación de una extensa cobertura nubosa.
+
+===== 49 ecabf4c2 deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: El Gobierno reúne fondos para cubrir el vencimiento de deuda de enero con bonistas
+COMUN (3):
+- El Gobierno busca cubrir el vencimiento de deuda de enero con acreedores privados.
+- La estrategia de financiamiento incluye la activación de una parte del swap con China.
+- También se suman fondos por la privatización de AySA y un crédito de la CAF.
+DIFERENCIAS (9):
+- [tn] El vencimiento con los bonistas es de US$4400 millones.
+- [cronista] El vencimiento con los bonistas es de US$4500 millones.
+- [tn] Al 17 de diciembre el Tesoro tenía depósitos en dólares por US$1663 millones, según la consultora Outlier.
+- [tn] La privatización de AySA aporta US$340 millones.
+- [tn] La CAF aprobó un crédito por US$250 millones, con desembolso previsto para el 28 de diciembre.
+- [cronista] El Banco Central anunció la activación de US$1788 millones del swap con China.
+- [cronista] El total pedido del swap es de US$5000 millones.
+- [Federico Furiase] Explicó que se ejecutó un tercio del tramo de US$5000 millones ya activados y que, según el contrato, pueden tomarse como de libre disponibilidad; que esto responde a quienes argumentaban que el programa financiero de 2027 no cuadraba porque incluía US$5000 millones de refinanciamiento de deuda local en dólares que no iba a ser posible refinanciar; y que, para que no hubiera duda sobre la capacidad de pago, dijeron que si ese fuera el caso podrían reemplazar ese refinanciamiento con el swap chino.
+- [perfil] El mercado teme que Beijing cobre primero y hay alertas por la independencia del BCRA y una incógnita sobre los vencimientos de julio.
+
+===== 50 ecabf4c2 gemma-4-26b-a4b-it parse=ok =====
+TITULAR: El Gobierno busca cubrir los vencimientos de deuda de enero mediante el uso del swap con China y otros fondos
+COMUN (2):
+- El Gobierno utiliza la activación del swap con China y desembolsos de organismos de crédito para afrontar los pagos de deuda de enero.
+- El objetivo es cubrir los vencimientos de deuda con bonistas previstos para los primeros días de enero.
+DIFERENCIAS (7):
+- [tn] El Gobierno ya habría reunido fondos para cubrir más del 80% del vencimiento.
+- [tn] El monto total a saldar con los acreedores privados es de US$4400 millones.
+- [cronista] El monto total de los vencimientos con bonistas es de US$4500 millones.
+- [cronista] El total pedido asciende a US$5000 millones para cubrir el bache de la falta de emisión de títulos locales en dólares.
+- [cronista] El Banco Central anunció la activación de US$1788 millones del swap con China.
+- [cronista] El Tesoro tenía depósitos en dólares por US$1663 millones al 17 de diciembre, según la consultora Outlier.
+- [Federico Furiase] Explicó que se ejecutó un tercio del tramo de US$5 mil millones activados para reemplazar el refinanciamiento de deuda local que no sería posible realizar.
+
+===== 51 ecabf4c2 mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: El Gobierno argentino activó el swap con China para cubrir el pago de deuda de enero.
+COMUN (3):
+- El Gobierno argentino activó el swap con China para obtener divisas líquidas.
+- El Gobierno argentino está utilizando diversas fuentes de financiamiento para cubrir el pago de deuda de enero.
+- El Gobierno argentino tiene identificados recursos que permitirían cubrir más del 80% de los compromisos previstos para enero.
+DIFERENCIAS (13):
+- [perfil] El Gobierno no tiene acceso al mercado voluntario para renovar deuda.
+- [tn] El Gobierno ya reunió fondos por más del 80% del vencimiento con los bonistas.
+- [tn] El Gobierno sumó distintas fuentes de financiamiento, incluyendo fondos depositados en el Tesoro, ingresos por la privatización de AySA, un nuevo crédito de la CAF y la activación de una parte del swap con China.
+- [tn] El objetivo es saldar los US$4400 millones que vencen con los acreedores privados.
+- [tn] Al 17 de diciembre, el Tesoro tenía depósitos en dólares por US$1663 millones.
+- [tn] El Tesoro recibió un desembolso de casi US$900 millones del FMI.
+- [tn] El Tesoro recibió US$340 millones por la privatización de Agua y Saneamientos Argentinos (AySA).
+- [tn] El Tesoro recibió un crédito por US$250 millones de la CAF.
+- [cronista] El Banco Central anunció la activación de u$s 1788 millones del swap con China.
+- [cronista] El Tesoro debe pagar u$s 4500 millones en los primeros días de enero.
+- [cronista] El total pedido (u$s 5000 millones) cubre el bache de la falta de emisión de títulos locales en dólares.
+- [Federico Furiase] El programa financiero del 2027 no cuadraba porque incluía 5 mil millones de refinanciamiento de deuda local en dólares que no iba a ser posible de refinanciar.
+- [Federico Furiase] El swap chino se usará para reemplazar el refinanciamiento de deuda local en dólares.
+
+===== 52 ecabf4c2 llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: El Gobierno argentino busca cubrir el pago de la deuda de enero con fondos de diversas fuentes
+COMUN (2):
+- El Gobierno argentino está trabajando para cubrir el pago de la deuda de enero
+- Se están utilizando fondos de diversas fuentes, incluyendo un swap con China, para cubrir el vencimiento
+DIFERENCIAS (4):
+- [tn] El Gobierno ya reunió fondos por más del 80% del vencimiento con los bonistas
+- [tn] El objetivo es saldar los US$4400 millones que vencen con los acreedores privados
+- [cronista] El total pedido (u$s 5000 millones) cubre el bache de la falta de emisión de títulos locales en dólares
+- [Federico Furiase] Para que no hubiera duda alguna respecto a la capacidad de pago, es que dijimos que si ese fuera el caso, podríamos reemplazar ese refinanciamiento con el swap chino
+
+===== 53 f12db42d gemma-4-26b-a4b-it parse=ok =====
+TITULAR: Falleció Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango
+COMUN (3):
+- Murió Jorge Bocacci, reconocido por su labor en Titanes en el Ring y su trayectoria en la difusión del tango.
+- El fallecido tenía 81 años.
+- Bocacci se encontraba internado debido a problemas de salud.
+DIFERENCIAS (4):
+- [clarin] Estaba internado en la ciudad de Mar de Ajó.
+- [c5n] Su trayectoria abarca más de medio siglo.
+- [perfil] Estaba internado en el Hospital de Mar de Ajó desde hacía semanas.
+- [perfil] Llegó a la popularidad junto a Martín Karadagián.
+
+===== 54 f12db42d mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: Murió Jorge Bocacci, el histórico presentador de Titanes en el Ring y referente del tango en la radio.
+COMUN (2):
+- Jorge Bocacci falleció a los 81 años.
+- Estaba internado en Mar de Ajó debido a problemas de salud.
+DIFERENCIAS (5):
+- [clarin] Tenía problemas de salud.
+- [c5n] Su trayectoria abarca más de medio siglo.
+- [perfil] El famoso animador sufría de algunos problemas de salud y desde hacía semanas estaba internado en el Hospital de Mar de Ajó.
+- [perfil] Llegó a la popularidad junto a Martín Karadagián.
+- [pagina12] En su extensa carrera radial se destacó como difusor del tango.
+
+===== 55 f12db42d llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio
+COMUN (2):
+- Jorge Bocacci murió a los 81 años
+- Estaba internado debido a problemas de salud
+DIFERENCIAS (5):
+- [c5n] Su trayectoria abarca más de medio siglo
+- [perfil] Llegó a la popularidad junto a Martín Karadagián
+- [pagina12] En su extensa carrera radial se destacó como difusor del tango
+- [clarin] Estaba internado en la ciudad de Mar de Ajó
+- [perfil] El famoso animador sufría de algunos problemas de salud y desde hacía semanas estaba internado en el Hospital de Mar de Ajó
+
+===== 56 f12db42d deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio
+COMUN (4):
+- Jorge Bocacci murió a los 81 años.
+- Bocacci fue el histórico presentador de Titanes en el Ring.
+- Bocacci fue un referente del tango y de la difusión de la música nacional en la radio.
+- Bocacci estaba internado tras atravesar problemas de salud.
+DIFERENCIAS (5):
+- [clarin] Bocacci estaba internado en la ciudad de Mar de Ajó.
+- [c5n] La trayectoria de Bocacci abarca más de medio siglo.
+- [perfil] Bocacci murió este martes.
+- [perfil] Bocacci estaba internado desde hacía semanas en el Hospital de Mar de Ajó.
+- [perfil] Bocacci llegó a la popularidad junto a Martín Karadagián.
+
+===== 57 797abecf mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: Condenan a seis profesionales por la muerte de Diego Maradona
+COMUN (4):
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a seis profesionales por la muerte de Diego Maradona.
+- Leopoldo Luque, el neurocirujano y médico personal de Maradona, recibió una condena de diez años de prisión.
+- Agustina Cosachov, la psiquiatra, fue condenada a nueve años de prisión.
+- Nancy Forlini, la coordinadora de Swiss Medical, recibió una pena de ocho años de prisión.
+DIFERENCIAS (5):
+- [tiempoar] El tribunal rechazó los pedidos de detención inmediata de aquellos condenados con pena mayor a los tres años.
+- [ambito] El proceso llevó más de 8 meses.
+- [tiempoar] El tribunal también dictó veredictos condenatorios contra el psicólogo Carlos Díaz, el coordinador de enfermería Mariano Perroni y el enfermero Carlos Almirón.
+- [pagina12] Según el fallo, seis días antes de la muerte ya había señales: taquicardia, hinchazón, días en cama.
+- [lanacion] El vínculo entre Luque y Maradona comenzó años atrás.
+
+===== 58 797abecf llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: Seis profesionales fueron condenados por la muerte de Diego Maradona
+COMUN (4):
+- El neurocirujano Leopoldo Luque fue condenado a 10 años de prisión
+- La psiquiatra Agustina Cosachov fue condenada a 9 años de prisión
+- La médica Nancy Forlini fue condenada a 8 años de prisión
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro dictó las sentencias
+DIFERENCIAS (5):
+- [tiempoar] El psicólogo Carlos Díaz fue condenado a 4 años de prisión y 5 de inhabilitación
+- [tiempoar] El coordinador de enfermería Mariano Perroni fue condenado a 3 años de prisión y 5 de inhabilitación
+- [tn] La familia de Maradona estuvo presente en la sala durante el juicio
+- [pagina12] Seis días antes de la muerte de Maradona, ya había señales de taquicardia, hinchazón y días en cama, pero nadie hizo nada
+- [lanacion] Leopoldo Luque operó a Diego Maradona de un hematoma subdural en octubre de 2020
+
+===== 59 797abecf deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: Condenaron a Leopoldo Luque a 10 años de prisión y a Agustina Cosachov a 9 años por la muerte de Diego Maradona
+COMUN (6):
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis acusados por la muerte de Diego Maradona.
+- Leopoldo Luque fue condenado a 10 años de prisión.
+- Agustina Cosachov fue condenada a 9 años de prisión.
+- Nancy Forlini fue condenada a 8 años de prisión.
+- El tribunal estuvo integrado por los jueces Alberto Gaig, Alberto Ortolani y Pablo Rolón.
+- La condena a Luque, Cosachov y Forlini fue por homicidio simple con dolo eventual.
+DIFERENCIAS (18):
+- [tiempoar] Luque recibió además 10 años de inhabilitación para ejercer la medicina.
+- [tiempoar] Cosachov recibió 9 años de inhabilitación.
+- [tiempoar] Forlini recibió 8 años de inhabilitación.
+- [tiempoar] Carlos Díaz fue condenado a 4 años de prisión y 5 de inhabilitación.
+- [tiempoar] Mariano Perroni fue condenado a 3 años de prisión y 5 de inhabilitación.
+- [tiempoar] Carlos Almirón fue condenado a 3 años de prisión.
+- [tiempoar] El tribunal rechazó los pedidos de detención inmediata de los condenados con pena mayor a los tres años.
+- [tiempoar] La resolución se conoció tras más de seis meses de debate oral.
+- [ambito] El proceso llevó más de 8 meses.
+- [pagina12] Según el fallo, seis días antes de la muerte ya había señales: taquicardia, hinchazón y días en cama.
+- [lanacion] Luque operó a Maradona de un hematoma subdural en octubre de 2020.
+- [lanacion] La muerte de Maradona ocurrió el 25 de noviembre de 2020.
+- [lanacion] El vínculo entre Luque y Maradona comenzó años atrás, cuando Maradona consultó primero a un cirujano general por problemas de sueño y descanso.
+- [lanacion] Ese especialista realizó el enlace con Luque y su socio, Ariel Sainz, responsables del centro médico Columna Baires.
+- [lanacion] El trabajo conjunto se intensificó tras la llegada de Maradona como entrenador de Gimnasia y Esgrima La Plata.
+- [lanacion] El equipo médico detectó que el confinamiento por la pandemia de coronavirus afectó severamente el estado anímico y emocional de Maradona.
+- [lanacion] La estrategia médica de Luque consistió en un plan denominado 'Maradona fitness', cuyo propósito central fue que Maradona bajara de peso y ganara movilidad para reducir los dolores en su rodilla derecha, operada en 2019.
+- [Leopoldo Luque] Le dije que esto dependía de él, que quería ayudarlo. Me preguntó si tenía auto y me pidió que me fuera. Retrocedí y le dije que él me...
+
+===== 60 797abecf gemma-4-26b-a4b-it parse=ok =====
+TITULAR: Condenaron a los seis acusados por la muerte de Diego Maradona, con penas de hasta diez años de prisión
+COMUN (4):
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis profesionales acusados por la muerte de Diego Maradona.
+- El neurocirujano Leopoldo Luque recibió una condena de diez años de prisión.
+- La psiquiatra Agustina Cosachov fue condenada a nueve años de prisión.
+- Los acusados fueron hallados culpables de homicidio simple con dolo eventual.
+DIFERENCIAS (10):
+- [tiempoar] La psiquiatra Agustina Cosachov recibió además diez años de inhabilitación para ejercer la medicina.
+- [tiempoar] Nancy Forlini, coordinadora de Swiss Medical, recibió ocho años de prisión y ocho de inhabilitación.
+- [tiempoar] El psicólogo Carlos Díaz fue sentenciado a cuatro años de prisión y cinco de inhabilitación.
+- [tiempoar] El coordinador de enfermeros Mariano Perroni recibió tres años de prisión y cinco de inhabilitación.
+- [tiempoar] El enfermero Carlos Almirón fue condenado a tres años de prisión.
+- [tiempoar] El tribunal rechazó los pedidos de detención inmediata para los condenados con penas mayores a tres años.
+- [ambito] El proceso judicial tuvo una duración de más de 8 meses.
+- [pagina12] El fallo señala que seis días antes de la muerte ya existían señales como taquicardia e hinchazón.
+- [lanacion] Leopoldo Luque operó a Maradona de un hematoma subdural en octubre de 2020.
+- [lanacion] Leopoldo Luque relató en una entrevista que su estrategia médica se denominó 'Maradona fitness'.
+
+===== 61 14c31d5b llama-3.3-70b-instruct-fp8-fast parse=ok =====
+TITULAR: Murió Clint Eastwood, leyenda de Hollywood, a los 96 años
+COMUN (4):
+- Clint Eastwood murió a los 96 años
+- Fue un actor y director estadounidense
+- Tenía una carrera de más de seis décadas en la industria cinematográfica
+- Falleció en California
+DIFERENCIAS (9):
+- [tn] Murió en su casa de Carmel, California
+- [cronista] Murió por causas naturales
+- [cronista] Dirigió el drama judicial Jurado N°2 en 2024
+- [pagina12] Tuvo más de 11 nominaciones a los premios Oscar
+- [perfil] Falleció en su rancho de California por causas naturales
+- [c5n] Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby
+- [cronista] Ganó cuatro premios Oscar: dos por la producción y dirección del wéstern Sin perdón y otros dos por desempeñar las mismas funciones en Million Dollar Baby
+- [c5n] La familia sugirió canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado
+- [Susie Arons, portavoz de la familia] El actor murió en su rancho de Carmel, California
+
+===== 62 14c31d5b deepseek-v4.1-flash-1214 parse=ok =====
+TITULAR: Murió Clint Eastwood a los 96 años, leyenda del cine y ganador del Oscar
+COMUN (7):
+- Clint Eastwood murió a los 96 años.
+- La información fue confirmada por una vocera o portavoz de la familia.
+- El actor y director estadounidense falleció en California.
+- Tenía una trayectoria de más de seis décadas en la industria cinematográfica.
+- Ganó cuatro premios Oscar.
+- Fue actor y director, con una carrera que abarcó tanto el frente como detrás de cámara.
+- Su muerte fue confirmada por la familia al New York Times, según tn, y por la portavoz Susie Arons según cronista.
+DIFERENCIAS (22):
+- [tn] Murió el martes 22 de diciembre en su casa de Carmel, California.
+- [tn] Nació en San Francisco el 31 de mayo de 1930.
+- [tn] Su filmografía como director se extendió hasta bien entrados sus noventa, con títulos recientes como Jurado No. 2.
+- [c5n] Vivía en California junto a su familia y llevaba varios meses retirado de los sets.
+- [c5n] La portavoz de su familia también informó las circunstancias de su fallecimiento.
+- [c5n] Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby.
+- [c5n] Sus seres queridos sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.
+- [c5n] La familia declaró: "Se habría sentido honrado".
+- [c5n] En sus últimos días dirigió y hasta actuó.
+- [c5n] Las 10 películas más icónicas incluyen Harry el sucio y Gran Torino.
+- [perfil] Falleció en su rancho de California.
+- [perfil] Falleció por causas naturales.
+- [perfil] Tuvo una carrera de siete décadas.
+- [cronista] Falleció este martes por causas naturales.
+- [cronista] Susie Arons, portavoz de la familia, precisó que murió en su rancho de Carmel, California, según Reuters.
+- [cronista] En 2024 dirigió el drama judicial Jurado N°2.
+- [cronista] Tres años antes dirigió y protagonizó Cry Macho.
+- [cronista] Ganó dos premios Oscar por la producción y dirección de Sin perdón (1992) y otros dos por desempeñar las mismas funciones en Million Dollar Baby (2004).
+- [cronista] Recibió otras siete nominaciones a los premios de la Academia y fue distinguido por el conjunto de su trayectoria.
+- [cronista] En 1986 fue elegido alcalde de Carmel, California.
+- [pagina12] Tuvo más de 11 nominaciones a los premios Oscar.
+- [c5n] Falleció este martes en su casa de Carmel-by-the-Sea acompañado de sus seres queridos.
+
+===== 63 14c31d5b gemma-4-26b-a4b-it parse=ok =====
+TITULAR: Falleció el actor y director Clint Eastwood a los 96 años
+COMUN (4):
+- El legendario actor y director estadounidense murió a los 96 años.
+- El fallecimiento ocurrió en su residencia en California.
+- Eastwood tuvo una trayectoria de varias décadas en la industria cinematográfica.
+- El artista fue ganador de cuatro premios Oscar.
+DIFERENCIAS (7):
+- [TN] Murió este martes 22 de diciembre.
+- [Cronista] El fallecimiento se produjo por causas naturales.
+- [Cronista] Susie Arons, portavoz de la familia, confirmó el hecho.
+- [C5N] Su trayectoria se extendió por siete décadas.
+- [Página12] Tuvo más de 11 nominaciones a los Oscar.
+- [Cronista] Tuvo siete nominaciones a los premios de la Academia.
+- [Familia de Clint Eastwood] Sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.
+
+===== 64 14c31d5b mistral-small-3.1-24b-instruct parse=ok =====
+TITULAR: Murió Clint Eastwood, leyenda del cine, a los 96 años.
+COMUN (3):
+- Clint Eastwood falleció a los 96 años.
+- El actor y director estadounidense murió en su casa de Carmel, California.
+- Eastwood tuvo una carrera de más de seis décadas en la industria cinematográfica.
+DIFERENCIAS (11):
+- [c5n] La información fue confirmada por una vocera de la familia.
+- [tn] La familia confirmó la noticia al New York Times.
+- [c5n] El actor y director, que vivía en California junto a su familia, llevaba varios meses retirado de los sets.
+- [cronista] Eastwood falleció por causas naturales.
+- [c5n] Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby.
+- [pagina12] Eastwood tuvo más de 11 nominaciones a los premios Oscar.
+- [perfil] Eastwood tuvo una carrera de siete décadas.
+- [c5n] Sus seres queridos sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.
+- [cronista] En 2024 dirigió el drama judicial Jurado N°2.
+- [cronista] En 2021 dirigió y protagonizó Cry Macho.
+- [cronista] En 1986, Eastwood incursionó en la política al ser elegido alcalde de Carmel.

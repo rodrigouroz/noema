@@ -1,0 +1,98 @@
+{
+  "6692d760": {
+    "A": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "C": "@cf/google/gemma-4-26b-a4b-it",
+    "D": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "B": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  },
+  "2754aecc": {
+    "A": "@cf/google/gemma-4-26b-a4b-it",
+    "C": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "B": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "D": "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+  },
+  "aafb829e": {
+    "D": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "B": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "A": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "C": "@cf/google/gemma-4-26b-a4b-it"
+  },
+  "f48edad7": {
+    "A": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "B": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "C": "@cf/google/gemma-4-26b-a4b-it",
+    "D": "@cf/mistralai/mistral-small-3.1-24b-instruct"
+  },
+  "c26acb22": {
+    "C": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "B": "@cf/google/gemma-4-26b-a4b-it",
+    "A": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "D": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  },
+  "dcf173e8": {
+    "C": "@cf/google/gemma-4-26b-a4b-it",
+    "B": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "A": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "D": "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+  },
+  "911d6b30": {
+    "B": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "C": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "D": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "A": "@cf/google/gemma-4-26b-a4b-it"
+  },
+  "27817b2c": {
+    "B": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "A": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "C": "@cf/google/gemma-4-26b-a4b-it",
+    "D": "@cf/mistralai/mistral-small-3.1-24b-instruct"
+  },
+  "7c48c59d": {
+    "C": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "A": "@cf/google/gemma-4-26b-a4b-it",
+    "D": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "B": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  },
+  "fd9c5ee4": {
+    "B": "@cf/google/gemma-4-26b-a4b-it",
+    "A": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "C": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "D": "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+  },
+  "00f4950a": {
+    "D": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "A": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "C": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "B": "@cf/google/gemma-4-26b-a4b-it"
+  },
+  "e1449a2f": {
+    "B": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "D": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "C": "@cf/google/gemma-4-26b-a4b-it",
+    "A": "@cf/mistralai/mistral-small-3.1-24b-instruct"
+  },
+  "ecabf4c2": {
+    "C": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "D": "@cf/google/gemma-4-26b-a4b-it",
+    "A": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "B": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  },
+  "f12db42d": {
+    "D": "@cf/google/gemma-4-26b-a4b-it",
+    "A": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "C": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "B": "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+  },
+  "797abecf": {
+    "C": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "D": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "B": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "A": "@cf/google/gemma-4-26b-a4b-it"
+  },
+  "14c31d5b": {
+    "B": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "D": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "A": "@cf/google/gemma-4-26b-a4b-it",
+    "C": "@cf/mistralai/mistral-small-3.1-24b-instruct"
+  }
+}

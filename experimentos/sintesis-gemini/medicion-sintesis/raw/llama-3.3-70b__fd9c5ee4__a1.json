@@ -1,0 +1,469 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:01:22.515Z",
+    "slug": "llama-3.3-70b",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "cluster": "fd9c5ee4",
+    "attempt": 1,
+    "mode": "prompt",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 103154,
+    "input_tokens": 3359,
+    "output_tokens": 3043,
+    "total_tokens": 6402,
+    "est_usd": 0.007840066,
+    "est_neurons": 712.7332727272727,
+    "shape": "response_obj",
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "verbatim_12_count": 9,
+    "max_run_len": 14,
+    "error": null
+  },
+  "extracted_text": {
+    "headline": "El gobierno aprobó el Presupuesto 2027",
+    "sharedFacts": [
+      {
+        "text": "El gobierno aprobó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones en la Cámara de Diputados",
+        "urls": [
+          "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+          "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+        ]
+      },
+      {
+        "text": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos",
+        "urls": [
+          "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+          "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+        ]
+      },
+      {
+        "text": "El gobierno proyecta una inflación del 18% para 2027, lo que representa una disminución con respecto a la inflación prevista para 2026",
+        "urls": [
+          "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+          "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+        ]
+      },
+      {
+        "text": "El presupuesto también incluye un aumento en los salarios, con un aumento promedio del 25,4%",
+        "urls": [
+          "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+          "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+        ]
+      },
+      {
+        "text": "El gobierno busca sostener el equilibrio fiscal, con un resultado financiero positivo del 0,2% del PBI",
+        "urls": [
+          "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+          "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+        ]
+      },
+      {
+        "text": "El presupuesto incluye fondos para el INTA, el Conicet, el Senasa y el INTI, así como una partida extra para el Ente Nacional de Alto",
+        "urls": [
+          "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+          "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+        ]
+      },
+      {
+        "text": "El gobierno logró la sanción del presupuesto por amplia mayoría, con 144 votos a favor y 85 abstenciones",
+        "urls": [
+          "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+          "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+        ]
+      },
+      {
+        "text": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos, según el acuerdo alcanzado con los rectores",
+        "urls": [
+          "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+          "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/"
+        ]
+      },
+      {
+        "text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones",
+        "urls": [
+          "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+          "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/"
+        ]
+      },
+      {
+        "text": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos, según el acuerdo alcanzado con los rectores y los gobernadores",
+        "urls": [
+          "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz",
+          "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+        ]
+      },
+      {
+        "text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones, según lo informado por la Cámara de Diputados",
+        "urls": [
+          "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz",
+          "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/"
+        ]
+      },
+      {
+        "text": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos, según el acuerdo alcanzado con los rectores y los gobernadores, y también incluye fondos para el INTA, el Conicet, el Senasa y el INTI",
+        "urls": [
+          "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/",
+          "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+        ]
+      }
+    ],
+    "attributedClaims": [
+      {
+        "source": "Cronista",
+        "claim": "El gobierno aprobó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones en la Cámara de Diputados",
+        "sourceUrl": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/"
+      },
+      {
+        "source": "TN",
+        "claim": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos",
+        "sourceUrl": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+      },
+      {
+        "source": "Tiempo Argentino",
+        "claim": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos, según el acuerdo alcanzado con los rectores",
+        "sourceUrl": "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+      },
+      {
+        "source": "La Política Online",
+        "claim": "El gobierno logró la sanción del presupuesto por amplia mayoría, con 144 votos a favor y 85 abstenciones",
+        "sourceUrl": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+      },
+      {
+        "source": "Ambito",
+        "claim": "El gobierno busca sostener el equilibrio fiscal, con un resultado financiero positivo del 0,2% del PBI",
+        "sourceUrl": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+      },
+      {
+        "source": "Página 12",
+        "claim": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones",
+        "sourceUrl": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/"
+      },
+      {
+        "source": "Perfil",
+        "claim": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos, según el acuerdo alcanzado con los rectores y los gobernadores",
+        "sourceUrl": "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz"
+      },
+      {
+        "source": "TN",
+        "claim": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos, según el acuerdo alcanzado con los rectores y los gobernadores, y también incluye fondos para el INTA, el Conicet, el Senasa y el INTI",
+        "sourceUrl": "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/"
+      }
+    ],
+    "tones": [
+      {
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/",
+        "tone": "critico"
+      },
+      {
+        "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz",
+        "tone": "descriptivo"
+      }
+    ]
+  },
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3359,
+    "completion_tokens": 3043,
+    "total_tokens": 6402,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 712.79931640625
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+        "span": "aprobo el presupuesto 2027 que incluye los cambios en los fondos para",
+        "field_text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+        "span": "el presupuesto 2027 que incluye los cambios en los fondos para las",
+        "field_text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+        "span": "presupuesto 2027 que incluye los cambios en los fondos para las universidades",
+        "field_text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[10].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+        "span": "aprobo el presupuesto 2027 que incluye los cambios en los fondos para",
+        "field_text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones, según lo informado por la Cámara de Diputados"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[10].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+        "span": "el presupuesto 2027 que incluye los cambios en los fondos para las",
+        "field_text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones, según lo informado por la Cámara de Diputados"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[10].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+        "span": "presupuesto 2027 que incluye los cambios en los fondos para las universidades",
+        "field_text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones, según lo informado por la Cámara de Diputados"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+        "span": "aprobo el presupuesto 2027 que incluye los cambios en los fondos para",
+        "field_text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+        "span": "el presupuesto 2027 que incluye los cambios en los fondos para las",
+        "field_text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+        "span": "presupuesto 2027 que incluye los cambios en los fondos para las universidades",
+        "field_text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones"
+      }
+    ],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 14,
+    "max_run_span": "aprobo el presupuesto 2027 que incluye los cambios en los fondos para las universidades",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 8,
+      "critico": 1
+    },
+    "output": {
+      "headline": "El gobierno aprobó el Presupuesto 2027",
+      "sharedFacts": [
+        {
+          "text": "El gobierno aprobó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones en la Cámara de Diputados",
+          "urls": [
+            "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+          ]
+        },
+        {
+          "text": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+          ]
+        },
+        {
+          "text": "El gobierno proyecta una inflación del 18% para 2027, lo que representa una disminución con respecto a la inflación prevista para 2026",
+          "urls": [
+            "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+          ]
+        },
+        {
+          "text": "El presupuesto también incluye un aumento en los salarios, con un aumento promedio del 25,4%",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+          ]
+        },
+        {
+          "text": "El gobierno busca sostener el equilibrio fiscal, con un resultado financiero positivo del 0,2% del PBI",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+          ]
+        },
+        {
+          "text": "El presupuesto incluye fondos para el INTA, el Conicet, el Senasa y el INTI, así como una partida extra para el Ente Nacional de Alto",
+          "urls": [
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+            "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+          ]
+        },
+        {
+          "text": "El gobierno logró la sanción del presupuesto por amplia mayoría, con 144 votos a favor y 85 abstenciones",
+          "urls": [
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+            "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+          ]
+        },
+        {
+          "text": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos, según el acuerdo alcanzado con los rectores",
+          "urls": [
+            "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+            "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/"
+          ]
+        },
+        {
+          "text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+            "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/"
+          ]
+        },
+        {
+          "text": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos, según el acuerdo alcanzado con los rectores y los gobernadores",
+          "urls": [
+            "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz",
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+          ]
+        },
+        {
+          "text": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones, según lo informado por la Cámara de Diputados",
+          "urls": [
+            "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz",
+            "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/"
+          ]
+        },
+        {
+          "text": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos, según el acuerdo alcanzado con los rectores y los gobernadores, y también incluye fondos para el INTA, el Conicet, el Senasa y el INTI",
+          "urls": [
+            "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/",
+            "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Cronista",
+          "claim": "El gobierno aprobó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones en la Cámara de Diputados",
+          "sourceUrl": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/"
+        },
+        {
+          "source": "TN",
+          "claim": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+        },
+        {
+          "source": "Tiempo Argentino",
+          "claim": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos, según el acuerdo alcanzado con los rectores",
+          "sourceUrl": "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+        },
+        {
+          "source": "La Política Online",
+          "claim": "El gobierno logró la sanción del presupuesto por amplia mayoría, con 144 votos a favor y 85 abstenciones",
+          "sourceUrl": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+        },
+        {
+          "source": "Ambito",
+          "claim": "El gobierno busca sostener el equilibrio fiscal, con un resultado financiero positivo del 0,2% del PBI",
+          "sourceUrl": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+        },
+        {
+          "source": "Página 12",
+          "claim": "El gobierno aprobó el Presupuesto 2027, que incluye los cambios en los fondos para las universidades, con 144 votos a favor y 85 abstenciones",
+          "sourceUrl": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/"
+        },
+        {
+          "source": "Perfil",
+          "claim": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos, según el acuerdo alcanzado con los rectores y los gobernadores",
+          "sourceUrl": "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz"
+        },
+        {
+          "source": "TN",
+          "claim": "El presupuesto incluye un aumento en los fondos para las universidades nacionales, que recibirán 9,3 billones de pesos, según el acuerdo alcanzado con los rectores y los gobernadores, y también incluye fondos para el INTA, el Conicet, el Senasa y el INTI",
+          "sourceUrl": "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/",
+          "tone": "critico"
+        },
+        {
+          "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  },
+  "api_errors": null
+}

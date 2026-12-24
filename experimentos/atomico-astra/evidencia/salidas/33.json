@@ -1,0 +1,670 @@
+{
+  "salida": {
+    "titular": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta, y el blue a $1705 para la venta.",
+    "comun": [
+      "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.",
+      "El dólar blue se ofrece a $1705 para la venta.",
+      "El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026.",
+      "El dólar tarjeta queda a $2151,50.",
+      "El dólar blue se ofrece a $1685 para la compra."
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ubica $25 por encima del valor con el que arrancó diciembre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial acumula una suba de $25 en lo que va de diciembre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial se ubica $175 por encima del valor al que concluyó 2025."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar tarjeta para servicios digitales y turismo queda a $2151,50."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar mayorista se ubica en $1651,70 para la venta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El BCRA fija el tope de la banda cambiaria en $2021,49."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Desde el inicio de 2026 las bandas cambiarias se actualizan al ritmo del último dato de inflación."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,32%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,02%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue baja $5 en la tercera rueda de la semana."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue cerró noviembre a $1680 tras sumar $115."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial cerró noviembre a $1630 tras sumar $70."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial concluyó 2025 a $1480."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue arrancó 2026 a $1530."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Durante diciembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El BCRA continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar mayorista opera a $1628."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar MEP cotiza a $1664,22."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar CCL cotiza a $1757,68."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar Cripto cotiza a $1737,29."
+      },
+      {
+        "quien": "tn",
+        "texto": "En lo que va del año el dólar blue aumentó $175 u 11,44%."
+      },
+      {
+        "quien": "tn",
+        "texto": "En noviembre el blue cerró a $1680."
+      },
+      {
+        "quien": "tn",
+        "texto": "En octubre el blue finalizó a $1565."
+      },
+      {
+        "quien": "tn",
+        "texto": "En septiembre el dólar blue cerró el mes en $1560."
+      },
+      {
+        "quien": "tn",
+        "texto": "En agosto el blue finalizó a $1555."
+      },
+      {
+        "quien": "tn",
+        "texto": "En julio el dólar blue cerró el mes en $1560."
+      },
+      {
+        "quien": "tn",
+        "texto": "En junio el blue cerró en $1515."
+      },
+      {
+        "quien": "tn",
+        "texto": "En mayo el dólar blue finalizó en $1430."
+      },
+      {
+        "quien": "tn",
+        "texto": "En abril el dólar blue cerró a $1400."
+      },
+      {
+        "quien": "tn",
+        "texto": "En marzo el blue cerró a $1410."
+      },
+      {
+        "quien": "tn",
+        "texto": "En febrero el dólar blue finalizó el mes a $1420 y anotó una caída de $50."
+      },
+      {
+        "quien": "tn",
+        "texto": "En enero de 2026 el blue cerró a $1470."
+      },
+      {
+        "quien": "tn",
+        "texto": "En 2025 el blue acumuló una suba de $300 y cerró el año a $1530."
+      },
+      {
+        "quien": "tn",
+        "texto": "En lo que va del año el dólar mayorista subió $173 u 11,89%."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar oficial cerró ayer a $1605 para la compra y $1655 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El blue cerró ayer a $1705."
+      },
+      {
+        "quien": "c5n",
+        "texto": "El oficial opera a $1.605 para la compra y $1.655 para la venta en el Banco Nación en la previa de las Fiestas."
+      },
+      {
+        "quien": "clarin",
+        "texto": "El precio del dólar oficial está en $1.655 para la venta en las pizarras del Banco Nación."
+      },
+      {
+        "quien": "clarin",
+        "texto": "El dólar blue se ubica en $1.705 en el mercado informal."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta, y el blue a $1705 para la venta.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta, y el blue a $1705 para la venta."
+    },
+    "C0": {
+      "original": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación."
+    },
+    "C1": {
+      "original": "El dólar blue se ofrece a $1705 para la venta.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue se ofrece a $1705 para la venta."
+    },
+    "C2": {
+      "original": "El dólar blue se ubica $25 por encima del valor con el que arrancó diciembre.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "alerta": "cifra sin dos medios"
+    },
+    "C3": {
+      "original": "El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "anual": [
+        "cronista",
+        "tn"
+      ],
+      "texto": "El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026."
+    },
+    "C4": {
+      "original": "El dólar oficial acumula una suba de $25 en lo que va de diciembre.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "alerta": "cifra sin dos medios"
+    },
+    "C5": {
+      "original": "El dólar oficial se ubica $175 por encima del valor al que concluyó 2025.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "atribuido": "cronista"
+    },
+    "C6": {
+      "original": "El dólar tarjeta para servicios digitales y turismo queda a $2151,50.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "recorte literal",
+      "alerta": "complemento literal",
+      "texto": "El dólar tarjeta queda a $2151,50.",
+      "atribuido": "cronista"
+    },
+    "C7": {
+      "original": "El dólar mayorista se ubica en $1651,70 para la venta.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "alerta": "cifra sin dos medios"
+    },
+    "C8": {
+      "original": "El BCRA fija el tope de la banda cambiaria en $2021,49.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "alerta": "cifra sin dos medios"
+    },
+    "C9": {
+      "original": "Desde el inicio de 2026 las bandas cambiarias se actualizan al ritmo del último dato de inflación.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "atribuido": "cronista"
+    },
+    "C10": {
+      "original": "El dólar blue se ofrece a $1685 para la compra.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue se ofrece a $1685 para la compra."
+    },
+    "D0": {
+      "original": {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,32%."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La brecha entre el blue y el oficial es de 3,32%."
+    },
+    "D1": {
+      "original": {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,02%."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La brecha entre el blue y el oficial es de 3,02%."
+    },
+    "D2": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar blue baja $5 en la tercera rueda de la semana."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue baja $5 en la tercera rueda de la semana."
+    },
+    "D3": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar blue cerró noviembre a $1680 tras sumar $115."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue cerró noviembre a $1680 tras sumar $115."
+    },
+    "D4": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar oficial cerró noviembre a $1630 tras sumar $70."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar oficial cerró noviembre a $1630 tras sumar $70."
+    },
+    "D5": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar oficial concluyó 2025 a $1480."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar oficial concluyó 2025 a $1480."
+    },
+    "D6": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar blue arrancó 2026 a $1530."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue arrancó 2026 a $1530."
+    },
+    "D7": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Durante diciembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Durante diciembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+    },
+    "D8": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El BCRA continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El BCRA continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025."
+    },
+    "D9": {
+      "original": {
+        "quien": "tn",
+        "texto": "El dólar mayorista opera a $1628."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar mayorista opera a $1628."
+    },
+    "D10": {
+      "original": {
+        "quien": "tn",
+        "texto": "El dólar MEP cotiza a $1664,22."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar MEP cotiza a $1664,22."
+    },
+    "D11": {
+      "original": {
+        "quien": "tn",
+        "texto": "El dólar CCL cotiza a $1757,68."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar CCL cotiza a $1757,68."
+    },
+    "D12": {
+      "original": {
+        "quien": "tn",
+        "texto": "El dólar Cripto cotiza a $1737,29."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar Cripto cotiza a $1737,29."
+    },
+    "D13": {
+      "original": {
+        "quien": "tn",
+        "texto": "En lo que va del año el dólar blue aumentó $175 u 11,44%."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En lo que va del año el dólar blue aumentó $175 u 11,44%."
+    },
+    "D14": {
+      "original": {
+        "quien": "tn",
+        "texto": "En noviembre el blue cerró a $1680."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En noviembre el blue cerró a $1680."
+    },
+    "D15": {
+      "original": {
+        "quien": "tn",
+        "texto": "En octubre el blue finalizó a $1565."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En octubre el blue finalizó a $1565."
+    },
+    "D16": {
+      "original": {
+        "quien": "tn",
+        "texto": "En septiembre el dólar blue cerró el mes en $1560."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En septiembre el dólar blue cerró el mes en $1560."
+    },
+    "D17": {
+      "original": {
+        "quien": "tn",
+        "texto": "En agosto el blue finalizó a $1555."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En agosto el blue finalizó a $1555."
+    },
+    "D18": {
+      "original": {
+        "quien": "tn",
+        "texto": "En julio el dólar blue cerró el mes en $1560."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En julio el dólar blue cerró el mes en $1560."
+    },
+    "D19": {
+      "original": {
+        "quien": "tn",
+        "texto": "En junio el blue cerró en $1515."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En junio el blue cerró en $1515."
+    },
+    "D20": {
+      "original": {
+        "quien": "tn",
+        "texto": "En mayo el dólar blue finalizó en $1430."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En mayo el dólar blue finalizó en $1430."
+    },
+    "D21": {
+      "original": {
+        "quien": "tn",
+        "texto": "En abril el dólar blue cerró a $1400."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En abril el dólar blue cerró a $1400."
+    },
+    "D22": {
+      "original": {
+        "quien": "tn",
+        "texto": "En marzo el blue cerró a $1410."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En marzo el blue cerró a $1410."
+    },
+    "D23": {
+      "original": {
+        "quien": "tn",
+        "texto": "En febrero el dólar blue finalizó el mes a $1420 y anotó una caída de $50."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En febrero el dólar blue finalizó el mes a $1420 y anotó una caída de $50."
+    },
+    "D24": {
+      "original": {
+        "quien": "tn",
+        "texto": "En enero de 2026 el blue cerró a $1470."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En enero de 2026 el blue cerró a $1470."
+    },
+    "D25": {
+      "original": {
+        "quien": "tn",
+        "texto": "En 2025 el blue acumuló una suba de $300 y cerró el año a $1530."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En 2025 el blue acumuló una suba de $300 y cerró el año a $1530."
+    },
+    "D26": {
+      "original": {
+        "quien": "tn",
+        "texto": "En lo que va del año el dólar mayorista subió $173 u 11,89%."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En lo que va del año el dólar mayorista subió $173 u 11,89%."
+    },
+    "D27": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El dólar oficial cerró ayer a $1605 para la compra y $1655 para la venta."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar oficial cerró ayer a $1605 para la compra y $1655 para la venta."
+    },
+    "D28": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El blue cerró ayer a $1705."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El blue cerró ayer a $1705."
+    },
+    "D29": {
+      "original": {
+        "quien": "c5n",
+        "texto": "El oficial opera a $1.605 para la compra y $1.655 para la venta en el Banco Nación en la previa de las Fiestas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El oficial opera a $1.605 para la compra y $1.655 para la venta en el Banco Nación en la previa de las Fiestas."
+    },
+    "D30": {
+      "original": {
+        "quien": "clarin",
+        "texto": "El precio del dólar oficial está en $1.655 para la venta en las pizarras del Banco Nación."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El precio del dólar oficial está en $1.655 para la venta en las pizarras del Banco Nación."
+    },
+    "D31": {
+      "original": {
+        "quien": "clarin",
+        "texto": "El dólar blue se ubica en $1.705 en el mercado informal."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue se ubica en $1.705 en el mercado informal."
+    }
+  }
+}

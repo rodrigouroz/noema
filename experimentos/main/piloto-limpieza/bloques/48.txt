@@ -1,0 +1,49 @@
+===== ORIGEN 48 e1449a2f mistral-small-3.1-24b-instruct =====
+-- ANTES --
+TITULAR: El Niño alcanza su pico de intensidad y se espera que sus efectos se prolonguen hasta 2027.
+COMUN (3):
+- El Niño es el fenómeno más intenso desde 1950.
+- El fenómeno se prolongará durante buena parte de 2027.
+- El Niño implica un calentamiento del Pacífico ecuatorial.
+DIFERENCIAS (9):
+- [tiempoar] Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú.
+- [tiempoar] Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos.
+- [tiempoar] En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales.
+- [tiempoar] La Organización Meteorológica Mundial (OMM) viene alertando sobre la magnitud que alcanzaría el fenómeno durante el verano del hemisferio sur.
+- [perfil] En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA.
+- [lanacion] Inti Bonomo, experto en Ciencias Ambientales, anticipó que el pico del fenómeno será en diciembre.
+- [lanacion] Bonomo explicó que la nubosidad persistente y las temperaturas frescas de octubre están relacionadas con los efectos de El Niño.
+- [lanacion] Bonomo señaló que El Niño implica un calentamiento de una parte del océano que altera procesos oceánicos y atmosféricos.
+- [lanacion] Bonomo explicó que esos cambios favorecen el aporte de humedad hacia el centro de la Argentina y la formación de una extensa cobertura nubosa.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 48 fin=stop --
+TITULAR: El Niño alcanza su pico de intensidad y se espera que sus efectos se prolonguen hasta 2027.
+COMUN (1):
+- El Niño implica un calentamiento del Pacífico ecuatorial.
+DIFERENCIAS (11):
+- [tiempoar] El Niño es el fenómeno más intenso desde 1950.
+- [tiempoar] El fenómeno se prolongará durante buena parte de 2027.
+- [tiempoar] Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú.
+- [tiempoar] Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos.
+- [tiempoar] En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales.
+- [tiempoar] La Organización Meteorológica Mundial (OMM) viene alertando sobre la magnitud que alcanzaría el fenómeno durante el verano del hemisferio sur.
+- [perfil] En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA.
+- [Inti Bonomo] El pico va a ser en diciembre.
+- [lanacion] Bonomo explicó que la nubosidad persistente y las temperaturas frescas de octubre están relacionadas con los efectos de El Niño.
+- [lanacion] Bonomo señaló que El Niño implica un calentamiento de una parte del océano que altera procesos oceánicos y atmosféricos.
+- [lanacion] Bonomo explicó que esos cambios favorecen el aporte de humedad hacia el centro de la Argentina y la formación de una extensa cobertura nubosa.
+-- DESPUES gemma-4-26b-a4b-it llamada 112 fin=stop --
+TITULAR: El Niño alcanza su pico de intensidad y se espera que sus efectos se prolonguen hasta 2027.
+COMUN (1):
+- El Niño implica un calentamiento del Pacífico ecuatorial.
+DIFERENCIAS (11):
+- [tiempoar] El fenómeno de El Niño es el más intenso desde que comenzaron los registros modernos en 1950.
+- [tiempoar] Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú.
+- [tiempoar] Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos.
+- [tiempoar] En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales.
+- [tiempoar] La Organización Meteorológica Mundial (OMM) viene alertando sobre la magnitud que alcanzaría el fenómeno durante el verano del hemisferio sur.
+- [tiempoar] Los organismos meteorológicos internacionales advierten que las consecuencias del fenómeno continuarán durante buena parte de 2027.
+- [perfil] En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA.
+- [perfil] El Niño alcanzará su pico máximo en enero.
+- [Inti Bonomo] El pico va a ser en diciembre.
+- [Inti Bonomo] La nubosidad es una de las claves para comprender el contraste de temperaturas y está vinculada con los efectos de El Niño.
+- [Inti Bonomo] El calentamiento del océano puede modificar la circulación atmosférica y favorecer la llegada de humedad al centro de la Argentina.

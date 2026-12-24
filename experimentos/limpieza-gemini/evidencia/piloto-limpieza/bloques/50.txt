@@ -1,0 +1,40 @@
+===== ORIGEN 50 ecabf4c2 gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: El Gobierno busca cubrir los vencimientos de deuda de enero mediante el uso del swap con China y otros fondos
+COMUN (2):
+- El Gobierno utiliza la activación del swap con China y desembolsos de organismos de crédito para afrontar los pagos de deuda de enero.
+- El objetivo es cubrir los vencimientos de deuda con bonistas previstos para los primeros días de enero.
+DIFERENCIAS (7):
+- [tn] El Gobierno ya habría reunido fondos para cubrir más del 80% del vencimiento.
+- [tn] El monto total a saldar con los acreedores privados es de US$4400 millones.
+- [cronista] El monto total de los vencimientos con bonistas es de US$4500 millones.
+- [cronista] El total pedido asciende a US$5000 millones para cubrir el bache de la falta de emisión de títulos locales en dólares.
+- [cronista] El Banco Central anunció la activación de US$1788 millones del swap con China.
+- [cronista] El Tesoro tenía depósitos en dólares por US$1663 millones al 17 de diciembre, según la consultora Outlier.
+- [Federico Furiase] Explicó que se ejecutó un tercio del tramo de US$5 mil millones activados para reemplazar el refinanciamiento de deuda local que no sería posible realizar.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 50 fin=stop --
+TITULAR: El Gobierno busca cubrir los vencimientos de deuda de enero mediante el uso del swap con China y otros fondos
+COMUN (2):
+- El Gobierno utiliza la activación del swap con China y desembolsos de organismos de crédito para afrontar los pagos de deuda de enero.
+- El objetivo es cubrir los vencimientos de deuda con bonistas previstos para los primeros días de enero.
+DIFERENCIAS (7):
+- [tn] El Gobierno ya habría reunido fondos para cubrir más del 80% del vencimiento.
+- [tn] El monto total a saldar con los acreedores privados es de US$4400 millones.
+- [cronista] El monto total de los vencimientos con bonistas es de US$4500 millones.
+- [cronista] El total pedido asciende a US$5000 millones para cubrir el bache de la falta de emisión de títulos locales en dólares.
+- [cronista] El Banco Central anunció la activación de US$1788 millones del swap con China.
+- [tn] El Tesoro tenía depósitos en dólares por US$1663 millones al 17 de diciembre, según la consultora Outlier.
+- [Federico Furiase] Explicó que se ejecutó un tercio del tramo de US$5 mil millones activados para reemplazar el refinanciamiento de deuda local que no sería posible realizar.
+-- DESPUES gemma-4-26b-a4b-it llamada 114 fin=stop --
+TITULAR: El Gobierno busca cubrir los vencimientos de deuda de enero mediante el uso del swap con China y otros fondos
+COMUN (2):
+- El Gobierno utiliza la activación del swap con China y desembolsos de organismos de crédito para afrontar los pagos de deuda de enero.
+- El objetivo es cubrir los vencimientos de deuda con bonistas previstos para los primeros días de enero.
+DIFERENCIAS (7):
+- [tn] El Gobierno ya habría reunido fondos para cubrir más del 80% del vencimiento.
+- [tn] El monto total a saldar con los acreedores privados es de US$4400 millones.
+- [cronista] El monto total de los vencimientos con bonistas es de US$4500 millones.
+- [cronista] El total pedido asciende a US$5000 millones para cubrir el bache de la falta de emisión de títulos locales en dólares.
+- [cronista] El Banco Central anunció la activación de US$1788 millones del swap con China.
+- [cronista] El Tesoro tenía depósitos en dólares por US$1663 millones al 17 de diciembre, según la consultora Outlier.
+- [Federico Furiase] Explicó que se ejecutó un tercio del tramo de US$5 mil millones activados para reemplazar el refinanciamiento de deuda local que no sería posible realizar.

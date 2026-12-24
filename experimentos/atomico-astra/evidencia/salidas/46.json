@@ -1,0 +1,235 @@
+{
+  "salida": {
+    "titular": "El calentamiento del océano Pacífico ecuatorial altera la circulación atmosférica.",
+    "comun": [
+      "El calentamiento del océano Pacífico ecuatorial altera la circulación atmosférica."
+    ],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "El Niño es el más intenso desde que comenzaron los registros modernos, en 1950."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Las temperaturas del Pacífico frente a las costas de Ecuador y Perú registraron anomalías diarias de hasta nueve grados por encima de los valores habituales."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "En los primeros 300 metros de profundidad del Pacífico ecuatorial se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Los datos surgen del último informe del Centro Internacional para la Investigación del Fenómeno de El Niño (CIIFEN), difundido en diciembre."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "La Organización Meteorológica Mundial (OMM) viene alertando desde mediados de año sobre la magnitud que alcanzaría el fenómeno durante el verano del hemisferio sur."
+      },
+      {
+        "quien": "perfil",
+        "texto": "En Argentina se anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El pico de El Niño va a ser en diciembre."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "La nubosidad persistente reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El calentamiento del océano favorece la llegada de humedad al centro de la Argentina."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "Las consecuencias de El Niño no desaparecerían inmediatamente después de alcanzar su máximo."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Niño alcanzará su pico máximo y sus efectos se prolongarán durante 2027",
+      "estados": [
+        "parcial",
+        "parcial"
+      ],
+      "accion": "reemplazo desde común",
+      "alerta": "pronostico_o_opinion",
+      "texto": "El calentamiento del océano Pacífico ecuatorial altera la circulación atmosférica."
+    },
+    "C0": {
+      "original": "El fenómeno de El Niño se aproxima a su punto de máxima intensidad.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "C1": {
+      "original": "El calentamiento del océano Pacífico ecuatorial altera la circulación atmosférica.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El calentamiento del océano Pacífico ecuatorial altera la circulación atmosférica."
+    },
+    "C2": {
+      "original": "Los efectos del fenómeno se prolongarán durante 2027.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "pendiente",
+      "alerta": "pronostico_o_opinion"
+    },
+    "D0": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El Niño es el más intenso desde que comenzaron los registros modernos, en 1950."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Niño es el más intenso desde que comenzaron los registros modernos, en 1950."
+    },
+    "D1": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Las temperaturas del Pacífico frente a las costas de Ecuador y Perú registraron anomalías diarias de hasta nueve grados por encima de los valores habituales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las temperaturas del Pacífico frente a las costas de Ecuador y Perú registraron anomalías diarias de hasta nueve grados por encima de los valores habituales."
+    },
+    "D2": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos."
+    },
+    "D3": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "En los primeros 300 metros de profundidad del Pacífico ecuatorial se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En los primeros 300 metros de profundidad del Pacífico ecuatorial se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales."
+    },
+    "D4": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Los datos surgen del último informe del Centro Internacional para la Investigación del Fenómeno de El Niño (CIIFEN), difundido en diciembre."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los datos surgen del último informe del Centro Internacional para la Investigación del Fenómeno de El Niño (CIIFEN), difundido en diciembre."
+    },
+    "D5": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "La Organización Meteorológica Mundial (OMM) viene alertando desde mediados de año sobre la magnitud que alcanzaría el fenómeno durante el verano del hemisferio sur."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Organización Meteorológica Mundial (OMM) viene alertando desde mediados de año sobre la magnitud que alcanzaría el fenómeno durante el verano del hemisferio sur."
+    },
+    "D6": {
+      "original": {
+        "quien": "perfil",
+        "texto": "El Niño alcanzará su pico máximo en enero."
+      },
+      "estados": [
+        "sin_respaldo",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D7": {
+      "original": {
+        "quien": "perfil",
+        "texto": "En Argentina se anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En Argentina se anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA."
+    },
+    "D8": {
+      "original": {
+        "quien": "Inti Bonomo",
+        "texto": "El pico de El Niño va a ser en diciembre."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El pico de El Niño va a ser en diciembre."
+    },
+    "D9": {
+      "original": {
+        "quien": "Inti Bonomo",
+        "texto": "La nubosidad persistente reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La nubosidad persistente reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas."
+    },
+    "D10": {
+      "original": {
+        "quien": "Inti Bonomo",
+        "texto": "El calentamiento del océano favorece la llegada de humedad al centro de la Argentina."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El calentamiento del océano favorece la llegada de humedad al centro de la Argentina."
+    },
+    "D11": {
+      "original": {
+        "quien": "Inti Bonomo",
+        "texto": "Las consecuencias de El Niño no desaparecerían inmediatamente después de alcanzar su máximo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las consecuencias de El Niño no desaparecerían inmediatamente después de alcanzar su máximo."
+    }
+  }
+}

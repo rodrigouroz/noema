@@ -1,0 +1,128 @@
+id	referencias	base	moneda	cardinales	susceptible	flexible	vinculos	plazo	ordinal	texto
+2	CT,AT	0	0	0	0	1	1	1	1	La Corte Suprema declaró inconstitucional la cláusula que permitía la reelección de Gildo Insfrán en Formosa
+2	C1,A1	0	0	0	0	1	1	1	1	La Corte Suprema de Justicia de la Nación falló contra el gobernador de Formosa, Gildo Insfrán.
+2	C2,A2	1	1	1	1	1	1	1	1	El máximo tribunal declaró la inconstitucionalidad de una cláusula transitoria de la Constitución provincial.
+2	C3,A3	0	0	0	0	1	1	1	1	La decisión impide que el mandatario se postule para un noveno mandato consecutivo en las elecciones de 2027.
+2	C4,A4	0	0	0	0	1	1	1	1	El fallo fue dictado por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+2	C5,A5	0	0	0	0	0	0	0	0	La resolución fue tomada por unanimidad.
+2	P1	1	1	1	1	1	1	1	1	Eber Solís
+2	P2	0	0	0	0	0	0	0	0	Eber Walter Solís
+5	CT,AT	0	1	1	1	1	1	1	1	El Gobierno concretó la privatización de AySA por 340 millones de dólares.
+5	C1,A1	0	0	0	0	0	0	0	0	El Estado vendió el 90% de las acciones de la empresa de agua y cloacas.
+5	C2,A2	0	0	0	0	0	0	0	0	La operación de privatización de AySA se ha concretado.
+5	C3,A3	0	1	1	1	1	1	1	1	El Gobierno recibirá 340 millones de dólares por la venta.
+11	CT,AT	0	0	0	0	0	0	0	0	AySA pasó a manos privadas tras la licitación de su concesión por 30 años
+11	C1,A1	0	0	0	0	0	0	0	0	La empresa AySA pasó a manos privadas después de 20 años de gestión estatal.
+11	C2,A2	0	0	0	0	0	0	0	0	El consorcio integrado por Rowing y Transclor, a través de Compañía Aguas del Plata SA (CAPSA), adquirió el 90% de las acciones de AySA.
+11	C3,A3	0	0	0	0	0	0	0	0	El monto pagado por el 90% de las acciones fue de 340,2 millones de dólares.
+11	C4,A4	0	0	0	0	0	0	0	0	El 10% restante de las acciones quedó en manos de los trabajadores.
+11	C5,A5	0	0	0	0	0	0	0	0	La concesión se firmó por 30 años, con opción de prórroga por otros 10 años.
+11	C6,A6	0	0	0	0	1	1	1	1	El nuevo operador asumió un compromiso de inversión de 2.000 millones de dólares para el período 2027-2031.
+11	C7,A7	1	1	1	1	1	1	1	1	Emilio Basavilbaso será el presidente de la empresa y Maximiliano Kassai el CEO.
+11	C8,A8	0	0	0	0	0	0	0	0	La empresa tiene más de 10 millones de usuarios en el Área Metropolitana de Buenos Aires (AMBA).
+14	CT,AT	0	0	0	0	0	0	0	0	Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral
+14	C1,A1	0	0	0	0	1	1	1	1	El Comando Sur de Estados Unidos confirmó que realiza una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe.
+14	C2,A2	0	0	0	0	1	1	1	1	Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.
+14	C3,A3	0	0	0	0	0	0	0	0	El anuncio se produce en un contexto de aumento de la tensión entre Estados Unidos y Cuba.
+17	CT,AT	0	0	0	0	1	1	1	1	El Gobierno confirmó el pago de un bono previsional de hasta $70.000 en enero de 2027.
+17	C1,A1	0	0	0	0	1	1	1	1	El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados y pensionados.
+17	C2,A2	1	1	1	1	1	1	1	1	El bono se pagará en enero de 2027.
+17	C3,A3	0	0	0	0	1	1	1	1	El bono alcanza a los titulares de prestaciones contributivas previsionales a cargo de la ANSES.
+17	C4,A4	0	0	0	0	1	1	1	1	El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM).
+17	C5,A5	0	0	0	0	1	1	1	1	El bono también incluye a los titulares de pensiones no contributivas por vejez, invalidez y madres de siete hijos o más.
+17	C6,A6	0	0	0	0	0	0	0	0	El bono fue oficializado mediante el Decreto 1524/2026 publicado en el Boletín Oficial.
+17	C7,A7	0	0	0	0	0	0	0	0	El decreto lleva las firmas del presidente Javier Milei, el jefe de Gabinete Diego Santilli y la ministra de Capital Humano Sandra Pettovello.
+17	C8,A8	0	0	0	0	0	0	0	0	El bono tendrá carácter no remunerativo y no estará sujeto a descuentos.
+17	C9,A9	0	0	0	0	0	0	0	0	El bono no se computará para otros conceptos.
+17	C10,A10	0	0	0	0	0	0	0	0	Cobrarán el monto completo de $70.000 los titulares que, al sumar todos sus haberes previsionales, perciban un ingreso igual o inferior al haber mínimo garantizado.
+17	C11	0	0	0	0	0	0	0	0	El cálculo del bono contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual.
+17	C12,A11	0	0	0	0	1	0	0	0	El bono se pagará junto con los haberes de enero de 2027.
+17	C13,A12	0	0	0	0	1	1	1	1	Los haberes previsionales tendrán un aumento en enero por la actualización por inflación.
+17	P1	0	0	0	0	0	0	0	0	junto con los haberes
+17	P2	0	0	0	0	0	0	0	0	no se computará para otros conceptos
+18	CT,AT	1	1	1	1	1	1	1	1	El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027.
+18	C1,A1	1	1	1	1	1	1	1	1	El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la ANSES.
+18	C2,A2	1	1	1	1	1	1	1	1	El bono de hasta $70.000 se pagará en enero de 2027.
+18	C3,A3	0	0	0	0	0	0	0	0	La medida fue oficializada mediante el Decreto 1524/2026 publicado en el Boletín Oficial.
+18	C4,A4	0	0	0	0	0	0	0	0	El monto completo de $70.000 será para quienes perciban ingresos iguales o inferiores al haber mínimo.
+18	C5,A5	0	0	0	0	0	0	0	0	El adicional tiene carácter no remunerativo y no estará sujeto a descuentos.
+18	P1	0	0	0	0	0	0	0	0	no remunerativo
+18	P2	0	0	0	1	1	1	1	1	no estará sujeto a descuentos
+21	CT,AT	1	1	1	1	1	1	1	1	Cotización del dólar oficial y blue este martes 22 de diciembre
+21	C1,A1	1	1	1	1	1	1	1	1	El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.
+21	C2,A2	0	0	0	0	0	0	0	0	El dólar tarjeta para servicios digitales y turismo se ubicó en $2151,50.
+27	CT,AT	1	1	1	1	1	1	1	1	YPF, Shell, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud al RIGI por US$23.068 millones para un proyecto en Vaca Muerta.
+27	C1,A1	1	1	1	1	1	1	1	1	YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al RIGI para desarrollar las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta.
+27	C2,A2	0	1	1	1	1	1	1	1	El proyecto contempla una inversión de US$23.068 millones entre 2026 y 2051.
+27	C3,A3	0	0	0	0	1	1	1	1	El desarrollo abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén.
+27	C4,A4	0	0	0	0	1	1	1	1	La iniciativa será desarrollada a través de una unión transitoria de empresas integrada por Shell Argentina con 45%, YPF con 25%, Pluspetrol con 20% y Gas y Petróleo del Neuquén con 10%.
+27	C5,A5	1	1	1	1	1	1	1	1	Las compañías prevén perforar 1163 pozos durante la vida del proyecto.
+27	C6,A6	1	1	1	1	1	1	1	1	La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050.
+27	C7,A7	0	0	0	0	1	1	1	1	La extracción de gas asociado llegaría a 11,7 millones de metros cúbicos diarios a partir de 2030.
+27	C8,A8	0	0	0	0	0	0	0	0	El proyecto prevé exportaciones por US$52.325 millones durante toda la vida del emprendimiento.
+27	C9,A9	0	0	0	0	0	0	0	0	Es la tercera solicitud de ingreso al RIGI que completa YPF.
+27	C10,A10	0	0	0	0	0	0	1	1	En conjunto, las tres iniciativas representan inversiones por aproximadamente US$44.000 millones en un horizonte de 26 años.
+27	P1	1	1	1	1	1	0	0	0	tercera solicitud
+27	P2	0	1	1	1	1	1	1	1	US$44.000 millones
+27	P3	1	1	1	1	1	1	1	1	26 años
+30	CT,AT	0	0	0	0	1	1	1	1	Diputados convirtió en ley la reforma del régimen de cabotaje y Marina Mercante que habilita a buques de bandera extranjera a operar entre puertos argentinos.
+30	C1,A1	0	0	0	0	1	1	1	1	La Cámara de Diputados aprobó la reforma del régimen de cabotaje y Marina Mercante.
+30	C2,A2	0	0	0	0	0	0	0	0	La nueva ley habilita a embarcaciones de bandera extranjera a transportar cargas entre puertos argentinos.
+30	C3,A3	0	0	0	0	1	1	1	1	La votación en Diputados fue de 137 votos afirmativos, 102 negativos y 2 abstenciones.
+30	C4	0	0	0	0	0	0	0	0	El proyecto había obtenido media sanción del Senado en noviembre.
+30	C5,A4	0	0	0	0	1	1	1	1	La iniciativa forma parte del temario de sesiones extraordinarias.
+30	C6,A5	0	0	0	0	0	0	0	0	Los promotores del proyecto sostienen que la reforma permitiría reducir costos logísticos.
+30	C7	0	0	0	0	0	0	0	0	Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.
+30	P1	1	1	1	1	1	1	1	1	gremios marítimos
+30	P2	0	0	0	0	0	0	0	0	empleo nacional
+30	P3	1	1	1	1	1	1	1	1	impacto
+34	CT,AT	1	1	1	1	1	1	1	1	Cotización del dólar oficial y blue este miércoles 23 de diciembre
+34	C1,A1	1	1	1	1	1	1	1	1	El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.
+34	C2,A2	1	1	1	1	1	1	1	1	El dólar blue se ubica en $1705 para la venta.
+34	C3,A3	0	0	0	0	0	0	0	0	El dólar tarjeta para servicios digitales y turismo cotiza a $2151,50.
+40	CT,AT	1	1	1	1	1	1	1	1	La Cámara de Diputados convirtió en ley el Presupuesto 2027 con los cambios del Senado.
+40	C1,A1	1	1	1	1	1	1	1	1	La Cámara de Diputados aprobó el Presupuesto 2027.
+40	C2,A2	0	0	0	0	1	1	1	1	La votación fue de 144 votos a favor, 6 en contra y 85 abstenciones.
+40	C3,A3	0	0	0	0	0	0	0	0	El peronismo se abstuvo en la votación.
+40	C4,A4	0	0	0	0	0	0	0	0	El proyecto había vuelto a Diputados porque el Senado le introdujo cambios.
+40	C5,A5	0	0	0	0	1	1	1	1	Los cambios del Senado incluyeron modificaciones en las partidas universitarias.
+40	C6,A6	0	0	0	0	0	0	0	0	El presupuesto universitario acordado asciende a 9,3 billones de pesos.
+40	C7,A7	0	0	0	0	1	1	1	1	El Gobierno proyecta una inflación del 18% para diciembre de 2027.
+40	C8	0	0	0	0	0	0	0	0	El Gobierno proyecta un crecimiento económico del 4% para 2027.
+40	C9	0	0	0	0	0	0	0	0	El artículo 1 establece que las cuentas públicas deben cerrar en equilibrio o con superávit.
+40	C10	0	0	0	0	0	0	0	0	La meta de resultado financiero positivo es del 0,2% del PBI.
+40	C11	0	0	0	0	0	0	0	0	Los gastos previstos suman 202,1 billones de pesos.
+40	P1	0	0	1	1	1	1	1	1	4%
+43	CT,AT	0	0	0	0	1	1	1	1	Senadores de La Libertad Avanza almorzaron con guitarra en El Tropezón tras la sesión fallida del Senado.
+43	C1,A1	0	0	0	0	0	0	0	0	La sesión del Senado no alcanzó el quórum necesario para tratar el acuerdo comercial con Estados Unidos.
+43	C2,A2	0	0	0	0	1	1	1	1	Los senadores de La Libertad Avanza almorzaron en el bodegón El Tropezón, a la vuelta del Congreso.
+43	C3,A3	0	0	0	0	0	0	0	0	Durante el almuerzo en El Tropezón hubo una guitarreada.
+43	C4,A4	0	0	0	0	0	0	0	0	Patricia Bullrich no se sumó al almuerzo de los senadores libertarios en El Tropezón.
+47	CT,AT	0	0	0	0	0	0	0	0	El fenómeno de El Niño presenta un calentamiento marcado en el océano Pacífico.
+47	C1,A1	0	0	0	0	0	0	0	0	El fenómeno de El Niño implica un calentamiento en el océano Pacífico.
+47	C2,A2	0	0	0	0	0	0	0	0	El fenómeno de El Niño altera los procesos oceánicos y atmosféricos.
+50	CT,AT	0	0	0	0	0	0	0	0	El Gobierno utiliza el swap con China y otros fondos para afrontar los vencimientos de deuda de enero
+50	C1,A1	0	0	0	0	0	0	0	0	El Gobierno busca cubrir los pagos de deuda previstos para los primeros días de enero.
+50	C2,A2	0	0	0	0	0	0	0	0	La activación del swap con China es una de las fuentes de financiamiento para cumplir con los compromisos.
+50	C3,A3	0	0	0	0	0	0	0	0	El Tesoro cuenta con recursos provenientes de organismos de crédito y de procesos de privatización.
+56	CT,AT	0	0	0	0	1	1	1	1	Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio.
+56	C1,A1	1	1	1	1	1	1	1	1	Jorge Bocacci murió a los 81 años.
+56	C2,A2	1	1	1	1	1	1	1	1	Jorge Bocacci fue el histórico presentador de Titanes en el Ring.
+56	C3,A3	1	1	1	1	1	1	1	1	Jorge Bocacci fue un referente del tango en la radio.
+56	C4,A4	0	0	0	0	1	1	1	1	Jorge Bocacci estaba internado tras atravesar problemas de salud.
+59	CT,AT	0	0	0	0	0	0	0	0	La Justicia de San Isidro condenó a los seis acusados por la muerte de Diego Maradona, con penas de hasta diez años de prisión para Leopoldo Luque.
+59	C1,A1	0	0	0	0	1	1	1	1	El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis acusados por la muerte de Diego Maradona.
+59	C2,A2	0	0	1	1	1	1	1	1	Leopoldo Luque fue condenado a diez años de prisión.
+59	C3,A3	0	0	1	1	1	1	1	1	Agustina Cosachov fue condenada a nueve años de prisión.
+59	C4,A4	0	0	0	0	1	1	1	1	Nancy Forlini fue condenada a ocho años de prisión.
+59	C5	0	0	0	0	0	0	0	0	Carlos Díaz fue condenado a cuatro años de prisión.
+59	C6	0	0	0	0	0	0	0	0	Mariano Perroni fue condenado a tres años de prisión.
+59	C7	0	0	0	0	0	0	0	0	Carlos Almirón fue condenado a tres años de prisión.
+59	C8,A5	0	0	0	0	0	0	0	0	El tribunal estuvo integrado por los jueces Alberto Gaig, Alberto Ortolani y Pablo Rolón.
+59	C9,A6	0	0	0	0	0	0	0	0	La sentencia se conoció tras un juicio oral que duró más de seis meses.
+63	CT,AT	1	1	1	1	1	1	1	1	Murió el actor y director estadounidense Clint Eastwood a los 96 años
+63	C1,A1	1	1	1	1	1	1	1	1	Clint Eastwood falleció a los 96 años.
+63	C2,A2	0	0	0	0	0	0	0	0	El actor y director era estadounidense.
+63	C3,A3	0	0	0	0	0	0	0	0	El deceso ocurrió en California.
+63	C4,A4	0	0	0	0	0	0	0	0	Eastwood fue una figura destacada del cine como actor y director.
+63	C5,A5	0	0	0	0	0	0	0	0	El artista fue ganador de cuatro premios Oscar.

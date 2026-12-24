@@ -1,0 +1,528 @@
+{
+  "salida": {
+    "titular": "La Corte Suprema declaró inconstitucional la cláusula que habilitaba a Gildo Insfrán a postularse para un noveno mandato como gobernador de Formosa.",
+    "comun": [
+      "La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa.",
+      "La cláusula transitoria cuarta había sido incorporada en la reforma constitucional de 2025.",
+      "La cláusula transitoria cuarta establecía que el mandato de Insfrán en ejercicio al momento de la reforma debía considerarse como el primer período.",
+      "La Corte Suprema falló por unanimidad.",
+      "El fallo impide que Gildo Insfrán se postule para un noveno mandato consecutivo como gobernador de Formosa en las elecciones de 2027.",
+      "Gildo Insfrán lleva más de tres décadas al frente del Ejecutivo provincial de Formosa.",
+      "El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección de Insfrán.",
+      "La Corte Suprema había declarado en 2024 la inconstitucionalidad de la reelección indefinida en Formosa.",
+      "Gildo Insfrán criticó el fallo de la Corte Suprema.",
+      "Gildo Insfrán afirmó que la decisión de la Corte Suprema condiciona el escenario electoral de 2027.",
+      "Gildo Insfrán sostuvo que el fallo se basa en discutibles argumentos de naturaleza política.",
+      "Gildo Insfrán dijo que el fallo sienta un peligroso precedente para el federalismo argentino.",
+      "Gildo Insfrán afirmó que su prioridad actual es atender las consecuencias del fenómeno hídrico que afecta a la región.",
+      "Gildo Insfrán dijo que nunca se doblegó ante los poderosos."
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "La Corte Suprema otorgó un plazo de cinco días hábiles a la Procuración General para que se pronunciara sobre la cuestión."
+      },
+      {
+        "quien": "tn",
+        "texto": "La Confederación Frente Amplio Formoseño impugnó la cláusula transitoria cuarta."
+      },
+      {
+        "quien": "lpo",
+        "texto": "El fallo preocupa a los gobernadores Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil, quienes enfrentan impugnaciones a sus intentos de ir por un nuevo mandato."
+      },
+      {
+        "quien": "lpo",
+        "texto": "La Corte Suprema sostuvo que la cláusula transitoria atenta contra el principio republicano de gobierno y desconoce la Constitución Nacional."
+      },
+      {
+        "quien": "lpo",
+        "texto": "La Corte Suprema sostuvo que la cláusula se dictó solo para beneficiar de manera directa a Insfrán."
+      },
+      {
+        "quien": "lpo",
+        "texto": "La Corte Suprema afirmó que la historia política de Argentina es trágicamente pródiga en experimentos institucionales que intentaron forzar los principios republicanos."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Jaldo y Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El fallo de la Corte se conoció este martes."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Eduardo Casal opinó que la cláusula transitoria cuarta no satisface las exigencias del sistema republicano de gobierno consagrado por la Constitución Nacional."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Allegados al oficialismo provincial sostenían que a partir del dictamen de Casal eran pocas las chances de que la Corte fallara con una postura diferente."
+      },
+      {
+        "quien": "clarin",
+        "texto": "Sectores del oficialismo, de la UCR y del PRO celebraron el fallo."
+      },
+      {
+        "quien": "clarin",
+        "texto": "Patricia Bullrich publicó un mensaje tras el fallo."
+      },
+      {
+        "quien": "clarin",
+        "texto": "Francisco Paoltroni grabó un video tras el fallo."
+      },
+      {
+        "quien": "clarin",
+        "texto": "Referentes del PJ estimaron sobre los casos de Tucumán y Salta: 'Los van a cagar a ellos también'."
+      },
+      {
+        "quien": "clarin",
+        "texto": "El PJ hizo silencio ante el fallo sobre Formosa, pese a que Insfrán es presidente del Congreso nacional partidario."
+      },
+      {
+        "quien": "ambito",
+        "texto": "Osvaldo Jaldo ya elevó su defensa al máximo tribunal."
+      },
+      {
+        "quien": "ambito",
+        "texto": "Gustavo Sáenz demora la definición sobre su reelección."
+      },
+      {
+        "quien": "ambito",
+        "texto": "Raúl Jalil convive con una sucesión que no termina de ordenarse."
+      },
+      {
+        "quien": "na",
+        "texto": "La decisión de la Corte alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado por la cláusula para competir por un tercer mandato consecutivo."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Insfrán dijo: 'Las cuestiones electorales las discutiremos el año que viene'."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Insfrán se pronunció a través de un comunicado dirigido a los habitantes de la provincia."
+      },
+      {
+        "quien": "perfil",
+        "texto": "La dirigente opositora formoseña Gabriela Neme advirtió que Insfrán buscará impulsar a su hija o a su hermano como reemplazo."
+      },
+      {
+        "quien": "perfil",
+        "texto": "La sentencia bloquea cualquier enroque con el vicegobernador Eber Solis hasta 2031."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "La Corte Suprema declaró inconstitucional la cláusula que habilitaba a Gildo Insfrán a postularse para un noveno mandato como gobernador de Formosa.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema declaró inconstitucional la cláusula que habilitaba a Gildo Insfrán a postularse para un noveno mandato como gobernador de Formosa."
+    },
+    "C0": {
+      "original": "La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa."
+    },
+    "C1": {
+      "original": "La cláusula transitoria cuarta había sido incorporada en la reforma constitucional de 2025.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La cláusula transitoria cuarta había sido incorporada en la reforma constitucional de 2025."
+    },
+    "C2": {
+      "original": "La cláusula transitoria cuarta establecía que el mandato de Insfrán en ejercicio al momento de la reforma debía considerarse como el primer período.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La cláusula transitoria cuarta establecía que el mandato de Insfrán en ejercicio al momento de la reforma debía considerarse como el primer período."
+    },
+    "C3": {
+      "original": "La Corte Suprema falló por unanimidad.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema falló por unanimidad."
+    },
+    "C4": {
+      "original": "El fallo impide que Gildo Insfrán se postule para un noveno mandato consecutivo como gobernador de Formosa en las elecciones de 2027.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El fallo impide que Gildo Insfrán se postule para un noveno mandato consecutivo como gobernador de Formosa en las elecciones de 2027."
+    },
+    "C5": {
+      "original": "Gildo Insfrán lleva más de tres décadas al frente del Ejecutivo provincial de Formosa.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Gildo Insfrán lleva más de tres décadas al frente del Ejecutivo provincial de Formosa."
+    },
+    "C6": {
+      "original": "El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección de Insfrán.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección de Insfrán."
+    },
+    "C7": {
+      "original": "La Corte Suprema había declarado en 2024 la inconstitucionalidad de la reelección indefinida en Formosa.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema había declarado en 2024 la inconstitucionalidad de la reelección indefinida en Formosa."
+    },
+    "C8": {
+      "original": "Gildo Insfrán criticó el fallo de la Corte Suprema.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Gildo Insfrán criticó el fallo de la Corte Suprema."
+    },
+    "C9": {
+      "original": "Gildo Insfrán afirmó que la decisión de la Corte Suprema condiciona el escenario electoral de 2027.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Gildo Insfrán afirmó que la decisión de la Corte Suprema condiciona el escenario electoral de 2027."
+    },
+    "C10": {
+      "original": "Gildo Insfrán sostuvo que el fallo se basa en discutibles argumentos de naturaleza política.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Gildo Insfrán sostuvo que el fallo se basa en discutibles argumentos de naturaleza política."
+    },
+    "C11": {
+      "original": "Gildo Insfrán dijo que el fallo sienta un peligroso precedente para el federalismo argentino.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Gildo Insfrán dijo que el fallo sienta un peligroso precedente para el federalismo argentino."
+    },
+    "C12": {
+      "original": "Gildo Insfrán afirmó que su prioridad actual es atender las consecuencias del fenómeno hídrico que afecta a la región.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Gildo Insfrán afirmó que su prioridad actual es atender las consecuencias del fenómeno hídrico que afecta a la región."
+    },
+    "C13": {
+      "original": "Gildo Insfrán dijo que nunca se doblegó ante los poderosos.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Gildo Insfrán dijo que nunca se doblegó ante los poderosos."
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "La Corte Suprema otorgó un plazo de cinco días hábiles a la Procuración General para que se pronunciara sobre la cuestión."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema otorgó un plazo de cinco días hábiles a la Procuración General para que se pronunciara sobre la cuestión."
+    },
+    "D1": {
+      "original": {
+        "quien": "tn",
+        "texto": "La Confederación Frente Amplio Formoseño impugnó la cláusula transitoria cuarta."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Confederación Frente Amplio Formoseño impugnó la cláusula transitoria cuarta."
+    },
+    "D2": {
+      "original": {
+        "quien": "lpo",
+        "texto": "El fallo preocupa a los gobernadores Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil, quienes enfrentan impugnaciones a sus intentos de ir por un nuevo mandato."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El fallo preocupa a los gobernadores Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil, quienes enfrentan impugnaciones a sus intentos de ir por un nuevo mandato."
+    },
+    "D3": {
+      "original": {
+        "quien": "lpo",
+        "texto": "La Corte Suprema sostuvo que la cláusula transitoria atenta contra el principio republicano de gobierno y desconoce la Constitución Nacional."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema sostuvo que la cláusula transitoria atenta contra el principio republicano de gobierno y desconoce la Constitución Nacional."
+    },
+    "D4": {
+      "original": {
+        "quien": "lpo",
+        "texto": "La Corte Suprema sostuvo que la cláusula se dictó solo para beneficiar de manera directa a Insfrán."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema sostuvo que la cláusula se dictó solo para beneficiar de manera directa a Insfrán."
+    },
+    "D5": {
+      "original": {
+        "quien": "lpo",
+        "texto": "La Corte Suprema afirmó que la historia política de Argentina es trágicamente pródiga en experimentos institucionales que intentaron forzar los principios republicanos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema afirmó que la historia política de Argentina es trágicamente pródiga en experimentos institucionales que intentaron forzar los principios republicanos."
+    },
+    "D6": {
+      "original": {
+        "quien": "lpo",
+        "texto": "Jaldo y Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jaldo y Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones."
+    },
+    "D7": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El fallo de la Corte se conoció este martes."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El fallo de la Corte se conoció este martes."
+    },
+    "D8": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Eduardo Casal opinó que la cláusula transitoria cuarta no satisface las exigencias del sistema republicano de gobierno consagrado por la Constitución Nacional."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Eduardo Casal opinó que la cláusula transitoria cuarta no satisface las exigencias del sistema republicano de gobierno consagrado por la Constitución Nacional."
+    },
+    "D9": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Allegados al oficialismo provincial sostenían que a partir del dictamen de Casal eran pocas las chances de que la Corte fallara con una postura diferente."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Allegados al oficialismo provincial sostenían que a partir del dictamen de Casal eran pocas las chances de que la Corte fallara con una postura diferente."
+    },
+    "D10": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Sectores del oficialismo, de la UCR y del PRO celebraron el fallo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Sectores del oficialismo, de la UCR y del PRO celebraron el fallo."
+    },
+    "D11": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Patricia Bullrich publicó un mensaje tras el fallo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Patricia Bullrich publicó un mensaje tras el fallo."
+    },
+    "D12": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Francisco Paoltroni grabó un video tras el fallo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Francisco Paoltroni grabó un video tras el fallo."
+    },
+    "D13": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Referentes del PJ estimaron sobre los casos de Tucumán y Salta: 'Los van a cagar a ellos también'."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Referentes del PJ estimaron sobre los casos de Tucumán y Salta: 'Los van a cagar a ellos también'."
+    },
+    "D14": {
+      "original": {
+        "quien": "clarin",
+        "texto": "El PJ hizo silencio ante el fallo sobre Formosa, pese a que Insfrán es presidente del Congreso nacional partidario."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El PJ hizo silencio ante el fallo sobre Formosa, pese a que Insfrán es presidente del Congreso nacional partidario."
+    },
+    "D15": {
+      "original": {
+        "quien": "ambito",
+        "texto": "Osvaldo Jaldo ya elevó su defensa al máximo tribunal."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Osvaldo Jaldo ya elevó su defensa al máximo tribunal."
+    },
+    "D16": {
+      "original": {
+        "quien": "ambito",
+        "texto": "Gustavo Sáenz demora la definición sobre su reelección."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Gustavo Sáenz demora la definición sobre su reelección."
+    },
+    "D17": {
+      "original": {
+        "quien": "ambito",
+        "texto": "Raúl Jalil convive con una sucesión que no termina de ordenarse."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Raúl Jalil convive con una sucesión que no termina de ordenarse."
+    },
+    "D18": {
+      "original": {
+        "quien": "na",
+        "texto": "La decisión de la Corte alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado por la cláusula para competir por un tercer mandato consecutivo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La decisión de la Corte alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado por la cláusula para competir por un tercer mandato consecutivo."
+    },
+    "D19": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Insfrán dijo: 'Las cuestiones electorales las discutiremos el año que viene'."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Insfrán dijo: 'Las cuestiones electorales las discutiremos el año que viene'."
+    },
+    "D20": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Insfrán se pronunció a través de un comunicado dirigido a los habitantes de la provincia."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Insfrán se pronunció a través de un comunicado dirigido a los habitantes de la provincia."
+    },
+    "D21": {
+      "original": {
+        "quien": "perfil",
+        "texto": "La dirigente opositora formoseña Gabriela Neme advirtió que Insfrán buscará impulsar a su hija o a su hermano como reemplazo."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La dirigente opositora formoseña Gabriela Neme advirtió que Insfrán buscará impulsar a su hija o a su hermano como reemplazo."
+    },
+    "D22": {
+      "original": {
+        "quien": "perfil",
+        "texto": "La sentencia bloquea cualquier enroque con el vicegobernador Eber Solis hasta 2031."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La sentencia bloquea cualquier enroque con el vicegobernador Eber Solis hasta 2031."
+    }
+  }
+}

@@ -1,0 +1,3322 @@
+{
+  "2": {
+    "n": 2,
+    "caso": "6692d760",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "La Corte Suprema declaró inconstitucional la cláusula que permitía la reelección de Gildo Insfrán en Formosa",
+    "titular": "La Corte Suprema declaró inconstitucional la cláusula que permitía la reelección de Gildo Insfrán en Formosa",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "lpo",
+        "tiempoar",
+        "pagina12",
+        "na"
+      ],
+      "medios_nucleo": [
+        "lpo",
+        "tiempoar",
+        "pagina12",
+        "na"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "tn",
+        "lpo",
+        "tiempoar",
+        "pagina12",
+        "na",
+        "perfil"
+      ],
+      "medios_nucleo": [
+        "tn",
+        "lpo",
+        "tiempoar",
+        "pagina12",
+        "na",
+        "perfil"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "La Corte Suprema de Justicia de la Nación falló contra el gobernador de Formosa, Gildo Insfrán.",
+      "El máximo tribunal declaró la inconstitucionalidad de una cláusula transitoria de la Constitución provincial.",
+      "La decisión impide que el mandatario se postule para un noveno mandato consecutivo en las elecciones de 2027.",
+      "El fallo fue dictado por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.",
+      "La resolución fue tomada por unanimidad."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "LPO",
+        "texto": "El fallo sostiene que la cláusula se dictó solo para beneficiar de manera directa a Insfrán."
+      },
+      {
+        "quien": "na",
+        "texto": "La decisión también alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado para competir por un tercer mandato consecutivo."
+      },
+      {
+        "quien": "Eduardo Casal",
+        "texto": "El procurador general interino dictaminó que la cláusula no satisface las exigencias del sistema republicano de gobierno consagrado por la Constitución Nacional."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "Consideró que la decisión de la Corte tiene discutibles argumentos de naturaleza política y sienta un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "Afirmó que la decisión condiciona el escenario electoral de 2027."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "Sostuvo que en democracia el voto es soberano y el pueblo formoseño es dueño de su propio destino."
+      },
+      {
+        "quien": "Gabriela Neme",
+        "texto": "Advirtió que el mandatario buscará impulsar a su hija o a su hermano para gobernar la provincia."
+      },
+      {
+        "quien": "Referentes del PJ",
+        "texto": "Estimaron que la situación de los gobernadores de Tucumán y Salta será similar a la de Formosa."
+      }
+    ],
+    "difs_cambios": [
+      [
+        "D1",
+        "corrige_uno",
+        {
+          "quien": "LPO",
+          "texto": "La decisión también alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado para competir por un tercer mandato consecutivo."
+        },
+        {
+          "quien": "na",
+          "texto": "La decisión también alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado para competir por un tercer mandato consecutivo."
+        },
+        null,
+        "La nota de LPO no menciona al vicegobernador ni el tercer mandato; lo afirma NA."
+      ]
+    ],
+    "cifras_alerta_titular": []
+  },
+  "5": {
+    "n": 5,
+    "caso": "2754aecc",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "El Gobierno concretó la privatización de AySA por 340 millones de dólares.",
+    "titular": "El Gobierno concretó la privatización de AySA por 340 millones de dólares.",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "tn",
+        "clarin",
+        "iprofesional",
+        "c5n",
+        "ambito"
+      ],
+      "medios_nucleo": [
+        "tn",
+        "clarin",
+        "iprofesional",
+        "c5n",
+        "ambito"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "tn",
+        "clarin",
+        "iprofesional",
+        "c5n",
+        "ambito"
+      ],
+      "medios_nucleo": [
+        "tn",
+        "clarin",
+        "iprofesional",
+        "c5n",
+        "ambito"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El Estado vendió el 90% de las acciones de la empresa de agua y cloacas.",
+      "La operación de privatización de AySA se ha concretado.",
+      "El Gobierno recibirá 340 millones de dólares por la venta."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "La empresa pasará a llamarse Compañía Aguas del Plata S.A. (CAPSA)."
+      },
+      {
+        "quien": "tn",
+        "texto": "Emilio Basavilbaso fue designado Presidente y Maximiliano Kassai como CEO."
+      },
+      {
+        "quien": "tn",
+        "texto": "El consorcio ganador está integrado por Rowing, Arcos Saneamento e Participações SA, PHX AQUA AR BV y Transcl."
+      },
+      {
+        "quien": "Luis Caputo",
+        "texto": "Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional."
+      },
+      {
+        "quien": "clarin",
+        "texto": "Los nuevos dueños pagaron en efectivo."
+      },
+      {
+        "quien": "clarin",
+        "texto": "Entre los empresarios se encuentran Walter Román y Mauricio Filiberti."
+      },
+      {
+        "quien": "clarin",
+        "texto": "El sector privado tendrá el servicio por los próximos 30 años."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Representa un hito que redundará en más obras y un mejor servicio."
+      },
+      {
+        "quien": "ambito",
+        "texto": "Los fondos se destinarán a afrontar vencimientos de deuda en enero."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "11": {
+    "n": 11,
+    "caso": "aafb829e",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "AySA pasó a manos privadas tras la licitación de su concesión por 30 años",
+    "titular": "AySA pasó a manos privadas tras la licitación de su concesión por 30 años",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "lanacion",
+        "na",
+        "pagina12"
+      ],
+      "medios_nucleo": [
+        "lanacion",
+        "na",
+        "pagina12"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "cronista",
+        "lanacion",
+        "na",
+        "pagina12"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "lanacion",
+        "na",
+        "pagina12"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "La empresa AySA pasó a manos privadas después de 20 años de gestión estatal.",
+      "El consorcio integrado por Rowing y Transclor, a través de Compañía Aguas del Plata SA (CAPSA), adquirió el 90% de las acciones de AySA.",
+      "El monto pagado por el 90% de las acciones fue de 340,2 millones de dólares.",
+      "El 10% restante de las acciones quedó en manos de los trabajadores.",
+      "La concesión se firmó por 30 años, con opción de prórroga por otros 10 años.",
+      "El nuevo operador asumió un compromiso de inversión de 2.000 millones de dólares para el período 2027-2031.",
+      "Emilio Basavilbaso será el presidente de la empresa y Maximiliano Kassai el CEO.",
+      "La empresa tiene más de 10 millones de usuarios en el Área Metropolitana de Buenos Aires (AMBA)."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [
+      [
+        "C7",
+        "La empresa tiene más de 10 millones de usuarios en el Área Metropolitana de Buenos Aires (AMBA).",
+        "desacuerdo(ok/solo_un_medio)",
+        [
+          "cronista",
+          "pagina12"
+        ],
+        null,
+        null
+      ]
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El consorcio está integrado por el grupo Rowing del empresario Walter Román y Transclor de Mauricio Filiberti."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La asamblea que concretó el traspaso se realizó desde las 15 hasta cerca de las 20 de este martes."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El proceso de traspaso había sido prorrogado dos veces, ya que estaba previsto inicialmente para el 17 de noviembre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Tesoro recibe los fondos del pago mientras se desprende de una demanda de recursos para sostener la compañía."
+      },
+      {
+        "quien": "Luis Caputo",
+        "texto": "Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Los nuevos dueños asumirán el compromiso de obras de mantenimiento y ampliación de la red, como la renovación de 500 kilómetros de las redes de agua y de 125 kilómetros."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Del total de aportes del Estado, US$3600 millones se giraron en los años de Malena Galmarini."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La marca AySA se mantendrá."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El presidente saliente es Alejo Maxit."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Emilio Basavilbaso fue director de la Anses durante el gobierno de Mauricio Macri, donde Alejo Maxit fue su número dos."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Emilio Basavilbaso es economista de la Universidad Di Tella (UTDT) y condujo el Instituto de Vivienda porteño."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Emilio Basavilbaso fue consultor del Banco Mundial, director de Operaciones del Grupo Clarín y vicepresidente de Globant para servicios financieros en Estados Unidos."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Maximiliano Kassai tiene pasado en Walmart, Danone, DirecTV y Prosegur Alarms."
+      },
+      {
+        "quien": "na",
+        "texto": "CAPSA tendrá como objetivo 'liderar la transformación operativa y empresarial de la compañía, con foco en la seguridad, la excelencia operativa, la eficiencia, la calidad del servicio, la innovación tecnológica, la sustentabilidad, la integridad y la transparencia'."
+      },
+      {
+        "quien": "na",
+        "texto": "El contrato organiza la gestión a través de ciclos de cinco años, con planes de acción que deberán contemplar metas de inversión, mantenimiento, mejora y expansión de los servicios."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "La cifra de 340,2 millones de dólares resulta llamativa si se la compara con el fallo del Ciadi de 2015, cuando la Argentina fue condenada a pagar 405 millones de dólares más intereses al grupo francés."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "El Estado entregó un servicio esencial para 10,7 millones de personas por menos de lo que costó aquel juicio."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "14": {
+    "n": 14,
+    "caso": "f48edad7",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral",
+    "titular": "Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "clarin",
+        "tn",
+        "eldestape",
+        "pagina12"
+      ],
+      "medios_nucleo": [
+        "clarin",
+        "tn",
+        "eldestape",
+        "pagina12"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "clarin",
+        "tn",
+        "pagina12"
+      ],
+      "medios_nucleo": [
+        "clarin",
+        "tn",
+        "pagina12"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El Comando Sur de Estados Unidos confirmó que realiza una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe.",
+      "Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.",
+      "El anuncio se produce en un contexto de aumento de la tensión entre Estados Unidos y Cuba."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "TN",
+        "texto": "Las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de Cuba como una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder."
+      },
+      {
+        "quien": "Portavoz del Comando Sur de Estados Unidos",
+        "texto": "El Comando Sur de Estados Unidos está realizando una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe, incluso en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba."
+      },
+      {
+        "quien": "Portavoz del Comando Sur de Estados Unidos",
+        "texto": "No precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana."
+      },
+      {
+        "quien": "Portavoz del Comando Sur de Estados Unidos",
+        "texto": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas de Estados Unidos contra todas las amenazas hemisféricas, incluidos los narcoterroristas."
+      },
+      {
+        "quien": "Donald Trump",
+        "texto": "Había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes, cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana."
+      },
+      {
+        "quien": "Miguel Díaz-Canel",
+        "texto": "Prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "quien": "TN",
+        "texto": "La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución."
+      },
+      {
+        "quien": "Página 12",
+        "texto": "Cuba descarta la salida de sus principales dirigentes de la isla."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "17": {
+    "n": 17,
+    "caso": "c26acb22",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "El Gobierno confirmó el pago de un bono previsional de hasta $70.000 en enero de 2027.",
+    "titular": "El Gobierno confirmó el pago de un bono previsional de hasta $70.000 en enero de 2027.",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "na",
+        "tn",
+        "c5n",
+        "cronista",
+        "eldestape"
+      ],
+      "medios_nucleo": [
+        "na",
+        "tn",
+        "cronista",
+        "eldestape"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "iprofesional",
+        "na",
+        "tn",
+        "cronista",
+        "eldestape"
+      ],
+      "medios_nucleo": [
+        "iprofesional",
+        "na",
+        "tn",
+        "cronista",
+        "eldestape"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados y pensionados.",
+      "El bono se pagará en enero de 2027.",
+      "El bono alcanza a los titulares de prestaciones contributivas previsionales a cargo de la ANSES.",
+      "El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM).",
+      "El bono también incluye a los titulares de pensiones no contributivas por vejez, invalidez y madres de siete hijos o más.",
+      "El bono fue oficializado mediante el Decreto 1524/2026 publicado en el Boletín Oficial.",
+      "El decreto lleva las firmas del presidente Javier Milei, el jefe de Gabinete Diego Santilli y la ministra de Capital Humano Sandra Pettovello.",
+      "El bono tendrá carácter no remunerativo y no estará sujeto a descuentos.",
+      "El bono no se computará para otros conceptos.",
+      "Cobrarán el monto completo de $70.000 los titulares que, al sumar todos sus haberes previsionales, perciban un ingreso igual o inferior al haber mínimo garantizado.",
+      "El bono se pagará junto con los haberes de enero de 2027.",
+      "Los haberes previsionales tendrán un aumento en enero por la actualización por inflación."
+    ],
+    "comun_bajas": [
+      [
+        "C10",
+        "El cálculo del bono contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual.",
+        "baja_atribuida(parcial/solo_un_medio)",
+        [
+          "na"
+        ],
+        {
+          "quien": "na",
+          "texto": "El cálculo del bono contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual."
+        }
+      ]
+    ],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "iprofesional",
+        "texto": "El beneficio también incluye a los beneficiarios de la PUAM y a los titulares de pensiones no contributivas con ingresos mínimos."
+      },
+      {
+        "quien": "na",
+        "texto": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "quien": "tn",
+        "texto": "El valor del bono está congelado desde marzo de 2024."
+      },
+      {
+        "quien": "tn",
+        "texto": "Los haberes tendrán un alza de 1,5% en enero."
+      },
+      {
+        "quien": "tn",
+        "texto": "En enero, la jubilación mínima llegaría a $460.603,65."
+      },
+      {
+        "quien": "tn",
+        "texto": "Con el bono de $70.000, el monto de la jubilación mínima asciende a $530.603,65."
+      },
+      {
+        "quien": "tn",
+        "texto": "La PUAM quedaría en $368.482,92."
+      },
+      {
+        "quien": "tn",
+        "texto": "Las PNC quedarían en $322.422,56."
+      },
+      {
+        "quien": "tn",
+        "texto": "El decreto remarcó que el adicional se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores, evitando así que continúen perdiendo su capacidad de compra."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Habrá un esquema proporcional para quienes superen el ingreso mínimo."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El bono alcanza a jubilados y pensionados del sistema contributivo a cargo de ANSES, incluidos los de regímenes nacionales anteriores, especiales derogados y cajas provinciales o municipales transferidas a la Nación."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Para cobrar el bono, la prestación debe estar vigente en el mismo mes en que se liquide."
+      },
+      {
+        "quien": "cronista",
+        "texto": "En las pensiones con varios copartícipes, se los considerará como un único titular."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Las fechas de cobro en enero de 2027 para quienes reciben la jubilación mínima son: lunes 11 de enero para DNI terminados en 0; martes 12 de enero para DNI terminados en 1; miércoles 13 de enero para DNI terminados en 2; jueves 14 de enero para DNI terminados en 3; viernes 15 de enero para DNI terminados en 4."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Las PNC reciben en enero un incremento del 1,52%."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El aumento de precios registrado en noviembre fue del 1,5%."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Para las prestaciones que distribuye el organismo previsional se toman los porcentajes de incremento con dos decimales."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La jubilación mínima con aumento es de $460.694,40."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La jubilación mínima con bono totaliza $530.694,40."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La jubilación máxima es de $3.100.037,11."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La PUAM con aumento es de $368.555,52."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La PUAM con bono totaliza $438.555,52."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Las PNC por invalidez o vejez con aumento son de $322.486,08."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Las PNC por invalidez o vejez con bono totalizan $392.486,08."
+      },
+      {
+        "quien": "eldestape",
+        "texto": "El Gobierno volvió a congelar el bono de $70.000 para jubilados en enero."
+      },
+      {
+        "quien": "eldestape",
+        "texto": "El bono debería ser más del triple si se actualiza por inflación."
+      },
+      {
+        "quien": "na",
+        "texto": "El cálculo del bono contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "18": {
+    "n": 18,
+    "caso": "c26acb22",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027.",
+    "titular": "El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027.",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "na",
+        "tn",
+        "c5n",
+        "cronista",
+        "eldestape"
+      ],
+      "medios_nucleo": [
+        "na",
+        "tn",
+        "cronista"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "iprofesional",
+        "na",
+        "tn",
+        "c5n",
+        "cronista",
+        "eldestape"
+      ],
+      "medios_nucleo": [
+        "iprofesional",
+        "na",
+        "tn",
+        "c5n",
+        "cronista",
+        "eldestape"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la ANSES.",
+      "El bono de hasta $70.000 se pagará en enero de 2027.",
+      "La medida fue oficializada mediante el Decreto 1524/2026 publicado en el Boletín Oficial.",
+      "El monto completo de $70.000 será para quienes perciban ingresos iguales o inferiores al haber mínimo.",
+      "El adicional tiene carácter no remunerativo y no estará sujeto a descuentos."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [
+      [
+        "C3",
+        "El monto completo de $70.000 será para quienes perciban ingresos iguales o inferiores al haber mínimo.",
+        "parcial_flag(parcial/ok)",
+        [
+          "c5n",
+          "na"
+        ],
+        null,
+        null
+      ]
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "El aumento por inflación de las prestaciones previsionales para enero será del 1,5%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El aumento por movilidad será del 1,52% por la inflación de noviembre de 2026."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El aumento de las prestaciones será del 1,52% en concordancia con el aumento de precios de noviembre."
+      },
+      {
+        "quien": "tn",
+        "texto": "La jubilación mínima en enero llegaría a $460.603,65."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La jubilación mínima en enero sería de $460.694,40."
+      },
+      {
+        "quien": "tn",
+        "texto": "La PUAM quedaría en $368.482,92."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La PUAM quedaría en $368.555,52."
+      },
+      {
+        "quien": "tn",
+        "texto": "Las PNC quedarían en $322.422,56."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Las PNC quedarían en $322.486,08."
+      },
+      {
+        "quien": "eldestape",
+        "texto": "El bono debería ser más del triple si se actualizara por inflación."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "21": {
+    "n": 21,
+    "caso": "dcf173e8",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "Cotización del dólar oficial y blue este martes 22 de diciembre",
+    "titular": "Cotización del dólar oficial y blue este martes 22 de diciembre",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "cronista",
+        "lanacion",
+        "tn"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "lanacion",
+        "tn"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "cronista",
+        "lanacion"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "lanacion"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.",
+      "El dólar tarjeta para servicios digitales y turismo se ubicó en $2151,50."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ofreció a $1690 para la compra y $1710 para la venta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue subió $5 en la jornada."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es del 3,32%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar mayorista se ubicó en $1651,70 para la venta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El tope de la banda cambiaria fijado por el BCRA es de $2020,08."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar blue operó a $1685 para la compra y $1705 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar mayorista cotizó a $1628,00."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar CCL alcanzó los $1759,48."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar MEP se posicionó en $1664,28 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El euro registró valores de $1705 para la compra y $1815 para la venta."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "22": {
+    "n": 22,
+    "caso": "dcf173e8",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "El dólar oficial y el blue subieron este martes 22 de diciembre.",
+    "titular": "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta este martes 22 de diciembre.",
+    "titular_accion": "deepseek:conflicto",
+    "titular_g": {
+      "medios": [
+        "cronista",
+        "tn"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "tn"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [],
+      "medios_nucleo": [],
+      "estado": "conflicto",
+      "motivo": "El oficial figura estable; el blue sube $5 o cotiza a $1705 según el medio",
+      "correccion": "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta este martes 22 de diciembre."
+    },
+    "comun": [
+      "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta."
+    ],
+    "comun_bajas": [
+      [
+        "C1",
+        "El dólar blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta.",
+        "baja_atribuida(parcial/conflicto)",
+        [
+          "cronista"
+        ],
+        {
+          "quien": "cronista",
+          "texto": "El dólar blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta."
+        }
+      ]
+    ],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial acumula una suba de $25 en lo que va de diciembre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar mayorista se ubica en $1651,70 para la venta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar tarjeta para servicios digitales y turismo quedó a $2151,50."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,32%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue cotiza $180 por encima de la cotización con la que arrancó 2026."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ubica $30 por encima del valor en el que arrancó diciembre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial acumula una suba de $25 en lo que va de diciembre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar blue operó a $1685,00 para la compra y $1705,00 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar tarjeta se ubicó en $2151,50 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar mayorista cotizó a $1628,00."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "24": {
+    "n": 24,
+    "caso": "dcf173e8",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta, y el blue operó en torno a $1705 para la venta.",
+    "titular": "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.",
+    "titular_accion": "gemma:parcial",
+    "titular_g": {
+      "medios": [
+        "cronista",
+        "lanacion"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "lanacion"
+      ],
+      "estado": "parcial",
+      "motivo": "El valor de venta del blue solo lo confirma un medio.",
+      "correccion": "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.",
+      "bajar_a_diferencia": {
+        "quien": "lanacion",
+        "texto": "el blue operó en torno a $1705 para la venta"
+      }
+    },
+    "titular_d": {
+      "medios": [
+        "cronista",
+        "lanacion"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "lanacion"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.",
+      "El dólar tarjeta se ubicó en $2151,50 para la venta."
+    ],
+    "comun_bajas": [
+      [
+        "C1",
+        "El dólar blue operó a $1705 para la venta.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "lanacion"
+        ],
+        {
+          "quien": "lanacion",
+          "texto": "El dólar blue operó a $1705 para la venta."
+        }
+      ],
+      [
+        "C3",
+        "El dólar mayorista cotizó a $1651,70 para la venta.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "cronista"
+        ],
+        {
+          "quien": "cronista",
+          "texto": "El dólar mayorista cotizó a $1651,70 para la venta."
+        }
+      ],
+      [
+        "C4",
+        "La brecha entre el blue y el oficial fue de 3,32%.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "cronista"
+        ],
+        {
+          "quien": "cronista",
+          "texto": "La brecha entre el blue y el oficial fue de 3,32%."
+        }
+      ]
+    ],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ofreció a $1690 para la compra y $1710 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar blue operó a $1685,00 para la compra y $1705,00 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar mayorista cotizó a $1628,00."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El CCL alcanzó los $1759,48."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El MEP se posicionó en $1664,28 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El euro registró valores de $1705,00 para la compra y $1815,00 para la venta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial acumula una suba de $25 en lo que va de diciembre, tras cerrar noviembre a $1630 (sumó $70)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025 ($1480)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ubica $30 por encima del valor en el que arrancó diciembre, tras el despegue que tuvo en noviembre (sumó $115 y cerró a $1680)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue cotiza $180 por encima de la cotización con la que arrancó 2026 ($1530)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El BCRA fija hoy el tope de la banda cambiaria en $2020,08."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Por decisión del Gobierno, desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Durante diciembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Banco Central continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar blue operó a $1705 para la venta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar mayorista cotizó a $1651,70 para la venta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial fue de 3,32%."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "27": {
+    "n": 27,
+    "caso": "911d6b30",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "YPF, Shell, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud al RIGI por US$23.068 millones para un proyecto en Vaca Muerta.",
+    "titular": "YPF, Shell, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud al RIGI por US$23.068 millones para un proyecto en Vaca Muerta.",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "cronista",
+        "lanacion",
+        "iprofesional",
+        "tn"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "lanacion",
+        "iprofesional",
+        "tn"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "cronista",
+        "lanacion",
+        "tn",
+        "iprofesional"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "lanacion",
+        "tn",
+        "iprofesional"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al RIGI para desarrollar las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta.",
+      "El proyecto contempla una inversión de US$23.068 millones entre 2026 y 2051.",
+      "El desarrollo abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén.",
+      "La iniciativa será desarrollada a través de una unión transitoria de empresas integrada por Shell Argentina con 45%, YPF con 25%, Pluspetrol con 20% y Gas y Petróleo del Neuquén con 10%.",
+      "Las compañías prevén perforar 1163 pozos durante la vida del proyecto.",
+      "La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050.",
+      "La extracción de gas asociado llegaría a 11,7 millones de metros cúbicos diarios a partir de 2030.",
+      "El proyecto prevé exportaciones por US$52.325 millones durante toda la vida del emprendimiento.",
+      "Es la tercera solicitud de ingreso al RIGI que completa YPF.",
+      "En conjunto, las tres iniciativas representan inversiones por aproximadamente US$44.000 millones en un horizonte de 26 años."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [
+      [
+        "C7",
+        "El proyecto prevé exportaciones por US$52.325 millones durante toda la vida del emprendimiento.",
+        "parcial_recorta(parcial/ok)",
+        [
+          "iprofesional",
+          "perfil",
+          "tn"
+        ],
+        "El proyecto prevé exportaciones por US$52.325 millones durante toda la vida del emprendimiento.",
+        {
+          "quien": "lanacion",
+          "texto": "prevé exportaciones por más de US$52.000 millones"
+        }
+      ]
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El proyecto prevé generar 4200 puestos de trabajo directos."
+      },
+      {
+        "quien": "tn",
+        "texto": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "quien": "tn",
+        "texto": "Se estima la generación de aproximadamente 4200 puestos de trabajo."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Del total de la superficie, 242 kilómetros cuadrados corresponden a La Escalonada y 221 a Rincón de la Ceniza."
+      },
+      {
+        "quien": "tn",
+        "texto": "Del total de la superficie involucrada, 242 kilómetros cuadrados corresponden a La Escalonada y otros 221 a Rincón la Ceniza."
+      },
+      {
+        "quien": "Horacio Marín",
+        "texto": "El presidente y CEO de YPF anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por US$189.000 millones, incluidas las expansiones, frente a los US$130.000 millones que ya había presentado hasta ese momento."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "prevé exportaciones por más de US$52.000 millones"
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "30": {
+    "n": 30,
+    "caso": "27817b2c",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "Diputados convirtió en ley la reforma del régimen de cabotaje y Marina Mercante que habilita a buques de bandera extranjera a operar entre puertos argentinos.",
+    "titular": "Diputados convirtió en ley la reforma del régimen de cabotaje y Marina Mercante que habilita a buques de bandera extranjera a operar entre puertos argentinos.",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "lanacion",
+        "iprofesional",
+        "perfil",
+        "cronista"
+      ],
+      "medios_nucleo": [
+        "lanacion",
+        "iprofesional",
+        "perfil",
+        "cronista"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "cronista",
+        "lanacion",
+        "iprofesional",
+        "perfil",
+        "pagina12"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "lanacion",
+        "iprofesional",
+        "perfil",
+        "pagina12"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "La Cámara de Diputados aprobó la reforma del régimen de cabotaje y Marina Mercante.",
+      "La nueva ley habilita a embarcaciones de bandera extranjera a transportar cargas entre puertos argentinos.",
+      "La votación en Diputados fue de 137 votos afirmativos, 102 negativos y 2 abstenciones.",
+      "La iniciativa forma parte del temario de sesiones extraordinarias.",
+      "Los promotores del proyecto sostienen que la reforma permitiría reducir costos logísticos."
+    ],
+    "comun_bajas": [
+      [
+        "C3",
+        "El proyecto había obtenido media sanción del Senado en noviembre.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "cronista"
+        ],
+        {
+          "quien": "cronista",
+          "texto": "El proyecto había obtenido media sanción del Senado en noviembre."
+        }
+      ],
+      [
+        "C6",
+        "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "perfil"
+        ],
+        {
+          "quien": "perfil",
+          "texto": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional."
+        }
+      ]
+    ],
+    "comun_flags": [
+      [
+        "C4",
+        "La iniciativa forma parte del temario de sesiones extraordinarias.",
+        "desacuerdo(solo_un_medio/ok)",
+        [
+          "cronista",
+          "lanacion"
+        ],
+        null,
+        null
+      ],
+      [
+        "C5",
+        "Los promotores del proyecto sostienen que la reforma permitiría reducir costos logísticos.",
+        "desacuerdo(solo_un_medio/ok)",
+        [
+          "ambito",
+          "perfil"
+        ],
+        null,
+        null
+      ]
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El proyecto fue ideado por el ministro de Desregulación y Transformación del Estado, Federico Sturzenegger, y Alejandro Cacace."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Las advertencias de los gremios sobre las implicancias de la apertura del cabotaje en materia de soberanía sobre las Islas Malvinas tuvieron impacto en las negociaciones parlamentarias."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La votación fue conjunta de su texto en general y particular."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La nueva ley habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos en igualdad de condiciones generales con los nacionales."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La ley contempla beneficios impositivos para los operadores nacionales y una simplificación de los trámites aduaneros."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La ley se denomina Ley de Cabotaje, Marina Mercante y Admisión Temporaria."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Es posible que Javier Milei aparezca en los palcos del recinto de la Cámara baja para festejar los triunfos obtenidos en el día."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Restan debatir la creación de un mercado de carbono, el Régimen de Incentivos de Inversiones Relevantes (RIIR), una iniciativa para combatir el juego ilegal complementaria a la ley de ludopatía y cinco tratados internacionales."
+      },
+      {
+        "quien": "Ciara-CEC",
+        "texto": "“Desde Ciara-CEC celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca”."
+      },
+      {
+        "quien": "Ciara-CEC",
+        "texto": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "quien": "Ciara-CEC",
+        "texto": "“Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo”."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "La iniciativa contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El proyecto había obtenido media sanción del Senado en noviembre."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "33": {
+    "n": 33,
+    "caso": "7c48c59d",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "auditores": [
+      "deepseek"
+    ],
+    "titular_orig": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta, y el blue a $1705 para la venta.",
+    "titular": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta, y el blue a $1705 para la venta.",
+    "titular_accion": "ok",
+    "titular_g": {},
+    "titular_d": {
+      "medios": [
+        "c5n",
+        "clarin",
+        "cronista",
+        "lanacion",
+        "tn"
+      ],
+      "medios_nucleo": [
+        "c5n",
+        "clarin",
+        "cronista",
+        "lanacion",
+        "tn"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.",
+      "El dólar blue se ofrece a $1705 para la venta.",
+      "El dólar tarjeta para servicios digitales y turismo queda a $2151,50."
+    ],
+    "comun_bajas": [
+      [
+        "C2",
+        "El dólar blue se ubica $25 por encima del valor con el que arrancó diciembre.",
+        "baja_atribuida(ok/solo_un_medio)",
+        [
+          "cronista"
+        ],
+        {
+          "quien": "cronista",
+          "texto": "El dólar blue se ubica $25 por encima del valor con el que arrancó diciembre."
+        }
+      ],
+      [
+        "C3",
+        "El dólar oficial acumula una suba de $25 en lo que va de diciembre.",
+        "baja_atribuida(ok/solo_un_medio)",
+        [
+          "cronista"
+        ],
+        {
+          "quien": "cronista",
+          "texto": "El dólar oficial acumula una suba de $25 en lo que va de diciembre."
+        }
+      ],
+      [
+        "C4",
+        "El dólar oficial se ubica $175 por encima del valor al que concluyó 2025.",
+        "baja_atribuida(ok/solo_un_medio)",
+        [
+          "cronista"
+        ],
+        {
+          "quien": "cronista",
+          "texto": "El dólar oficial se ubica $175 por encima del valor al que concluyó 2025."
+        }
+      ],
+      [
+        "C6",
+        "El dólar mayorista se ubica en $1651,70 para la venta.",
+        "baja_atribuida(ok/solo_un_medio)",
+        [
+          "cronista"
+        ],
+        {
+          "quien": "cronista",
+          "texto": "El dólar mayorista se ubica en $1651,70 para la venta."
+        }
+      ],
+      [
+        "C7",
+        "El BCRA fija el tope de la banda cambiaria en $2021,49.",
+        "baja_atribuida(ok/solo_un_medio)",
+        [
+          "cronista"
+        ],
+        {
+          "quien": "cronista",
+          "texto": "El BCRA fija el tope de la banda cambiaria en $2021,49."
+        }
+      ],
+      [
+        "C8",
+        "Desde el inicio de 2026 las bandas cambiarias se actualizan al ritmo del último dato de inflación.",
+        "baja_atribuida(ok/solo_un_medio)",
+        [
+          "cronista"
+        ],
+        {
+          "quien": "cronista",
+          "texto": "Desde el inicio de 2026 las bandas cambiarias se actualizan al ritmo del último dato de inflación."
+        }
+      ],
+      [
+        "C9",
+        "El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026.",
+        "baja_atribuida(ok/solo_un_medio)",
+        [
+          "cronista"
+        ],
+        {
+          "quien": "cronista",
+          "texto": "El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026."
+        }
+      ]
+    ],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,32%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,02%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue baja $5 en la tercera rueda de la semana."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ubica $25 por encima del valor en el que arrancó diciembre, tras el despegue que tuvo en noviembre (sumó $115 y cerró a $1680)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial acumula una suba de $25 en lo que va de diciembre, luego de haber cerrado noviembre a $1630 (sumó $70)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025 ($1480)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Durante diciembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Banco Central continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar blue opera a $1685 para la compra y a $1705 para la venta en la Ciudad de Buenos Aires."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar mayorista opera a $1628."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar MEP cotiza a $1664,22."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar CCL cotiza a $1757,68."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar Cripto cotiza a $1737,29."
+      },
+      {
+        "quien": "tn",
+        "texto": "En lo que va del año el dólar blue aumentó $175 u 11,44%."
+      },
+      {
+        "quien": "tn",
+        "texto": "En noviembre el blue cerró a $1680."
+      },
+      {
+        "quien": "tn",
+        "texto": "En octubre el blue finalizó a $1565."
+      },
+      {
+        "quien": "tn",
+        "texto": "En septiembre el dólar blue cerró el mes en $1560."
+      },
+      {
+        "quien": "tn",
+        "texto": "En agosto el blue finalizó a $1555."
+      },
+      {
+        "quien": "tn",
+        "texto": "En julio el dólar blue cerró el mes en $1560."
+      },
+      {
+        "quien": "tn",
+        "texto": "En junio el blue cerró en $1515."
+      },
+      {
+        "quien": "tn",
+        "texto": "En mayo el blue finalizó en $1430."
+      },
+      {
+        "quien": "tn",
+        "texto": "En abril el blue cerró a $1400."
+      },
+      {
+        "quien": "tn",
+        "texto": "En marzo el blue cerró a $1410."
+      },
+      {
+        "quien": "tn",
+        "texto": "En febrero el blue finalizó el mes a $1420 y anotó una caída de $50."
+      },
+      {
+        "quien": "tn",
+        "texto": "En enero de 2026 el blue cerró a $1470."
+      },
+      {
+        "quien": "tn",
+        "texto": "En 2025 el blue acumuló una suba de $300 y cerró el año a $1530."
+      },
+      {
+        "quien": "tn",
+        "texto": "En lo que va del año el dólar mayorista subió $173 u 11,89%."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar oficial cerró ayer a $1605 para la compra y $1655 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El blue cerró ayer a $1705."
+      },
+      {
+        "quien": "c5n",
+        "texto": "El oficial opera a $1.605 para la compra y $1.655 para la venta en el Banco Nación en la previa de las Fiestas."
+      },
+      {
+        "quien": "clarin",
+        "texto": "El precio del dólar oficial está en $1.655 para la venta en las pizarras del Banco Nación."
+      },
+      {
+        "quien": "clarin",
+        "texto": "El dólar blue se ubica en $1.705 en el mercado informal."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ubica $25 por encima del valor con el que arrancó diciembre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial acumula una suba de $25 en lo que va de diciembre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial se ubica $175 por encima del valor al que concluyó 2025."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar mayorista se ubica en $1651,70 para la venta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El BCRA fija el tope de la banda cambiaria en $2021,49."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Desde el inicio de 2026 las bandas cambiarias se actualizan al ritmo del último dato de inflación."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "34": {
+    "n": 34,
+    "caso": "7c48c59d",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "Cotización del dólar oficial y blue este miércoles 23 de diciembre",
+    "titular": "Cotización del dólar oficial y blue este miércoles 23 de diciembre",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "c5n",
+        "clarin",
+        "cronista",
+        "eldestape",
+        "lanacion",
+        "na",
+        "pagina12",
+        "tn"
+      ],
+      "medios_nucleo": [
+        "c5n",
+        "cronista",
+        "tn"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "cronista",
+        "tn",
+        "clarin",
+        "c5n",
+        "lanacion"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "tn",
+        "clarin",
+        "c5n",
+        "lanacion"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta en el Banco Nación.",
+      "El dólar blue se ubica en $1705 para la venta.",
+      "El dólar tarjeta para servicios digitales y turismo cotiza a $2151,50."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ofrece a $1685 para la compra."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,32%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue cotiza $175 por encima de la cotización con la que arrancó 2026 ($1530)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ubica $25 por encima del valor en el que arrancó diciembre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,02%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Durante noviembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar mayorista se ubica en $1651,70 para la venta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Banco Central (BCRA) continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar oficial cerró el martes 22 de diciembre a $1605 para la compra y $1655 para la venta."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar blue opera a $1685 para la compra."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar blue aumentó $175 o 11,44% en lo que va del año."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar mayorista opera a $1628."
+      },
+      {
+        "quien": "tn",
+        "texto": "El dólar mayorista subió $173 o 11,89% en lo que va del año."
+      },
+      {
+        "quien": "tn",
+        "texto": "Las cotizaciones financieras son: MEP $1664,22, CCL $1757,68 y Cripto $1737,29."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "40": {
+    "n": 40,
+    "caso": "fd9c5ee4",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "La Cámara de Diputados convirtió en ley el Presupuesto 2027 con los cambios del Senado.",
+    "titular": "La Cámara de Diputados convirtió en ley el Presupuesto 2027 con los cambios del Senado.",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "tn",
+        "tiempoar",
+        "lpo",
+        "perfil"
+      ],
+      "medios_nucleo": [
+        "tn",
+        "tiempoar",
+        "lpo",
+        "perfil"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "cronista",
+        "tn",
+        "tiempoar",
+        "lpo",
+        "perfil"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "tn",
+        "tiempoar",
+        "lpo",
+        "perfil"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "La Cámara de Diputados aprobó el Presupuesto 2027.",
+      "La votación fue de 144 votos a favor, 6 en contra y 85 abstenciones.",
+      "El peronismo se abstuvo en la votación.",
+      "El proyecto había vuelto a Diputados porque el Senado le introdujo cambios.",
+      "Los cambios del Senado incluyeron modificaciones en las partidas universitarias.",
+      "El presupuesto universitario acordado asciende a 9,3 billones de pesos.",
+      "El Gobierno proyecta una inflación del 18% para diciembre de 2027."
+    ],
+    "comun_bajas": [
+      [
+        "C7",
+        "El Gobierno proyecta un crecimiento económico del 4% para 2027.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "tn"
+        ],
+        {
+          "quien": "tn",
+          "texto": "El Gobierno calcula que la economía va a crecer 4% en 2027."
+        }
+      ],
+      [
+        "C8",
+        "El artículo 1 establece que las cuentas públicas deben cerrar en equilibrio o con superávit.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "tn"
+        ],
+        {
+          "quien": "tn",
+          "texto": "El artículo 1 establece que las cuentas públicas deben cerrar en equilibrio o con superávit."
+        }
+      ],
+      [
+        "C9",
+        "La meta de resultado financiero positivo es del 0,2% del PBI.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "tn"
+        ],
+        {
+          "quien": "tn",
+          "texto": "La meta es un resultado financiero positivo del 0,2% del PBI, después de pagar los intereses de la deuda."
+        }
+      ],
+      [
+        "C10",
+        "Los gastos previstos suman 202,1 billones de pesos.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "tn"
+        ],
+        {
+          "quien": "tn",
+          "texto": "Los gastos previstos suman $202,1 billones."
+        }
+      ]
+    ],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "La inflación bajaría a 10% en 2028 y a 6% en 2029."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La inflación pasó de 211,4% en 2023 a 117,8% en 2024 y a 31,5% en 2025."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027."
+      },
+      {
+        "quien": "tn",
+        "texto": "El Frente de Izquierda votó en contra."
+      },
+      {
+        "quien": "tn",
+        "texto": "La previsión para el dólar oficial es de $1600 a fines de 2026 y de $1847,60 en diciembre de 2027."
+      },
+      {
+        "quien": "tn",
+        "texto": "La suba del dólar oficial representa un 15,5%, menor que la inflación esperada."
+      },
+      {
+        "quien": "tn",
+        "texto": "La estimación de aumento promedio de los salarios es del 25,4%."
+      },
+      {
+        "quien": "tn",
+        "texto": "Las partidas crecieron unos $2,6 billones frente al proyecto original."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El presupuesto universitario se divide en dos partidas: una de 7,4 billones de pesos correspondiente a los recursos originales previstos por el Poder Ejecutivo, y otra."
+      },
+      {
+        "quien": "Germán Martínez",
+        "texto": "«Si no hubiera existido el rechazo en la Cámara de Diputados a la propuesta original de financiamiento de universidades, y si no hubiera habido esa amplia mayoría en defensa de las universidades públicas para llegar a los 11 billones, jamás se hubiera logrado el acuerdo en el Senado de la Nación»."
+      },
+      {
+        "quien": "Germán Martínez",
+        "texto": "El texto no contempla «plata para las provincias, para las Pymes y comercios» y «tampoco especifica las partidas para el sistema de discapacidad»."
+      },
+      {
+        "quien": "Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano",
+        "texto": "Recordaron que el aumento de los fondos universitarios fue el único ítem que votaron a favor en la sesión de la Cámara de Diputados y que, como en la Cámara Alta se redujo ese importe, no lo hicieron en esta oportunidad."
+      },
+      {
+        "quien": "lpo",
+        "texto": "El dictamen original del oficialismo mantenía las partidas para las universidades en $7,4 billones cuando la comunidad académica, representada por el Consejo Interuniversitario Nacional (CIN), reclamaba $11 billones."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Se incorporaron $598 mil millones para los fondos de Discapacidad."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Se incorporaron recursos para el INTA, el Conicet, el Senasa y el INTI por un 0,35% del valor total de las importaciones que se computen en recaudación aduanera."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Se incorporó una partida extra de $45 mil millones para el Ente Nacional de Alto."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Patricia Bullrich y Diego Santilli pudieron quebrar la resistencia de las autoridades universitarias y llegaron a un acuerdo con los rectores para que acepten, en total, $9,3 billones."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Los cuatro legisladores de izquierda, Myriam Bregman, Nicolás del Caño, Romina del Pla y Juan Carlos Giordano, junto a Marcela Pagano y Lourdes Arrieta, rechazaron la sanción."
+      },
+      {
+        "quien": "ambito",
+        "texto": "También se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante."
+      },
+      {
+        "quien": "ambito",
+        "texto": "Milei llegó al recinto después de grabar su mensaje en cadena nacional."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "La oposición calificó al Súper RIGI como una «terrible entrega de soberanía»."
+      },
+      {
+        "quien": "tn",
+        "texto": "El Gobierno calcula que la economía va a crecer 4% en 2027."
+      },
+      {
+        "quien": "tn",
+        "texto": "El artículo 1 establece que las cuentas públicas deben cerrar en equilibrio o con superávit."
+      },
+      {
+        "quien": "tn",
+        "texto": "La meta es un resultado financiero positivo del 0,2% del PBI, después de pagar los intereses de la deuda."
+      },
+      {
+        "quien": "tn",
+        "texto": "Los gastos previstos suman $202,1 billones."
+      }
+    ],
+    "difs_cambios": [
+      [
+        "D4",
+        "flag_uno",
+        {
+          "quien": "tn",
+          "texto": "La previsión para el dólar oficial es de $1600 a fines de 2026 y de $1847,60 en diciembre de 2027."
+        },
+        "tn dice que la previsión es de $1600 a fines de este año (2026), no 2026.",
+        null
+      ]
+    ],
+    "cifras_alerta_titular": []
+  },
+  "42": {
+    "n": 42,
+    "caso": "00f4950a",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "Los senadores de La Libertad Avanza se reunieron en un bodegón para ahogar las penas después de la sesión fallida en el Senado",
+    "titular": "Los senadores de La Libertad Avanza se reunieron en un bodegón después de la sesión fallida en el Senado",
+    "titular_accion": "deepseek:parcial",
+    "titular_g": {
+      "medios": [
+        "lpo",
+        "pagina12"
+      ],
+      "medios_nucleo": [
+        "lpo",
+        "pagina12"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "lpo",
+        "pagina12"
+      ],
+      "medios_nucleo": [
+        "lpo",
+        "pagina12"
+      ],
+      "estado": "parcial",
+      "motivo": "El motivo 'ahogar las penas' solo lo dice pagina12",
+      "correccion": "Los senadores de La Libertad Avanza se reunieron en un bodegón después de la sesión fallida en el Senado"
+    },
+    "comun": [
+      "Los senadores de La Libertad Avanza se fueron a un bodegón después de la sesión fallida en el Senado",
+      "El bloque oficialista almorzó en El Tropezón",
+      "Patricia Bullrich no se sumó a la reunión de su bloque en el bodegón"
+    ],
+    "comun_bajas": [],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "lpo",
+        "texto": "Corrieron Negronis, Fernet con Coca, Aperoles y caipirinhas"
+      },
+      {
+        "quien": "lpo",
+        "texto": "Jugó mal, a media máquina como viene haciendo"
+      },
+      {
+        "quien": "lpo",
+        "texto": "No existen los almuerzos gratis"
+      },
+      {
+        "quien": "lpo",
+        "texto": "El entrerriano Joaquín Benegas Lynch se animó con la guitarra para tocar unas zambas"
+      },
+      {
+        "quien": "lpo",
+        "texto": "Agustín Monteverde, senador por la Capital, publicó un video en el que todo el bloque interpreta una alegre versión de Zamba por vos, un clásico de Alfredo Zitarrosa"
+      },
+      {
+        "quien": "pagina12",
+        "texto": "La jefa del bloque, Patricia Bullrich, una de las señaladas por la fallida sesión, no se sumó a la ronda"
+      },
+      {
+        "quien": "eldestape",
+        "texto": "Patricia Bullrich reunió a su equipo con regalos"
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "43": {
+    "n": 43,
+    "caso": "00f4950a",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "Senadores de La Libertad Avanza almorzaron con guitarra en El Tropezón tras la sesión fallida del Senado.",
+    "titular": "Senadores de La Libertad Avanza almorzaron con guitarra en El Tropezón tras la sesión fallida del Senado.",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "lpo",
+        "pagina12",
+        "eldestape"
+      ],
+      "medios_nucleo": [
+        "lpo",
+        "pagina12",
+        "eldestape"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "lpo",
+        "pagina12",
+        "eldestape"
+      ],
+      "medios_nucleo": [
+        "lpo",
+        "pagina12",
+        "eldestape"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "La sesión del Senado no alcanzó el quórum necesario para tratar el acuerdo comercial con Estados Unidos.",
+      "Los senadores de La Libertad Avanza almorzaron en el bodegón El Tropezón, a la vuelta del Congreso.",
+      "Durante el almuerzo en El Tropezón hubo una guitarreada.",
+      "Patricia Bullrich no se sumó al almuerzo de los senadores libertarios en El Tropezón."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "lpo",
+        "texto": "En el almuerzo se sirvieron Negronis, Fernet con Coca, Aperoles y caipirinhas."
+      },
+      {
+        "quien": "lpo",
+        "texto": "El senador Joaquín Benegas Lynch tocó la guitarra para tocar unas zambas."
+      },
+      {
+        "quien": "lpo",
+        "texto": "El senador Agustín Monteverde publicó un video en el que todo el bloque interpreta una versión de Zamba por vos, de Alfredo Zitarrosa."
+      },
+      {
+        "quien": "fuentes de Casa de Gobierno",
+        "texto": "En la Rosada no ocultaban el fastidio con Patricia Bullrich por no haber conseguido el quórum para sesionar y dijeron: \"Jugó mal, a media máquina como viene haciendo\"."
+      },
+      {
+        "quien": "libertarios",
+        "texto": "Dijeron: \"No existen los almuerzos gratis\", recordando una frase de Milton Friedman."
+      },
+      {
+        "quien": "eldestape",
+        "texto": "Patricia Bullrich reunió a su equipo con regalos tras la sesión caída en el Senado."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "45": {
+    "n": 45,
+    "caso": "e1449a2f",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "El Niño alcanza su pico de intensidad y tendrá impacto en la Argentina",
+    "titular": "El Niño tendrá impacto en la Argentina",
+    "titular_accion": "deepseek:parcial",
+    "titular_g": {
+      "medios": [],
+      "medios_nucleo": [],
+      "estado": "solo_un_medio",
+      "motivo": "El hecho de que alcance su pico y tenga impacto en Argentina no es común a dos medios.",
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "tiempoar",
+        "perfil"
+      ],
+      "medios_nucleo": [
+        "tiempoar",
+        "perfil"
+      ],
+      "estado": "parcial",
+      "motivo": "El pico solo lo afirma tiempoar; perfil lo ubica en enero",
+      "correccion": "El Niño tendrá impacto en la Argentina",
+      "bajar_a_diferencia": null
+    },
+    "comun": [
+      "Las temperaturas del Pacífico ecuatorial registraron anomalías térmicas",
+      "El calentamiento del océano Pacífico altera la circulación atmosférica"
+    ],
+    "comun_bajas": [
+      [
+        "C0",
+        "El fenómeno de El Niño es el más intenso desde que comenzaron los registros modernos en 1950",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "tiempoar"
+        ],
+        {
+          "quien": "tiempoar",
+          "texto": "El fenómeno de El Niño es el más intenso desde que comenzaron los registros modernos en 1950"
+        }
+      ]
+    ],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados"
+      },
+      {
+        "quien": "perfil",
+        "texto": "El Niño alcanzará su pico máximo en enero"
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El pico va a ser en diciembre"
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Sus efectos se prolongarían durante los primeros meses de 2027"
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El fenómeno de El Niño es el más intenso desde que comenzaron los registros modernos en 1950"
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "46": {
+    "n": 46,
+    "caso": "e1449a2f",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "El Niño alcanzará su pico máximo y sus efectos se prolongarán durante 2027",
+    "titular": "El Niño se aproxima a su punto de máxima intensidad y sus efectos podrían prolongarse durante 2027.",
+    "titular_accion": "gemma:parcial",
+    "titular_g": {
+      "medios": [],
+      "medios_nucleo": [],
+      "estado": "parcial",
+      "motivo": "El pico máximo y la duración en 2027 no están confirmados por dos medios.",
+      "correccion": "El Niño se aproxima a su punto de máxima intensidad y sus efectos podrían prolongarse durante 2027.",
+      "bajar_a_diferencia": null
+    },
+    "titular_d": {
+      "medios": [
+        "tiempoar",
+        "lanacion"
+      ],
+      "medios_nucleo": [
+        "tiempoar",
+        "lanacion"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El Niño alcanzará su punto de máxima intensidad.",
+      "Los efectos de El Niño se prolongarán durante 2027.",
+      "El calentamiento del océano Pacífico altera la circulación atmosférica."
+    ],
+    "comun_bajas": [
+      [
+        "C3",
+        "El fenómeno de El Niño forma parte de un ciclo climático natural.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "tiempoar"
+        ],
+        {
+          "quien": "tiempoar",
+          "texto": "El Niño forma parte de un ciclo climático natural que involucra cambios en la temperatura del Pacífico ecuatorial y en la circulación atmosférica."
+        }
+      ]
+    ],
+    "comun_flags": [
+      [
+        "C0",
+        "El Niño alcanzará su punto de máxima intensidad.",
+        "desacuerdo(solo_un_medio/ok)",
+        [
+          "lanacion",
+          "perfil",
+          "tiempoar"
+        ],
+        null,
+        null
+      ],
+      [
+        "C1",
+        "Los efectos de El Niño se prolongarán durante 2027.",
+        "desacuerdo(solo_un_medio/ok)",
+        [
+          "lanacion",
+          "tiempoar"
+        ],
+        null,
+        null
+      ]
+    ],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "El Niño es el más intenso desde que comenzaron los registros modernos, en 1950."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Las temperaturas del Pacífico frente a las costas de Ecuador y Perú registraron anomalías diarias de hasta nueve grados por encima de los valores habituales."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "En los primeros 300 metros de profundidad del Pacífico se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Los datos surgen del último informe del Centro Internacional para la Investigación del Fenómeno de El Niño (CIIFEN), difundido en diciembre."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "La Organización Meteorológica Mundial (OMM) viene alertando desde mediados de año sobre la magnitud que alcanzaría el fenómeno durante el verano del hemisferio sur."
+      },
+      {
+        "quien": "perfil",
+        "texto": "El Niño alcanzará su pico máximo en enero."
+      },
+      {
+        "quien": "perfil",
+        "texto": "En Argentina se anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El pico de El Niño va a ser en diciembre."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El pronóstico sobre el pico está sujeto a cambios."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "Las consecuencias de El Niño no desaparecerían inmediatamente después del pico."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "La nubosidad persistente reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El calentamiento del océano favorece la llegada de humedad al centro de la Argentina."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El Niño forma parte de un ciclo climático natural que involucra cambios en la temperatura del Pacífico ecuatorial y en la circulación atmosférica."
+      }
+    ],
+    "difs_cambios": [
+      [
+        "D8",
+        "corrige_uno",
+        {
+          "quien": "Inti Bonomo",
+          "texto": "El pico de El Niño va a ser en diciembre."
+        },
+        {
+          "quien": "Inti Bonomo",
+          "texto": "El pico de El Niño va a ser en diciembre."
+        },
+        "El sujeto es el experto Inti Bonomo, no el fenómeno.",
+        null
+      ],
+      [
+        "D9",
+        "corrige_uno",
+        {
+          "quien": "Inti Bonomo",
+          "texto": "El pronóstico sobre el pico está sujeto a cambios."
+        },
+        {
+          "quien": "Inti Bonomo",
+          "texto": "El pronóstico sobre el pico está sujeto a cambios."
+        },
+        "El sujeto es el experto Inti Bonomo.",
+        null
+      ],
+      [
+        "D10",
+        "corrige_uno",
+        {
+          "quien": "Inti Bonomo",
+          "texto": "Las consecuencias de El Niño no desaparecerían inmediatamente después del pico."
+        },
+        {
+          "quien": "Inti Bonomo",
+          "texto": "Las consecuencias de El Niño no desaparecerían inmediatamente después del pico."
+        },
+        "El sujeto es el experto Inti Bonomo.",
+        null
+      ],
+      [
+        "D11",
+        "corrige_uno",
+        {
+          "quien": "Inti Bonomo",
+          "texto": "La nubosidad persistente reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas."
+        },
+        {
+          "quien": "Inti Bonomo",
+          "texto": "La nubosidad persistente reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas."
+        },
+        "El sujeto es el experto Inti Bonomo.",
+        null
+      ],
+      [
+        "D12",
+        "corrige_uno",
+        {
+          "quien": "Inti Bonomo",
+          "texto": "El calentamiento del océano favorece la llegada de humedad al centro de la Argentina."
+        },
+        {
+          "quien": "Inti Bonomo",
+          "texto": "El calentamiento del océano favorece la llegada de humedad al centro de la Argentina."
+        },
+        "El sujeto es el experto Inti Bonomo.",
+        null
+      ]
+    ],
+    "cifras_alerta_titular": []
+  },
+  "47": {
+    "n": 47,
+    "caso": "e1449a2f",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "El fenómeno de El Niño presenta un calentamiento marcado en el océano Pacífico.",
+    "titular": "El fenómeno de El Niño presenta un calentamiento marcado en el océano Pacífico.",
+    "titular_accion": "flag(g=solo_un_medio,d=ok)",
+    "titular_g": {
+      "medios": [],
+      "medios_nucleo": [],
+      "estado": "solo_un_medio",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "perfil",
+        "lanacion"
+      ],
+      "medios_nucleo": [
+        "perfil",
+        "lanacion"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El fenómeno de El Niño implica un calentamiento en el océano Pacífico.",
+      "El fenómeno de El Niño altera los procesos oceánicos y atmosféricos."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [
+      [
+        "C1",
+        "El fenómeno de El Niño altera los procesos oceánicos y atmosféricos.",
+        "desacuerdo(ok/solo_un_medio)",
+        [
+          "lanacion",
+          "tiempoar"
+        ],
+        null,
+        null
+      ]
+    ],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "El fenómeno es el más intenso desde que comenzaron los registros modernos en 1950."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Los organismos meteorológicos internacionales advierten que las consecuencias del fenómeno continuarán durante buena parte de 2027."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales."
+      },
+      {
+        "quien": "perfil",
+        "texto": "El pico máximo del fenómeno se alcanzará en enero."
+      },
+      {
+        "quien": "perfil",
+        "texto": "En Argentina se anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El pico del fenómeno va a ser en diciembre."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "La nubosidad persistente y la reducción de la radiación solar contribuyen a demorar el ascenso de las temperaturas."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El calentamiento del océano puede modificar la circulación atmosférica y favorecer la llegada de humedad al centro de la Argentina."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "48": {
+    "n": 48,
+    "caso": "e1449a2f",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "El Niño alcanza su pico de intensidad y se prolongará durante 2027.",
+    "titular": "El Niño se prolongará durante 2027.",
+    "titular_accion": "deepseek:parcial",
+    "titular_g": {
+      "medios": [],
+      "medios_nucleo": [],
+      "estado": "solo_un_medio",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [],
+      "medios_nucleo": [
+        "tiempoar",
+        "perfil"
+      ],
+      "estado": "parcial",
+      "motivo": "El pico solo lo afirma tiempoar; perfil y lanacion lo ubican en enero o diciembre.",
+      "correccion": "El Niño se prolongará durante 2027.",
+      "bajar_a_diferencia": null
+    },
+    "comun": [
+      "El fenómeno se prolongará durante 2027.",
+      "El Niño implica un calentamiento del Pacífico ecuatorial."
+    ],
+    "comun_bajas": [
+      [
+        "C0",
+        "El Niño es el fenómeno más intenso desde 1950.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "tiempoar"
+        ],
+        {
+          "quien": "tiempoar",
+          "texto": "El Niño es el fenómeno más intenso desde 1950."
+        }
+      ]
+    ],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados frente a las costas de Ecuador y Perú."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El Niño forma parte de un ciclo climático natural que involucra cambios en la temperatura del Pacífico ecuatorial y en la circulación atmosférica."
+      },
+      {
+        "quien": "perfil",
+        "texto": "En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El pico del fenómeno será en diciembre."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "La nubosidad persistente reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El Niño implica un calentamiento de una parte del océano que altera procesos oceánicos y atmosféricos."
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El Niño favorece el aporte de humedad hacia el centro de la Argentina y la formación de una extensa cobertura nubosa."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El Niño es el fenómeno más intenso desde 1950."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "50": {
+    "n": 50,
+    "caso": "ecabf4c2",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "El Gobierno utiliza el swap con China y otros fondos para afrontar los vencimientos de deuda de enero",
+    "titular": "El Gobierno utiliza el swap con China y otros fondos para afrontar los vencimientos de deuda de enero",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "cronista",
+        "tn"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "tn"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "cronista",
+        "tn"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "tn"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El Gobierno busca cubrir los pagos de deuda previstos para los primeros días de enero.",
+      "La activación del swap con China es una de las fuentes de financiamiento para cumplir con los compromisos.",
+      "El Tesoro cuenta con recursos provenientes de organismos de crédito y de procesos de privatización."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "El Gobierno ya reunió fondos que permitirían cubrir más del 80% del vencimiento con los bonistas."
+      },
+      {
+        "quien": "tn",
+        "texto": "El monto total a saldar con los acreedores privados es de US$4400 millones."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El monto total de los vencimientos que enfrenta el Tesoro es de US$4500 millones."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El total pedido asciende a US$5000 millones para cubrir la falta de emisión de títulos locales en dólares."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Banco Central anunció la activación de US$1788 millones del swap con China."
+      },
+      {
+        "quien": "Federico Furiase",
+        "texto": "Se ejecutó un tercio del tramo de US$5 mil millones ya activados, los cuales pueden tomarse como de libre disponibilidad para reemplazar el refinanciamiento de deuda local."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Existe temor en el mercado de que Beijing cobre primero los fondos del swap."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Se presentan alertas por la independencia del Banco Central."
+      },
+      {
+        "quien": "tn",
+        "texto": "La consultora Outlier indicó que al 17 de diciembre el Tesoro tenía depósitos en dólares por US$1663 millones."
+      },
+      {
+        "quien": "tn",
+        "texto": "La privatización de AySA aportará US$340 millones."
+      },
+      {
+        "quien": "tn",
+        "texto": "El crédito de la CAF es por US$250 millones y se desembolsará el 28 de diciembre."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "51": {
+    "n": 51,
+    "caso": "ecabf4c2",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "El Gobierno activó el swap con China para cubrir parte del vencimiento de deuda de enero.",
+    "titular": "El Gobierno activó el swap con China para cubrir parte del vencimiento de deuda de enero.",
+    "titular_accion": "flag(g=solo_un_medio,d=ok)",
+    "titular_g": {
+      "medios": [
+        "cronista"
+      ],
+      "medios_nucleo": [
+        "cronista"
+      ],
+      "estado": "solo_un_medio",
+      "motivo": null,
+      "correccion": null,
+      "bajar_a_diferencia": {
+        "quien": "cronista",
+        "texto": "El Banco Central anunció esta semana la activación de u$s 1788 millones del swap con China."
+      }
+    },
+    "titular_d": {
+      "medios": [
+        "cronista",
+        "tn"
+      ],
+      "medios_nucleo": [
+        "cronista",
+        "tn"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El Gobierno activó el swap con China para obtener divisas.",
+      "El Gobierno tiene un vencimiento de deuda de aproximadamente 4500 millones de dólares en enero."
+    ],
+    "comun_bajas": [
+      [
+        "C1",
+        "El Gobierno tiene fondos para cubrir más del 80% del vencimiento de deuda de enero.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "tn"
+        ],
+        {
+          "quien": "tn",
+          "texto": "El Gobierno tiene identificados recursos que permitirían cubrir más del 80% de los compromisos previstos para enero."
+        }
+      ]
+    ],
+    "comun_flags": [
+      [
+        "C0",
+        "El Gobierno activó el swap con China para obtener divisas.",
+        "desacuerdo(solo_un_medio/ok)",
+        [
+          "cronista",
+          "tn"
+        ],
+        null,
+        null
+      ],
+      [
+        "C2",
+        "El Gobierno tiene un vencimiento de deuda de aproximadamente 4500 millones de dólares en enero.",
+        "rechaza_recorte_cifra(parcial/conflicto)",
+        [
+          "cronista",
+          "tn"
+        ],
+        null,
+        null
+      ]
+    ],
+    "diferencias": [
+      {
+        "quien": "perfil",
+        "texto": "El Gobierno no tiene acceso al mercado voluntario para renovar deuda."
+      },
+      {
+        "quien": "tn",
+        "texto": "El Gobierno tiene depósitos en dólares por 1663 millones de dólares."
+      },
+      {
+        "quien": "tn",
+        "texto": "El Gobierno obtuvo 340 millones de dólares por la privatización de AySA."
+      },
+      {
+        "quien": "tn",
+        "texto": "El Gobierno obtuvo un crédito por 250 millones de dólares de la CAF."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Gobierno activó 1788 millones de dólares del swap con China."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Gobierno tiene un vencimiento de deuda de 5000 millones de dólares en enero."
+      },
+      {
+        "quien": "Federico Furiase",
+        "texto": "El Gobierno puede reemplazar el refinanciamiento de deuda local en dólares con el swap chino."
+      },
+      {
+        "quien": "tn",
+        "texto": "El Gobierno tiene identificados recursos que permitirían cubrir más del 80% de los compromisos previstos para enero."
+      }
+    ],
+    "difs_cambios": [
+      [
+        "D5",
+        "rechaza_borrado_uno",
+        {
+          "quien": "cronista",
+          "texto": "El Gobierno tiene un vencimiento de deuda de 5000 millones de dólares en enero."
+        },
+        "El Gobierno tiene un vencimiento de deuda de 4500 millones de dólares en enero.",
+        null,
+        "cronista dice 4500 millones, no 5000; los 5000 son el tramo total del swap"
+      ]
+    ],
+    "cifras_alerta_titular": []
+  },
+  "56": {
+    "n": 56,
+    "caso": "f12db42d",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio.",
+    "titular": "Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio.",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "clarin",
+        "c5n",
+        "perfil",
+        "pagina12"
+      ],
+      "medios_nucleo": [
+        "clarin",
+        "c5n",
+        "perfil"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "clarin",
+        "c5n",
+        "perfil",
+        "pagina12"
+      ],
+      "medios_nucleo": [
+        "clarin",
+        "c5n",
+        "perfil",
+        "pagina12"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "Jorge Bocacci murió a los 81 años.",
+      "Jorge Bocacci fue el histórico presentador de Titanes en el Ring.",
+      "Jorge Bocacci fue un referente del tango en la radio.",
+      "Jorge Bocacci estaba internado tras atravesar problemas de salud."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "clarin",
+        "texto": "Estaba internado en la ciudad de Mar de Ajó."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Su trayectoria abarca más de medio siglo."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Murió este martes."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Desde hacía semanas estaba internado en el Hospital de Mar de Ajó."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Llegó a la popularidad junto a Martín Karadagián."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "59": {
+    "n": 59,
+    "caso": "797abecf",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "La Justicia de San Isidro condenó a los seis acusados por la muerte de Diego Maradona, con penas de hasta diez años de prisión para Leopoldo Luque.",
+    "titular": "La Justicia de San Isidro condenó a los seis acusados por la muerte de Diego Maradona, con penas de hasta diez años de prisión para Leopoldo Luque.",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "tiempoar",
+        "tn",
+        "pagina12"
+      ],
+      "medios_nucleo": [
+        "tiempoar",
+        "tn",
+        "pagina12"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "tiempoar",
+        "ambito",
+        "tn",
+        "pagina12",
+        "lanacion"
+      ],
+      "medios_nucleo": [
+        "tiempoar",
+        "ambito",
+        "tn",
+        "pagina12",
+        "lanacion"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis acusados por la muerte de Diego Maradona.",
+      "Leopoldo Luque fue condenado a diez años de prisión.",
+      "Agustina Cosachov fue condenada a nueve años de prisión.",
+      "Nancy Forlini fue condenada a ocho años de prisión.",
+      "El tribunal estuvo integrado por los jueces Alberto Gaig, Alberto Ortolani y Pablo Rolón.",
+      "La sentencia se conoció tras un juicio oral que duró más de seis meses."
+    ],
+    "comun_bajas": [
+      [
+        "C4",
+        "Carlos Díaz fue condenado a cuatro años de prisión.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "tiempoar"
+        ],
+        {
+          "quien": "tiempoar",
+          "texto": "El psicólogo Carlos Díaz fue condenado a cuatro años de prisión."
+        }
+      ],
+      [
+        "C5",
+        "Mariano Perroni fue condenado a tres años de prisión.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "tiempoar"
+        ],
+        {
+          "quien": "tiempoar",
+          "texto": "El coordinador de enfermería Mariano Perroni fue condenado a tres años de prisión."
+        }
+      ],
+      [
+        "C6",
+        "Carlos Almirón fue condenado a tres años de prisión.",
+        "baja_atribuida(solo_un_medio/solo_un_medio)",
+        [
+          "tiempoar"
+        ],
+        {
+          "quien": "tiempoar",
+          "texto": "El enfermero Carlos Almirón fue condenado a tres años de prisión."
+        }
+      ]
+    ],
+    "comun_flags": [
+      [
+        "C7",
+        "El tribunal estuvo integrado por los jueces Alberto Gaig, Alberto Ortolani y Pablo Rolón.",
+        "desacuerdo(solo_un_medio/ok)",
+        [
+          "lanacion",
+          "tiempoar"
+        ],
+        null,
+        null
+      ],
+      [
+        "C8",
+        "La sentencia se conoció tras un juicio oral que duró más de seis meses.",
+        "desacuerdo(ok/solo_un_medio)",
+        [
+          "lanacion",
+          "tiempoar"
+        ],
+        null,
+        null
+      ]
+    ],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "Luque recibió además diez años de inhabilitación para ejercer la medicina."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Cosachov recibió nueve años de inhabilitación."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Forlini recibió ocho años de inhabilitación."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Díaz recibió cinco años de inhabilitación."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Perroni recibió cinco años de inhabilitación."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El tribunal rechazó los pedidos de detención inmediata de los condenados con pena mayor a tres años."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "La decisión fue adoptada por unanimidad."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Luque fue considerado responsable del delito de homicidio simple con dolo eventual."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El juicio duró más de seis meses de debate oral."
+      },
+      {
+        "quien": "ambito",
+        "texto": "El proceso llevó más de 8 meses."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Luque, Cosachov y Forlini fueron condenados por homicidio con dolo eventual."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Según el fallo, seis días antes de la muerte ya había señales: taquicardia, hinchazón y días en cama."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Luque operó a Maradona de un hematoma subdural en octubre de 2020."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Maradona murió el 25 de noviembre de 2020."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Luque fue acusado de homicidio simple con dolo eventual."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El vínculo entre Luque y Maradona comenzó años atrás, cuando Maradona consultó primero a un cirujano general por problemas de sueño y descanso."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Ese especialista realizó el enlace con Luque y su socio, Ariel Sainz, responsables del centro médico Columna Baires."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El trabajo conjunto se intensificó tras la llegada de Maradona como entrenador de Gimnasia y Esgrima La Plata."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El equipo médico detectó que el confinamiento por la pandemia de coronavirus afectó el estado anímico y emocional de Maradona."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La estrategia médica de Luque consistió en un plan denominado Maradona fitness, para que bajara de peso y ganara movilidad y reducir los dolores en su rodilla derecha, operada en 2019."
+      },
+      {
+        "quien": "Leopoldo Luque",
+        "texto": "“Le dije que esto dependía de él, que quería ayudarlo. Me preguntó si tenía auto y me pidió que me fuera. Retrocedí y le dije que él me...”"
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El psicólogo Carlos Díaz fue condenado a cuatro años de prisión."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El coordinador de enfermería Mariano Perroni fue condenado a tres años de prisión."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El enfermero Carlos Almirón fue condenado a tres años de prisión."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "60": {
+    "n": 60,
+    "caso": "797abecf",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "Condenaron a los seis acusados por la muerte de Diego Maradona",
+    "titular": "Condenaron a los seis acusados por la muerte de Diego Maradona",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "tiempoar",
+        "tn",
+        "pagina12"
+      ],
+      "medios_nucleo": [
+        "tiempoar",
+        "tn",
+        "pagina12"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "tiempoar",
+        "ambito",
+        "tn",
+        "pagina12"
+      ],
+      "medios_nucleo": [
+        "tiempoar",
+        "ambito",
+        "tn",
+        "pagina12"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis profesionales acusados por la muerte de Diego Maradona.",
+      "Leopoldo Luque recibió una condena de diez años de prisión.",
+      "Agustina Cosachov fue condenada a nueve años de prisión.",
+      "Nancy Forlini recibió una pena de ocho años de prisión."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "El coordinador de enfermeros Mariano Perroni fue sentenciado a tres años y el psicólogo Carlos Díaz a cuatro años."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El enfermero Carlos Almirón recibió una condena de tres años de prisión."
+      },
+      {
+        "quien": "ambito",
+        "texto": "El proceso judicial tuvo una duración de más de 8 meses."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Según el fallo, seis días antes de la muerte ya había señales como taquicardia e hinchazón."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Leopoldo Luque operó a Maradona de un hematoma subdural en octubre de 2020."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Leopoldo Luque: 'Le dije que esto dependía de él, que quería ayudarlo'."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  },
+  "63": {
+    "n": 63,
+    "caso": "14c31d5b",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "auditores": [
+      "deepseek",
+      "gemma"
+    ],
+    "titular_orig": "Murió el actor y director estadounidense Clint Eastwood a los 96 años",
+    "titular": "Murió el actor y director estadounidense Clint Eastwood a los 96 años",
+    "titular_accion": "ok",
+    "titular_g": {
+      "medios": [
+        "c5n",
+        "cronista",
+        "eldestape",
+        "pagina12",
+        "perfil",
+        "tn"
+      ],
+      "medios_nucleo": [
+        "c5n",
+        "cronista",
+        "eldestape",
+        "pagina12",
+        "perfil",
+        "tn"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "titular_d": {
+      "medios": [
+        "c5n",
+        "tn",
+        "eldestape",
+        "cronista",
+        "perfil"
+      ],
+      "medios_nucleo": [
+        "c5n",
+        "tn",
+        "eldestape",
+        "cronista",
+        "perfil"
+      ],
+      "estado": "ok",
+      "motivo": null,
+      "correccion": null
+    },
+    "comun": [
+      "Clint Eastwood falleció a los 96 años.",
+      "El actor y director era estadounidense.",
+      "El deceso ocurrió en California.",
+      "Eastwood fue una figura destacada del cine como actor y director.",
+      "El artista fue ganador de cuatro premios Oscar."
+    ],
+    "comun_bajas": [],
+    "comun_flags": [],
+    "diferencias": [
+      {
+        "quien": "TN",
+        "texto": "El fallecimiento ocurrió el martes 22 de diciembre."
+      },
+      {
+        "quien": "TN",
+        "texto": "Nació en San Francisco el 31 de mayo de 1930."
+      },
+      {
+        "quien": "TN",
+        "texto": "Su filmografía reciente incluye la película Jurado No. 2."
+      },
+      {
+        "quien": "C5N",
+        "texto": "Su trayectoria se extendió por siete décadas."
+      },
+      {
+        "quien": "Cronista",
+        "texto": "El actor murió por causas naturales."
+      },
+      {
+        "quien": "Susie Arons",
+        "texto": "Confirmó que el actor murió en su rancho de Carmel, California."
+      },
+      {
+        "quien": "Cronista",
+        "texto": "Eastwood dirigió Cry Macho en 2021."
+      },
+      {
+        "quien": "Cronista",
+        "texto": "En 1986 fue elegido alcalde de Carmel."
+      },
+      {
+        "quien": "Página/12",
+        "texto": "El actor tuvo más de 11 nominaciones a los Oscar."
+      },
+      {
+        "quien": "Familia de Clint Eastwood",
+        "texto": "Sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado."
+      }
+    ],
+    "difs_cambios": [],
+    "cifras_alerta_titular": []
+  }
+}

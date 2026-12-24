@@ -1,0 +1,279 @@
+{
+  "salida": {
+    "titular": "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.",
+    "comun": [
+      "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.",
+      "El dólar tarjeta se ubicó en $2151,50 para la venta."
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ofreció a $1690 para la compra y $1710 para la venta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,32%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial acumula una suba de $25 en lo que va de diciembre, tras cerrar noviembre a $1630."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025 ($1480)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ubica $30 por encima del valor en el que arrancó diciembre, tras el despegue que tuvo en noviembre (sumó $115 y cerró a $1680)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue cotiza $180 por encima de la cotización con la que arrancó 2026 ($1530)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El BCRA fija hoy el tope de la banda cambiaria en $2020,08."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Por decisión del Gobierno, desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Durante diciembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Banco Central continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar blue operó a $1685,00 para la compra y $1705,00 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar mayorista cotizó a $1628,00."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El CCL alcanzó los $1759,48."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El MEP se posicionó en $1664,28 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El euro registró valores de $1705,00 para la compra y $1815,00 para la venta."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta, mientras que el dólar blue se ubicó en torno a $1705 para la venta.",
+      "estados": [
+        "ok"
+      ],
+      "accion": "reemplazo desde común",
+      "alerta": "cifra sin dos medios",
+      "texto": "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta."
+    },
+    "C0": {
+      "original": "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta.",
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta."
+    },
+    "C1": {
+      "original": "El dólar blue operó a $1705 para la venta.",
+      "estados": [
+        "ok"
+      ],
+      "accion": "pendiente",
+      "alerta": "cifra sin dos medios"
+    },
+    "C2": {
+      "original": "El dólar tarjeta se ubicó en $2151,50 para la venta.",
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar tarjeta se ubicó en $2151,50 para la venta."
+    },
+    "C3": {
+      "original": "El dólar mayorista cotizó a $1651,70 para la venta.",
+      "estados": [
+        "parcial"
+      ],
+      "accion": "pendiente",
+      "alerta": "cifra sin dos medios"
+    },
+    "D0": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar blue se ofreció a $1690 para la compra y $1710 para la venta."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue se ofreció a $1690 para la compra y $1710 para la venta."
+    },
+    "D1": {
+      "original": {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,32%."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La brecha entre el blue y el oficial es de 3,32%."
+    },
+    "D2": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar oficial acumula una suba de $25 en lo que va de diciembre, tras cerrar noviembre a $1630."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar oficial acumula una suba de $25 en lo que va de diciembre, tras cerrar noviembre a $1630."
+    },
+    "D3": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025 ($1480)."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar oficial se ubica a $175 por encima del valor al que concluyó 2025 ($1480)."
+    },
+    "D4": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar blue se ubica $30 por encima del valor en el que arrancó diciembre, tras el despegue que tuvo en noviembre (sumó $115 y cerró a $1680)."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue se ubica $30 por encima del valor en el que arrancó diciembre, tras el despegue que tuvo en noviembre (sumó $115 y cerró a $1680)."
+    },
+    "D5": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar blue cotiza $180 por encima de la cotización con la que arrancó 2026 ($1530)."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue cotiza $180 por encima de la cotización con la que arrancó 2026 ($1530)."
+    },
+    "D6": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El BCRA fija hoy el tope de la banda cambiaria en $2020,08."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El BCRA fija hoy el tope de la banda cambiaria en $2020,08."
+    },
+    "D7": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Por decisión del Gobierno, desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Por decisión del Gobierno, desde el inicio de 2026 las bandas dentro de las que puede fluctuar la divisa oficial se actualizan al ritmo del último dato de inflación."
+    },
+    "D8": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Durante diciembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Durante diciembre los topes se actualizarán teniendo en cuenta el 2,2% correspondiente al dato del IPC de octubre."
+    },
+    "D9": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El Banco Central continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Banco Central continúa comprando dólares como parte del plan de acumulación de reservas que anunció al cierre de 2025."
+    },
+    "D10": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El dólar blue operó a $1685,00 para la compra y $1705,00 para la venta."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue operó a $1685,00 para la compra y $1705,00 para la venta."
+    },
+    "D11": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El dólar mayorista cotizó a $1628,00."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar mayorista cotizó a $1628,00."
+    },
+    "D12": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El CCL alcanzó los $1759,48."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El CCL alcanzó los $1759,48."
+    },
+    "D13": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El MEP se posicionó en $1664,28 para la venta."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El MEP se posicionó en $1664,28 para la venta."
+    },
+    "D14": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El euro registró valores de $1705,00 para la compra y $1815,00 para la venta."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El euro registró valores de $1705,00 para la compra y $1815,00 para la venta."
+    }
+  }
+}

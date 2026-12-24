@@ -1,0 +1,316 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:03:16.331Z",
+    "slug": "deepseek-v4.1-nothink",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "cluster": "27817b2c",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 11771,
+    "input_tokens": 2671,
+    "output_tokens": 2087,
+    "total_tokens": 4758,
+    "est_usd": 0.0033057,
+    "est_neurons": 300.51818181818186,
+    "shape": "choices_message_content",
+    "reasoning_len": 0,
+    "finish_reason": "stop",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "verbatim_12_count": 11,
+    "max_run_len": 20
+  },
+  "extracted_text": "{\"headline\":\"Diputados sancionó la reforma de cabotaje y Marina Mercante que habilita buques de bandera extranjera\",\"sharedFacts\":[{\"text\":\"La Cámara de Diputados aprobó la reforma de cabotaje y Marina Mercante con 137 votos a favor, 102 en contra y 2 abstenciones.\",\"urls\":[\"https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/\",\"https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/\",\"https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/\"]},{\"text\":\"La norma permite que embarcaciones de bandera extranjera transporten cargas entre puertos argentinos en condiciones generales equivalentes a las de los buques nacionales.\",\"urls\":[\"https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/\",\"https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy\",\"https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/\"]},{\"text\":\"El proyecto había obtenido media sanción del Senado en noviembre y formaba parte del temario de sesiones extraordinarias.\",\"urls\":[\"https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/\",\"https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/\"]},{\"text\":\"Los promotores de la iniciativa sostienen que la apertura del cabotaje reduciría los costos logísticos.\",\"urls\":[\"https://www.ambito.com/politica/diputados-reformo-el-regimen-cabotaje-y-la-marina-mercante-que-impacto-puede-tener-las-provincias-n6358823\",\"https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy\"]},{\"text\":\"Los gremios marítimos rechazaron la reforma por su impacto sobre el empleo nacional.\",\"urls\":[\"https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy\",\"https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/\"]}],\"attributedClaims\":[{\"source\":\"Ciara-CEC, citada por La Nación\",\"claim\":\"La entidad celebró la ley porque abre el cabotaje a buques argentinos y extranjeros, reduce costos operativos y ofrece herramientas para el crecimiento de la flota nacional.\",\"sourceUrl\":\"https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/\"},{\"source\":\"Ciara-CEC, citada por La Nación\",\"claim\":\"Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos.\",\"sourceUrl\":\"https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/\"},{\"source\":\"La Nación\",\"claim\":\"El agro celebró la sanción, pero pidió preservar la competencia leal de la bandera local y destrabar trabas burocráticas.\",\"sourceUrl\":\"https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/\"},{\"source\":\"La Nación\",\"claim\":\"La ley contempla beneficios impositivos para operadores nacionales y una simplificación de los trámites aduaneros.\",\"sourceUrl\":\"https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/\"},{\"source\":\"Página/12\",\"claim\":\"La iniciativa flexibiliza las reglas del transporte de cargas entre puertos nacionales y prevé excepciones para determinadas actividades, además de un nuevo régimen para contenedores y operaciones aduaneras.\",\"sourceUrl\":\"https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/\"},{\"source\":\"El Cronista\",\"claim\":\"Las advertencias sobre las implicancias de la apertura del cabotaje para la soberanía sobre las Islas Malvinas incidieron en las negociaciones parlamentarias.\",\"sourceUrl\":\"https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/\"},{\"source\":\"La Nación\",\"claim\":\"El oficialismo y sus aliados defendieron el proyecto argumentando que amplía la oferta de servicios y genera mayor competencia.\",\"sourceUrl\":\"https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/\"}],\"tones\":[{\"url\":\"https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.ambito.com/politica/diputados-reformo-el-regimen-cabotaje-y-la-marina-mercante-que-impacto-puede-tener-las-provincias-n6358823\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/\",\"tone\":\"favorable\"},{\"url\":\"https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/\",\"tone\":\"descriptivo\"}]}",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2671,
+    "completion_tokens": 2087,
+    "total_tokens": 4758,
+    "prompt_tokens_details": {
+      "cached_tokens": 192
+    },
+    "neurons": 295.3865661621094
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "mover carga por los rios cuesta us 0 055 por tonelada kilometro",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "frente a 0 039 en europa 0 035 en brasil 0 033",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "a 0 039 en europa 0 035 en brasil 0 033 en",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "0 039 en europa 0 035 en brasil 0 033 en paraguay",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "039 en europa 0 035 en brasil 0 033 en paraguay y",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "en europa 0 035 en brasil 0 033 en paraguay y 0",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "europa 0 035 en brasil 0 033 en paraguay y 0 017",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "0 035 en brasil 0 033 en paraguay y 0 017 en",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "035 en brasil 0 033 en paraguay y 0 017 en estados",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "en brasil 0 033 en paraguay y 0 017 en estados unidos",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[4].claim",
+        "source_id": "pagina12",
+        "url": "https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/",
+        "span": "la iniciativa flexibiliza las reglas del transporte de cargas entre puertos nacionales",
+        "field_text": "La iniciativa flexibiliza las reglas del transporte de cargas entre puertos nacionales y prevé excepciones para determinadas actividades, además de un nuevo régimen para contenedores y operaciones aduaneras."
+      }
+    ],
+    "verbatim_15": [
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "frente a 0 039 en europa 0 035 en brasil 0 033 en paraguay y",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "a 0 039 en europa 0 035 en brasil 0 033 en paraguay y 0",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "0 039 en europa 0 035 en brasil 0 033 en paraguay y 0 017",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "039 en europa 0 035 en brasil 0 033 en paraguay y 0 017 en",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "en europa 0 035 en brasil 0 033 en paraguay y 0 017 en estados",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "europa 0 035 en brasil 0 033 en paraguay y 0 017 en estados unidos",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      }
+    ],
+    "verbatim_20": [
+      {
+        "n": 20,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "frente a 0 039 en europa 0 035 en brasil 0 033 en paraguay y 0 017 en estados unidos",
+        "field_text": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos."
+      }
+    ],
+    "max_run_len": 20,
+    "max_run_span": "frente a 0 039 en europa 0 035 en brasil 0 033 en paraguay y 0 017 en estados unidos",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 6,
+      "favorable": 1
+    },
+    "output": {
+      "headline": "Diputados sancionó la reforma de cabotaje y Marina Mercante que habilita buques de bandera extranjera",
+      "sharedFacts": [
+        {
+          "text": "La Cámara de Diputados aprobó la reforma de cabotaje y Marina Mercante con 137 votos a favor, 102 en contra y 2 abstenciones.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+            "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+            "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/"
+          ]
+        },
+        {
+          "text": "La norma permite que embarcaciones de bandera extranjera transporten cargas entre puertos argentinos en condiciones generales equivalentes a las de los buques nacionales.",
+          "urls": [
+            "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+            "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy",
+            "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/"
+          ]
+        },
+        {
+          "text": "El proyecto había obtenido media sanción del Senado en noviembre y formaba parte del temario de sesiones extraordinarias.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+            "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/"
+          ]
+        },
+        {
+          "text": "Los promotores de la iniciativa sostienen que la apertura del cabotaje reduciría los costos logísticos.",
+          "urls": [
+            "https://www.ambito.com/politica/diputados-reformo-el-regimen-cabotaje-y-la-marina-mercante-que-impacto-puede-tener-las-provincias-n6358823",
+            "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy"
+          ]
+        },
+        {
+          "text": "Los gremios marítimos rechazaron la reforma por su impacto sobre el empleo nacional.",
+          "urls": [
+            "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy",
+            "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Ciara-CEC, citada por La Nación",
+          "claim": "La entidad celebró la ley porque abre el cabotaje a buques argentinos y extranjeros, reduce costos operativos y ofrece herramientas para el crecimiento de la flota nacional.",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/"
+        },
+        {
+          "source": "Ciara-CEC, citada por La Nación",
+          "claim": "Según estimaciones del Ieral de la Fundación Mediterránea, mover carga por los ríos cuesta US$0,055 por tonelada-kilómetro en la Argentina, frente a 0,039 en Europa, 0,035 en Brasil, 0,033 en Paraguay y 0,017 en Estados Unidos.",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/"
+        },
+        {
+          "source": "La Nación",
+          "claim": "El agro celebró la sanción, pero pidió preservar la competencia leal de la bandera local y destrabar trabas burocráticas.",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/"
+        },
+        {
+          "source": "La Nación",
+          "claim": "La ley contempla beneficios impositivos para operadores nacionales y una simplificación de los trámites aduaneros.",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/"
+        },
+        {
+          "source": "Página/12",
+          "claim": "La iniciativa flexibiliza las reglas del transporte de cargas entre puertos nacionales y prevé excepciones para determinadas actividades, además de un nuevo régimen para contenedores y operaciones aduaneras.",
+          "sourceUrl": "https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/"
+        },
+        {
+          "source": "El Cronista",
+          "claim": "Las advertencias sobre las implicancias de la apertura del cabotaje para la soberanía sobre las Islas Malvinas incidieron en las negociaciones parlamentarias.",
+          "sourceUrl": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/"
+        },
+        {
+          "source": "La Nación",
+          "claim": "El oficialismo y sus aliados defendieron el proyecto argumentando que amplía la oferta de servicios y genera mayor competencia.",
+          "sourceUrl": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.ambito.com/politica/diputados-reformo-el-regimen-cabotaje-y-la-marina-mercante-que-impacto-puede-tener-las-provincias-n6358823",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+          "tone": "favorable"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

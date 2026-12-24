@@ -1,0 +1,136 @@
+{
+  "salida": {
+    "titular": "Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral.",
+    "comun": [
+      "El Comando Sur de Estados Unidos realiza ejercicios militares en aguas del Caribe.",
+      "Las maniobras se llevan a cabo cerca de la base naval estadounidense de la bahía de Guantánamo."
+    ],
+    "diferencias": [
+      {
+        "quien": "clarin",
+        "texto": "Las maniobras incluyen entrenamientos marítimos y anfibios."
+      },
+      {
+        "quien": "tn",
+        "texto": "El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años."
+      },
+      {
+        "quien": "tn",
+        "texto": "El presidente cubano, Miguel Díaz-Canel, prometió el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "quien": "tn",
+        "texto": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos."
+      },
+      {
+        "quien": "tn",
+        "texto": "El gobierno cubano exige la devolución de la base de Guantánamo."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Cuba descarta la salida de sus principales dirigentes de la isla."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral."
+    },
+    "C0": {
+      "original": "El Comando Sur de Estados Unidos realiza ejercicios militares en aguas del Caribe.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Comando Sur de Estados Unidos realiza ejercicios militares en aguas del Caribe."
+    },
+    "C1": {
+      "original": "Las maniobras se llevan a cabo cerca de la base naval estadounidense de la bahía de Guantánamo.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las maniobras se llevan a cabo cerca de la base naval estadounidense de la bahía de Guantánamo."
+    },
+    "D0": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Las maniobras incluyen entrenamientos marítimos y anfibios."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las maniobras incluyen entrenamientos marítimos y anfibios."
+    },
+    "D1": {
+      "original": {
+        "quien": "tn",
+        "texto": "El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años."
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "El presidente cubano, Miguel Díaz-Canel, prometió el infierno en la tierra a cualquier posible agresor."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El presidente cubano, Miguel Díaz-Canel, prometió el infierno en la tierra a cualquier posible agresor."
+    },
+    "D3": {
+      "original": {
+        "quien": "tn",
+        "texto": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos."
+    },
+    "D4": {
+      "original": {
+        "quien": "tn",
+        "texto": "El gobierno cubano exige la devolución de la base de Guantánamo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El gobierno cubano exige la devolución de la base de Guantánamo."
+    },
+    "D5": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Cuba descarta la salida de sus principales dirigentes de la isla."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Cuba descarta la salida de sus principales dirigentes de la isla."
+    }
+  }
+}

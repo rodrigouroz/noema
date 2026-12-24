@@ -1,0 +1,156 @@
+{
+  "salida": {
+    "titular": "Condenaron a los seis acusados por la muerte de Diego Maradona",
+    "comun": [
+      "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a seis profesionales por la muerte de Diego Maradona.",
+      "Leopoldo Luque recibió una condena de diez años de prisión.",
+      "Agustina Cosachov fue condenada a nueve años de prisión.",
+      "Nancy Forlini recibió una pena de ocho años de prisión."
+    ],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "El coordinador de enfermeros Mariano Perroni fue sentenciado a tres años y el psicólogo Carlos Díaz a cuatro años."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El tribunal rechazó los pedidos de detención inmediata de aquellos condenados con pena mayor a los tres años."
+      },
+      {
+        "quien": "ambito",
+        "texto": "El proceso llevó más de 8 meses."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El neurocirujano Leopoldo Luque recibió también diez años de inhabilitación para ejercer la medicina."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Según el fallo, seis días antes de la muerte ya había señales: taquicardia, hinchazón, días en cama."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Luque relató en una entrevista que su estrategia consistió en un plan denominado Maradona fitness."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Condenaron a los seis acusados por la muerte de Diego Maradona",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Condenaron a los seis acusados por la muerte de Diego Maradona"
+    },
+    "C0": {
+      "original": "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a seis profesionales por la muerte de Diego Maradona.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a seis profesionales por la muerte de Diego Maradona."
+    },
+    "C1": {
+      "original": "Leopoldo Luque recibió una condena de diez años de prisión.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Leopoldo Luque recibió una condena de diez años de prisión."
+    },
+    "C2": {
+      "original": "Agustina Cosachov fue condenada a nueve años de prisión.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Agustina Cosachov fue condenada a nueve años de prisión."
+    },
+    "C3": {
+      "original": "Nancy Forlini recibió una pena de ocho años de prisión.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Nancy Forlini recibió una pena de ocho años de prisión."
+    },
+    "D0": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El coordinador de enfermeros Mariano Perroni fue sentenciado a tres años y el psicólogo Carlos Díaz a cuatro años."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El coordinador de enfermeros Mariano Perroni fue sentenciado a tres años y el psicólogo Carlos Díaz a cuatro años."
+    },
+    "D1": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El tribunal rechazó los pedidos de detención inmediata de aquellos condenados con pena mayor a los tres años."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El tribunal rechazó los pedidos de detención inmediata de aquellos condenados con pena mayor a los tres años."
+    },
+    "D2": {
+      "original": {
+        "quien": "ambito",
+        "texto": "El proceso llevó más de 8 meses."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proceso llevó más de 8 meses."
+    },
+    "D3": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El neurocirujano Leopoldo Luque recibió también diez años de inhabilitación para ejercer la medicina."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El neurocirujano Leopoldo Luque recibió también diez años de inhabilitación para ejercer la medicina."
+    },
+    "D4": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Según el fallo, seis días antes de la muerte ya había señales: taquicardia, hinchazón, días en cama."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Según el fallo, seis días antes de la muerte ya había señales: taquicardia, hinchazón, días en cama."
+    },
+    "D5": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Luque relató en una entrevista que su estrategia consistió en un plan denominado Maradona fitness."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Luque relató en una entrevista que su estrategia consistió en un plan denominado Maradona fitness."
+    }
+  }
+}

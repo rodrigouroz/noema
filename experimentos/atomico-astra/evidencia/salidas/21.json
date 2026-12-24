@@ -1,0 +1,238 @@
+{
+  "salida": {
+    "titular": "Cotización del dólar oficial y blue este martes 22 de diciembre",
+    "comun": [
+      "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta.",
+      "El dólar tarjeta se ubica en $2151,50."
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El dólar tarjeta para servicios digitales y turismo se ubica en $2151,50."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue cotiza a $1690 para la compra y $1710 para la venta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue sube $5 en la jornada."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue se ubica $30 por encima del valor con el que arrancó diciembre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es del 3,32%."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El dólar mayorista se ubica en $1651,70 para la venta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El tope de la banda cambiaria fijado por el BCRA es de $2020,08."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar blue opera a $1705 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar blue operó a $1685 para la compra."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar mayorista cotizó a $1628,00."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar CCL alcanzó los $1759,48."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar MEP se posicionó en $1664,28 para la venta."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El euro registró valores de $1705,00 para la compra y $1815,00 para la venta."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Cotización del dólar oficial y blue este martes 22 de diciembre",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Cotización del dólar oficial y blue este martes 22 de diciembre"
+    },
+    "C0": {
+      "original": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta."
+    },
+    "C1": {
+      "original": "El dólar tarjeta para servicios digitales y turismo se ubica en $2151,50.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "recorte literal",
+      "alerta": "complemento literal",
+      "texto": "El dólar tarjeta se ubica en $2151,50.",
+      "atribuido": "cronista"
+    },
+    "D0": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar blue cotiza a $1690 para la compra y $1710 para la venta."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue cotiza a $1690 para la compra y $1710 para la venta."
+    },
+    "D1": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar blue sube $5 en la jornada."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue sube $5 en la jornada."
+    },
+    "D2": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar blue se ubica $30 por encima del valor con el que arrancó diciembre."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue se ubica $30 por encima del valor con el que arrancó diciembre."
+    },
+    "D3": {
+      "original": {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es del 3,32%."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La brecha entre el blue y el oficial es del 3,32%."
+    },
+    "D4": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar mayorista se ubica en $1651,70 para la venta."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar mayorista se ubica en $1651,70 para la venta."
+    },
+    "D5": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El tope de la banda cambiaria fijado por el BCRA es de $2020,08."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El tope de la banda cambiaria fijado por el BCRA es de $2020,08."
+    },
+    "D6": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El dólar blue opera a $1705 para la venta."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue opera a $1705 para la venta."
+    },
+    "D7": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El dólar blue operó a $1685 para la compra."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue operó a $1685 para la compra."
+    },
+    "D8": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El dólar mayorista cotizó a $1628,00."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar mayorista cotizó a $1628,00."
+    },
+    "D9": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El dólar CCL alcanzó los $1759,48."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar CCL alcanzó los $1759,48."
+    },
+    "D10": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El dólar MEP se posicionó en $1664,28 para la venta."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar MEP se posicionó en $1664,28 para la venta."
+    },
+    "D11": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El euro registró valores de $1705,00 para la compra y $1815,00 para la venta."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El euro registró valores de $1705,00 para la compra y $1815,00 para la venta."
+    }
+  }
+}

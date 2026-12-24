@@ -1,0 +1,55 @@
+===== ORIGEN 64 14c31d5b mistral-small-3.1-24b-instruct =====
+-- ANTES --
+TITULAR: Murió Clint Eastwood, leyenda del cine, a los 96 años.
+COMUN (3):
+- Clint Eastwood falleció a los 96 años.
+- El actor y director estadounidense murió en su casa de Carmel, California.
+- Eastwood tuvo una carrera de más de seis décadas en la industria cinematográfica.
+DIFERENCIAS (11):
+- [c5n] La información fue confirmada por una vocera de la familia.
+- [tn] La familia confirmó la noticia al New York Times.
+- [c5n] El actor y director, que vivía en California junto a su familia, llevaba varios meses retirado de los sets.
+- [cronista] Eastwood falleció por causas naturales.
+- [c5n] Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby.
+- [pagina12] Eastwood tuvo más de 11 nominaciones a los premios Oscar.
+- [perfil] Eastwood tuvo una carrera de siete décadas.
+- [c5n] Sus seres queridos sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.
+- [cronista] En 2024 dirigió el drama judicial Jurado N°2.
+- [cronista] En 2021 dirigió y protagonizó Cry Macho.
+- [cronista] En 1986, Eastwood incursionó en la política al ser elegido alcalde de Carmel.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 64 fin=stop --
+TITULAR: Murió Clint Eastwood, leyenda del cine, a los 96 años.
+COMUN (3):
+- Clint Eastwood falleció a los 96 años.
+- El actor y director estadounidense murió en su casa de Carmel, California.
+- Eastwood tuvo una carrera de más de seis décadas en la industria cinematográfica.
+DIFERENCIAS (11):
+- [c5n] La información fue confirmada por una vocera de la familia.
+- [tn] La familia confirmó la noticia al New York Times.
+- [c5n] El actor y director, que vivía en California junto a su familia, llevaba varios meses retirado de los sets.
+- [cronista] Eastwood falleció por causas naturales.
+- [c5n] Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby.
+- [pagina12] Eastwood tuvo más de 11 nominaciones a los premios Oscar.
+- [perfil] Eastwood tuvo una carrera de siete décadas.
+- [c5n] Sus seres queridos sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.
+- [cronista] En 2024 dirigió el drama judicial Jurado N°2.
+- [cronista] En 2021 dirigió y protagonizó Cry Macho.
+- [cronista] En 1986, Eastwood incursionó en la política al ser elegido alcalde de Carmel.
+-- DESPUES gemma-4-26b-a4b-it llamada 128 fin=stop --
+TITULAR: Murió Clint Eastwood, leyenda del cine, a los 96 años.
+COMUN (3):
+- Clint Eastwood falleció a los 96 años.
+- El actor y director estadounidense murió en su casa de California.
+- Eastwood tuvo una carrera de más de seis décadas en la industria cinematográfica.
+DIFERENCIAS (11):
+- [c5n] La información fue confirmada por una vocera de la familia.
+- [tn] La familia confirmó la noticia al New York Times.
+- [c5n] El actor y director, que vivía en California junto a su familia, llevaba varios meses retirado de los sets.
+- [cronista] Eastwood falleció por causas naturales.
+- [c5n] Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby.
+- [pagina12] Eastwood tuvo más de 11 nominaciones a los premios Oscar.
+- [perfil] Eastwood tuvo una carrera de siete décadas.
+- [c5n] Sus seres queridos sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.
+- [cronista] En 2024 dirigió el drama judicial Jurado N°2.
+- [cronista] En 2021 dirigió y protagonizó Cry Macho.
+- [cronista] En 1986, Eastwood incursionó en la política al ser elegido alcalde de Carmel.

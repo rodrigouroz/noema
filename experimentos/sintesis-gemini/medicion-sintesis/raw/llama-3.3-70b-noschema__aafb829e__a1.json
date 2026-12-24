@@ -1,0 +1,139 @@
+{
+  "slug": "llama-3.3-70b-noschema",
+  "latency_ms": 10409,
+  "status": 200,
+  "ok": true,
+  "usage": {
+    "prompt_tokens": 2051,
+    "completion_tokens": 788,
+    "total_tokens": 2839,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 216.0819854736328
+  },
+  "finish": "stop",
+  "reasoning_len": 0,
+  "txt": "```json\n{\n  \"headline\": \"AySA pasa a manos privadas\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"La empresa de agua y saneamiento AySA fue vendida a un consorcio privado por 340 millones de dólares\",\n      \"urls\": [\n        \"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\",\n        \"https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/\"\n      ]\n    },\n    {\n      \"text\": \"El consorcio Compañía Aguas del Plata SA asumirá la conducción de AySA con un compromiso de inversión de 2000 millones de dólares\",\n      \"urls\": [\n        \"https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448\",\n        \"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"Luis Caputo\",\n      \"claim\": \"El nuevo operador deberá ejecutar un Plan de Acción obligatorio de 2,89 billones de pesos para obras de infraestructura en el AMBA\",\n      \"sourceUrl\": \"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\"\n    },\n    {\n      \"source\": \"Emilio Basavilbaso\",\n      \"claim\": \"El objetivo es liderar la transformación operativa y empresarial de la compañía con foco en la seguridad y la excelencia operativa\",\n      \"sourceUrl\": \"https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/\",\n      \"tone\": \"critico\"\n    },\n    {\n      \"url\": \"https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/\",\n      \"tone\": \"alarmista\"\n    }\n  ]\n}\n```",
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "el nuevo operador debera ejecutar un plan de accion obligatorio de 2",
+        "field_text": "El nuevo operador deberá ejecutar un Plan de Acción obligatorio de 2,89 billones de pesos para obras de infraestructura en el AMBA"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "nuevo operador debera ejecutar un plan de accion obligatorio de 2 89",
+        "field_text": "El nuevo operador deberá ejecutar un Plan de Acción obligatorio de 2,89 billones de pesos para obras de infraestructura en el AMBA"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "span": "operador debera ejecutar un plan de accion obligatorio de 2 89 billones",
+        "field_text": "El nuevo operador deberá ejecutar un Plan de Acción obligatorio de 2,89 billones de pesos para obras de infraestructura en el AMBA"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+        "span": "liderar la transformacion operativa y empresarial de la compania con foco en",
+        "field_text": "El objetivo es liderar la transformación operativa y empresarial de la compañía con foco en la seguridad y la excelencia operativa"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+        "span": "la transformacion operativa y empresarial de la compania con foco en la",
+        "field_text": "El objetivo es liderar la transformación operativa y empresarial de la compañía con foco en la seguridad y la excelencia operativa"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+        "span": "transformacion operativa y empresarial de la compania con foco en la seguridad",
+        "field_text": "El objetivo es liderar la transformación operativa y empresarial de la compañía con foco en la seguridad y la excelencia operativa"
+      }
+    ],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 14,
+    "max_run_span": "el nuevo operador debera ejecutar un plan de accion obligatorio de 2 89 billones",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 2,
+      "critico": 1,
+      "alarmista": 1
+    },
+    "output": {
+      "headline": "AySA pasa a manos privadas",
+      "sharedFacts": [
+        {
+          "text": "La empresa de agua y saneamiento AySA fue vendida a un consorcio privado por 340 millones de dólares",
+          "urls": [
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+            "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+          ]
+        },
+        {
+          "text": "El consorcio Compañía Aguas del Plata SA asumirá la conducción de AySA con un compromiso de inversión de 2000 millones de dólares",
+          "urls": [
+            "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Luis Caputo",
+          "claim": "El nuevo operador deberá ejecutar un Plan de Acción obligatorio de 2,89 billones de pesos para obras de infraestructura en el AMBA",
+          "sourceUrl": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/"
+        },
+        {
+          "source": "Emilio Basavilbaso",
+          "claim": "El objetivo es liderar la transformación operativa y empresarial de la compañía con foco en la seguridad y la excelencia operativa",
+          "sourceUrl": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/",
+          "tone": "critico"
+        },
+        {
+          "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/",
+          "tone": "alarmista"
+        }
+      ]
+    }
+  },
+  "errors": []
+}

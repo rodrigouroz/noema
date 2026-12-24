@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:03:07.619Z",
+    "slug": "deepseek-v4.1-nothink",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "cluster": "dcf173e8",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 7081,
+    "input_tokens": 2531,
+    "output_tokens": 1258,
+    "total_tokens": 3789,
+    "est_usd": 0.0022688999999999995,
+    "est_neurons": 206.26363636363632,
+    "shape": "choices_message_content",
+    "reasoning_len": 0,
+    "finish_reason": "stop",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "verbatim_12_count": 3,
+    "max_run_len": 14
+  },
+  "extracted_text": "{\"headline\":\"El dólar oficial se mantuvo en $1605 para la compra y $1655 para la venta, mientras el blue operó en torno a $1705 el martes 22 de diciembre.\",\"sharedFacts\":[{\"text\":\"El dólar oficial cotizó a $1605 para la compra y $1655 para la venta el martes 22 de diciembre, según dos medios.\",\"urls\":[\"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/\",\"https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/\"]},{\"text\":\"El dólar blue se ubicó en $1705 para la venta el martes 22 de diciembre, según dos medios.\",\"urls\":[\"https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/\",\"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/\"]},{\"text\":\"El dólar tarjeta se situó en $2151,50 para la venta el martes 22 de diciembre, según dos medios.\",\"urls\":[\"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/\",\"https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/\"]}],\"attributedClaims\":[{\"source\":\"La Nación\",\"claim\":\"El dólar mayorista cotizó a $1628,00 el martes 22 de diciembre.\",\"sourceUrl\":\"https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/\"},{\"source\":\"La Nación\",\"claim\":\"El dólar CCL alcanzó $1759,48 y el MEP se ubicó en $1664,28 para la venta el martes 22 de diciembre.\",\"sourceUrl\":\"https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/\"},{\"source\":\"El Cronista\",\"claim\":\"El dólar mayorista se ubicó en $1651,70 para la venta, por debajo del tope de la banda cambiaria fijado por el BCRA en $2020,08.\",\"sourceUrl\":\"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/\"},{\"source\":\"El Cronista\",\"claim\":\"La brecha entre el blue y el oficial fue de 3,32% el martes 22 de diciembre.\",\"sourceUrl\":\"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/\"},{\"source\":\"El Cronista\",\"claim\":\"El blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta el martes 22 de diciembre.\",\"sourceUrl\":\"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/\"}],\"tones\":[{\"url\":\"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/\",\"tone\":\"descriptivo\"},{\"url\":\"https://noticiasargentinas.com/economia/---en-vivo---precio-del-dolar-hoy-martes-22-de-diciembre-de-2026_a6b2a3e6ceb91485e96840f75\",\"tone\":\"descriptivo\"},{\"url\":\"https://tn.com.ar/economia/2026/12/22/dolar-oficial-hoy-y-dolar-blue-a-cuanto-cotizaron-este-martes-22-de-diciembre/\",\"tone\":\"descriptivo\"}]}",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2531,
+    "completion_tokens": 1258,
+    "total_tokens": 3789,
+    "prompt_tokens_details": {
+      "cached_tokens": 192
+    },
+    "neurons": 201.13198852539062
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "attributedClaims[4].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/",
+        "span": "y se ofrecio a 1690 para la compra y 1710 para la",
+        "field_text": "El blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta el martes 22 de diciembre."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[4].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/",
+        "span": "se ofrecio a 1690 para la compra y 1710 para la venta",
+        "field_text": "El blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta el martes 22 de diciembre."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[4].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/",
+        "span": "ofrecio a 1690 para la compra y 1710 para la venta el",
+        "field_text": "El blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta el martes 22 de diciembre."
+      }
+    ],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 14,
+    "max_run_span": "y se ofrecio a 1690 para la compra y 1710 para la venta el",
+    "unexpected_tone_urls": [
+      "https://tn.com.ar/economia/2026/12/22/dolar-oficial-hoy-y-dolar-blue-a-cuanto-cotizaron-este-martes-22-de-diciembre/"
+    ],
+    "missing_tone_urls": [
+      "https://tn.com.ar/economia/2026/12/22/dolar-oficial-hoy-y-dolar-blue-a-cuanto-cotizan-este-martes-22-de-diciembre/"
+    ],
+    "tone_counts": {
+      "descriptivo": 5
+    },
+    "output": {
+      "headline": "El dólar oficial se mantuvo en $1605 para la compra y $1655 para la venta, mientras el blue operó en torno a $1705 el martes 22 de diciembre.",
+      "sharedFacts": [
+        {
+          "text": "El dólar oficial cotizó a $1605 para la compra y $1655 para la venta el martes 22 de diciembre, según dos medios.",
+          "urls": [
+            "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/",
+            "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/"
+          ]
+        },
+        {
+          "text": "El dólar blue se ubicó en $1705 para la venta el martes 22 de diciembre, según dos medios.",
+          "urls": [
+            "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/",
+            "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/"
+          ]
+        },
+        {
+          "text": "El dólar tarjeta se situó en $2151,50 para la venta el martes 22 de diciembre, según dos medios.",
+          "urls": [
+            "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/",
+            "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "La Nación",
+          "claim": "El dólar mayorista cotizó a $1628,00 el martes 22 de diciembre.",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/"
+        },
+        {
+          "source": "La Nación",
+          "claim": "El dólar CCL alcanzó $1759,48 y el MEP se ubicó en $1664,28 para la venta el martes 22 de diciembre.",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/"
+        },
+        {
+          "source": "El Cronista",
+          "claim": "El dólar mayorista se ubicó en $1651,70 para la venta, por debajo del tope de la banda cambiaria fijado por el BCRA en $2020,08.",
+          "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/"
+        },
+        {
+          "source": "El Cronista",
+          "claim": "La brecha entre el blue y el oficial fue de 3,32% el martes 22 de diciembre.",
+          "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/"
+        },
+        {
+          "source": "El Cronista",
+          "claim": "El blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta el martes 22 de diciembre.",
+          "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://noticiasargentinas.com/economia/---en-vivo---precio-del-dolar-hoy-martes-22-de-diciembre-de-2026_a6b2a3e6ceb91485e96840f75",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/dolar-oficial-hoy-y-dolar-blue-a-cuanto-cotizaron-este-martes-22-de-diciembre/",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

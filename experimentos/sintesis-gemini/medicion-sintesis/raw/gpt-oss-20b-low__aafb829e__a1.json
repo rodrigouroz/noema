@@ -1,0 +1,20 @@
+{
+  "slug": "gpt-oss-20b-low",
+  "latency_ms": 21880,
+  "status": 200,
+  "ok": true,
+  "usage": {
+    "prompt_tokens": 1836,
+    "completion_tokens": 4096,
+    "total_tokens": 5932,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 145.09075927734375
+  },
+  "finish": "length",
+  "reasoning_len": 18495,
+  "txt": null,
+  "audit": null,
+  "errors": []
+}

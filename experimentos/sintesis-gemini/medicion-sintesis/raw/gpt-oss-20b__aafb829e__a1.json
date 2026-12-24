@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "ts": "2026-12-23T13:57:59.406Z",
+    "slug": "gpt-oss-20b",
+    "model": "@cf/openai/gpt-oss-20b",
+    "cluster": "aafb829e",
+    "attempt": 1,
+    "mode": "messages",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 17779,
+    "input_tokens": 1836,
+    "output_tokens": 4096,
+    "total_tokens": 5932,
+    "est_usd": 0.001596,
+    "est_neurons": 145.0909090909091,
+    "shape": "choices_message_content",
+    "exact_ok": false,
+    "exact_reason": "Missing response",
+    "verbatim_12_count": 0,
+    "max_run_len": 0,
+    "error": null
+  },
+  "extracted_text": null,
+  "reasoning_len": 16729,
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 1836,
+    "completion_tokens": 4096,
+    "total_tokens": 5932,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 145.09075927734375
+  },
+  "audit": null,
+  "api_errors": null
+}

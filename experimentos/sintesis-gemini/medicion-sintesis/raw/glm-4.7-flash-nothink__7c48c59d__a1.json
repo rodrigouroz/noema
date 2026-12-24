@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:07:01.232Z",
+    "slug": "glm-4.7-flash-nothink",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "cluster": "7c48c59d",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 61244,
+    "input_tokens": 2934,
+    "output_tokens": 2445,
+    "total_tokens": 5379,
+    "est_usd": 0.001155507,
+    "est_neurons": 105.04609090909092,
+    "shape": "choices_message_content",
+    "reasoning_len": 0,
+    "finish_reason": "stop",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": false,
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "verbatim_12_count": 0,
+    "max_run_len": 0
+  },
+  "extracted_text": "```json\n[\n  {\n    \"headline\": \"Dólar hoy y dólar blue: cuál es la cotización del miércoles 23 de diciembre minuto a minuto\",\n    \"sharedFacts\": [\n      {\n        \"text\": \"El dólar oficial cotiza a 1605 pesos para la compra y 1655 pesos para la venta en el Banco Nación.\",\n        \"urls\": [\n          \"https://www.cronista.com/finanzas-mercados/dolar-hoy-y-dolar-blue-hoy-cual-es-la-cotizacion-del-miercoles-23-de-diciembre-minuto-a-minuto/\",\n          \"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/\"\n        ]\n      },\n      {\n        \"text\": \"El dólar blue se oferta a 1685 pesos para la compra y 1705 pesos para la venta.\",\n        \"urls\": [\n          \"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/\",\n          \"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/\"\n        ]\n      },\n      {\n        \"text\": \"El dólar mayorista se sitúa en 1651,70 pesos para la venta.\",\n        \"urls\": [\n          \"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/\",\n          \"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/\"\n        ]\n      },\n      {\n        \"text\": \"El dólar tarjeta para servicios digitales y turismo cotiza a 2151,50 pesos.\",\n        \"urls\": [\n          \"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/\",\n          \"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/\"\n        ]\n      },\n      {\n        \"text\": \"El Banco Central (BCRA) continúa comprando dólares como parte de un plan de acumulación de reservas.\",\n        \"urls\": [\n          \"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/\"\n        ]\n      }\n    ],\n    \"attributedClaims\": [\n      {\n        \"source\": \"Cronista\",\n        \"claim\": \"El dólar blue hoy miércoles 23 de diciembre baja $ 5 en la tercera rueda de la semana.\",\n        \"sourceUrl\": \"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/\"\n      },\n      {\n        \"source\": \"Cronista\",\n        \"claim\": \"El informal se ubica $ 25 por encima del valor en el que arrancó diciembre.\",\n        \"sourceUrl\": \"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/\"\n      },\n      {\n        \"source\": \"Cronista\",\n        \"claim\": \"El dólar blue cotiza $ 175 por encima de la cotización con la que arrancó 2026.\",\n        \"sourceUrl\": \"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/\"\n      },\n      {\n        \"source\": \"Cronista\",\n        \"claim\": \"El dólar oficial acumula una suba de $ 25 en lo que va de diciembre.\",\n        \"sourceUrl\": \"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/\"\n      },\n      {\n        \"source\": \"Cronista\",\n        \"claim\": \"El dólar oficial se ubica a $ 175 por encima del valor al que concluyó 2025.\",\n        \"sourceUrl\": \"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/\"\n      },\n      {\n        \"source\": \"Cronista\",\n        \"claim\": \"La brecha entre el blue y el oficial es de 3,32%.\",\n        \"sourceUrl\": \"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/\"\n      },\n      {\n        \"source\": \"Cronista\",\n        \"claim\": \"Desde el inicio de 2026 las bandas de fluctuación de la divisa oficial se actualizan al ritmo de la inflación.\",\n        \"sourceUrl\": \"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/\"\n      },\n      {\n        \"source\": \"Cronista\",\n        \"claim\": \"Durante diciembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% del IPC de octubre.\",\n        \"sourceUrl\": \"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/\"\n      },\n      {\n        \"source\": \"Cronista\",\n        \"claim\": \"El dólar mayorista se ubica en 1651,70 pesos para la venta, lejos del tope de la banda cambiaria que fija el BCRA en 2021,49.\",\n        \"sourceUrl\": \"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/\"\n      },\n      {\n        \"source\": \"Cronista\",\n        \"claim\": \"El dólar mayorista o comercial opera a 1628 pesos.\",\n        \"sourceUrl\": \"https://www.cronista.com/finanzas-mercados/dolar-hoy-y-dolar-blue-a-cuanto-cotizan-este-miercoles-23-de-diciembre/\"\n      },\n      {\n        \"source\": \"Cronista\",\n        \"claim\": \"El dólar mayorista en lo que va del año subió 173 pesos, lo que representa un 11,89%.\",\n        \"sourceUrl\": \"https://www.cronista.com/finanzas-mercados/dolar-hoy-y-dolar-blue-a-cuanto-cotizan-este-miercoles-23-de-diciembre/\"\n      }\n    ],\n    \"tones\": [\n      {\n        \"url\": \"https://www.cronista.com/finanzas-mercados/dolar-hoy-y-dolar-blue-hoy-cual-es-la-cotizacion-del-miercoles-23-de-diciembre-minuto-a-minuto/\",\n        \"tone\": \"descriptivo\"\n      },\n      {\n        \"url\": \"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/\",\n        \"tone\": \"descriptivo\"\n      },\n      {\n        \"url\": \"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/\",\n        \"tone\": \"descriptivo\"\n      },\n      {\n        \"url\": \"https://tn.com.ar/economia/2026/12/23/dolar-oficial-hoy-y-dolar-blue-a-cuanto-cotizan-este-miercoles-23-de-diciembre/\",\n        \"tone\": \"descriptivo\"\n      },\n      {\n        \"url\": \"https://www.eldestapeweb.com/economia/precio-del-dolar-hoy-y-dolar-blue-hoy-en-vivo-cual-es-su-cotizacion-este-miercoles-23-de-diciembre-202612233011\",\n        \"tone\": \"descriptivo\"\n      },\n      {\n        \"url\": \"https://noticiasargentinas.com/economia/---en-vivo---precio-del-dolar-hoy-miercoles-23-de-diciembre-de-2026_a6b2b9220edb09bb1838b459d\",\n        \"tone\": \"descriptivo\"\n      },\n      {\n        \"url\": \"https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid23122026/\",\n        \"tone\": \"descriptivo\"\n      },\n      {\n        \"url\": \"https://www.pagina12.com.ar/2026/12/23/dolar-blue-dolar-hoy-a-cuanto-cotizan-el-miercoles-23-de-diciembre-de-2026/\",\n        \"tone\": \"descriptivo\"\n      },\n      {\n        \"url\": \"https://www.c5n.com/economia/dolar-hoy-dolar-blue-hoy-cuanto-cotiza-el-23-diciembre-n257879\",\n        \"tone\": \"descriptivo\"\n      },\n      {\n        \"url\": \"https://www.clarin.com/economia/dolar-hoy-dolar-blue-vivo-cotizacion-riesgo-pais-ultimas-noticias-miercoles-23-diciembre_0_AdTx2hzS8q.html\",\n        \"tone\": \"descriptivo\"\n      },\n      {\n        \"url\": \"https://tn.com.ar/economia/2026/12/23/dolar-hoy-a-cuanto-cotizan-el-oficial-y-las-otras-opciones-cambiarias-este-miercoles-23-de-diciembre/\",\n        \"tone\": \"descriptivo\"\n      }\n    ]\n  }\n]\n```",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2934,
+    "completion_tokens": 2445,
+    "total_tokens": 5379,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 105.13500213623047
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": false,
+    "schema_issues": [
+      "$ (invalid_type): Invalid input: expected object, received array"
+    ],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 0,
+    "max_run_span": "",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [
+      "https://www.cronista.com/finanzas-mercados/dolar-hoy-y-dolar-blue-hoy-cual-es-la-cotizacion-del-miercoles-23-de-diciembre-minuto-a-minuto/",
+      "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/",
+      "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/",
+      "https://tn.com.ar/economia/2026/12/23/dolar-oficial-hoy-y-dolar-blue-a-cuanto-cotizan-este-miercoles-23-de-diciembre/",
+      "https://www.eldestapeweb.com/economia/precio-del-dolar-hoy-y-dolar-blue-hoy-en-vivo-cual-es-su-cotizacion-este-miercoles-23-de-diciembre-202612233011",
+      "https://noticiasargentinas.com/economia/---en-vivo---precio-del-dolar-hoy-miercoles-23-de-diciembre-de-2026_a6b2b9220edb09bb1838b459d",
+      "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid23122026/",
+      "https://www.pagina12.com.ar/2026/12/23/dolar-blue-dolar-hoy-a-cuanto-cotizan-el-miercoles-23-de-diciembre-de-2026/",
+      "https://www.c5n.com/economia/dolar-hoy-dolar-blue-hoy-cuanto-cotiza-el-23-diciembre-n257879",
+      "https://www.clarin.com/economia/dolar-hoy-dolar-blue-vivo-cotizacion-riesgo-pais-ultimas-noticias-miercoles-23-diciembre_0_AdTx2hzS8q.html",
+      "https://tn.com.ar/economia/2026/12/23/dolar-hoy-a-cuanto-cotizan-el-oficial-y-las-otras-opciones-cambiarias-este-miercoles-23-de-diciembre/"
+    ],
+    "tone_counts": {},
+    "output": [
+      {
+        "headline": "Dólar hoy y dólar blue: cuál es la cotización del miércoles 23 de diciembre minuto a minuto",
+        "sharedFacts": [
+          {
+            "text": "El dólar oficial cotiza a 1605 pesos para la compra y 1655 pesos para la venta en el Banco Nación.",
+            "urls": [
+              "https://www.cronista.com/finanzas-mercados/dolar-hoy-y-dolar-blue-hoy-cual-es-la-cotizacion-del-miercoles-23-de-diciembre-minuto-a-minuto/",
+              "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/"
+            ]
+          },
+          {
+            "text": "El dólar blue se oferta a 1685 pesos para la compra y 1705 pesos para la venta.",
+            "urls": [
+              "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/",
+              "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/"
+            ]
+          },
+          {
+            "text": "El dólar mayorista se sitúa en 1651,70 pesos para la venta.",
+            "urls": [
+              "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/",
+              "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/"
+            ]
+          },
+          {
+            "text": "El dólar tarjeta para servicios digitales y turismo cotiza a 2151,50 pesos.",
+            "urls": [
+              "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/",
+              "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/"
+            ]
+          },
+          {
+            "text": "El Banco Central (BCRA) continúa comprando dólares como parte de un plan de acumulación de reservas.",
+            "urls": [
+              "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/"
+            ]
+          }
+        ],
+        "attributedClaims": [
+          {
+            "source": "Cronista",
+            "claim": "El dólar blue hoy miércoles 23 de diciembre baja $ 5 en la tercera rueda de la semana.",
+            "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/"
+          },
+          {
+            "source": "Cronista",
+            "claim": "El informal se ubica $ 25 por encima del valor en el que arrancó diciembre.",
+            "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/"
+          },
+          {
+            "source": "Cronista",
+            "claim": "El dólar blue cotiza $ 175 por encima de la cotización con la que arrancó 2026.",
+            "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/"
+          },
+          {
+            "source": "Cronista",
+            "claim": "El dólar oficial acumula una suba de $ 25 en lo que va de diciembre.",
+            "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/"
+          },
+          {
+            "source": "Cronista",
+            "claim": "El dólar oficial se ubica a $ 175 por encima del valor al que concluyó 2025.",
+            "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/"
+          },
+          {
+            "source": "Cronista",
+            "claim": "La brecha entre el blue y el oficial es de 3,32%.",
+            "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/"
+          },
+          {
+            "source": "Cronista",
+            "claim": "Desde el inicio de 2026 las bandas de fluctuación de la divisa oficial se actualizan al ritmo de la inflación.",
+            "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/"
+          },
+          {
+            "source": "Cronista",
+            "claim": "Durante diciembre los topes de la banda se actualizarán teniendo en cuenta el 2,2% del IPC de octubre.",
+            "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/"
+          },
+          {
+            "source": "Cronista",
+            "claim": "El dólar mayorista se ubica en 1651,70 pesos para la venta, lejos del tope de la banda cambiaria que fija el BCRA en 2021,49.",
+            "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/"
+          },
+          {
+            "source": "Cronista",
+            "claim": "El dólar mayorista o comercial opera a 1628 pesos.",
+            "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-hoy-y-dolar-blue-a-cuanto-cotizan-este-miercoles-23-de-diciembre/"
+          },
+          {
+            "source": "Cronista",
+            "claim": "El dólar mayorista en lo que va del año subió 173 pesos, lo que representa un 11,89%.",
+            "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-hoy-y-dolar-blue-a-cuanto-cotizan-este-miercoles-23-de-diciembre/"
+          }
+        ],
+        "tones": [
+          {
+            "url": "https://www.cronista.com/finanzas-mercados/dolar-hoy-y-dolar-blue-hoy-cual-es-la-cotizacion-del-miercoles-23-de-diciembre-minuto-a-minuto/",
+            "tone": "descriptivo"
+          },
+          {
+            "url": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-miercoles-23-de-diciembre-con-el-mep-y-el-ccl/",
+            "tone": "descriptivo"
+          },
+          {
+            "url": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-miercoles-23-de-diciembre/",
+            "tone": "descriptivo"
+          },
+          {
+            "url": "https://tn.com.ar/economia/2026/12/23/dolar-oficial-hoy-y-dolar-blue-a-cuanto-cotizan-este-miercoles-23-de-diciembre/",
+            "tone": "descriptivo"
+          },
+          {
+            "url": "https://www.eldestapeweb.com/economia/precio-del-dolar-hoy-y-dolar-blue-hoy-en-vivo-cual-es-su-cotizacion-este-miercoles-23-de-diciembre-202612233011",
+            "tone": "descriptivo"
+          },
+          {
+            "url": "https://noticiasargentinas.com/economia/---en-vivo---precio-del-dolar-hoy-miercoles-23-de-diciembre-de-2026_a6b2b9220edb09bb1838b459d",
+            "tone": "descriptivo"
+          },
+          {
+            "url": "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid23122026/",
+            "tone": "descriptivo"
+          },
+          {
+            "url": "https://www.pagina12.com.ar/2026/12/23/dolar-blue-dolar-hoy-a-cuanto-cotizan-el-miercoles-23-de-diciembre-de-2026/",
+            "tone": "descriptivo"
+          },
+          {
+            "url": "https://www.c5n.com/economia/dolar-hoy-dolar-blue-hoy-cuanto-cotiza-el-23-diciembre-n257879",
+            "tone": "descriptivo"
+          },
+          {
+            "url": "https://www.clarin.com/economia/dolar-hoy-dolar-blue-vivo-cotizacion-riesgo-pais-ultimas-noticias-miercoles-23-diciembre_0_AdTx2hzS8q.html",
+            "tone": "descriptivo"
+          },
+          {
+            "url": "https://tn.com.ar/economia/2026/12/23/dolar-hoy-a-cuanto-cotizan-el-oficial-y-las-otras-opciones-cambiarias-este-miercoles-23-de-diciembre/",
+            "tone": "descriptivo"
+          }
+        ]
+      }
+    ]
+  }
+}

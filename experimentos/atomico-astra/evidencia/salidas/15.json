@@ -1,0 +1,136 @@
+{
+  "salida": {
+    "titular": "Estados Unidos realiza ejercicios militares cerca de Cuba en un contexto de tensión bilateral.",
+    "comun": [
+      "El Comando Sur de Estados Unidos confirmó la realización de ejercicios de entrenamiento marítimo y anfibio en el Caribe.",
+      "Las maniobras militares se desarrollan en las inmediaciones de la base naval de la bahía de Guantánamo."
+    ],
+    "diferencias": [
+      {
+        "quien": "TN",
+        "texto": "Las operaciones son una muestra de presión para que los gobernantes cubanos abandonen el poder."
+      },
+      {
+        "quien": "Portavoz del Comando Sur",
+        "texto": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos para fortalecer capacidades contra amenazas como el narcoterrorismo."
+      },
+      {
+        "quien": "TN",
+        "texto": "El ejército estadounidense no precisó si las operaciones están relacionadas con una posible acción militar contra La Habana."
+      },
+      {
+        "quien": "Donald Trump",
+        "texto": "Declaró que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años o antes respecto a la posibilidad de derrocar a los dirigentes."
+      },
+      {
+        "quien": "Miguel Díaz-Canel",
+        "texto": "Prometió el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "quien": "TN",
+        "texto": "La base de Guantánamo está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Estados Unidos realiza ejercicios militares cerca de Cuba en un contexto de tensión bilateral.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Estados Unidos realiza ejercicios militares cerca de Cuba en un contexto de tensión bilateral."
+    },
+    "C0": {
+      "original": "El Comando Sur de Estados Unidos confirmó la realización de ejercicios de entrenamiento marítimo y anfibio en el Caribe.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Comando Sur de Estados Unidos confirmó la realización de ejercicios de entrenamiento marítimo y anfibio en el Caribe."
+    },
+    "C1": {
+      "original": "Las maniobras militares se desarrollan en las inmediaciones de la base naval de la bahía de Guantánamo.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las maniobras militares se desarrollan en las inmediaciones de la base naval de la bahía de Guantánamo."
+    },
+    "D0": {
+      "original": {
+        "quien": "TN",
+        "texto": "Las operaciones son una muestra de presión para que los gobernantes cubanos abandonen el poder."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las operaciones son una muestra de presión para que los gobernantes cubanos abandonen el poder."
+    },
+    "D1": {
+      "original": {
+        "quien": "Portavoz del Comando Sur",
+        "texto": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos para fortalecer capacidades contra amenazas como el narcoterrorismo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos para fortalecer capacidades contra amenazas como el narcoterrorismo."
+    },
+    "D2": {
+      "original": {
+        "quien": "TN",
+        "texto": "El ejército estadounidense no precisó si las operaciones están relacionadas con una posible acción militar contra La Habana."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El ejército estadounidense no precisó si las operaciones están relacionadas con una posible acción militar contra La Habana."
+    },
+    "D3": {
+      "original": {
+        "quien": "Donald Trump",
+        "texto": "Declaró que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años o antes respecto a la posibilidad de derrocar a los dirigentes."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Declaró que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años o antes respecto a la posibilidad de derrocar a los dirigentes."
+    },
+    "D4": {
+      "original": {
+        "quien": "Miguel Díaz-Canel",
+        "texto": "Prometió el infierno en la tierra a cualquier posible agresor."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Prometió el infierno en la tierra a cualquier posible agresor."
+    },
+    "D5": {
+      "original": {
+        "quien": "TN",
+        "texto": "La base de Guantánamo está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La base de Guantánamo está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución."
+    }
+  }
+}

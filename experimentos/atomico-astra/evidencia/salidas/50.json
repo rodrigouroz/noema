@@ -1,0 +1,177 @@
+{
+  "salida": {
+    "titular": "El Gobierno utiliza el swap con China y otros fondos para afrontar los vencimientos de deuda de enero.",
+    "comun": [
+      "El Gobierno recurre a la activación del swap con China para cubrir los pagos de deuda de enero.",
+      "El financiamiento para los pagos de enero incluye fondos provenientes de organismos de crédito y privatizaciones."
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "El Gobierno ya reunió fondos que permitirían cubrir más del 80% del vencimiento."
+      },
+      {
+        "quien": "tn",
+        "texto": "El Tesoro tenía depósitos en dólares por US$ 1663 millones al 17 de diciembre."
+      },
+      {
+        "quien": "tn",
+        "texto": "La privatización de AySA aportará US$ 340 millones."
+      },
+      {
+        "quien": "tn",
+        "texto": "El crédito de la CAF es por US$ 250 millones y se prevé su desembolso para el 28 de diciembre."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El Banco Central anunció la activación de US$ 1788 millones del swap con China."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El total pedido de fondos es de US$ 5000 millones para cubrir el bache de la falta de emisión de títulos locales."
+      },
+      {
+        "quien": "Federico Furiase",
+        "texto": "Se ejecutó un tercio del tramo de US$ 5 mil millones ya activados, los cuales pueden tomarse como de libre disponibilidad para reemplazar el refinanciamiento de deuda local."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Existe temor en el mercado de que Beijing cobre primero los fondos del swap."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Gobierno utiliza el swap con China y otros fondos para afrontar los vencimientos de deuda de enero.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno utiliza el swap con China y otros fondos para afrontar los vencimientos de deuda de enero."
+    },
+    "C0": {
+      "original": "El Gobierno recurre a la activación del swap con China para cubrir los pagos de deuda de enero.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno recurre a la activación del swap con China para cubrir los pagos de deuda de enero."
+    },
+    "C1": {
+      "original": "El vencimiento de deuda con bonistas previsto para enero es de aproximadamente US$ 4500 millones.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "pendiente",
+      "alerta": "cifra sin dos medios"
+    },
+    "C2": {
+      "original": "El financiamiento para los pagos de enero incluye fondos provenientes de organismos de crédito y privatizaciones.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El financiamiento para los pagos de enero incluye fondos provenientes de organismos de crédito y privatizaciones."
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "El Gobierno ya reunió fondos que permitirían cubrir más del 80% del vencimiento."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno ya reunió fondos que permitirían cubrir más del 80% del vencimiento."
+    },
+    "D1": {
+      "original": {
+        "quien": "tn",
+        "texto": "El Tesoro tenía depósitos en dólares por US$ 1663 millones al 17 de diciembre."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Tesoro tenía depósitos en dólares por US$ 1663 millones al 17 de diciembre."
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "La privatización de AySA aportará US$ 340 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La privatización de AySA aportará US$ 340 millones."
+    },
+    "D3": {
+      "original": {
+        "quien": "tn",
+        "texto": "El crédito de la CAF es por US$ 250 millones y se prevé su desembolso para el 28 de diciembre."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El crédito de la CAF es por US$ 250 millones y se prevé su desembolso para el 28 de diciembre."
+    },
+    "D4": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El Banco Central anunció la activación de US$ 1788 millones del swap con China."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Banco Central anunció la activación de US$ 1788 millones del swap con China."
+    },
+    "D5": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El total pedido de fondos es de US$ 5000 millones para cubrir el bache de la falta de emisión de títulos locales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El total pedido de fondos es de US$ 5000 millones para cubrir el bache de la falta de emisión de títulos locales."
+    },
+    "D6": {
+      "original": {
+        "quien": "Federico Furiase",
+        "texto": "Se ejecutó un tercio del tramo de US$ 5 mil millones ya activados, los cuales pueden tomarse como de libre disponibilidad para reemplazar el refinanciamiento de deuda local."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Se ejecutó un tercio del tramo de US$ 5 mil millones ya activados, los cuales pueden tomarse como de libre disponibilidad para reemplazar el refinanciamiento de deuda local."
+    },
+    "D7": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Existe temor en el mercado de que Beijing cobre primero los fondos del swap."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Existe temor en el mercado de que Beijing cobre primero los fondos del swap."
+    }
+  }
+}

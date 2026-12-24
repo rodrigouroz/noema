@@ -1,0 +1,104 @@
+{
+  "salida": {
+    "titular": "Murió Jorge Bocacci, presentador de Titanes en el Ring y referente del tango en la radio",
+    "comun": [
+      "Jorge Bocacci murió a los 81 años",
+      "Estaba internado debido a problemas de salud"
+    ],
+    "diferencias": [
+      {
+        "quien": "clarin",
+        "texto": "Estaba internado en la ciudad de Mar de Ajó"
+      },
+      {
+        "quien": "c5n",
+        "texto": "Su trayectoria abarca más de medio siglo"
+      },
+      {
+        "quien": "perfil",
+        "texto": "Llegó a la popularidad junto a Martín Karadagián"
+      },
+      {
+        "quien": "pagina12",
+        "texto": "En su extensa carrera radial se destacó como difusor del tango"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Murió Jorge Bocacci, presentador de Titanes en el Ring y referente del tango en la radio",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Murió Jorge Bocacci, presentador de Titanes en el Ring y referente del tango en la radio"
+    },
+    "C0": {
+      "original": "Jorge Bocacci murió a los 81 años",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jorge Bocacci murió a los 81 años"
+    },
+    "C1": {
+      "original": "Estaba internado debido a problemas de salud",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Estaba internado debido a problemas de salud"
+    },
+    "D0": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Estaba internado en la ciudad de Mar de Ajó"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Estaba internado en la ciudad de Mar de Ajó"
+    },
+    "D1": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Su trayectoria abarca más de medio siglo"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Su trayectoria abarca más de medio siglo"
+    },
+    "D2": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Llegó a la popularidad junto a Martín Karadagián"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Llegó a la popularidad junto a Martín Karadagián"
+    },
+    "D3": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "En su extensa carrera radial se destacó como difusor del tango"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En su extensa carrera radial se destacó como difusor del tango"
+    }
+  }
+}

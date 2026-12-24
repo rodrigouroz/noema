@@ -1,0 +1,146 @@
+{
+  "salida": {
+    "titular": "Los senadores de La Libertad Avanza almorzaron en un bodegón tras la sesión fallida en el Senado.",
+    "comun": [
+      "El bloque oficialista se reunió en el restaurante El Tropezón.",
+      "La sesión para tratar el acuerdo comercial con Estados Unidos no pudo llevarse a cabo por falta de quórum.",
+      "Hubo música y guitarreada durante el encuentro de los senadores."
+    ],
+    "diferencias": [
+      {
+        "quien": "lpo",
+        "texto": "El bloque consumió Negronis, Fernet, Aperol y caipirinhas."
+      },
+      {
+        "quien": "lpo",
+        "texto": "El senador Joaquín Benegas Lynch tocó la guitarra."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Agustín Monteverde publicó un video del bloque interpretando 'Zamba por vos'."
+      },
+      {
+        "quien": "fuentes de Casa de Gobierno",
+        "texto": "Manifestaron fastidio con Patricia Bullrich por no haber conseguido el quórum, afirmando que jugó a media máquina."
+      },
+      {
+        "quien": "senadores libertarios",
+        "texto": "Declararon que 'no existen los almuerzos gratis'."
+      },
+      {
+        "quien": "eldestape",
+        "texto": "Patricia Bullrich reunió a su equipo con regalos."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Los senadores de La Libertad Avanza almorzaron en un bodegón tras la sesión fallida en el Senado.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los senadores de La Libertad Avanza almorzaron en un bodegón tras la sesión fallida en el Senado."
+    },
+    "C0": {
+      "original": "El bloque oficialista se reunió en el restaurante El Tropezón.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bloque oficialista se reunió en el restaurante El Tropezón."
+    },
+    "C1": {
+      "original": "La sesión para tratar el acuerdo comercial con Estados Unidos no pudo llevarse a cabo por falta de quórum.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La sesión para tratar el acuerdo comercial con Estados Unidos no pudo llevarse a cabo por falta de quórum."
+    },
+    "C2": {
+      "original": "Hubo música y guitarreada durante el encuentro de los senadores.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Hubo música y guitarreada durante el encuentro de los senadores."
+    },
+    "D0": {
+      "original": {
+        "quien": "lpo",
+        "texto": "El bloque consumió Negronis, Fernet, Aperol y caipirinhas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bloque consumió Negronis, Fernet, Aperol y caipirinhas."
+    },
+    "D1": {
+      "original": {
+        "quien": "lpo",
+        "texto": "El senador Joaquín Benegas Lynch tocó la guitarra."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El senador Joaquín Benegas Lynch tocó la guitarra."
+    },
+    "D2": {
+      "original": {
+        "quien": "lpo",
+        "texto": "Agustín Monteverde publicó un video del bloque interpretando 'Zamba por vos'."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Agustín Monteverde publicó un video del bloque interpretando 'Zamba por vos'."
+    },
+    "D3": {
+      "original": {
+        "quien": "fuentes de Casa de Gobierno",
+        "texto": "Manifestaron fastidio con Patricia Bullrich por no haber conseguido el quórum, afirmando que jugó a media máquina."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Manifestaron fastidio con Patricia Bullrich por no haber conseguido el quórum, afirmando que jugó a media máquina."
+    },
+    "D4": {
+      "original": {
+        "quien": "senadores libertarios",
+        "texto": "Declararon que 'no existen los almuerzos gratis'."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Declararon que 'no existen los almuerzos gratis'."
+    },
+    "D5": {
+      "original": {
+        "quien": "eldestape",
+        "texto": "Patricia Bullrich reunió a su equipo con regalos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Patricia Bullrich reunió a su equipo con regalos."
+    }
+  }
+}

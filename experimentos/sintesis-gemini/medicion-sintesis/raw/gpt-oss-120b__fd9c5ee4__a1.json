@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:05:59.666Z",
+    "slug": "gpt-oss-120b",
+    "model": "@cf/openai/gpt-oss-120b",
+    "cluster": "fd9c5ee4",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 68795,
+    "input_tokens": 2990,
+    "output_tokens": 3186,
+    "total_tokens": 6176,
+    "est_usd": 0.003436,
+    "est_neurons": 312.3636363636363,
+    "shape": "choices_message_content",
+    "reasoning_len": 5770,
+    "finish_reason": "stop",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "verbatim_12_count": 3,
+    "max_run_len": 14
+  },
+  "extracted_text": "{\n  \"headline\": \"Diputados aprueba presupuesto 2027 con aumento universitario y meta de equilibrio fiscal\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"La Cámara de Diputados aprobó el Presupuesto 2027 el martes con 144 votos a favor, 6 en contra y 85 abstenciones.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\",\n        \"https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/\"\n      ]\n    },\n    {\n      \"text\": \"El proyecto asigna 9,3 billones de pesos a los fondos universitarios, un aumento respecto a la propuesta original.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/\",\n        \"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\"\n      ]\n    },\n    {\n      \"text\": \"El presupuesto proyecta una inflación del 18 % para diciembre de 2027.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\",\n        \"https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/\"\n      ]\n    },\n    {\n      \"text\": \"El objetivo fiscal es cerrar con superávit del 0,2 % del PIB.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\",\n        \"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\"\n      ]\n    },\n    {\n      \"text\": \"El gasto total del presupuesto asciende a 202,1 billones de pesos.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\",\n        \"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"Cronista\",\n      \"claim\": \"FocusEconomics prevé una inflación del 22,4 % para diciembre de 2027, cuatro puntos por encima de la meta oficial.\",\n      \"sourceUrl\": \"https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/\"\n    },\n    {\n      \"source\": \"Ámbito\",\n      \"claim\": \"En la misma sesión se aprobó el Súper RIGI y la reforma del régimen de cabotaje y de la Marina Mercante.\",\n      \"sourceUrl\": \"https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670\"\n    },\n    {\n      \"source\": \"Página 12\",\n      \"claim\": \"La oposición calificó el presupuesto como una “terrible entrega de soberanía”.\",\n      \"sourceUrl\": \"https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/\"\n    },\n    {\n      \"source\": \"La Política Online\",\n      \"claim\": \"El acuerdo con los rectores fijó los fondos universitarios en 9,3 billones después de que el Consejo Interuniversitario Nacional exigiera 11 billones.\",\n      \"sourceUrl\": \"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670\",\n      \"tone\": \"favorable\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/\",\n      \"tone\": \"critico\"\n    },\n    {\n      \"url\": \"https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz\",\n      \"tone\": \"descriptivo\"\n    }\n  ]\n}",
+  "reasoning_len": 5770,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2990,
+    "completion_tokens": 3186,
+    "total_tokens": 6176,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 312.363037109375
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "22 4 para diciembre de 2027 cuatro puntos por encima de la",
+        "field_text": "FocusEconomics prevé una inflación del 22,4 % para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "4 para diciembre de 2027 cuatro puntos por encima de la meta",
+        "field_text": "FocusEconomics prevé una inflación del 22,4 % para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "para diciembre de 2027 cuatro puntos por encima de la meta oficial",
+        "field_text": "FocusEconomics prevé una inflación del 22,4 % para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      }
+    ],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 14,
+    "max_run_span": "22 4 para diciembre de 2027 cuatro puntos por encima de la meta oficial",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 7,
+      "favorable": 1,
+      "critico": 1
+    },
+    "output": {
+      "headline": "Diputados aprueba presupuesto 2027 con aumento universitario y meta de equilibrio fiscal",
+      "sharedFacts": [
+        {
+          "text": "La Cámara de Diputados aprobó el Presupuesto 2027 el martes con 144 votos a favor, 6 en contra y 85 abstenciones.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+          ]
+        },
+        {
+          "text": "El proyecto asigna 9,3 billones de pesos a los fondos universitarios, un aumento respecto a la propuesta original.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+          ]
+        },
+        {
+          "text": "El presupuesto proyecta una inflación del 18 % para diciembre de 2027.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/"
+          ]
+        },
+        {
+          "text": "El objetivo fiscal es cerrar con superávit del 0,2 % del PIB.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+          ]
+        },
+        {
+          "text": "El gasto total del presupuesto asciende a 202,1 billones de pesos.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Cronista",
+          "claim": "FocusEconomics prevé una inflación del 22,4 % para diciembre de 2027, cuatro puntos por encima de la meta oficial.",
+          "sourceUrl": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/"
+        },
+        {
+          "source": "Ámbito",
+          "claim": "En la misma sesión se aprobó el Súper RIGI y la reforma del régimen de cabotaje y de la Marina Mercante.",
+          "sourceUrl": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+        },
+        {
+          "source": "Página 12",
+          "claim": "La oposición calificó el presupuesto como una “terrible entrega de soberanía”.",
+          "sourceUrl": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/"
+        },
+        {
+          "source": "La Política Online",
+          "claim": "El acuerdo con los rectores fijó los fondos universitarios en 9,3 billones después de que el Consejo Interuniversitario Nacional exigiera 11 billones.",
+          "sourceUrl": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+          "tone": "favorable"
+        },
+        {
+          "url": "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/",
+          "tone": "critico"
+        },
+        {
+          "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

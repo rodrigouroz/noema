@@ -1,0 +1,1839 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:06:26.462Z",
+    "slug": "glm-4.7-flash-nothink",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "cluster": "6692d760",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 62936,
+    "input_tokens": 4131,
+    "output_tokens": 2926,
+    "total_tokens": 7057,
+    "est_usd": 0.0014203255000000002,
+    "est_neurons": 129.12050000000002,
+    "shape": "choices_message_content",
+    "reasoning_len": 0,
+    "finish_reason": "stop",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": false,
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "verbatim_12_count": 97,
+    "max_run_len": 33
+  },
+  "extracted_text": "```json\n{\n  \"headline\": \"Corte Suprema declara inconstitucional cláusula que permitía reelección de Insfrán en Formosa\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"La Corte Suprema de Justicia dictó un fallo unánime que declara inconstitucional la Cláusula Transitoria Cuarta de la Constitución de Formosa.\",\n      \"urls\": [\n        \"https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/\",\n        \"https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/\",\n        \"https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/\"\n      ]\n    },\n    {\n      \"text\": \"El fallo inhabilita al gobernador de Formosa, Gildo Insfrán, para presentarse a un nuevo mandato en las elecciones de 2027.\",\n      \"urls\": [\n        \"https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/\",\n        \"https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/\",\n        \"https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/\"\n      ]\n    },\n    {\n      \"text\": \"El máximo tribunal consideró que la cláusula transitoria atenta contra el principio republicano de gobierno y desconoce la Constitución Nacional.\",\n      \"urls\": [\n        \"https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/\",\n        \"https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/\",\n        \"https://www.pagina12.com.ar/2026/12/22/la-corte-fallo-contra-gildo-insfran-y-le-impidio-competir-por-un-nuevo-mandato-en-formosa/\"\n      ]\n    },\n    {\n      \"text\": \"El procurador general interino, Eduardo Casal, había dictaminado previamente en contra de la validez de la norma que habilitaba la reelección de Insfrán.\",\n      \"urls\": [\n        \"https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/\",\n        \"https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/\"\n      ]\n    },\n    {\n      \"text\": \"El fallo también afecta al vicegobernador de Formosa, Eber Solís, quien estaba habilitado por la misma cláusula para competir por un tercer mandato.\",\n      \"urls\": [\n        \"https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de\"\n      ]\n    },\n    {\n      \"text\": \"El dirigente peronista Gildo Insfrán criticó el fallo y lo calificó como una decisión con 'discutibles argumentos de naturaleza política' que sentaría un 'peligroso precedente'.\",\n      \"urls\": [\n        \"https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/\",\n        \"https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de\",\n        \"https://www.perfil.com/politica/insfran-cuestiono-a-la-corte-discutibles-argumentos-politicos-y-peligroso-precedente-para-el-federalismo-a4VmC6e7N7Eh\"\n      ]\n    },\n    {\n      \"text\": \"El mandatario formoseño advirtió que la decisión de la Corte 'condiciona el escenario electoral de 2027' y reafirmó su trayectoria política.\",\n      \"urls\": [\n        \"https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/\",\n        \"https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de\",\n        \"https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/\"\n      ]\n    },\n    {\n      \"text\": \"El peronismo provincial y otros gobernadores con aspiraciones a la reelección, como Osvaldo Jaldo y Gustavo Sáenz, se encuentran en una situación de incertidumbre tras el fallo.\",\n      \"urls\": [\n        \"https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/\",\n        \"https://www.clarin.com/politica/freno-reeleccion-insfran-peronismo-hizo-silencio-especula-pasara-mismo-jaldo-saenz_0_YQ7n9vDKmt.html\",\n        \"https://www.ambito.com/ambito-nacional/el-fallo-contra-gildo-insfran-sacude-los-peronismos-tucuman-salta-y-catamarca-n6358817\"\n      ]\n    },\n    {\n      \"text\": \"Sectores de la oposición y del oficialismo celebraron el fallo, que pone fin a la posibilidad de un noveno mandato de Insfrán.\",\n      \"urls\": [\n        \"https://www.clarin.com/politica/termino-feudalismo-reacciones-fallo-corte-pone-freno-gildo-insfran-formosa_0_RtdpiKXFmZ.html\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"Gildo Insfrán\",\n      \"claim\": \"La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027.\",\n      \"sourceUrl\": \"https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/\"\n    },\n    {\n      \"source\": \"Gildo Insfrán\",\n      \"claim\": \"Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino.\",\n      \"sourceUrl\": \"https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/\"\n    },\n    {\n      \"source\": \"Gildo Insfrán\",\n      \"claim\": \"Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos.\",\n      \"sourceUrl\": \"https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.clarin.com/politica/termino-feudalismo-reacciones-fallo-corte-pone-freno-gildo-insfran-formosa_0_RtdpiKXFmZ.html\",\n      \"tone\": \"favorable\"\n    },\n    {\n      \"url\": \"https://www.clarin.com/politica/freno-reeleccion-insfran-peronismo-hizo-silencio-especula-pasara-mismo-jaldo-saenz_0_YQ7n9vDKmt.html\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.pagina12.com.ar/2026/12/22/la-corte-fallo-contra-gildo-insfran-y-le-impidio-competir-por-un-nuevo-mandato-en-formosa/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.ambito.com/ambito-nacional/el-fallo-contra-gildo-insfran-sacude-los-peronismos-tucuman-salta-y-catamarca-n6358817\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/\",\n      \"tone\": \"critico\"\n    },\n    {\n      \"url\": \"https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de\",\n      \"tone\": \"critico\"\n    },\n    {\n      \"url\": \"https://www.eldestapeweb.com/politica/gildo-insfran-apunto-corte-reeleccion-formosa-defendio-voto-soberano-20261222222527\",\n      \"tone\": \"critico\"\n    },\n    {\n      \"url\": \"https://www.perfil.com/politica/insfran-cuestiono-a-la-corte-discutibles-argumentos-politicos-y-peligroso-precedente-para-el-federalismo-a4VmC6e7N7Eh\",\n      \"tone\": \"critico\"\n    },\n    {\n      \"url\": \"https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/\",\n      \"tone\": \"critico\"\n    },\n    {\n      \"url\": \"https://www.perfil.com/politica/tras-fallo-corte-suprema-gildo-insfran-podria-impulsar-hija-para-gobernar-formosa-arqHw8H71Isx\",\n      \"tone\": \"descriptivo\"\n    }\n  ]\n}\n```",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4131,
+    "completion_tokens": 2926,
+    "total_tokens": 7057,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 129.22689819335938
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": false,
+    "schema_issues": [
+      "sharedFacts.4.urls (too_small): Too small: expected array to have >=2 items",
+      "sharedFacts.8.urls (too_small): Too small: expected array to have >=2 items"
+    ],
+    "unknown_urls": [],
+    "insufficient_sources": [
+      {
+        "index": 4,
+        "text": "El fallo también afecta al vicegobernador de Formosa, Eber Solís, quien estaba habilitado por la misma cláusula para competir por un tercer mandato.",
+        "urls": [
+          "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de"
+        ],
+        "distinct_sources": [
+          "na"
+        ]
+      },
+      {
+        "index": 8,
+        "text": "Sectores de la oposición y del oficialismo celebraron el fallo, que pone fin a la posibilidad de un noveno mandato de Insfrán.",
+        "urls": [
+          "https://www.clarin.com/politica/termino-feudalismo-reacciones-fallo-corte-pone-freno-gildo-insfran-formosa_0_RtdpiKXFmZ.html"
+        ],
+        "distinct_sources": [
+          "clarin"
+        ]
+      }
+    ],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "sharedFacts[2].text",
+        "source_id": "lpo",
+        "url": "https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/",
+        "span": "clausula transitoria atenta contra el principio republicano de gobierno y desconoce la",
+        "field_text": "El máximo tribunal consideró que la cláusula transitoria atenta contra el principio republicano de gobierno y desconoce la Constitución Nacional."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[2].text",
+        "source_id": "lpo",
+        "url": "https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/",
+        "span": "transitoria atenta contra el principio republicano de gobierno y desconoce la constitucion",
+        "field_text": "El máximo tribunal consideró que la cláusula transitoria atenta contra el principio republicano de gobierno y desconoce la Constitución Nacional."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[2].text",
+        "source_id": "lpo",
+        "url": "https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/",
+        "span": "atenta contra el principio republicano de gobierno y desconoce la constitucion nacional",
+        "field_text": "El máximo tribunal consideró que la cláusula transitoria atenta contra el principio republicano de gobierno y desconoce la Constitución Nacional."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "la decision de la corte suprema de justicia de la nacion condiciona",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "decision de la corte suprema de justicia de la nacion condiciona el",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "de la corte suprema de justicia de la nacion condiciona el escenario",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "la corte suprema de justicia de la nacion condiciona el escenario electoral",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "corte suprema de justicia de la nacion condiciona el escenario electoral de",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "suprema de justicia de la nacion condiciona el escenario electoral de 2027",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "la decision de la corte suprema de justicia de la nacion condiciona",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "decision de la corte suprema de justicia de la nacion condiciona el",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "de la corte suprema de justicia de la nacion condiciona el escenario",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "la corte suprema de justicia de la nacion condiciona el escenario electoral",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "corte suprema de justicia de la nacion condiciona el escenario electoral de",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "suprema de justicia de la nacion condiciona el escenario electoral de 2027",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "consideramos que lo hace con discutibles argumentos de naturaleza politica que sientan",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "que lo hace con discutibles argumentos de naturaleza politica que sientan un",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "lo hace con discutibles argumentos de naturaleza politica que sientan un peligroso",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "discutibles argumentos de naturaleza politica que sientan un peligroso precedente para el",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "argumentos de naturaleza politica que sientan un peligroso precedente para el federalismo",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "de naturaleza politica que sientan un peligroso precedente para el federalismo argentino",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "consideramos que lo hace con discutibles argumentos de naturaleza politica que sientan",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "que lo hace con discutibles argumentos de naturaleza politica que sientan un",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "lo hace con discutibles argumentos de naturaleza politica que sientan un peligroso",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "discutibles argumentos de naturaleza politica que sientan un peligroso precedente para el",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "argumentos de naturaleza politica que sientan un peligroso precedente para el federalismo",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "de naturaleza politica que sientan un peligroso precedente para el federalismo argentino",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "consideramos que lo hace con discutibles argumentos de naturaleza politica que sientan",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "que lo hace con discutibles argumentos de naturaleza politica que sientan un",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "lo hace con discutibles argumentos de naturaleza politica que sientan un peligroso",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "discutibles argumentos de naturaleza politica que sientan un peligroso precedente para el",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "argumentos de naturaleza politica que sientan un peligroso precedente para el federalismo",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "de naturaleza politica que sientan un peligroso precedente para el federalismo argentino",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "toda mi vida defendi los intereses de la patria y de mi",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "mi vida defendi los intereses de la patria y de mi provincia",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "vida defendi los intereses de la patria y de mi provincia nunca",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "defendi los intereses de la patria y de mi provincia nunca me",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "los intereses de la patria y de mi provincia nunca me doblegue",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "intereses de la patria y de mi provincia nunca me doblegue ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "de la patria y de mi provincia nunca me doblegue ante los",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "la patria y de mi provincia nunca me doblegue ante los poderosos",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "patria y de mi provincia nunca me doblegue ante los poderosos ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "y de mi provincia nunca me doblegue ante los poderosos ni cedi",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "de mi provincia nunca me doblegue ante los poderosos ni cedi ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "mi provincia nunca me doblegue ante los poderosos ni cedi ante sus",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "nunca me doblegue ante los poderosos ni cedi ante sus presiones ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "me doblegue ante los poderosos ni cedi ante sus presiones ni arrie",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "doblegue ante los poderosos ni cedi ante sus presiones ni arrie las",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "ante los poderosos ni cedi ante sus presiones ni arrie las banderas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "los poderosos ni cedi ante sus presiones ni arrie las banderas historicas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "poderosos ni cedi ante sus presiones ni arrie las banderas historicas que",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "ni cedi ante sus presiones ni arrie las banderas historicas que los",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "cedi ante sus presiones ni arrie las banderas historicas que los peronistas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "ante sus presiones ni arrie las banderas historicas que los peronistas defendemos",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "toda mi vida defendi los intereses de la patria y de mi",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "mi vida defendi los intereses de la patria y de mi provincia",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "vida defendi los intereses de la patria y de mi provincia nunca",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "defendi los intereses de la patria y de mi provincia nunca me",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "los intereses de la patria y de mi provincia nunca me doblegue",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "intereses de la patria y de mi provincia nunca me doblegue ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "de la patria y de mi provincia nunca me doblegue ante los",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "la patria y de mi provincia nunca me doblegue ante los poderosos",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "patria y de mi provincia nunca me doblegue ante los poderosos ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "y de mi provincia nunca me doblegue ante los poderosos ni cedi",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "de mi provincia nunca me doblegue ante los poderosos ni cedi ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "mi provincia nunca me doblegue ante los poderosos ni cedi ante sus",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "nunca me doblegue ante los poderosos ni cedi ante sus presiones ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "toda mi vida defendi los intereses de la patria y de mi",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "mi vida defendi los intereses de la patria y de mi provincia",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "vida defendi los intereses de la patria y de mi provincia nunca",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "defendi los intereses de la patria y de mi provincia nunca me",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "los intereses de la patria y de mi provincia nunca me doblegue",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "intereses de la patria y de mi provincia nunca me doblegue ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "de la patria y de mi provincia nunca me doblegue ante los",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "la patria y de mi provincia nunca me doblegue ante los poderosos",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "patria y de mi provincia nunca me doblegue ante los poderosos ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "y de mi provincia nunca me doblegue ante los poderosos ni cedi",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "de mi provincia nunca me doblegue ante los poderosos ni cedi ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "mi provincia nunca me doblegue ante los poderosos ni cedi ante sus",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "nunca me doblegue ante los poderosos ni cedi ante sus presiones ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "me doblegue ante los poderosos ni cedi ante sus presiones ni arrie",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "doblegue ante los poderosos ni cedi ante sus presiones ni arrie las",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "ante los poderosos ni cedi ante sus presiones ni arrie las banderas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "los poderosos ni cedi ante sus presiones ni arrie las banderas historicas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "poderosos ni cedi ante sus presiones ni arrie las banderas historicas que",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "ni cedi ante sus presiones ni arrie las banderas historicas que los",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "cedi ante sus presiones ni arrie las banderas historicas que los peronistas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "ante sus presiones ni arrie las banderas historicas que los peronistas defendemos",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      }
+    ],
+    "verbatim_15": [
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "la decision de la corte suprema de justicia de la nacion condiciona el escenario electoral",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "decision de la corte suprema de justicia de la nacion condiciona el escenario electoral de",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "de la corte suprema de justicia de la nacion condiciona el escenario electoral de 2027",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "la decision de la corte suprema de justicia de la nacion condiciona el escenario electoral",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "decision de la corte suprema de justicia de la nacion condiciona el escenario electoral de",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "de la corte suprema de justicia de la nacion condiciona el escenario electoral de 2027",
+        "field_text": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "consideramos que lo hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "que lo hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "lo hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para el",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para el federalismo",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para el federalismo argentino",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "consideramos que lo hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "que lo hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "lo hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para el",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para el federalismo",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para el federalismo argentino",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "consideramos que lo hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "que lo hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "lo hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para el",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "hace con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para el federalismo",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "con discutibles argumentos de naturaleza politica que sientan un peligroso precedente para el federalismo argentino",
+        "field_text": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "toda mi vida defendi los intereses de la patria y de mi provincia nunca me",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "mi vida defendi los intereses de la patria y de mi provincia nunca me doblegue",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "defendi los intereses de la patria y de mi provincia nunca me doblegue ante los",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los peronistas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los peronistas defendemos",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "toda mi vida defendi los intereses de la patria y de mi provincia nunca me",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "mi vida defendi los intereses de la patria y de mi provincia nunca me doblegue",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "defendi los intereses de la patria y de mi provincia nunca me doblegue ante los",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "toda mi vida defendi los intereses de la patria y de mi provincia nunca me",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "mi vida defendi los intereses de la patria y de mi provincia nunca me doblegue",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "defendi los intereses de la patria y de mi provincia nunca me doblegue ante los",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los peronistas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los peronistas defendemos",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      }
+    ],
+    "verbatim_20": [
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "toda mi vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "mi vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los peronistas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+        "span": "nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los peronistas defendemos",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "toda mi vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "mi vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+        "span": "intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "toda mi vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "mi vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los peronistas",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+        "span": "nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los peronistas defendemos",
+        "field_text": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      }
+    ],
+    "max_run_len": 33,
+    "max_run_span": "toda mi vida defendi los intereses de la patria y de mi provincia nunca me doblegue ante los poderosos ni cedi ante sus presiones ni arrie las banderas historicas que los peronistas defendemos",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 7,
+      "favorable": 1,
+      "critico": 5
+    },
+    "output": {
+      "headline": "Corte Suprema declara inconstitucional cláusula que permitía reelección de Insfrán en Formosa",
+      "sharedFacts": [
+        {
+          "text": "La Corte Suprema de Justicia dictó un fallo unánime que declara inconstitucional la Cláusula Transitoria Cuarta de la Constitución de Formosa.",
+          "urls": [
+            "https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/",
+            "https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/",
+            "https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/"
+          ]
+        },
+        {
+          "text": "El fallo inhabilita al gobernador de Formosa, Gildo Insfrán, para presentarse a un nuevo mandato en las elecciones de 2027.",
+          "urls": [
+            "https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/",
+            "https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/",
+            "https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/"
+          ]
+        },
+        {
+          "text": "El máximo tribunal consideró que la cláusula transitoria atenta contra el principio republicano de gobierno y desconoce la Constitución Nacional.",
+          "urls": [
+            "https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/",
+            "https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/",
+            "https://www.pagina12.com.ar/2026/12/22/la-corte-fallo-contra-gildo-insfran-y-le-impidio-competir-por-un-nuevo-mandato-en-formosa/"
+          ]
+        },
+        {
+          "text": "El procurador general interino, Eduardo Casal, había dictaminado previamente en contra de la validez de la norma que habilitaba la reelección de Insfrán.",
+          "urls": [
+            "https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/",
+            "https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/"
+          ]
+        },
+        {
+          "text": "El fallo también afecta al vicegobernador de Formosa, Eber Solís, quien estaba habilitado por la misma cláusula para competir por un tercer mandato.",
+          "urls": [
+            "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de"
+          ]
+        },
+        {
+          "text": "El dirigente peronista Gildo Insfrán criticó el fallo y lo calificó como una decisión con 'discutibles argumentos de naturaleza política' que sentaría un 'peligroso precedente'.",
+          "urls": [
+            "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+            "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+            "https://www.perfil.com/politica/insfran-cuestiono-a-la-corte-discutibles-argumentos-politicos-y-peligroso-precedente-para-el-federalismo-a4VmC6e7N7Eh"
+          ]
+        },
+        {
+          "text": "El mandatario formoseño advirtió que la decisión de la Corte 'condiciona el escenario electoral de 2027' y reafirmó su trayectoria política.",
+          "urls": [
+            "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+            "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+            "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/"
+          ]
+        },
+        {
+          "text": "El peronismo provincial y otros gobernadores con aspiraciones a la reelección, como Osvaldo Jaldo y Gustavo Sáenz, se encuentran en una situación de incertidumbre tras el fallo.",
+          "urls": [
+            "https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/",
+            "https://www.clarin.com/politica/freno-reeleccion-insfran-peronismo-hizo-silencio-especula-pasara-mismo-jaldo-saenz_0_YQ7n9vDKmt.html",
+            "https://www.ambito.com/ambito-nacional/el-fallo-contra-gildo-insfran-sacude-los-peronismos-tucuman-salta-y-catamarca-n6358817"
+          ]
+        },
+        {
+          "text": "Sectores de la oposición y del oficialismo celebraron el fallo, que pone fin a la posibilidad de un noveno mandato de Insfrán.",
+          "urls": [
+            "https://www.clarin.com/politica/termino-feudalismo-reacciones-fallo-corte-pone-freno-gildo-insfran-formosa_0_RtdpiKXFmZ.html"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Gildo Insfrán",
+          "claim": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027.",
+          "sourceUrl": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/"
+        },
+        {
+          "source": "Gildo Insfrán",
+          "claim": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino.",
+          "sourceUrl": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/"
+        },
+        {
+          "source": "Gildo Insfrán",
+          "claim": "Toda mi vida defendí los intereses de la Patria y de mi provincia. Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos.",
+          "sourceUrl": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.clarin.com/politica/termino-feudalismo-reacciones-fallo-corte-pone-freno-gildo-insfran-formosa_0_RtdpiKXFmZ.html",
+          "tone": "favorable"
+        },
+        {
+          "url": "https://www.clarin.com/politica/freno-reeleccion-insfran-peronismo-hizo-silencio-especula-pasara-mismo-jaldo-saenz_0_YQ7n9vDKmt.html",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/22/la-corte-fallo-contra-gildo-insfran-y-le-impidio-competir-por-un-nuevo-mandato-en-formosa/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.ambito.com/ambito-nacional/el-fallo-contra-gildo-insfran-sacude-los-peronismos-tucuman-salta-y-catamarca-n6358817",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+          "tone": "critico"
+        },
+        {
+          "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+          "tone": "critico"
+        },
+        {
+          "url": "https://www.eldestapeweb.com/politica/gildo-insfran-apunto-corte-reeleccion-formosa-defendio-voto-soberano-20261222222527",
+          "tone": "critico"
+        },
+        {
+          "url": "https://www.perfil.com/politica/insfran-cuestiono-a-la-corte-discutibles-argumentos-politicos-y-peligroso-precedente-para-el-federalismo-a4VmC6e7N7Eh",
+          "tone": "critico"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+          "tone": "critico"
+        },
+        {
+          "url": "https://www.perfil.com/politica/tras-fallo-corte-suprema-gildo-insfran-podria-impulsar-hija-para-gobernar-formosa-arqHw8H71Isx",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

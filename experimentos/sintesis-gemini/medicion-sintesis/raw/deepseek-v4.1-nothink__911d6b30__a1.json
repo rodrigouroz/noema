@@ -1,0 +1,490 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:03:15.293Z",
+    "slug": "deepseek-v4.1-nothink",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "cluster": "911d6b30",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 13969,
+    "input_tokens": 2450,
+    "output_tokens": 2579,
+    "total_tokens": 5029,
+    "est_usd": 0.0038297999999999995,
+    "est_neurons": 348.16363636363633,
+    "shape": "choices_message_content",
+    "reasoning_len": 0,
+    "finish_reason": "stop",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "verbatim_12_count": 25,
+    "max_run_len": 19
+  },
+  "extracted_text": "{\"headline\":\"YPF, Shell, Pluspetrol y GyP presentaron al RIGI un proyecto de US$23.068 millones en Vaca Muerta\",\"sharedFacts\":[{\"text\":\"YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al RIGI para desarrollar las áreas La Escalonada y Rincón la Ceniza, en Neuquén.\",\"urls\":[\"https://www.perfil.com/economia/ypf-y-shell-presentaron-una-solicitud-de-rigi-por-usd-23.000-millones-en-vaca-muerta-aduZE2f3MeL8\",\"https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/\",\"https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/\",\"https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/\"]},{\"text\":\"El proyecto contempla inversiones por US$23.068 millones entre 2026 y 2051.\",\"urls\":[\"https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/\",\"https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/\",\"https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/\"]},{\"text\":\"La unión transitoria de empresas está integrada por Shell Argentina con 45%, YPF con 25%, Pluspetrol con 20% y Gas y Petróleo del Neuquén con 10%.\",\"urls\":[\"https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/\",\"https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/\",\"https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/\"]},{\"text\":\"Las dos áreas abarcan 463 kilómetros cuadrados en Neuquén: 242 corresponden a La Escalonada y 221 a Rincón la Ceniza.\",\"urls\":[\"https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/\",\"https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/\",\"https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/\"]},{\"text\":\"Las empresas prevén perforar 1163 pozos durante la vida del proyecto.\",\"urls\":[\"https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/\",\"https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/\",\"https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta\",\"https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/\"]},{\"text\":\"La producción de petróleo alcanzaría una meseta estimada de 110.000 barriles diarios entre 2030 y 2050.\",\"urls\":[\"https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/\",\"https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/\",\"https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta\",\"https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/\"]},{\"text\":\"La extracción de gas asociado llegaría a 11,7 millones de metros cúbicos diarios a partir de 2030.\",\"urls\":[\"https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/\",\"https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/\",\"https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/\"]},{\"text\":\"Las estimaciones de la compañía proyectan exportaciones por US$52.325 millones durante la vida del emprendimiento.\",\"urls\":[\"https://www.perfil.com/economia/ypf-y-shell-presentaron-una-solicitud-de-rigi-por-usd-23.000-millones-en-vaca-muerta-aduZE2f3MeL8\",\"https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta\",\"https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/\"]},{\"text\":\"Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre.\",\"urls\":[\"https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/\",\"https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/\"]},{\"text\":\"En conjunto, las tres iniciativas de YPF bajo el RIGI abarcan cinco áreas y prevén inversiones por unos US$44.000 millones en 26 años.\",\"urls\":[\"https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/\",\"https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/\"]}],\"attributedClaims\":[{\"source\":\"TN\",\"claim\":\"El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión.\",\"sourceUrl\":\"https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/\"},{\"source\":\"TN\",\"claim\":\"Se estima la generación de aproximadamente 4200 puestos de trabajo.\",\"sourceUrl\":\"https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/\"},{\"source\":\"Cronista\",\"claim\":\"El presidente y CEO de YPF, Horacio Marín, anticipó que la petrolera tiene proyectos bajo el RIGI por US$189.000 millones, incluidas las expansiones, frente a los US$130.000 millones presentados hasta ese momento.\",\"sourceUrl\":\"https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/\"}],\"tones\":[{\"url\":\"https://www.perfil.com/economia/ypf-y-shell-presentaron-una-solicitud-de-rigi-por-usd-23.000-millones-en-vaca-muerta-aduZE2f3MeL8\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta\",\"tone\":\"descriptivo\"},{\"url\":\"https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/\",\"tone\":\"descriptivo\"}]}",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2450,
+    "completion_tokens": 2579,
+    "total_tokens": 5029,
+    "prompt_tokens_details": {
+      "cached_tokens": 192
+    },
+    "neurons": 343.0320129394531
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "sharedFacts[0].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "rigi para desarrollar las areas la escalonada y rincon la ceniza en",
+        "field_text": "YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al RIGI para desarrollar las áreas La Escalonada y Rincón la Ceniza, en Neuquén."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[5].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "la produccion de petroleo alcanzaria una meseta estimada de 110 000 barriles",
+        "field_text": "La producción de petróleo alcanzaría una meseta estimada de 110.000 barriles diarios entre 2030 y 2050."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[5].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "produccion de petroleo alcanzaria una meseta estimada de 110 000 barriles diarios",
+        "field_text": "La producción de petróleo alcanzaría una meseta estimada de 110.000 barriles diarios entre 2030 y 2050."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[5].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "de petroleo alcanzaria una meseta estimada de 110 000 barriles diarios entre",
+        "field_text": "La producción de petróleo alcanzaría una meseta estimada de 110.000 barriles diarios entre 2030 y 2050."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[5].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "petroleo alcanzaria una meseta estimada de 110 000 barriles diarios entre 2030",
+        "field_text": "La producción de petróleo alcanzaría una meseta estimada de 110.000 barriles diarios entre 2030 y 2050."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[5].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "alcanzaria una meseta estimada de 110 000 barriles diarios entre 2030 y",
+        "field_text": "La producción de petróleo alcanzaría una meseta estimada de 110.000 barriles diarios entre 2030 y 2050."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[5].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "una meseta estimada de 110 000 barriles diarios entre 2030 y 2050",
+        "field_text": "La producción de petróleo alcanzaría una meseta estimada de 110.000 barriles diarios entre 2030 y 2050."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "con esta presentacion ypf completo las tres solicitudes de ingreso al rigi",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "esta presentacion ypf completo las tres solicitudes de ingreso al rigi que",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "presentacion ypf completo las tres solicitudes de ingreso al rigi que habia",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "ypf completo las tres solicitudes de ingreso al rigi que habia anunciado",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "completo las tres solicitudes de ingreso al rigi que habia anunciado a",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "las tres solicitudes de ingreso al rigi que habia anunciado a fines",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "tres solicitudes de ingreso al rigi que habia anunciado a fines de",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "solicitudes de ingreso al rigi que habia anunciado a fines de octubre",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "contempla la construccion de una planta de tratamiento de crudo cuatro plantas",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "la construccion de una planta de tratamiento de crudo cuatro plantas compresoras",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "construccion de una planta de tratamiento de crudo cuatro plantas compresoras dos",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "de una planta de tratamiento de crudo cuatro plantas compresoras dos instalaciones",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "una planta de tratamiento de crudo cuatro plantas compresoras dos instalaciones de",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "planta de tratamiento de crudo cuatro plantas compresoras dos instalaciones de produccion",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "de tratamiento de crudo cuatro plantas compresoras dos instalaciones de produccion temprana",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "tratamiento de crudo cuatro plantas compresoras dos instalaciones de produccion temprana y",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+        "span": "el presidente y ceo de ypf horacio marin anticipo que la petrolera",
+        "field_text": "El presidente y CEO de YPF, Horacio Marín, anticipó que la petrolera tiene proyectos bajo el RIGI por US$189.000 millones, incluidas las expansiones, frente a los US$130.000 millones presentados hasta ese momento."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+        "span": "presidente y ceo de ypf horacio marin anticipo que la petrolera tiene",
+        "field_text": "El presidente y CEO de YPF, Horacio Marín, anticipó que la petrolera tiene proyectos bajo el RIGI por US$189.000 millones, incluidas las expansiones, frente a los US$130.000 millones presentados hasta ese momento."
+      }
+    ],
+    "verbatim_15": [
+      {
+        "n": 15,
+        "field": "sharedFacts[5].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "la produccion de petroleo alcanzaria una meseta estimada de 110 000 barriles diarios entre 2030",
+        "field_text": "La producción de petróleo alcanzaría una meseta estimada de 110.000 barriles diarios entre 2030 y 2050."
+      },
+      {
+        "n": 15,
+        "field": "sharedFacts[5].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "produccion de petroleo alcanzaria una meseta estimada de 110 000 barriles diarios entre 2030 y",
+        "field_text": "La producción de petróleo alcanzaría una meseta estimada de 110.000 barriles diarios entre 2030 y 2050."
+      },
+      {
+        "n": 15,
+        "field": "sharedFacts[5].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "de petroleo alcanzaria una meseta estimada de 110 000 barriles diarios entre 2030 y 2050",
+        "field_text": "La producción de petróleo alcanzaría una meseta estimada de 110.000 barriles diarios entre 2030 y 2050."
+      },
+      {
+        "n": 15,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "con esta presentacion ypf completo las tres solicitudes de ingreso al rigi que habia anunciado",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 15,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "esta presentacion ypf completo las tres solicitudes de ingreso al rigi que habia anunciado a",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 15,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "presentacion ypf completo las tres solicitudes de ingreso al rigi que habia anunciado a fines",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 15,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "ypf completo las tres solicitudes de ingreso al rigi que habia anunciado a fines de",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 15,
+        "field": "sharedFacts[8].text",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "span": "completo las tres solicitudes de ingreso al rigi que habia anunciado a fines de octubre",
+        "field_text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "contempla la construccion de una planta de tratamiento de crudo cuatro plantas compresoras dos instalaciones",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "la construccion de una planta de tratamiento de crudo cuatro plantas compresoras dos instalaciones de",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "construccion de una planta de tratamiento de crudo cuatro plantas compresoras dos instalaciones de produccion",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "de una planta de tratamiento de crudo cuatro plantas compresoras dos instalaciones de produccion temprana",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "una planta de tratamiento de crudo cuatro plantas compresoras dos instalaciones de produccion temprana y",
+        "field_text": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión."
+      }
+    ],
+    "verbatim_20": [],
+    "max_run_len": 19,
+    "max_run_span": "con esta presentacion ypf completo las tres solicitudes de ingreso al rigi que habia anunciado a fines de octubre",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 5
+    },
+    "output": {
+      "headline": "YPF, Shell, Pluspetrol y GyP presentaron al RIGI un proyecto de US$23.068 millones en Vaca Muerta",
+      "sharedFacts": [
+        {
+          "text": "YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al RIGI para desarrollar las áreas La Escalonada y Rincón la Ceniza, en Neuquén.",
+          "urls": [
+            "https://www.perfil.com/economia/ypf-y-shell-presentaron-una-solicitud-de-rigi-por-usd-23.000-millones-en-vaca-muerta-aduZE2f3MeL8",
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+            "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/"
+          ]
+        },
+        {
+          "text": "El proyecto contempla inversiones por US$23.068 millones entre 2026 y 2051.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+            "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/"
+          ]
+        },
+        {
+          "text": "La unión transitoria de empresas está integrada por Shell Argentina con 45%, YPF con 25%, Pluspetrol con 20% y Gas y Petróleo del Neuquén con 10%.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+            "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/"
+          ]
+        },
+        {
+          "text": "Las dos áreas abarcan 463 kilómetros cuadrados en Neuquén: 242 corresponden a La Escalonada y 221 a Rincón la Ceniza.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+            "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/"
+          ]
+        },
+        {
+          "text": "Las empresas prevén perforar 1163 pozos durante la vida del proyecto.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+            "https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta",
+            "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/"
+          ]
+        },
+        {
+          "text": "La producción de petróleo alcanzaría una meseta estimada de 110.000 barriles diarios entre 2030 y 2050.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+            "https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta",
+            "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/"
+          ]
+        },
+        {
+          "text": "La extracción de gas asociado llegaría a 11,7 millones de metros cúbicos diarios a partir de 2030.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+            "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/"
+          ]
+        },
+        {
+          "text": "Las estimaciones de la compañía proyectan exportaciones por US$52.325 millones durante la vida del emprendimiento.",
+          "urls": [
+            "https://www.perfil.com/economia/ypf-y-shell-presentaron-una-solicitud-de-rigi-por-usd-23.000-millones-en-vaca-muerta-aduZE2f3MeL8",
+            "https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta",
+            "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/"
+          ]
+        },
+        {
+          "text": "Con esta presentación, YPF completó las tres solicitudes de ingreso al RIGI que había anunciado a fines de octubre.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+          ]
+        },
+        {
+          "text": "En conjunto, las tres iniciativas de YPF bajo el RIGI abarcan cinco áreas y prevén inversiones por unos US$44.000 millones en 26 años.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "TN",
+          "claim": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y unos 1040 kilómetros de ductos de conexión.",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/"
+        },
+        {
+          "source": "TN",
+          "claim": "Se estima la generación de aproximadamente 4200 puestos de trabajo.",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/"
+        },
+        {
+          "source": "Cronista",
+          "claim": "El presidente y CEO de YPF, Horacio Marín, anticipó que la petrolera tiene proyectos bajo el RIGI por US$189.000 millones, incluidas las expansiones, frente a los US$130.000 millones presentados hasta ese momento.",
+          "sourceUrl": "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.perfil.com/economia/ypf-y-shell-presentaron-una-solicitud-de-rigi-por-usd-23.000-millones-en-vaca-muerta-aduZE2f3MeL8",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

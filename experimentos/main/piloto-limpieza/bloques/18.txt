@@ -1,0 +1,40 @@
+===== ORIGEN 18 c26acb22 gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027
+COMUN (4):
+- El beneficio alcanzará a jubilados, pensionados, beneficiarios de la PUAM y titulares de pensiones no contributivas.
+- El pago se oficializó mediante el Decreto 1524/2026 publicado en el Boletín Oficial.
+- El bono de hasta $70.000 será para quienes perciban ingresos iguales o inferiores al haber mínimo.
+- El adicional tiene carácter no remunerativo y no estará sujeto a descuentos.
+DIFERENCIAS (5):
+- [tn] El aumento por actualización de inflación para los haberes será del 1,5%.
+- [cronista] El aumento por movilidad será del 1,52% basado en la inflación de noviembre de 2026.
+- [lanacion] Las pensiones aumentan un 1,52% y la jubilación mínima con bono llegaría a $530.694,40.
+- [tn] La jubilación mínima con bono ascendería a $530.603,65.
+- [eldestape] El bono debería ser más del triple si se actualizara por inflación.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 18 fin=stop --
+TITULAR: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027
+COMUN (4):
+- El beneficio alcanzará a jubilados, pensionados, beneficiarios de la PUAM y titulares de pensiones no contributivas.
+- El pago se oficializó mediante el Decreto 1524/2026 publicado en el Boletín Oficial.
+- El bono de hasta $70.000 será para quienes perciban ingresos iguales o inferiores al haber mínimo.
+- El adicional tiene carácter no remunerativo y no estará sujeto a descuentos.
+DIFERENCIAS (5):
+- [tn] El aumento por actualización de inflación para los haberes será del 1,5%.
+- [cronista] El aumento por movilidad será del 1,52% basado en la inflación de noviembre de 2026.
+- [lanacion] Las pensiones aumentan un 1,52% y la jubilación mínima con bono llegaría a $530.694,40.
+- [tn] La jubilación mínima con bono ascendería a $530.603,65.
+- [eldestape] El bono debería ser más del triple si se actualizara por inflación.
+-- DESPUES gemma-4-26b-a4b-it llamada 82 fin=stop --
+TITULAR: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027
+COMUN (4):
+- El beneficio alcanzará a jubilados, pensionados, beneficiarios de la PUAM y titulares de pensiones no contributivas.
+- El pago se oficializó mediante el Decreto 1524/2026 publicado en el Boletín Oficial.
+- El bono de hasta $70.000 será para quienes perciban ingresos iguales o inferiores al haber mínimo.
+- El adicional tiene carácter no remunerativo y no estará sujeto a descuentos.
+DIFERENCIAS (5):
+- [tn] El aumento por actualización de inflación para los haberes será del 1,5%.
+- [cronista] El aumento por movilidad será del 1,52% basado en la inflación de noviembre de 2026.
+- [lanacion] Las pensiones aumentan un 1,52% y la jubilación mínima con bono llegaría a $530.694,40.
+- [tn] La jubilación mínima con bono ascendería a $530.603,65.
+- [eldestape] El bono debería ser más del triple si se actualizara por inflación.

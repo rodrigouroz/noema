@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:03:17.415Z",
+    "slug": "llama-3.3-70b-noschema",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "cluster": "dcf173e8",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 12380,
+    "input_tokens": 2550,
+    "output_tokens": 1031,
+    "total_tokens": 3581,
+    "est_usd": 0.0030699930000000005,
+    "est_neurons": 279.09027272727275,
+    "shape": "response_str",
+    "reasoning_len": 0,
+    "finish_reason": null,
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "verbatim_12_count": 4,
+    "max_run_len": 15
+  },
+  "extracted_text": "```json\n{\n  \"headline\": \"El dólar oficial y blue cotizan con estabilidad\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"El dólar oficial cotiza a $1605 para la compra y $1655 para la venta\",\n      \"urls\": [\n        \"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/\",\n        \"https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/\"\n      ]\n    },\n    {\n      \"text\": \"El dólar blue sube $5 y se ofrece a $1690 para la compra y $1710 para la venta\",\n      \"urls\": [\n        \"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/\",\n        \"https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"Cronista\",\n      \"claim\": \"El dólar oficial acumula una suba de $25 en lo que va de diciembre\",\n      \"sourceUrl\": \"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/\"\n    },\n    {\n      \"source\": \"Lanación\",\n      \"claim\": \"El dólar tarjeta se ubicó en $2151,50 para la venta\",\n      \"sourceUrl\": \"https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/\"\n    },\n    {\n      \"source\": \"Noticias Argentinas\",\n      \"claim\": \"El precio del dólar blue es seguido en vivo\",\n      \"sourceUrl\": \"https://noticiasargentinas.com/economia/---en-vivo---precio-del-dolar-hoy-martes-22-de-diciembre-de-2026_a6b2a3e6ceb91485e96840f75\"\n    },\n    {\n      \"source\": \"TN\",\n      \"claim\": \"El dólar oficial y blue cotizan con estabilidad este martes\",\n      \"sourceUrl\": \"https://tn.com.ar/economia/2026/12/22/dolar-oficial-hoy-y-dolar-blue-a-cuanto-cotizan-este-martes-22-de-diciembre/\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://noticiasargentinas.com/economia/---en-vivo---precio-del-dolar-hoy-martes-22-de-diciembre-de-2026_a6b2a3e6ceb91485e96840f75\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/economia/2026/12/22/dolar-oficial-hoy-y-dolar-blue-a-cuanto-cotizan-este-martes-22-de-diciembre/\",\n      \"tone\": \"descriptivo\"\n    }\n  ]\n}\n```",
+  "reasoning_len": 0,
+  "finish_reason": null,
+  "usage": {
+    "prompt_tokens": 2550,
+    "completion_tokens": 1031,
+    "total_tokens": 3581,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 279.1568603515625
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "sharedFacts[1].text",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/",
+        "span": "sube 5 y se ofrece a 1690 para la compra y 1710",
+        "field_text": "El dólar blue sube $5 y se ofrece a $1690 para la compra y $1710 para la venta"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[1].text",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/",
+        "span": "5 y se ofrece a 1690 para la compra y 1710 para",
+        "field_text": "El dólar blue sube $5 y se ofrece a $1690 para la compra y $1710 para la venta"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[1].text",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/",
+        "span": "y se ofrece a 1690 para la compra y 1710 para la",
+        "field_text": "El dólar blue sube $5 y se ofrece a $1690 para la compra y $1710 para la venta"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[1].text",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/",
+        "span": "se ofrece a 1690 para la compra y 1710 para la venta",
+        "field_text": "El dólar blue sube $5 y se ofrece a $1690 para la compra y $1710 para la venta"
+      }
+    ],
+    "verbatim_15": [
+      {
+        "n": 15,
+        "field": "sharedFacts[1].text",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/",
+        "span": "sube 5 y se ofrece a 1690 para la compra y 1710 para la venta",
+        "field_text": "El dólar blue sube $5 y se ofrece a $1690 para la compra y $1710 para la venta"
+      }
+    ],
+    "verbatim_20": [],
+    "max_run_len": 15,
+    "max_run_span": "sube 5 y se ofrece a 1690 para la compra y 1710 para la venta",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 5
+    },
+    "output": {
+      "headline": "El dólar oficial y blue cotizan con estabilidad",
+      "sharedFacts": [
+        {
+          "text": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta",
+          "urls": [
+            "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/",
+            "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/"
+          ]
+        },
+        {
+          "text": "El dólar blue sube $5 y se ofrece a $1690 para la compra y $1710 para la venta",
+          "urls": [
+            "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/",
+            "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Cronista",
+          "claim": "El dólar oficial acumula una suba de $25 en lo que va de diciembre",
+          "sourceUrl": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/"
+        },
+        {
+          "source": "Lanación",
+          "claim": "El dólar tarjeta se ubicó en $2151,50 para la venta",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/"
+        },
+        {
+          "source": "Noticias Argentinas",
+          "claim": "El precio del dólar blue es seguido en vivo",
+          "sourceUrl": "https://noticiasargentinas.com/economia/---en-vivo---precio-del-dolar-hoy-martes-22-de-diciembre-de-2026_a6b2a3e6ceb91485e96840f75"
+        },
+        {
+          "source": "TN",
+          "claim": "El dólar oficial y blue cotizan con estabilidad este martes",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/dolar-oficial-hoy-y-dolar-blue-a-cuanto-cotizan-este-martes-22-de-diciembre/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/finanzas-mercados/dolar-oficial-hoy-a-cuanto-cotiza-en-los-bancos-de-la-city-este-martes-22-de-diciembre/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.cronista.com/finanzas-mercados/dolar-blue-hoy-a-cuanto-cotiza-este-martes-22-de-diciembre-con-el-mep-y-el-ccl/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/dolar/dolar-hoy-y-dolar-blue-en-vivo-a-cuanto-cotiza-el-oficial-y-cual-es-el-precio-del-paralelo-este-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://noticiasargentinas.com/economia/---en-vivo---precio-del-dolar-hoy-martes-22-de-diciembre-de-2026_a6b2a3e6ceb91485e96840f75",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/dolar-oficial-hoy-y-dolar-blue-a-cuanto-cotizan-este-martes-22-de-diciembre/",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

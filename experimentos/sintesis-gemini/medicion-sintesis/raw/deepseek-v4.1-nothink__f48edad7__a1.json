@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:03:01.300Z",
+    "slug": "deepseek-v4.1-nothink",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "cluster": "f48edad7",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 9239,
+    "input_tokens": 1176,
+    "output_tokens": 1459,
+    "total_tokens": 2635,
+    "est_usd": 0.0021035999999999997,
+    "est_neurons": 191.23636363636362,
+    "shape": "choices_message_content",
+    "reasoning_len": 0,
+    "finish_reason": "stop",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "verbatim_12_count": 9,
+    "max_run_len": 18
+  },
+  "extracted_text": "{\"headline\":\"El Comando Sur de EE.UU. informó ejercicios marítimos y anfibios en el Caribe, cerca de la base de Guantánamo\",\"sharedFacts\":[{\"text\":\"El Comando Sur de Estados Unidos confirmó que realiza una serie de entrenamientos marítimos y anfibios en el Caribe, incluida la zona próxima a la base naval estadounidense de la bahía de Guantánamo, en Cuba.\",\"urls\":[\"https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html\",\"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\",\"https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/\"]},{\"text\":\"Las maniobras se desarrollan en un contexto de aumento de la tensión bilateral entre Estados Unidos y Cuba.\",\"urls\":[\"https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html\",\"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\",\"https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/\"]}],\"attributedClaims\":[{\"source\":\"Portavoz del Comando Sur de Estados Unidos, citado por TN\",\"claim\":\"Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades destinadas a fortalecer las capacidades de las fuerzas estadounidenses frente a amenazas hemisféricas, incluidos los narcoterroristas.\",\"sourceUrl\":\"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\"},{\"source\":\"TN\",\"claim\":\"El portavoz del mando militar no precisó si las operaciones están vinculadas con una posible acción militar contra La Habana.\",\"sourceUrl\":\"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\"},{\"source\":\"TN\",\"claim\":\"El presidente estadounidense, Donald Trump, había dicho que ocurriría algo muy espectacular y positivo en Cuba en los próximos dos años, o quizá antes, al ser consultado sobre la posibilidad de derrocar a los dirigentes de La Habana.\",\"sourceUrl\":\"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\"},{\"source\":\"TN\",\"claim\":\"El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor.\",\"sourceUrl\":\"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\"},{\"source\":\"TN\",\"claim\":\"La base de Guantánamo está en territorio bajo control estadounidense desde 1898, aunque el gobierno cubano reclama su devolución.\",\"sourceUrl\":\"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\"},{\"source\":\"Página/12\",\"claim\":\"Cuba descarta la salida de sus principales dirigentes de la isla.\",\"sourceUrl\":\"https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/\"},{\"source\":\"El Destape\",\"claim\":\"El despliegue en el Caribe disparó alertas en La Habana y Estados Unidos refuerza Guantánamo mientras realiza maniobras en las cercanías, en medio de amenazas de Trump.\",\"sourceUrl\":\"https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546\"}],\"tones\":[{\"url\":\"https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html\",\"tone\":\"descriptivo\"},{\"url\":\"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546\",\"tone\":\"alarmista\"},{\"url\":\"https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/\",\"tone\":\"descriptivo\"}]}",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1176,
+    "completion_tokens": 1459,
+    "total_tokens": 2635,
+    "prompt_tokens_details": {
+      "cached_tokens": 192
+    },
+    "neurons": 186.10472106933594
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "incluyen interdiccion maritima recuperacion de personal y evacuacion de heridos entre otras",
+        "field_text": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades destinadas a fortalecer las capacidades de las fuerzas estadounidenses frente a amenazas hemisféricas, incluidos los narcoterroristas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "interdiccion maritima recuperacion de personal y evacuacion de heridos entre otras actividades",
+        "field_text": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades destinadas a fortalecer las capacidades de las fuerzas estadounidenses frente a amenazas hemisféricas, incluidos los narcoterroristas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "el presidente cubano miguel diaz canel prometio el sabado el infierno en",
+        "field_text": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "presidente cubano miguel diaz canel prometio el sabado el infierno en la",
+        "field_text": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "cubano miguel diaz canel prometio el sabado el infierno en la tierra",
+        "field_text": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "miguel diaz canel prometio el sabado el infierno en la tierra a",
+        "field_text": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "diaz canel prometio el sabado el infierno en la tierra a cualquier",
+        "field_text": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "canel prometio el sabado el infierno en la tierra a cualquier posible",
+        "field_text": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "prometio el sabado el infierno en la tierra a cualquier posible agresor",
+        "field_text": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      }
+    ],
+    "verbatim_15": [
+      {
+        "n": 15,
+        "field": "attributedClaims[3].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "el presidente cubano miguel diaz canel prometio el sabado el infierno en la tierra a",
+        "field_text": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[3].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "presidente cubano miguel diaz canel prometio el sabado el infierno en la tierra a cualquier",
+        "field_text": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[3].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "cubano miguel diaz canel prometio el sabado el infierno en la tierra a cualquier posible",
+        "field_text": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[3].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+        "span": "miguel diaz canel prometio el sabado el infierno en la tierra a cualquier posible agresor",
+        "field_text": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      }
+    ],
+    "verbatim_20": [],
+    "max_run_len": 18,
+    "max_run_span": "el presidente cubano miguel diaz canel prometio el sabado el infierno en la tierra a cualquier posible agresor",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 3,
+      "alarmista": 1
+    },
+    "output": {
+      "headline": "El Comando Sur de EE.UU. informó ejercicios marítimos y anfibios en el Caribe, cerca de la base de Guantánamo",
+      "sharedFacts": [
+        {
+          "text": "El Comando Sur de Estados Unidos confirmó que realiza una serie de entrenamientos marítimos y anfibios en el Caribe, incluida la zona próxima a la base naval estadounidense de la bahía de Guantánamo, en Cuba.",
+          "urls": [
+            "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+            "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+            "https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/"
+          ]
+        },
+        {
+          "text": "Las maniobras se desarrollan en un contexto de aumento de la tensión bilateral entre Estados Unidos y Cuba.",
+          "urls": [
+            "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+            "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+            "https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Portavoz del Comando Sur de Estados Unidos, citado por TN",
+          "claim": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades destinadas a fortalecer las capacidades de las fuerzas estadounidenses frente a amenazas hemisféricas, incluidos los narcoterroristas.",
+          "sourceUrl": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/"
+        },
+        {
+          "source": "TN",
+          "claim": "El portavoz del mando militar no precisó si las operaciones están vinculadas con una posible acción militar contra La Habana.",
+          "sourceUrl": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/"
+        },
+        {
+          "source": "TN",
+          "claim": "El presidente estadounidense, Donald Trump, había dicho que ocurriría algo muy espectacular y positivo en Cuba en los próximos dos años, o quizá antes, al ser consultado sobre la posibilidad de derrocar a los dirigentes de La Habana.",
+          "sourceUrl": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/"
+        },
+        {
+          "source": "TN",
+          "claim": "El presidente cubano, Miguel Díaz-Canel, prometió el sábado el infierno en la tierra a cualquier posible agresor.",
+          "sourceUrl": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/"
+        },
+        {
+          "source": "TN",
+          "claim": "La base de Guantánamo está en territorio bajo control estadounidense desde 1898, aunque el gobierno cubano reclama su devolución.",
+          "sourceUrl": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/"
+        },
+        {
+          "source": "Página/12",
+          "claim": "Cuba descarta la salida de sus principales dirigentes de la isla.",
+          "sourceUrl": "https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/"
+        },
+        {
+          "source": "El Destape",
+          "claim": "El despliegue en el Caribe disparó alertas en La Habana y Estados Unidos refuerza Guantánamo mientras realiza maniobras en las cercanías, en medio de amenazas de Trump.",
+          "sourceUrl": "https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546",
+          "tone": "alarmista"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

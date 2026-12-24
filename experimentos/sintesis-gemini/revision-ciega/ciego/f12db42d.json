@@ -1,0 +1,70 @@
+{
+  "caso": "f12db42d",
+  "notas": [
+    {
+      "nota": 1,
+      "medio": "clarin",
+      "fragmentos": {
+        "1": "Murió Jorge Bocacci, el histórico presentador de Titanes en el Ring y referente del tango en la radio",
+        "2": "Tenía 81 años.",
+        "3": "Estaba internado en la ciudad de Mar de Ajó, tras atravesar problemas de salud."
+      }
+    },
+    {
+      "nota": 2,
+      "medio": "c5n",
+      "fragmentos": {
+        "1": "Murió Jorge Bocacci, la voz de Titanes en el Ring y un referente del tango en la radio",
+        "2": "El periodista y referente de la difusión de la música nacional atravesaba un delicado cuadro de salud.",
+        "3": "Su trayectoria abarca más de medio siglo."
+      }
+    },
+    {
+      "nota": 3,
+      "medio": "perfil",
+      "fragmentos": {
+        "1": "Murió Jorge Bocacci, el histórico presentador de Titanes en el Ring",
+        "2": "Murió este martes a los 81 años.",
+        "3": "El famoso animador sufría de algunos problemas de salud y desde hacía semanas estaba internado en el Hospital de Mar de Ajó.",
+        "4": "Leer más"
+      }
+    },
+    {
+      "nota": 4,
+      "medio": "perfil",
+      "fragmentos": {
+        "1": "Murió Jorge Bocacci, el histórico presentador de Titanes en el Ring, a los 81 años",
+        "2": "El locutor estaba internado debido a un delicado cuadro médico.",
+        "3": "Llegó a la popularidad junto a Martín Karadagián.",
+        "4": "Leer más"
+      }
+    },
+    {
+      "nota": 5,
+      "medio": "pagina12",
+      "fragmentos": {
+        "1": "Murió el locutor y conductor Jorge Bocacci",
+        "2": "Tenía 81 años.",
+        "3": "En su extensa carrera radial se destacó como difusor del tango."
+      }
+    }
+  ],
+  "salidas": {
+    "A": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 5\n        }\n      ],\n      \"texto\": \"Murió Jorge Bocacci a los 81 años.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 3,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"Bocacci estaba internado en Mar de Ajó.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 3,\n          \"nota\": 2\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 5\n        }\n      ],\n      \"texto\": \"El periodista y locutor tenía una trayectoria de más de medio siglo.\"\n    }\n  ],\n  \"titular\": \"Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio\",\n  \"versiones\": [\n    {\n      \"fragmento\": 2,\n      \"nota\": 2,\n      \"texto\": \"Bocacci atravesaba un delicado cuadro de salud.\",\n      \"vocero\": \"C5N\"\n    },\n    {\n      \"fragmento\": 3,\n      \"nota\": 3,\n      \"texto\": \"El animador sufría de algunos problemas de salud.\",\n      \"vocero\": \"Perfil\"\n    },\n    {\n      \"fragmento\": 2,\n      \"nota\": 4,\n      \"texto\": \"El locutor estaba internado debido a un delicado cuadro médico.\",\n      \"vocero\": \"Perfil\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    },
+    "B": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 1,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"Murió Jorge Bocacci, el histórico presentador de Titanes en el Ring y referente del tango en la radio, a los 81 años.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 3,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"Bocacci estaba internado en el Hospital de Mar de Ajó tras atravesar problemas de salud.\"\n    }\n  ],\n  \"titular\": \"Murió Jorge Bocacci, histórico presentador de Titanes en el Ring, a los 81 años\",\n  \"versiones\": []\n}",
+      "estado": "recibida"
+    },
+    "C": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 5\n        }\n      ],\n      \"texto\": \"Jorge Bocacci murió a los 81 años\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 3,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"Estaba internado en la ciudad de Mar de Ajó debido a problemas de salud\"\n    }\n  ],\n  \"titular\": \"Murió Jorge Bocacci, histórico presentador de Titanes en el Ring\",\n  \"versiones\": []\n}",
+      "estado": "recibida"
+    },
+    "D": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"medio\": \"clarin\",\n          \"nota\": 1\n        },\n        {\n          \"medio\": \"perfil\",\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango, falleció a los 81 años.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"medio\": \"clarin\",\n          \"nota\": 1\n        },\n        {\n          \"medio\": \"perfil\",\n          \"nota\": 3\n        }\n      ],\n      \"texto\": \"El locutor se encontraba internado en la ciudad de Mar de Ajó debido a problemas de salud.\"\n    }\n  ],\n  \"titular\": \"Murió Jorge Bocacci, presentador de Titanes en el Ring y referente del tango\",\n  \"versiones\": []\n}",
+      "estado": "recibida"
+    }
+  }
+}

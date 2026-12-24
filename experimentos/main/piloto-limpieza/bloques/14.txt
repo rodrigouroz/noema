@@ -1,0 +1,45 @@
+===== ORIGEN 14 f48edad7 deepseek-v4.1-flash-1214 =====
+-- ANTES --
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la creciente tensión bilateral
+COMUN (3):
+- El Comando Sur de Estados Unidos confirmó que lleva a cabo una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe.
+- Las maniobras se realizan en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.
+- El anuncio se produce en un contexto de aumento de la tensión entre Estados Unidos y Cuba.
+DIFERENCIAS (8):
+- [TN] Las fuerzas militares estadounidenses llevan a cabo los ejercicios como una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder.
+- [Portavoz del Comando Sur de Estados Unidos] El Comando Sur de Estados Unidos está realizando una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe, incluso en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.
+- [Portavoz del Comando Sur de Estados Unidos] No precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana.
+- [Donald Trump] Había declarado que "algo muy espectacular y positivo" ocurriría en Cuba en los próximos dos años, o quizá "antes", cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana.
+- [Miguel Díaz-Canel] Prometió el sábado "el infierno en la tierra" a cualquier posible agresor.
+- [Portavoz del Comando Sur de Estados Unidos] Los ejercicios incluyen "interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas" de Estados Unidos "contra todas las amenazas hemisféricas, incluidos los narcoterroristas".
+- [TN] La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución.
+- [Página 12] Cuba descarta la salida de sus principales dirigentes de la isla.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 14 fin=stop --
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la creciente tensión bilateral
+COMUN (3):
+- El Comando Sur de Estados Unidos confirmó que lleva a cabo una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe.
+- Las maniobras se realizan en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.
+- El anuncio se produce en un contexto de aumento de la tensión entre Estados Unidos y Cuba.
+DIFERENCIAS (8):
+- [TN] Las fuerzas militares estadounidenses llevan a cabo los ejercicios como una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder.
+- [Portavoz del Comando Sur de Estados Unidos] El Comando Sur de Estados Unidos está realizando una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe, incluso en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.
+- [TN] No precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana.
+- [Donald Trump] Había declarado que "algo muy espectacular y positivo" ocurriría en Cuba en los próximos dos años, o quizá "antes", cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana.
+- [Miguel Díaz-Canel] Prometió el sábado "el infierno en la tierra" a cualquier posible agresor.
+- [Portavoz del Comando Sur de Estados Unidos] Los ejercicios incluyen "interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas" de Estados Unidos "contra todas las amenazas hemisféricas, incluidos los narcoterroristas".
+- [TN] La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución.
+- [Página 12] Cuba descarta la salida de sus principales dirigentes de la isla.
+-- DESPUES gemma-4-26b-a4b-it llamada 78 fin=stop --
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la creciente tensión bilateral
+COMUN (3):
+- El Comando Sur de Estados Unidos confirmó que lleva a cabo una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe.
+- Las maniobras se realizan en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.
+- El anuncio se produce en un contexto de aumento de la tensión entre Estados Unidos y Cuba.
+DIFERENCIAS (7):
+- [TN] Las fuerzas militares estadounidenses llevan a cabo los ejercicios como una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder.
+- [Portavoz del Comando Sur de Estados Unidos] Los ejercicios de entrenamiento incluyen "interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas" de Estados Unidos "contra todas las amenazas hemisféricas, incluidos los narcoterroristas".
+- [TN] No se precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana.
+- [Donald Trump] Había declarado que "algo muy espectacular y positivo" ocurriría en Cuba en los próximos dos años, o quizá "antes", cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana.
+- [Miguel Díaz-Canel] Prometió el sábado "el infierno en la tierra" a cualquier posible agresor.
+- [TN] La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución.
+- [Página 12] Cuba descarta la salida de sus principales dirigentes de la isla.

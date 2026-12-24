@@ -1,0 +1,32 @@
+===== ORIGEN 54 f12db42d mistral-small-3.1-24b-instruct =====
+-- ANTES --
+TITULAR: Murió Jorge Bocacci, el histórico presentador de Titanes en el Ring y referente del tango en la radio.
+COMUN (2):
+- Jorge Bocacci falleció a los 81 años.
+- Estaba internado en Mar de Ajó debido a problemas de salud.
+DIFERENCIAS (5):
+- [clarin] Tenía problemas de salud.
+- [c5n] Su trayectoria abarca más de medio siglo.
+- [perfil] El famoso animador sufría de algunos problemas de salud y desde hacía semanas estaba internado en el Hospital de Mar de Ajó.
+- [perfil] Llegó a la popularidad junto a Martín Karadagián.
+- [pagina12] En su extensa carrera radial se destacó como difusor del tango.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 54 fin=stop --
+TITULAR: Murió Jorge Bocacci, el histórico presentador de Titanes en el Ring y referente del tango en la radio.
+COMUN (2):
+- Jorge Bocacci falleció a los 81 años.
+- Estaba internado en Mar de Ajó debido a problemas de salud.
+DIFERENCIAS (4):
+- [c5n] Su trayectoria abarca más de medio siglo.
+- [perfil] El famoso animador sufría de algunos problemas de salud y desde hacía semanas estaba internado en el Hospital de Mar de Ajó.
+- [perfil] Llegó a la popularidad junto a Martín Karadagián.
+- [pagina12] En su extensa carrera radial se destacó como difusor del tango.
+-- DESPUES gemma-4-26b-a4b-it llamada 118 fin=stop --
+TITULAR: Murió Jorge Bocacci, el histórico presentador de Titanes en el Ring y referente del tango en la radio.
+COMUN (2):
+- Jorge Bocacci falleció a los 81 años.
+- Estaba internado en Mar de Ajó debido a problemas de salud.
+DIFERENCIAS (4):
+- [c5n] Su trayectoria abarca más de medio siglo.
+- [perfil] El famoso animador sufría de algunos problemas de salud y desde hacía semanas estaba internado en el Hospital de Mar de Ajó.
+- [perfil] Llegó a la popularidad junto a Martín Karadagián.
+- [pagina12] En su extensa carrera radial se destacó como difusor del tango.

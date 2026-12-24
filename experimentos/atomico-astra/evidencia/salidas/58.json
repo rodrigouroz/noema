@@ -1,0 +1,140 @@
+{
+  "salida": {
+    "titular": "Seis profesionales fueron condenados por la muerte de Diego Maradona",
+    "comun": [
+      "El neurocirujano Leopoldo Luque fue condenado a 10 años de prisión",
+      "La psiquiatra Agustina Cosachov fue condenada a 9 años de prisión",
+      "La médica Nancy Forlini fue condenada a 8 años de prisión",
+      "El Tribunal Oral en lo Criminal N° 7 de San Isidro dictó las condenas"
+    ],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "El psicólogo Carlos Díaz fue condenado a 4 años de prisión y 5 de inhabilitación"
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El coordinador de enfermería Mariano Perroni fue condenado a 3 años de prisión y 5 de inhabilitación"
+      },
+      {
+        "quien": "tn",
+        "texto": "La familia de Maradona estuvo presente en la sala durante el juicio"
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Seis días antes de la muerte de Maradona, ya había señales de taquicardia, hinchazón y días en cama, pero nadie hizo nada"
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Leopoldo Luque operó a Diego Maradona de un hematoma subdural en octubre de 2020"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Seis profesionales fueron condenados por la muerte de Diego Maradona",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Seis profesionales fueron condenados por la muerte de Diego Maradona"
+    },
+    "C0": {
+      "original": "El neurocirujano Leopoldo Luque fue condenado a 10 años de prisión",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El neurocirujano Leopoldo Luque fue condenado a 10 años de prisión"
+    },
+    "C1": {
+      "original": "La psiquiatra Agustina Cosachov fue condenada a 9 años de prisión",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La psiquiatra Agustina Cosachov fue condenada a 9 años de prisión"
+    },
+    "C2": {
+      "original": "La médica Nancy Forlini fue condenada a 8 años de prisión",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La médica Nancy Forlini fue condenada a 8 años de prisión"
+    },
+    "C3": {
+      "original": "El Tribunal Oral en lo Criminal N° 7 de San Isidro dictó las condenas",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Tribunal Oral en lo Criminal N° 7 de San Isidro dictó las condenas"
+    },
+    "D0": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El psicólogo Carlos Díaz fue condenado a 4 años de prisión y 5 de inhabilitación"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El psicólogo Carlos Díaz fue condenado a 4 años de prisión y 5 de inhabilitación"
+    },
+    "D1": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El coordinador de enfermería Mariano Perroni fue condenado a 3 años de prisión y 5 de inhabilitación"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El coordinador de enfermería Mariano Perroni fue condenado a 3 años de prisión y 5 de inhabilitación"
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "La familia de Maradona estuvo presente en la sala durante el juicio"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La familia de Maradona estuvo presente en la sala durante el juicio"
+    },
+    "D3": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Seis días antes de la muerte de Maradona, ya había señales de taquicardia, hinchazón y días en cama, pero nadie hizo nada"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Seis días antes de la muerte de Maradona, ya había señales de taquicardia, hinchazón y días en cama, pero nadie hizo nada"
+    },
+    "D4": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Leopoldo Luque operó a Diego Maradona de un hematoma subdural en octubre de 2020"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Leopoldo Luque operó a Diego Maradona de un hematoma subdural en octubre de 2020"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+===== ORIGEN 56 f12db42d deepseek-v4.1-flash-1214 =====
+-- ANTES --
+TITULAR: Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio
+COMUN (4):
+- Jorge Bocacci murió a los 81 años.
+- Bocacci fue el histórico presentador de Titanes en el Ring.
+- Bocacci fue un referente del tango y de la difusión de la música nacional en la radio.
+- Bocacci estaba internado tras atravesar problemas de salud.
+DIFERENCIAS (5):
+- [clarin] Bocacci estaba internado en la ciudad de Mar de Ajó.
+- [c5n] La trayectoria de Bocacci abarca más de medio siglo.
+- [perfil] Bocacci murió este martes.
+- [perfil] Bocacci estaba internado desde hacía semanas en el Hospital de Mar de Ajó.
+- [perfil] Bocacci llegó a la popularidad junto a Martín Karadagián.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 56 fin=stop --
+TITULAR: Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio
+COMUN (4):
+- Jorge Bocacci murió a los 81 años.
+- Bocacci fue el histórico presentador de Titanes en el Ring.
+- Bocacci fue un referente del tango en la radio.
+- Bocacci estaba internado tras atravesar problemas de salud.
+DIFERENCIAS (6):
+- [clarin] Bocacci estaba internado en la ciudad de Mar de Ajó.
+- [c5n] La trayectoria de Bocacci abarca más de medio siglo.
+- [c5n] Bocacci fue un referente de la difusión de la música nacional en la radio.
+- [perfil] Bocacci murió este martes.
+- [perfil] Bocacci estaba internado desde hacía semanas en el Hospital de Mar de Ajó.
+- [perfil] Bocacci llegó a la popularidad junto a Martín Karadagián.
+-- DESPUES gemma-4-26b-a4b-it llamada 120 fin=stop --
+TITULAR: Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio
+COMUN (4):
+- Jorge Bocacci murió a los 81 años.
+- Bocacci fue el histórico presentador de Titanes en el Ring.
+- Bocacci fue un referente del tango en la radio.
+- Bocacci estaba internado tras atravesar problemas de salud.
+DIFERENCIAS (6):
+- [clarin] Bocacci estaba internado en la ciudad de Mar de Ajó.
+- [c5n] Bocacci fue un referente de la difusión de la música nacional.
+- [c5n] Su trayectoria abarca más de medio siglo.
+- [perfil] Bocacci murió este martes.
+- [perfil] Bocacci estaba internado desde hacía semanas en el Hospital de Mar de Ajó.
+- [perfil] Bocacci llegó a la popularidad junto a Martín Karadagián.

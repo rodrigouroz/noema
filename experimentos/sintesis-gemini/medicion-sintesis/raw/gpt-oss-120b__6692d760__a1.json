@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:04:15.479Z",
+    "slug": "gpt-oss-120b",
+    "model": "@cf/openai/gpt-oss-120b",
+    "cluster": "6692d760",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 53963,
+    "input_tokens": 3862,
+    "output_tokens": 3182,
+    "total_tokens": 7044,
+    "est_usd": 0.0037381999999999997,
+    "est_neurons": 339.8363636363636,
+    "shape": "choices_message_content",
+    "reasoning_len": 5535,
+    "finish_reason": "stop",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "exact_ok": true,
+    "exact_reason": null,
+    "verbatim_12_count": 0,
+    "max_run_len": 9
+  },
+  "extracted_text": "{\n  \"headline\": \"Corte Suprema anula cláusula que permitía a Gildo Insfrán postularse a un noveno mandato en Formosa\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"La Corte Suprema de Justicia de la Nación declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa, impidiendo que el gobernador Gildo Insfrán se presente a las elecciones de 2027.\",\n      \"urls\": [\n        \"https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/\",\n        \"https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/\"\n      ]\n    },\n    {\n      \"text\": \"La cláusula transitoria cuarta, incorporada en la reforma constitucional de Formosa de 2025, establecía que el mandato en curso contaba como primer período, habilitando una reelección para 2027.\",\n      \"urls\": [\n        \"https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/\",\n        \"https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"TN\",\n      \"claim\": \"Insfrán afirmó que la decisión de la Corte “condiciona el escenario electoral de 2027”.\",\n      \"sourceUrl\": \"https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/\"\n    },\n    {\n      \"source\": \"Perfil\",\n      \"claim\": \"El gobernador calificó el fallo como un “peligroso precedente” para el federalismo argentino.\",\n      \"sourceUrl\": \"https://www.perfil.com/politica/insfran-cuestiono-a-la-corte-discutibles-argumentos-politicos-y-peligroso-precedente-para-el-federalismo-a4VmC6e7N7Eh\"\n    },\n    {\n      \"source\": \"La Política Online\",\n      \"claim\": \"Los gobernadores Osvaldo Jaldo y Gustavo Sáenz expresaron temor de que la sentencia pueda afectar sus propias reelecciones.\",\n      \"sourceUrl\": \"https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/\"\n    },\n    {\n      \"source\": \"Clarín\",\n      \"claim\": \"Varios sectores del oficialismo celebraron el fallo como el fin del “feudalismo” en Formosa.\",\n      \"sourceUrl\": \"https://www.clarin.com/politica/termino-feudalismo-reacciones-fallo-corte-pone-freno-gildo-insfran-formosa_0_RtdpiKXFmZ.html\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/\",\n      \"tone\": \"alarmista\"\n    },\n    {\n      \"url\": \"https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.clarin.com/politica/termino-feudalismo-reacciones-fallo-corte-pone-freno-gildo-insfran-formosa_0_RtdpiKXFmZ.html\",\n      \"tone\": \"alarmista\"\n    },\n    {\n      \"url\": \"https://www.clarin.com/politica/freno-reeleccion-insfran-peronismo-hizo-silencio-especula-pasara-mismo-jaldo-saenz_0_YQ7n9vDKmt.html\",\n      \"tone\": \"critico\"\n    },\n    {\n      \"url\": \"https://www.pagina12.com.ar/2026/12/22/la-corte-fallo-contra-gildo-insfran-y-le-impidio-competir-por-un-nuevo-mandato-en-formosa/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.ambito.com/ambito-nacional/el-fallo-contra-gildo-insfran-sacude-los-peronismos-tucuman-salta-y-catamarca-n6358817\",\n      \"tone\": \"alarmista\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/\",\n      \"tone\": \"critico\"\n    },\n    {\n      \"url\": \"https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.eldestapeweb.com/politica/gildo-insfran-apunto-corte-reeleccion-formosa-defendio-voto-soberano-20261222222527\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.perfil.com/politica/insfran-cuestiono-a-la-corte-discutibles-argumentos-politicos-y-peligroso-precedente-para-el-federalismo-a4VmC6e7N7Eh\",\n      \"tone\": \"critico\"\n    },\n    {\n      \"url\": \"https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.perfil.com/politica/tras-fallo-corte-suprema-gildo-insfran-podria-impulsar-hija-para-gobernar-formosa-arqHw8H71Isx\",\n      \"tone\": \"alarmista\"\n    }\n  ]\n}",
+  "reasoning_len": 5535,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3862,
+    "completion_tokens": 3182,
+    "total_tokens": 7044,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 339.8356018066406
+  },
+  "audit": {
+    "exact_ok": true,
+    "exact_reason": null,
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 9,
+    "max_run_span": "la clausula transitoria cuarta de la constitucion de formosa",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 6,
+      "alarmista": 4,
+      "critico": 3
+    },
+    "output": {
+      "headline": "Corte Suprema anula cláusula que permitía a Gildo Insfrán postularse a un noveno mandato en Formosa",
+      "sharedFacts": [
+        {
+          "text": "La Corte Suprema de Justicia de la Nación declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa, impidiendo que el gobernador Gildo Insfrán se presente a las elecciones de 2027.",
+          "urls": [
+            "https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/",
+            "https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/"
+          ]
+        },
+        {
+          "text": "La cláusula transitoria cuarta, incorporada en la reforma constitucional de Formosa de 2025, establecía que el mandato en curso contaba como primer período, habilitando una reelección para 2027.",
+          "urls": [
+            "https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/",
+            "https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "TN",
+          "claim": "Insfrán afirmó que la decisión de la Corte “condiciona el escenario electoral de 2027”.",
+          "sourceUrl": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/"
+        },
+        {
+          "source": "Perfil",
+          "claim": "El gobernador calificó el fallo como un “peligroso precedente” para el federalismo argentino.",
+          "sourceUrl": "https://www.perfil.com/politica/insfran-cuestiono-a-la-corte-discutibles-argumentos-politicos-y-peligroso-precedente-para-el-federalismo-a4VmC6e7N7Eh"
+        },
+        {
+          "source": "La Política Online",
+          "claim": "Los gobernadores Osvaldo Jaldo y Gustavo Sáenz expresaron temor de que la sentencia pueda afectar sus propias reelecciones.",
+          "sourceUrl": "https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/"
+        },
+        {
+          "source": "Clarín",
+          "claim": "Varios sectores del oficialismo celebraron el fallo como el fin del “feudalismo” en Formosa.",
+          "sourceUrl": "https://www.clarin.com/politica/termino-feudalismo-reacciones-fallo-corte-pone-freno-gildo-insfran-formosa_0_RtdpiKXFmZ.html"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://tn.com.ar/politica/2026/12/22/la-corte-suprema-fallo-contra-gildo-insfran-y-no-podra-presentarse-como-candidato-a-gobernador-de-formosa/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lapoliticaonline.com/politica/la-corte-rechazo-una-nueva-reeleccion-de-insfran-y-no-podra-ir-por-su-noveno-mandato/",
+          "tone": "alarmista"
+        },
+        {
+          "url": "https://www.tiempoar.com.ar/ta_article/la-corte-suprema-fallo-contra-insfran-y-le-impidio-postularse-para-un-noveno-mandato-como-gobernador-de-formosa/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.clarin.com/politica/termino-feudalismo-reacciones-fallo-corte-pone-freno-gildo-insfran-formosa_0_RtdpiKXFmZ.html",
+          "tone": "alarmista"
+        },
+        {
+          "url": "https://www.clarin.com/politica/freno-reeleccion-insfran-peronismo-hizo-silencio-especula-pasara-mismo-jaldo-saenz_0_YQ7n9vDKmt.html",
+          "tone": "critico"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/22/la-corte-fallo-contra-gildo-insfran-y-le-impidio-competir-por-un-nuevo-mandato-en-formosa/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.ambito.com/ambito-nacional/el-fallo-contra-gildo-insfran-sacude-los-peronismos-tucuman-salta-y-catamarca-n6358817",
+          "tone": "alarmista"
+        },
+        {
+          "url": "https://tn.com.ar/politica/2026/12/22/gildo-insfran-critico-el-fallo-de-la-corte-que-le-impide-postularse-para-su-noveno-mandato-sienta-un-peligroso-precedente/",
+          "tone": "critico"
+        },
+        {
+          "url": "https://noticiasargentinas.com/politica/insfran---la-decision-de-la-corte-suprema-condiciona-el-escenario-electoral-de-2027-_a6b2b214deb91485e9697f4de",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.eldestapeweb.com/politica/gildo-insfran-apunto-corte-reeleccion-formosa-defendio-voto-soberano-20261222222527",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.perfil.com/politica/insfran-cuestiono-a-la-corte-discutibles-argumentos-politicos-y-peligroso-precedente-para-el-federalismo-a4VmC6e7N7Eh",
+          "tone": "critico"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/politica/gildo-insfran-respondio-al-fallo-de-la-corte-nunca-me-doblegue-a-los-poderosos-nid23122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.perfil.com/politica/tras-fallo-corte-suprema-gildo-insfran-podria-impulsar-hija-para-gobernar-formosa-arqHw8H71Isx",
+          "tone": "alarmista"
+        }
+      ]
+    }
+  }
+}

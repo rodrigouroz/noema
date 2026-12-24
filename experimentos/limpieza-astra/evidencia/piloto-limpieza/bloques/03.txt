@@ -1,0 +1,48 @@
+===== ORIGEN 3 6692d760 mistral-small-3.1-24b-instruct =====
+-- ANTES --
+TITULAR: La Corte Suprema impide a Gildo Insfrán postularse para un noveno mandato como gobernador de Formosa.
+COMUN (2):
+- La Corte Suprema declaró inconstitucional la cláusula transitoria de la Constitución de Formosa que permitía a Gildo Insfrán postularse para un noveno mandato.
+- La decisión fue tomada por unanimidad por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+DIFERENCIAS (10):
+- [tn] El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño.
+- [lpo] La resolución contra Insfrán consolida la jurisprudencia de la Corte en contra de las reelecciones de los gobernadores.
+- [lpo] Osvaldo Jaldo y Gustavo Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones.
+- [tiempoar] El procurador interino Eduardo Casal dictaminó la inconstitucionalidad de la normativa.
+- [ambito] Osvaldo Jaldo ya elevó su defensa al máximo tribunal, Gustavo Sáenz demora la definición y Raúl Jalil convive con una sucesión que no termina de ordenarse.
+- [tn] Gildo Insfrán criticó el fallo de la Corte que le impide postularse para su noveno mandato: “Sienta un peligroso precedente”.
+- [na] La decisión alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado por esa cláusula para competir por un tercer mandato consecutivo.
+- [eldestape] Insfrán cuestionó el fallo de la Corte en contra de su reelección: 'El voto es soberano'.
+- [perfil] Gildo Insfran podría impulsar a su hija para gobernar Formosa.
+- [lanacion] El gobernador aseguró que actualmente su prioridad es atender las consecuencias del fenómeno hídrico que afecta a la región y asistir a las familias damnificadas.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 3 fin=stop --
+TITULAR: La Corte Suprema impide a Gildo Insfrán postularse para un noveno mandato como gobernador de Formosa.
+COMUN (2):
+- La Corte Suprema declaró inconstitucional la cláusula transitoria de la Constitución de Formosa que permitía a Gildo Insfrán postularse para un noveno mandato.
+- La decisión fue tomada por unanimidad por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+DIFERENCIAS (10):
+- [tn] El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño.
+- [lpo] La resolución contra Insfrán consolida la jurisprudencia de la Corte en contra de las reelecciones de los gobernadores.
+- [lpo] Osvaldo Jaldo y Gustavo Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones.
+- [tiempoar] El procurador interino Eduardo Casal dictaminó la inconstitucionalidad de la normativa.
+- [ambito] Osvaldo Jaldo ya elevó su defensa al máximo tribunal, Gustavo Sáenz demora la definición y Raúl Jalil convive con una sucesión que no termina de ordenarse.
+- [tn] Gildo Insfrán criticó el fallo de la Corte que le impide postularse para su noveno mandato: “Sienta un peligroso precedente”.
+- [na] La decisión alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado por esa cláusula para competir por un tercer mandato consecutivo.
+- [eldestape] Insfrán cuestionó el fallo de la Corte en contra de su reelección: 'El voto es soberano'.
+- [Gabriela Neme] El mandatario buscará impulsar a su hija o a su hermano.
+- [lanacion] El gobernador aseguró que actualmente su prioridad es atender las consecuencias del fenómeno hídrico que afecta a la región y asistir a las familias damnificadas.
+-- DESPUES gemma-4-26b-a4b-it llamada 67 fin=stop --
+TITULAR: La Corte Suprema impide a Gildo Insfrán postularse para un noveno mandato como gobernador de Formosa.
+COMUN (2):
+- La Corte Suprema declaró inconstitucional la cláusula transitoria de la Constitución de Formosa que permitía a Gildo Insfrán postularse para un noveno mandato.
+- La decisión fue tomada por unanimidad por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.
+DIFERENCIAS (9):
+- [tn] El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño.
+- [lpo] La resolución contra Insfrán consolida la jurisprudencia de la Corte en contra de las reelecciones de los gobernadores.
+- [lpo] Osvaldo Jaldo y Gustavo Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones.
+- [ambito] Osvaldo Jaldo ya elevó su defensa al máximo tribunal, Gustavo Sáenz demora la definición y Raúl Jalil convive con una sucesión que no termina de ordenarse.
+- [Gildo Insfrán] La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027 y sienta un peligroso precedente para el federalismo argentino.
+- [na] La decisión alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado por esa cláusula para competir por un tercer mandato consecutivo.
+- [Gildo Insfrán] En democracia el voto es soberano y el pueblo formoseño es dueño de su propio destino.
+- [perfil] La dirigente opositora Gabriela Neme advirtió que el mandatario buscará impulsar a su hija o a su hermano.
+- [lanacion] El gobernador aseguró que actualmente su prioridad es atender las consecuencias del fenómeno hídrico que afecta a la región y asistir a las familias damnificadas.

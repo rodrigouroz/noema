@@ -1,0 +1,189 @@
+{
+  "salida": {
+    "titular": "Murió Clint Eastwood, leyenda del cine, a los 96 años.",
+    "comun": [
+      "Clint Eastwood falleció a los 96 años.",
+      "Eastwood murió en su casa de Carmel, California.",
+      "Eastwood tuvo una carrera de más de seis décadas en la industria cinematográfica."
+    ],
+    "diferencias": [
+      {
+        "quien": "c5n",
+        "texto": "La información fue confirmada por una vocera de la familia."
+      },
+      {
+        "quien": "tn",
+        "texto": "Eastwood murió el martes 22 de diciembre."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Eastwood llevaba varios meses retirado de los sets."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Eastwood falleció por causas naturales."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Eastwood tuvo más de 11 nominaciones a los premios Oscar."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Eastwood tuvo una carrera de siete décadas."
+      },
+      {
+        "quien": "c5n",
+        "texto": "La familia de Eastwood pidió canalizar las muestras de afecto hacia organizaciones benéficas."
+      },
+      {
+        "quien": "c5n",
+        "texto": "El funeral de Eastwood será privado."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Murió Clint Eastwood, leyenda del cine, a los 96 años.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Murió Clint Eastwood, leyenda del cine, a los 96 años."
+    },
+    "C0": {
+      "original": "Clint Eastwood falleció a los 96 años.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood falleció a los 96 años."
+    },
+    "C1": {
+      "original": "Eastwood murió en su casa de Carmel, California.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Eastwood murió en su casa de Carmel, California."
+    },
+    "C2": {
+      "original": "Eastwood tuvo una carrera de más de seis décadas en la industria cinematográfica.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Eastwood tuvo una carrera de más de seis décadas en la industria cinematográfica."
+    },
+    "D0": {
+      "original": {
+        "quien": "c5n",
+        "texto": "La información fue confirmada por una vocera de la familia."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La información fue confirmada por una vocera de la familia."
+    },
+    "D1": {
+      "original": {
+        "quien": "tn",
+        "texto": "Eastwood murió el martes 22 de diciembre."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Eastwood murió el martes 22 de diciembre."
+    },
+    "D2": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Eastwood llevaba varios meses retirado de los sets."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Eastwood llevaba varios meses retirado de los sets."
+    },
+    "D3": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Eastwood falleció por causas naturales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Eastwood falleció por causas naturales."
+    },
+    "D4": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Eastwood ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby."
+      },
+      "estados": [
+        "sin_respaldo",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D5": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Eastwood tuvo más de 11 nominaciones a los premios Oscar."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Eastwood tuvo más de 11 nominaciones a los premios Oscar."
+    },
+    "D6": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Eastwood tuvo una carrera de siete décadas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Eastwood tuvo una carrera de siete décadas."
+    },
+    "D7": {
+      "original": {
+        "quien": "c5n",
+        "texto": "La familia de Eastwood pidió canalizar las muestras de afecto hacia organizaciones benéficas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La familia de Eastwood pidió canalizar las muestras de afecto hacia organizaciones benéficas."
+    },
+    "D8": {
+      "original": {
+        "quien": "c5n",
+        "texto": "El funeral de Eastwood será privado."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El funeral de Eastwood será privado."
+    }
+  }
+}

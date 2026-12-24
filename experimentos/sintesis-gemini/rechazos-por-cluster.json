@@ -1,0 +1,14 @@
+{
+ "7c48c59d": "dólar hoy (pendiente): Generation failed, Insufficient sources, Invalid JSON",
+ "c26acb22": "bono ANSES (pendiente): Verbatim excerpt, Unknown URL, Invalid JSON",
+ "aafb829e": "AySA (fallido): Verbatim excerpt 3 finales",
+ "f48edad7": "Cuba (fallido): Verbatim excerpt 3 finales",
+ "dcf173e8": "dólar martes (fallido): Generation failed, Insufficient sources, Verbatim",
+ "27817b2c": "cabotaje (pendiente): Insufficient sources 3 finales, Verbatim, Generation failed",
+ "2754aecc": "AySA (fallido): Verbatim excerpt 3 finales",
+ "fd9c5ee4": "Presupuesto 2027 (ready): Missing tones, Verbatim, Generation failed, Invalid JSON",
+ "6692d760": "Insfrán (fallido): Verbatim 6 finales, Generation failed, Missing tones, Invalid JSON, Unknown URL",
+ "911d6b30": "YPF RIGI (fallido): Invalid JSON, Generation failed, Verbatim",
+ "66bbe311": "cluster ya no presente entre los de 3+ medios: Verbatim 5 finales",
+ "nota": "Varios hechos hoy 'ready' tuvieron rechazos por Verbatim en el primer intento y pasaron en el reintento."
+}

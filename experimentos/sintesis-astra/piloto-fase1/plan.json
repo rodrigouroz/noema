@@ -1,0 +1,1074 @@
+[
+  {
+    "n": 1,
+    "caso": "6692d760",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 15878,
+    "reserva_usd": 0.006112044
+  },
+  {
+    "n": 2,
+    "caso": "6692d760",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 15878,
+    "reserva_usd": 0.0019329
+  },
+  {
+    "n": 3,
+    "caso": "6692d760",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 15878,
+    "reserva_usd": 0.006264328
+  },
+  {
+    "n": 4,
+    "caso": "6692d760",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 15878,
+    "reserva_usd": 0.007098513
+  },
+  {
+    "n": 5,
+    "caso": "2754aecc",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 4967,
+    "reserva_usd": 0.000819978
+  },
+  {
+    "n": 6,
+    "caso": "2754aecc",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 4967,
+    "reserva_usd": 0.002357972
+  },
+  {
+    "n": 7,
+    "caso": "2754aecc",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 4967,
+    "reserva_usd": 0.003837651
+  },
+  {
+    "n": 8,
+    "caso": "2754aecc",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 4967,
+    "reserva_usd": 0.002773278
+  },
+  {
+    "n": 9,
+    "caso": "aafb829e",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 8270,
+    "reserva_usd": 0.003540512
+  },
+  {
+    "n": 10,
+    "caso": "aafb829e",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 8270,
+    "reserva_usd": 0.004824786
+  },
+  {
+    "n": 11,
+    "caso": "aafb829e",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 8270,
+    "reserva_usd": 0.003783996
+  },
+  {
+    "n": 12,
+    "caso": "aafb829e",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 8270,
+    "reserva_usd": 0.001156884
+  },
+  {
+    "n": 13,
+    "caso": "f48edad7",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 4635,
+    "reserva_usd": 0.00373843
+  },
+  {
+    "n": 14,
+    "caso": "f48edad7",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 4635,
+    "reserva_usd": 0.002671686
+  },
+  {
+    "n": 15,
+    "caso": "f48edad7",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 4635,
+    "reserva_usd": 0.000786114
+  },
+  {
+    "n": 16,
+    "caso": "f48edad7",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 4635,
+    "reserva_usd": 0.002239109
+  },
+  {
+    "n": 17,
+    "caso": "c26acb22",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 10253,
+    "reserva_usd": 0.004390794
+  },
+  {
+    "n": 18,
+    "caso": "c26acb22",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 10253,
+    "reserva_usd": 0.00135915
+  },
+  {
+    "n": 19,
+    "caso": "c26acb22",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 10253,
+    "reserva_usd": 0.004250465
+  },
+  {
+    "n": 20,
+    "caso": "c26acb22",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 10253,
+    "reserva_usd": 0.005417425
+  },
+  {
+    "n": 21,
+    "caso": "dcf173e8",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 8233,
+    "reserva_usd": 0.00115311
+  },
+  {
+    "n": 22,
+    "caso": "dcf173e8",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 8233,
+    "reserva_usd": 0.003527265
+  },
+  {
+    "n": 23,
+    "caso": "dcf173e8",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 8233,
+    "reserva_usd": 0.004813728
+  },
+  {
+    "n": 24,
+    "caso": "dcf173e8",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 8233,
+    "reserva_usd": 0.003772674
+  },
+  {
+    "n": 25,
+    "caso": "911d6b30",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 8143,
+    "reserva_usd": 0.003495043
+  },
+  {
+    "n": 26,
+    "caso": "911d6b30",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 8143,
+    "reserva_usd": 0.00478683
+  },
+  {
+    "n": 27,
+    "caso": "911d6b30",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 8143,
+    "reserva_usd": 0.003745134
+  },
+  {
+    "n": 28,
+    "caso": "911d6b30",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 8143,
+    "reserva_usd": 0.00114393
+  },
+  {
+    "n": 29,
+    "caso": "27817b2c",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 9245,
+    "reserva_usd": 0.005116174
+  },
+  {
+    "n": 30,
+    "caso": "27817b2c",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 9245,
+    "reserva_usd": 0.004082346
+  },
+  {
+    "n": 31,
+    "caso": "27817b2c",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 9245,
+    "reserva_usd": 0.001256334
+  },
+  {
+    "n": 32,
+    "caso": "27817b2c",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 9245,
+    "reserva_usd": 0.003889581
+  },
+  {
+    "n": 33,
+    "caso": "7c48c59d",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 10283,
+    "reserva_usd": 0.004399974
+  },
+  {
+    "n": 34,
+    "caso": "7c48c59d",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 10283,
+    "reserva_usd": 0.00136221
+  },
+  {
+    "n": 35,
+    "caso": "7c48c59d",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 10283,
+    "reserva_usd": 0.004261206
+  },
+  {
+    "n": 36,
+    "caso": "7c48c59d",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 10283,
+    "reserva_usd": 0.005426391
+  },
+  {
+    "n": 37,
+    "caso": "fd9c5ee4",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 12122,
+    "reserva_usd": 0.001549788
+  },
+  {
+    "n": 38,
+    "caso": "fd9c5ee4",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 12122,
+    "reserva_usd": 0.004919605
+  },
+  {
+    "n": 39,
+    "caso": "fd9c5ee4",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 12122,
+    "reserva_usd": 0.005975994
+  },
+  {
+    "n": 40,
+    "caso": "fd9c5ee4",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 12122,
+    "reserva_usd": 0.004962708
+  },
+  {
+    "n": 41,
+    "caso": "00f4950a",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 4103,
+    "reserva_usd": 0.002048642
+  },
+  {
+    "n": 42,
+    "caso": "00f4950a",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 4103,
+    "reserva_usd": 0.003579436
+  },
+  {
+    "n": 43,
+    "caso": "00f4950a",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 4103,
+    "reserva_usd": 0.002508894
+  },
+  {
+    "n": 44,
+    "caso": "00f4950a",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 4103,
+    "reserva_usd": 0.00073185
+  },
+  {
+    "n": 45,
+    "caso": "e1449a2f",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 6198,
+    "reserva_usd": 0.004205548
+  },
+  {
+    "n": 46,
+    "caso": "e1449a2f",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 6198,
+    "reserva_usd": 0.003149964
+  },
+  {
+    "n": 47,
+    "caso": "e1449a2f",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 6198,
+    "reserva_usd": 0.00094554
+  },
+  {
+    "n": 48,
+    "caso": "e1449a2f",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 6198,
+    "reserva_usd": 0.002798694
+  },
+  {
+    "n": 49,
+    "caso": "ecabf4c2",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 6006,
+    "reserva_usd": 0.003091212
+  },
+  {
+    "n": 50,
+    "caso": "ecabf4c2",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 6006,
+    "reserva_usd": 0.000925956
+  },
+  {
+    "n": 51,
+    "caso": "ecabf4c2",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 6006,
+    "reserva_usd": 0.002729955
+  },
+  {
+    "n": 52,
+    "caso": "ecabf4c2",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 6006,
+    "reserva_usd": 0.004148167
+  },
+  {
+    "n": 53,
+    "caso": "f12db42d",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 3246,
+    "reserva_usd": 0.000644436
+  },
+  {
+    "n": 54,
+    "caso": "f12db42d",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 3246,
+    "reserva_usd": 0.001741819
+  },
+  {
+    "n": 55,
+    "caso": "f12db42d",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 3246,
+    "reserva_usd": 0.003323313
+  },
+  {
+    "n": 56,
+    "caso": "f12db42d",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 3246,
+    "reserva_usd": 0.002246652
+  },
+  {
+    "n": 57,
+    "caso": "797abecf",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 9805,
+    "reserva_usd": 0.004090072
+  },
+  {
+    "n": 58,
+    "caso": "797abecf",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 9805,
+    "reserva_usd": 0.005283536
+  },
+  {
+    "n": 59,
+    "caso": "797abecf",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 9805,
+    "reserva_usd": 0.004253706
+  },
+  {
+    "n": 60,
+    "caso": "797abecf",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 9805,
+    "reserva_usd": 0.001313454
+  },
+  {
+    "n": 61,
+    "caso": "14c31d5b",
+    "modelo": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.293,
+      2.253
+    ],
+    "max_entrada_estimado": 8719,
+    "reserva_usd": 0.004958974
+  },
+  {
+    "n": 62,
+    "caso": "14c31d5b",
+    "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.3,
+      1.2
+    ],
+    "max_entrada_estimado": 8719,
+    "reserva_usd": 0.00392139
+  },
+  {
+    "n": 63,
+    "caso": "14c31d5b",
+    "modelo": "@cf/google/gemma-4-26b-a4b-it",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "thinking": false
+      }
+    },
+    "usd_millon": [
+      0.1,
+      0.3
+    ],
+    "max_entrada_estimado": 8719,
+    "reserva_usd": 0.001202682
+  },
+  {
+    "n": 64,
+    "caso": "14c31d5b",
+    "modelo": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "parametros": {
+      "temperature": 0,
+      "max_tokens": 1024
+    },
+    "usd_millon": [
+      0.351,
+      0.555
+    ],
+    "max_entrada_estimado": 8719,
+    "reserva_usd": 0.003701263
+  }
+]

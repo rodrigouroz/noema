@@ -1,0 +1,46 @@
+===== ORIGEN 41 00f4950a mistral-small-3.1-24b-instruct =====
+-- ANTES --
+TITULAR: Senadores de La Libertad Avanza y oficialistas se reunieron en restaurantes tras fallida sesión en el Senado.
+COMUN (2):
+- Los senadores de La Libertad Avanza se reunieron en un restaurante tras la fallida sesión en el Senado.
+- Patricia Bullrich no estuvo presente en la reunión de los senadores de La Libertad Avanza.
+DIFERENCIAS (9):
+- [lpo] Los senadores de La Libertad Avanza se fueron a tomar tragos y tocar la guitarra.
+- [lpo] El bloque oficialista almorzó en El Tropezón.
+- [lpo] Hubo Negronis, Fernet, Aperol y caipirinhas.
+- [lpo] Joaquín Benegas Lynch tocó la guitarra.
+- [lpo] Agustín Monteverde publicó un video del bloque interpretando una zamba.
+- [lpo] En la Rosada hubo fastidio con Patricia Bullrich por no haber conseguido el quórum.
+- [lpo] Los libertarios recordaron la frase de Milton Friedman.
+- [pagina12] Los senadores de La Libertad Avanza decidieron ahogar las penas entre tragos y guitarreada.
+- [eldestape] Patricia Bullrich reunió a su equipo con regalos.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 41 fin=stop --
+TITULAR: Senadores de La Libertad Avanza se reunieron en un restaurante tras la fallida sesión en el Senado.
+COMUN (2):
+- Los senadores de La Libertad Avanza se reunieron en un restaurante tras la fallida sesión en el Senado.
+- Patricia Bullrich no estuvo presente en la reunión de los senadores de La Libertad Avanza.
+DIFERENCIAS (9):
+- [lpo] Los senadores de La Libertad Avanza se fueron a tomar tragos y tocar la guitarra.
+- [lpo] El bloque oficialista almorzó en El Tropezón.
+- [lpo] Hubo Negronis, Fernet, Aperol y caipirinhas.
+- [lpo] Joaquín Benegas Lynch tocó la guitarra.
+- [lpo] Agustín Monteverde publicó un video del bloque interpretando una zamba.
+- [lpo] En la Rosada hubo fastidio con Patricia Bullrich por no haber conseguido el quórum.
+- [lpo] Los libertarios recordaron la frase de Milton Friedman.
+- [pagina12] Los senadores de La Libertad Avanza decidieron ahogar las penas entre tragos y guitarreada.
+- [eldestape] Patricia Bullrich reunió a su equipo con regalos.
+-- DESPUES gemma-4-26b-a4b-it llamada 105 fin=stop --
+TITULAR: Senadores de La Libertad Avanza se reunieron en un restaurante tras fallida sesión en el Senado.
+COMUN (2):
+- Los senadores de La Libertad Avanza se reunieron en un restaurante tras la fallida sesión en el Senado.
+- Patricia Bullrich no estuvo presente en la reunión de los senadores de La Libertad Avanza.
+DIFERENCIAS (9):
+- [lpo] Los senadores de La Libertad Avanza se fueron a tomar tragos y tocar la guitarra.
+- [lpo] El bloque oficialista almorzó en El Tropezón.
+- [lpo] Hubo Negronis, Fernet, Aperol y caipirinhas.
+- [lpo] Joaquín Benegas Lynch tocó la guitarra.
+- [lpo] Agustín Monteverde publicó un video del bloque interpretando una zamba.
+- [lpo] En la Rosada hubo fastidio con Patricia Bullrich por no haber conseguido el quórum.
+- [lpo] Los libertarios recordaron la frase de Milton Friedman.
+- [pagina12] Los senadores de La Libertad Avanza decidieron ahogar las penas entre tragos y guitarreada.
+- [eldestape] Patricia Bullrich reunió a su equipo con regalos.

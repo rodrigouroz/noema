@@ -1,0 +1,434 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:03:24.202Z",
+    "slug": "llama-3.3-70b-noschema",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "cluster": "27817b2c",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 15351,
+    "input_tokens": 2679,
+    "output_tokens": 1208,
+    "total_tokens": 3887,
+    "est_usd": 0.0035065710000000004,
+    "est_neurons": 318.7791818181819,
+    "shape": "response_str",
+    "reasoning_len": 0,
+    "finish_reason": null,
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "verbatim_12_count": 20,
+    "max_run_len": 22
+  },
+  "extracted_text": "```json\n{\n  \"headline\": \"La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante con 137 votos afirmativos, 102 negativos y 2 abstenciones\",\n      \"urls\": [\n        \"https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/\",\n        \"https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/\"\n      ]\n    },\n    {\n      \"text\": \"La nueva ley permite a los buques de bandera extranjera transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales\",\n      \"urls\": [\n        \"https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales\",\n        \"https://www.ambito.com/politica/diputados-reformo-el-regimen-cabotaje-y-la-marina-mercante-que-impacto-puede-tener-las-provincias-n6358823\"\n      ]\n    },\n    {\n      \"text\": \"La ley busca reducir costos logísticos y ampliar la oferta de servicios en el transporte marítimo y fluvial\",\n      \"urls\": [\n        \"https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/\",\n        \"https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"Ciara-CEC\",\n      \"claim\": \"La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca\",\n      \"sourceUrl\": \"https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/\"\n    },\n    {\n      \"source\": \"Gremios marítimos\",\n      \"claim\": \"La reforma puede tener un impacto negativo en el empleo nacional\",\n      \"sourceUrl\": \"https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.ambito.com/politica/diputados-reformo-el-regimen-cabotaje-y-la-marina-mercante-que-impacto-puede-tener-las-provincias-n6358823\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/\",\n      \"tone\": \"descriptivo\"\n    }\n  ]\n}\n```",
+  "reasoning_len": 0,
+  "finish_reason": null,
+  "usage": {
+    "prompt_tokens": 2679,
+    "completion_tokens": 1208,
+    "total_tokens": 3887,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 318.8475341796875
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "abre el cabotaje a buques de bandera argentina y extranjera reduce costos",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "el cabotaje a buques de bandera argentina y extranjera reduce costos operativos",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "cabotaje a buques de bandera argentina y extranjera reduce costos operativos y",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "a buques de bandera argentina y extranjera reduce costos operativos y da",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "buques de bandera argentina y extranjera reduce costos operativos y da herramientas",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "de bandera argentina y extranjera reduce costos operativos y da herramientas para",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "bandera argentina y extranjera reduce costos operativos y da herramientas para que",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "argentina y extranjera reduce costos operativos y da herramientas para que la",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "y extranjera reduce costos operativos y da herramientas para que la flota",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "extranjera reduce costos operativos y da herramientas para que la flota nacional",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "reduce costos operativos y da herramientas para que la flota nacional crezca",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "abre el cabotaje a buques de bandera argentina y extranjera reduce costos",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "el cabotaje a buques de bandera argentina y extranjera reduce costos operativos",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "cabotaje a buques de bandera argentina y extranjera reduce costos operativos y",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "a buques de bandera argentina y extranjera reduce costos operativos y da",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "buques de bandera argentina y extranjera reduce costos operativos y da herramientas",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "de bandera argentina y extranjera reduce costos operativos y da herramientas para",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "bandera argentina y extranjera reduce costos operativos y da herramientas para que",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "argentina y extranjera reduce costos operativos y da herramientas para que la",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "y extranjera reduce costos operativos y da herramientas para que la flota",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      }
+    ],
+    "verbatim_15": [
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "abre el cabotaje a buques de bandera argentina y extranjera reduce costos operativos y da",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "el cabotaje a buques de bandera argentina y extranjera reduce costos operativos y da herramientas",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "cabotaje a buques de bandera argentina y extranjera reduce costos operativos y da herramientas para",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "a buques de bandera argentina y extranjera reduce costos operativos y da herramientas para que",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "buques de bandera argentina y extranjera reduce costos operativos y da herramientas para que la",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "de bandera argentina y extranjera reduce costos operativos y da herramientas para que la flota",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "bandera argentina y extranjera reduce costos operativos y da herramientas para que la flota nacional",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "argentina y extranjera reduce costos operativos y da herramientas para que la flota nacional crezca",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "abre el cabotaje a buques de bandera argentina y extranjera reduce costos operativos y da",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "el cabotaje a buques de bandera argentina y extranjera reduce costos operativos y da herramientas",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "cabotaje a buques de bandera argentina y extranjera reduce costos operativos y da herramientas para",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "a buques de bandera argentina y extranjera reduce costos operativos y da herramientas para que",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "buques de bandera argentina y extranjera reduce costos operativos y da herramientas para que la",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "de bandera argentina y extranjera reduce costos operativos y da herramientas para que la flota",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      }
+    ],
+    "verbatim_20": [
+      {
+        "n": 20,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "abre el cabotaje a buques de bandera argentina y extranjera reduce costos operativos y da herramientas para que la flota",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "el cabotaje a buques de bandera argentina y extranjera reduce costos operativos y da herramientas para que la flota nacional",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "cabotaje a buques de bandera argentina y extranjera reduce costos operativos y da herramientas para que la flota nacional crezca",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[0].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+        "span": "abre el cabotaje a buques de bandera argentina y extranjera reduce costos operativos y da herramientas para que la flota",
+        "field_text": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      }
+    ],
+    "max_run_len": 22,
+    "max_run_span": "abre el cabotaje a buques de bandera argentina y extranjera reduce costos operativos y da herramientas para que la flota nacional crezca",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 7
+    },
+    "output": {
+      "headline": "La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante",
+      "sharedFacts": [
+        {
+          "text": "La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante con 137 votos afirmativos, 102 negativos y 2 abstenciones",
+          "urls": [
+            "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+            "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/"
+          ]
+        },
+        {
+          "text": "La nueva ley permite a los buques de bandera extranjera transportar mercaderías entre puertos argentinos en igualdad de condiciones con los nacionales",
+          "urls": [
+            "https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales",
+            "https://www.ambito.com/politica/diputados-reformo-el-regimen-cabotaje-y-la-marina-mercante-que-impacto-puede-tener-las-provincias-n6358823"
+          ]
+        },
+        {
+          "text": "La ley busca reducir costos logísticos y ampliar la oferta de servicios en el transporte marítimo y fluvial",
+          "urls": [
+            "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+            "https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Ciara-CEC",
+          "claim": "La ley abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/"
+        },
+        {
+          "source": "Gremios marítimos",
+          "claim": "La reforma puede tener un impacto negativo en el empleo nacional",
+          "sourceUrl": "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/economia-politica/cabotaje-el-gobierno-enfrenta-una-votacion-ajustada-y-busca-despejar-las-criticas-por-malvinas/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/politica/diputados-el-gobierno-busca-convertir-en-ley-el-presupuesto-2027-y-el-super-rigi-en-una-sesion-con-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.iprofesional.com/politica/473100-es-ley-el-nuevo-regimen-de-cabotaje-y-los-buques-extranjeros-podran-operar-rutas-locales",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.ambito.com/politica/diputados-reformo-el-regimen-cabotaje-y-la-marina-mercante-que-impacto-puede-tener-las-provincias-n6358823",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-la-apertura-del-cabotaje-a-buques-extranjeros-y-modifico-las-reglas-del-transporte-maritimo-aT5qD1e4rqYy",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/campo/cabotaje-en-el-agro-celebraron-la-ley-pero-piden-cuidar-la-competencia-leal-de-la-bandera-local-y-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/23/se-convirtio-en-ley-el-nuevo-regimen-de-cabotaje/",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

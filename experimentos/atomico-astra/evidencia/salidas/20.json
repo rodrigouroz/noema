@@ -1,0 +1,120 @@
+{
+  "salida": {
+    "titular": "El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027",
+    "comun": [
+      "El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM) y a los titulares de pensiones no contributivas",
+      "El bono se pagará en el primer mes de 2027",
+      "El bono no será susceptible de descuentos ni computable para ningún otro concepto"
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "El bono se pagará junto con los haberes del primer mes de 2027"
+      },
+      {
+        "quien": "tn",
+        "texto": "La jubilación mínima llegaría a $460.603,65 con el bono de $70.000"
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Las pensiones aumentan un 1,52% en enero de 2027"
+      },
+      {
+        "quien": "cronista",
+        "texto": "El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026"
+      },
+      {
+        "quien": "eldestape",
+        "texto": "El bono debería ser más del triple si se actualiza por inflación"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027"
+    },
+    "C0": {
+      "original": "El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM) y a los titulares de pensiones no contributivas",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM) y a los titulares de pensiones no contributivas"
+    },
+    "C1": {
+      "original": "El bono se pagará junto con los haberes del primer mes de 2027",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "recorte literal",
+      "alerta": "complemento literal",
+      "texto": "El bono se pagará en el primer mes de 2027",
+      "atribuido": "tn"
+    },
+    "C2": {
+      "original": "El bono no será susceptible de descuentos ni computable para ningún otro concepto",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono no será susceptible de descuentos ni computable para ningún otro concepto"
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "La jubilación mínima llegaría a $460.603,65 con el bono de $70.000"
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La jubilación mínima llegaría a $460.603,65 con el bono de $70.000"
+    },
+    "D1": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Las pensiones aumentan un 1,52% en enero de 2027"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las pensiones aumentan un 1,52% en enero de 2027"
+    },
+    "D2": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026"
+    },
+    "D3": {
+      "original": {
+        "quien": "eldestape",
+        "texto": "El bono debería ser más del triple si se actualiza por inflación"
+      },
+      "estados": [
+        "solo_un_medio",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono debería ser más del triple si se actualiza por inflación"
+    }
+  }
+}

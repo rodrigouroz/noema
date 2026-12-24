@@ -1,0 +1,154 @@
+{
+  "salida": {
+    "titular": "El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027.",
+    "comun": [
+      "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la ANSES.",
+      "El bono de hasta $70.000 se pagará en enero de 2027.",
+      "La medida fue oficializada mediante el Decreto 1524/2026 publicado en el Boletín Oficial.",
+      "El monto completo de $70.000 será para quienes perciban ingresos iguales o inferiores al haber mínimo.",
+      "El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM)."
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "Los haberes tendrán un alza de 1,5% en enero a partir de la actualización por inflación."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El refuerzo se pagará con un aumento por movilidad del 1,52% por la inflación de noviembre de 2026."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Las pensiones aumentan un 1,52% en concordancia con el aumento de precios registrado en noviembre, que fue del 1,5%."
+      },
+      {
+        "quien": "tn",
+        "texto": "La jubilación mínima llegaría a $460.603,65 y con el bono ascendería a $530.603,65."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La jubilación mínima sería de $460.694,40 y con el bono ascendería a $530.694,40."
+      },
+      {
+        "quien": "eldestape",
+        "texto": "El bono debería ser más del triple si se actualizara por inflación."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027.",
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027."
+    },
+    "C0": {
+      "original": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la ANSES.",
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la ANSES."
+    },
+    "C1": {
+      "original": "El bono de hasta $70.000 se pagará en enero de 2027.",
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono de hasta $70.000 se pagará en enero de 2027."
+    },
+    "C2": {
+      "original": "La medida fue oficializada mediante el Decreto 1524/2026 publicado en el Boletín Oficial.",
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La medida fue oficializada mediante el Decreto 1524/2026 publicado en el Boletín Oficial."
+    },
+    "C3": {
+      "original": "El monto completo de $70.000 será para quienes perciban ingresos iguales o inferiores al haber mínimo.",
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El monto completo de $70.000 será para quienes perciban ingresos iguales o inferiores al haber mínimo."
+    },
+    "C4": {
+      "original": "El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM).",
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM)."
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "Los haberes tendrán un alza de 1,5% en enero a partir de la actualización por inflación."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los haberes tendrán un alza de 1,5% en enero a partir de la actualización por inflación."
+    },
+    "D1": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El refuerzo se pagará con un aumento por movilidad del 1,52% por la inflación de noviembre de 2026."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El refuerzo se pagará con un aumento por movilidad del 1,52% por la inflación de noviembre de 2026."
+    },
+    "D2": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Las pensiones aumentan un 1,52% en concordancia con el aumento de precios registrado en noviembre, que fue del 1,5%."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las pensiones aumentan un 1,52% en concordancia con el aumento de precios registrado en noviembre, que fue del 1,5%."
+    },
+    "D3": {
+      "original": {
+        "quien": "tn",
+        "texto": "La jubilación mínima llegaría a $460.603,65 y con el bono ascendería a $530.603,65."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La jubilación mínima llegaría a $460.603,65 y con el bono ascendería a $530.603,65."
+    },
+    "D4": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "La jubilación mínima sería de $460.694,40 y con el bono ascendería a $530.694,40."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La jubilación mínima sería de $460.694,40 y con el bono ascendería a $530.694,40."
+    },
+    "D5": {
+      "original": {
+        "quien": "eldestape",
+        "texto": "El bono debería ser más del triple si se actualizara por inflación."
+      },
+      "estados": [
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El bono debería ser más del triple si se actualizara por inflación."
+    }
+  }
+}

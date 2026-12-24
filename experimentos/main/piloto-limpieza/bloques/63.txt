@@ -1,0 +1,46 @@
+===== ORIGEN 63 14c31d5b gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: Falleció el actor y director Clint Eastwood a los 96 años
+COMUN (4):
+- El legendario actor y director estadounidense murió a los 96 años.
+- El fallecimiento ocurrió en su residencia en California.
+- Eastwood tuvo una trayectoria de varias décadas en la industria cinematográfica.
+- El artista fue ganador de cuatro premios Oscar.
+DIFERENCIAS (7):
+- [TN] Murió este martes 22 de diciembre.
+- [Cronista] El fallecimiento se produjo por causas naturales.
+- [Cronista] Susie Arons, portavoz de la familia, confirmó el hecho.
+- [C5N] Su trayectoria se extendió por siete décadas.
+- [Página12] Tuvo más de 11 nominaciones a los Oscar.
+- [Cronista] Tuvo siete nominaciones a los premios de la Academia.
+- [Familia de Clint Eastwood] Sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 63 fin=stop --
+TITULAR: Falleció el actor y director Clint Eastwood a los 96 años
+COMUN (4):
+- El legendario actor y director estadounidense murió a los 96 años.
+- El fallecimiento ocurrió en su residencia en California.
+- Eastwood tuvo una trayectoria de varias décadas en la industria cinematográfica.
+- El artista fue ganador de cuatro premios Oscar.
+DIFERENCIAS (7):
+- [TN] Murió este martes 22 de diciembre.
+- [Cronista] El fallecimiento se produjo por causas naturales.
+- [Cronista] Susie Arons, portavoz de la familia, confirmó el hecho.
+- [C5N] Su trayectoria se extendió por siete décadas.
+- [Página12] Tuvo más de 11 nominaciones a los Oscar.
+- [Cronista] Tuvo siete nominaciones a los premios de la Academia.
+- [C5N] Sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.
+-- DESPUES gemma-4-26b-a4b-it llamada 127 fin=stop --
+TITULAR: Falleció el actor y director Clint Eastwood a los 96 años
+COMUN (4):
+- El legendario actor y director estadounidense murió a los 96 años.
+- El fallecimiento ocurrió en su residencia en California.
+- Eastwood tuvo una trayectoria de varias décadas en la industria cinematográfica.
+- El artista fue ganador de cuatro premios Oscar.
+DIFERENCIAS (7):
+- [TN] Murió este martes 22 de diciembre.
+- [Cronista] El fallecimiento se produjo por causas naturales.
+- [Cronista] Susie Arons, portavoz de la familia, confirmó el hecho.
+- [C5N] Su trayectoria se extendió por siete décadas.
+- [Página12] Tuvo más de 11 nominaciones.
+- [Cronista] Tuvo siete nominaciones a los premios de la Academia.
+- [Familia de Clint Eastwood] Sugirieron canalizar las muestras de afecto hacia organizaciones benéficas y confirmaron que el funeral será privado.

@@ -1,0 +1,585 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:03:21.493Z",
+    "slug": "deepseek-v4.1-nothink",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "cluster": "fd9c5ee4",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 12467,
+    "input_tokens": 3352,
+    "output_tokens": 2272,
+    "total_tokens": 5624,
+    "est_usd": 0.003732,
+    "est_neurons": 339.2727272727273,
+    "shape": "choices_message_content",
+    "reasoning_len": 0,
+    "finish_reason": "stop",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "verbatim_12_count": 23,
+    "max_run_len": 29
+  },
+  "extracted_text": "{\"headline\":\"Diputados convirtió en ley el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones\",\"sharedFacts\":[{\"text\":\"La Cámara de Diputados sancionó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones, según coinciden varios medios.\",\"urls\":[\"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\",\"https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/\",\"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\",\"https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz\"]},{\"text\":\"El proyecto volvió a Diputados tras las modificaciones introducidas por el Senado, entre ellas las partidas universitarias.\",\"urls\":[\"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\",\"https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/\",\"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\"]},{\"text\":\"El presupuesto universitario quedó en 9,3 billones de pesos tras un acuerdo entre el oficialismo y los rectores.\",\"urls\":[\"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\",\"https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/\",\"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\"]},{\"text\":\"El Gobierno proyecta una inflación de 18% interanual para diciembre de 2027 y un crecimiento económico de 4%.\",\"urls\":[\"https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/\",\"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\"]},{\"text\":\"El texto fija como meta un resultado financiero positivo de 0,2% del PBI y gastos por 202,1 billones de pesos.\",\"urls\":[\"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\",\"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\"]},{\"text\":\"El peronismo se abstuvo en la votación y el Frente de Izquierda votó en contra.\",\"urls\":[\"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\",\"https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/\",\"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\"]}],\"attributedClaims\":[{\"source\":\"Germán Martínez, jefe del bloque de Unión por la Patria\",\"claim\":\"Martínez sostuvo que sin el rechazo inicial de Diputados a la propuesta universitaria y la mayoría en defensa de las universidades públicas no se habría alcanzado el acuerdo en el Senado.\",\"sourceUrl\":\"https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/\"},{\"source\":\"Germán Martínez, jefe del bloque de Unión por la Patria\",\"claim\":\"Martínez afirmó que el texto no contempla fondos para provincias, Pymes y comercios, ni especifica partidas para el sistema de discapacidad.\",\"sourceUrl\":\"https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/\"},{\"source\":\"FocusEconomics\",\"claim\":\"Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial.\",\"sourceUrl\":\"https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/\"},{\"source\":\"La Política Online\",\"claim\":\"El acuerdo con los rectores fue impulsado por Patricia Bullrich y Diego Santilli, y se incorporaron 598 mil millones de pesos para fondos de discapacidad y partidas para INTA, Conicet, Senasa e INTI.\",\"sourceUrl\":\"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\"},{\"source\":\"Página/12\",\"claim\":\"La oposición calificó la ampliación del Súper RIGI como una entrega de soberanía.\",\"sourceUrl\":\"https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/\"},{\"source\":\"Ámbito\",\"claim\":\"El oficialismo diseñó un tratamiento exprés de la sesión y también se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante.\",\"sourceUrl\":\"https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670\"}],\"tones\":[{\"url\":\"https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/\",\"tone\":\"descriptivo\"},{\"url\":\"https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/\",\"tone\":\"descriptivo\"},{\"url\":\"https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670\",\"tone\":\"descriptivo\"},{\"url\":\"https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/\",\"tone\":\"descriptivo\"},{\"url\":\"https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/\",\"tone\":\"critico\"},{\"url\":\"https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz\",\"tone\":\"descriptivo\"}]}",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3352,
+    "completion_tokens": 2272,
+    "total_tokens": 5624,
+    "prompt_tokens_details": {
+      "cached_tokens": 192
+    },
+    "neurons": 334.14111328125
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "un relevamiento de focuseconomics entre mas de 50 bancos y consultoras preve",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "relevamiento de focuseconomics entre mas de 50 bancos y consultoras preve una",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "de focuseconomics entre mas de 50 bancos y consultoras preve una inflacion",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "focuseconomics entre mas de 50 bancos y consultoras preve una inflacion de",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "entre mas de 50 bancos y consultoras preve una inflacion de 22",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "mas de 50 bancos y consultoras preve una inflacion de 22 4",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "de 50 bancos y consultoras preve una inflacion de 22 4 para",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "50 bancos y consultoras preve una inflacion de 22 4 para diciembre",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "bancos y consultoras preve una inflacion de 22 4 para diciembre de",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "y consultoras preve una inflacion de 22 4 para diciembre de 2027",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "una inflacion de 22 4 para diciembre de 2027 cuatro puntos por",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "inflacion de 22 4 para diciembre de 2027 cuatro puntos por encima",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "de 22 4 para diciembre de 2027 cuatro puntos por encima de",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "22 4 para diciembre de 2027 cuatro puntos por encima de la",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "4 para diciembre de 2027 cuatro puntos por encima de la meta",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "para diciembre de 2027 cuatro puntos por encima de la meta oficial",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "ambito",
+        "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+        "span": "tambien se aprobaron el super rigi y la reforma del regimen de",
+        "field_text": "El oficialismo diseñó un tratamiento exprés de la sesión y también se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "ambito",
+        "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+        "span": "se aprobaron el super rigi y la reforma del regimen de cabotaje",
+        "field_text": "El oficialismo diseñó un tratamiento exprés de la sesión y también se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "ambito",
+        "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+        "span": "aprobaron el super rigi y la reforma del regimen de cabotaje y",
+        "field_text": "El oficialismo diseñó un tratamiento exprés de la sesión y también se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "ambito",
+        "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+        "span": "el super rigi y la reforma del regimen de cabotaje y marina",
+        "field_text": "El oficialismo diseñó un tratamiento exprés de la sesión y también se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "ambito",
+        "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+        "span": "super rigi y la reforma del regimen de cabotaje y marina mercante",
+        "field_text": "El oficialismo diseñó un tratamiento exprés de la sesión y también se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante."
+      }
+    ],
+    "verbatim_15": [
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "un relevamiento de focuseconomics entre mas de 50 bancos y consultoras preve una inflacion de",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "relevamiento de focuseconomics entre mas de 50 bancos y consultoras preve una inflacion de 22",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "de focuseconomics entre mas de 50 bancos y consultoras preve una inflacion de 22 4",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "focuseconomics entre mas de 50 bancos y consultoras preve una inflacion de 22 4 para",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "entre mas de 50 bancos y consultoras preve una inflacion de 22 4 para diciembre",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "mas de 50 bancos y consultoras preve una inflacion de 22 4 para diciembre de",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "de 50 bancos y consultoras preve una inflacion de 22 4 para diciembre de 2027",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "50 bancos y consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "bancos y consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "y consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos por",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos por encima",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos por encima de",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "una inflacion de 22 4 para diciembre de 2027 cuatro puntos por encima de la",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "inflacion de 22 4 para diciembre de 2027 cuatro puntos por encima de la meta",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "de 22 4 para diciembre de 2027 cuatro puntos por encima de la meta oficial",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[5].claim",
+        "source_id": "ambito",
+        "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+        "span": "tambien se aprobaron el super rigi y la reforma del regimen de cabotaje y marina",
+        "field_text": "El oficialismo diseñó un tratamiento exprés de la sesión y también se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[5].claim",
+        "source_id": "ambito",
+        "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+        "span": "se aprobaron el super rigi y la reforma del regimen de cabotaje y marina mercante",
+        "field_text": "El oficialismo diseñó un tratamiento exprés de la sesión y también se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante."
+      }
+    ],
+    "verbatim_20": [
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "un relevamiento de focuseconomics entre mas de 50 bancos y consultoras preve una inflacion de 22 4 para diciembre de",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "relevamiento de focuseconomics entre mas de 50 bancos y consultoras preve una inflacion de 22 4 para diciembre de 2027",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "de focuseconomics entre mas de 50 bancos y consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "focuseconomics entre mas de 50 bancos y consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "entre mas de 50 bancos y consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos por",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "mas de 50 bancos y consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos por encima",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "de 50 bancos y consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos por encima de",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "50 bancos y consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos por encima de la",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "bancos y consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos por encima de la meta",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "span": "y consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos por encima de la meta oficial",
+        "field_text": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial."
+      }
+    ],
+    "max_run_len": 29,
+    "max_run_span": "un relevamiento de focuseconomics entre mas de 50 bancos y consultoras preve una inflacion de 22 4 para diciembre de 2027 cuatro puntos por encima de la meta oficial",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 8,
+      "critico": 1
+    },
+    "output": {
+      "headline": "Diputados convirtió en ley el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones",
+      "sharedFacts": [
+        {
+          "text": "La Cámara de Diputados sancionó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones, según coinciden varios medios.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+            "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz"
+          ]
+        },
+        {
+          "text": "El proyecto volvió a Diputados tras las modificaciones introducidas por el Senado, entre ellas las partidas universitarias.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+          ]
+        },
+        {
+          "text": "El presupuesto universitario quedó en 9,3 billones de pesos tras un acuerdo entre el oficialismo y los rectores.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+          ]
+        },
+        {
+          "text": "El Gobierno proyecta una inflación de 18% interanual para diciembre de 2027 y un crecimiento económico de 4%.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+          ]
+        },
+        {
+          "text": "El texto fija como meta un resultado financiero positivo de 0,2% del PBI y gastos por 202,1 billones de pesos.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+          ]
+        },
+        {
+          "text": "El peronismo se abstuvo en la votación y el Frente de Izquierda votó en contra.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Germán Martínez, jefe del bloque de Unión por la Patria",
+          "claim": "Martínez sostuvo que sin el rechazo inicial de Diputados a la propuesta universitaria y la mayoría en defensa de las universidades públicas no se habría alcanzado el acuerdo en el Senado.",
+          "sourceUrl": "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+        },
+        {
+          "source": "Germán Martínez, jefe del bloque de Unión por la Patria",
+          "claim": "Martínez afirmó que el texto no contempla fondos para provincias, Pymes y comercios, ni especifica partidas para el sistema de discapacidad.",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/"
+        },
+        {
+          "source": "FocusEconomics",
+          "claim": "Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027, cuatro puntos por encima de la meta oficial.",
+          "sourceUrl": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/"
+        },
+        {
+          "source": "La Política Online",
+          "claim": "El acuerdo con los rectores fue impulsado por Patricia Bullrich y Diego Santilli, y se incorporaron 598 mil millones de pesos para fondos de discapacidad y partidas para INTA, Conicet, Senasa e INTI.",
+          "sourceUrl": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+        },
+        {
+          "source": "Página/12",
+          "claim": "La oposición calificó la ampliación del Súper RIGI como una entrega de soberanía.",
+          "sourceUrl": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/"
+        },
+        {
+          "source": "Ámbito",
+          "claim": "El oficialismo diseñó un tratamiento exprés de la sesión y también se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante.",
+          "sourceUrl": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/",
+          "tone": "critico"
+        },
+        {
+          "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

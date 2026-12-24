@@ -1,0 +1,157 @@
+{
+  "salida": {
+    "titular": "Estados Unidos realiza ejercicios militares en el Caribe cerca de Cuba en medio de la tensión bilateral",
+    "comun": [
+      "El Comando Sur de Estados Unidos confirmó que realiza una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe.",
+      "Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.",
+      "El anuncio se produce en un contexto de creciente tensión entre Estados Unidos y Cuba."
+    ],
+    "diferencias": [
+      {
+        "quien": "Portavoz del Comando Sur de Estados Unidos",
+        "texto": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas estadounidenses contra todas las amenazas hemisféricas, incluidos los narcoterroristas."
+      },
+      {
+        "quien": "Portavoz del Comando Sur de Estados Unidos",
+        "texto": "No precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana."
+      },
+      {
+        "quien": "Donald Trump",
+        "texto": "Había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes, cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana."
+      },
+      {
+        "quien": "Miguel Díaz-Canel",
+        "texto": "Prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      },
+      {
+        "quien": "TN",
+        "texto": "La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución."
+      },
+      {
+        "quien": "Página 12",
+        "texto": "Cuba descarta la salida de sus principales dirigentes de la isla."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Estados Unidos realiza ejercicios militares en el Caribe cerca de Cuba en medio de la tensión bilateral",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Estados Unidos realiza ejercicios militares en el Caribe cerca de Cuba en medio de la tensión bilateral"
+    },
+    "C0": {
+      "original": "El Comando Sur de Estados Unidos confirmó que realiza una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Comando Sur de Estados Unidos confirmó que realiza una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe."
+    },
+    "C1": {
+      "original": "Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba."
+    },
+    "C2": {
+      "original": "El anuncio se produce en un contexto de creciente tensión entre Estados Unidos y Cuba.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El anuncio se produce en un contexto de creciente tensión entre Estados Unidos y Cuba."
+    },
+    "D0": {
+      "original": {
+        "quien": "TN",
+        "texto": "Las fuerzas militares estadounidenses llevan a cabo los ejercicios como una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder."
+      },
+      "estados": [
+        "sin_respaldo",
+        "solo_un_medio"
+      ],
+      "accion": "pendiente"
+    },
+    "D1": {
+      "original": {
+        "quien": "Portavoz del Comando Sur de Estados Unidos",
+        "texto": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas estadounidenses contra todas las amenazas hemisféricas, incluidos los narcoterroristas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los ejercicios incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas estadounidenses contra todas las amenazas hemisféricas, incluidos los narcoterroristas."
+    },
+    "D2": {
+      "original": {
+        "quien": "Portavoz del Comando Sur de Estados Unidos",
+        "texto": "No precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "No precisó si estas operaciones están relacionadas con una posible acción militar contra La Habana."
+    },
+    "D3": {
+      "original": {
+        "quien": "Donald Trump",
+        "texto": "Había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes, cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes, cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana."
+    },
+    "D4": {
+      "original": {
+        "quien": "Miguel Díaz-Canel",
+        "texto": "Prometió el sábado el infierno en la tierra a cualquier posible agresor."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Prometió el sábado el infierno en la tierra a cualquier posible agresor."
+    },
+    "D5": {
+      "original": {
+        "quien": "TN",
+        "texto": "La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La base de Guantánamo se encuentra en un territorio que está en manos estadounidenses desde 1898, aunque el gobierno cubano exige su devolución."
+    },
+    "D6": {
+      "original": {
+        "quien": "Página 12",
+        "texto": "Cuba descarta la salida de sus principales dirigentes de la isla."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Cuba descarta la salida de sus principales dirigentes de la isla."
+    }
+  }
+}

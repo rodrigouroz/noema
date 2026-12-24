@@ -1,0 +1,368 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:02:30.004Z",
+    "slug": "llama-3.3-70b",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "cluster": "fd9c5ee4",
+    "attempt": 2,
+    "mode": "prompt",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 67468,
+    "input_tokens": 3435,
+    "output_tokens": 2287,
+    "total_tokens": 5722,
+    "est_usd": 0.0061590659999999995,
+    "est_neurons": 559.9150909090908,
+    "shape": "response_obj",
+    "exact_ok": false,
+    "exact_reason": "Unexpected tone URL",
+    "verbatim_12_count": 0,
+    "max_run_len": 10,
+    "error": null
+  },
+  "extracted_text": {
+    "headline": "El gobierno aprobó el Presupuesto 2027",
+    "sharedFacts": [
+      {
+        "text": "El gobierno aprobó el Presupuesto 2027",
+        "urls": [
+          "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+          "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+        ]
+      },
+      {
+        "text": "El presupuesto incluye un aumento en los fondos para las universidades",
+        "urls": [
+          "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+          "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+        ]
+      },
+      {
+        "text": "El presupuesto establece un aumento del 18% en la inflación para 2027",
+        "urls": [
+          "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+          "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+        ]
+      },
+      {
+        "text": "El presupuesto incluye un aumento en los salarios del 25,4%",
+        "urls": [
+          "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+          "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+        ]
+      },
+      {
+        "text": "El presupuesto establece un superávit del 0,2% del PBI",
+        "urls": [
+          "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+          "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+        ]
+      },
+      {
+        "text": "El presupuesto incluye un aumento en los fondos para el INTA, el Conicet, el Senasa y el INTI",
+        "urls": [
+          "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+          "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+        ]
+      },
+      {
+        "text": "El presupuesto establece un aumento en los fondos para la discapacidad",
+        "urls": [
+          "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+          "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/"
+        ]
+      },
+      {
+        "text": "El presupuesto incluye un aumento en los fondos para las provincias",
+        "urls": [
+          "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/",
+          "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/"
+        ]
+      },
+      {
+        "text": "El presupuesto establece un aumento en los fondos para las Pymes y comercios",
+        "urls": [
+          "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/",
+          "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz"
+        ]
+      }
+    ],
+    "attributedClaims": [
+      {
+        "source": "Cronista",
+        "claim": "El presupuesto incluye un aumento en los fondos para las universidades",
+        "sourceUrl": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/"
+      },
+      {
+        "source": "Tiempo Argentino",
+        "claim": "El presupuesto establece un aumento del 18% en la inflación para 2027",
+        "sourceUrl": "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+      },
+      {
+        "source": "La Política Online",
+        "claim": "El presupuesto incluye un aumento en los fondos para el INTA, el Conicet, el Senasa y el INTI",
+        "sourceUrl": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+      },
+      {
+        "source": "Ambito",
+        "claim": "El presupuesto establece un aumento en los fondos para la discapacidad",
+        "sourceUrl": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+      },
+      {
+        "source": "TN",
+        "claim": "El presupuesto incluye un aumento en los fondos para las provincias",
+        "sourceUrl": "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/"
+      },
+      {
+        "source": "Página 12",
+        "claim": "El presupuesto establece un aumento en los fondos para las Pymes y comercios",
+        "sourceUrl": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/"
+      },
+      {
+        "source": "Perfil",
+        "claim": "El presupuesto incluye un aumento en los fondos para las universidades",
+        "sourceUrl": "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz"
+      },
+      {
+        "source": "TN",
+        "claim": "El presupuesto establece un aumento del 18% en la inflación para 2027",
+        "sourceUrl": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+      },
+      {
+        "source": "Cronista",
+        "claim": "El presupuesto incluye un aumento en los salarios del 25,4%",
+        "sourceUrl": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/"
+      }
+    ],
+    "tones": [
+      {
+        "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/",
+        "tone": "critico"
+      },
+      {
+        "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz",
+        "tone": "descriptivo"
+      }
+    ]
+  },
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3435,
+    "completion_tokens": 2287,
+    "total_tokens": 5722,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 559.9932250976562
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Unexpected tone URL",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 10,
+    "max_run_span": "para el inta el conicet el senasa y el inti",
+    "unexpected_tone_urls": [
+      "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+    ],
+    "missing_tone_urls": [
+      "https://tn.com.ar/economia/2026/12/22/la-camara-de-diputados-aprobo-el-presupuesto-2027-que-incluye-los-cambios-en-los-fondos-para-las-universidades/"
+    ],
+    "tone_counts": {
+      "descriptivo": 8,
+      "critico": 1
+    },
+    "output": {
+      "headline": "El gobierno aprobó el Presupuesto 2027",
+      "sharedFacts": [
+        {
+          "text": "El gobierno aprobó el Presupuesto 2027",
+          "urls": [
+            "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+          ]
+        },
+        {
+          "text": "El presupuesto incluye un aumento en los fondos para las universidades",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+          ]
+        },
+        {
+          "text": "El presupuesto establece un aumento del 18% en la inflación para 2027",
+          "urls": [
+            "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+          ]
+        },
+        {
+          "text": "El presupuesto incluye un aumento en los salarios del 25,4%",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+          ]
+        },
+        {
+          "text": "El presupuesto establece un superávit del 0,2% del PBI",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+          ]
+        },
+        {
+          "text": "El presupuesto incluye un aumento en los fondos para el INTA, el Conicet, el Senasa y el INTI",
+          "urls": [
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+            "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+          ]
+        },
+        {
+          "text": "El presupuesto establece un aumento en los fondos para la discapacidad",
+          "urls": [
+            "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+            "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/"
+          ]
+        },
+        {
+          "text": "El presupuesto incluye un aumento en los fondos para las provincias",
+          "urls": [
+            "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/",
+            "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/"
+          ]
+        },
+        {
+          "text": "El presupuesto establece un aumento en los fondos para las Pymes y comercios",
+          "urls": [
+            "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/",
+            "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Cronista",
+          "claim": "El presupuesto incluye un aumento en los fondos para las universidades",
+          "sourceUrl": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/"
+        },
+        {
+          "source": "Tiempo Argentino",
+          "claim": "El presupuesto establece un aumento del 18% en la inflación para 2027",
+          "sourceUrl": "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/"
+        },
+        {
+          "source": "La Política Online",
+          "claim": "El presupuesto incluye un aumento en los fondos para el INTA, el Conicet, el Senasa y el INTI",
+          "sourceUrl": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/"
+        },
+        {
+          "source": "Ambito",
+          "claim": "El presupuesto establece un aumento en los fondos para la discapacidad",
+          "sourceUrl": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670"
+        },
+        {
+          "source": "TN",
+          "claim": "El presupuesto incluye un aumento en los fondos para las provincias",
+          "sourceUrl": "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/"
+        },
+        {
+          "source": "Página 12",
+          "claim": "El presupuesto establece un aumento en los fondos para las Pymes y comercios",
+          "sourceUrl": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/"
+        },
+        {
+          "source": "Perfil",
+          "claim": "El presupuesto incluye un aumento en los fondos para las universidades",
+          "sourceUrl": "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz"
+        },
+        {
+          "source": "TN",
+          "claim": "El presupuesto establece un aumento del 18% en la inflación para 2027",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/"
+        },
+        {
+          "source": "Cronista",
+          "claim": "El presupuesto incluye un aumento en los salarios del 25,4%",
+          "sourceUrl": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/economia-politica/presupuesto-2027-punto-por-punto-que-dice-el-proyecto-que-podria-aprobarse-este-martes/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.tiempoar.com.ar/ta_article/diputados-convirtio-en-ley-el-presupuesto-2027-con-el-aumento-a-las-universidades/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/diputados-aprobo-el-presupuesto-2027-las-claves-de-la-ley-y-los-cambios-que-se-incorporaron/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lapoliticaonline.com/congreso/el-gobierno-logro-la-sancion-del-presupuesto-por-amplia-mayoria-con-los-cambios-del-presupuesto-universitario/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.ambito.com/politica/el-gobierno-busca-blindar-su-presupuesto-2027-diputados-necesita-que-no-haya-mas-cambios-n6358670",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/politica/2026/12/22/el-oficialismo-consiguio-quorum-en-diputados-para-tratar-el-presupuesto-2027-y-el-super-rigi/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/23/presupuesto-2027-aprobado-con-show-de-burlas-de-milei/",
+          "tone": "critico"
+        },
+        {
+          "url": "https://www.perfil.com/politica/diputados-convirtio-en-ley-el-proyecto-de-presupuesto-2027-que-establece-con-respecto-a-las-universidades-asyT09j4pMrz",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  },
+  "api_errors": null
+}

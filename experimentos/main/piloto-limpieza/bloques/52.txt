@@ -1,0 +1,31 @@
+===== ORIGEN 52 ecabf4c2 llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: El Gobierno argentino busca cubrir el pago de la deuda de enero con fondos de diversas fuentes
+COMUN (2):
+- El Gobierno argentino está trabajando para cubrir el pago de la deuda de enero
+- Se están utilizando fondos de diversas fuentes, incluyendo un swap con China, para cubrir el vencimiento
+DIFERENCIAS (4):
+- [tn] El Gobierno ya reunió fondos por más del 80% del vencimiento con los bonistas
+- [tn] El objetivo es saldar los US$4400 millones que vencen con los acreedores privados
+- [cronista] El total pedido (u$s 5000 millones) cubre el bache de la falta de emisión de títulos locales en dólares
+- [Federico Furiase] Para que no hubiera duda alguna respecto a la capacidad de pago, es que dijimos que si ese fuera el caso, podríamos reemplazar ese refinanciamiento con el swap chino
+-- DESPUES deepseek-v4.1-flash-1214 llamada 52 fin=stop --
+TITULAR: El Gobierno argentino busca cubrir el pago de la deuda de enero con fondos de diversas fuentes
+COMUN (2):
+- El Gobierno argentino está trabajando para cubrir el pago de la deuda de enero
+- Se están utilizando fondos de diversas fuentes, incluyendo un swap con China, para cubrir el vencimiento
+DIFERENCIAS (4):
+- [tn] El Gobierno ya reunió fondos por más del 80% del vencimiento con los bonistas
+- [tn] El objetivo es saldar los US$4400 millones que vencen con los acreedores privados
+- [cronista] El total pedido (u$s 5000 millones) cubre el bache de la falta de emisión de títulos locales en dólares
+- [Federico Furiase] Para que no hubiera duda alguna respecto a la capacidad de pago, es que dijimos que si ese fuera el caso, podríamos reemplazar ese refinanciamiento con el swap chino
+-- DESPUES gemma-4-26b-a4b-it llamada 116 fin=stop --
+TITULAR: El Gobierno argentino busca cubrir el pago de la deuda de enero con fondos de diversas fuentes
+COMUN (2):
+- El Gobierno argentino está trabajando para cubrir el pago de la deuda de enero
+- Se están utilizando fondos de diversas fuentes, incluyendo un swap con China, para cubrir el vencimiento
+DIFERENCIAS (4):
+- [tn] El Gobierno ya reunió fondos por más del 80% del vencimiento con los bonistas
+- [tn] El objetivo es saldar los US$4400 millones que vencen con los acreedores privados
+- [cronista] El total pedido (u$s 5000 millones) cubre el bache de la falta de emisión de títulos locales en dólares
+- [Federico Furiase] Para que no hubiera duda alguna respecto a la capacidad de pago, es que dijimos que si ese fuera el caso, podríamos reemplazar ese refinanciamiento con el swap chino

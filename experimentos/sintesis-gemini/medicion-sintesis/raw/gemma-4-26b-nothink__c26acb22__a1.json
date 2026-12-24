@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:04:38.459Z",
+    "slug": "gemma-4-26b-nothink",
+    "model": "@cf/google/gemma-4-26b-a4b-it",
+    "cluster": "c26acb22",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 43311,
+    "input_tokens": 3108,
+    "output_tokens": 1894,
+    "total_tokens": 5002,
+    "est_usd": 0.000879,
+    "est_neurons": 79.90909090909092,
+    "shape": "choices_message_content",
+    "reasoning_len": 0,
+    "finish_reason": "stop",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "verbatim_12_count": 0,
+    "max_run_len": 10
+  },
+  "extracted_text": "```json\n{\n  \"headline\": \"El Gobierno oficializó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"Mediante el Decreto 1524/2026, el Poder Ejecutivo estableció un refuerzo previsional de hasta $70.000 para beneficiarios de la ANSES en enero de 2027.\",\n      \"urls\": [\n        \"https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c\",\n        \"https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/\"\n      ]\n    },\n    {\n      \"text\": \"El beneficio alcanza a titulares de prestaciones contributivas, beneficiarios de la PUAM y pensiones no contributivas por invalidez, vejez o maternidad.\",\n      \"urls\": [\n        \"https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/\",\n        \"https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877\"\n      ]\n    },\n    {\n      \"text\": \"El monto de $70.000 se otorgará de forma íntegra a quienes perciban ingresos iguales o inferiores al haber mínimo garantizado.\",\n      \"urls\": [\n        \"https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c\",\n        \"https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"iProfesional\",\n      \"claim\": \"El pago del beneficio extraordinario está programado para realizarse durante el mes de enero de 2027.\",\n      \"sourceUrl\": \"https://www.iprofesional.com/impuestos/473131-confirman-para-enero-2027-el-pago-del-bono-anses-de-70-000-que-jubilados-lo-cobran\"\n    },\n    {\n      \"source\": \"Agencia Noticias Argentinas\",\n      \"claim\": \"La suma adicional posee carácter no remunerativo y no estará sujeta a descuentos de ley.\",\n      \"sourceUrl\": \"https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c\"\n    },\n    {\n      \"source\": \"TN\",\n      \"claim\": \"La jubilación mínima alcanzará los $530.603,65 al sumar el aumento por inflación y el bono.\",\n      \"sourceUrl\": \"https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/\"\n    },\n    {\n      \"source\": \"La Nación\",\n      \"claim\": \"Las pensiones no contributivas tendrán un ajuste del 1,52% basado en la inflación de noviembre.\",\n      \"sourceUrl\": \"https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/\"\n    },\n    {\n      \"source\": \"El Destape\",\n      \"claim\": \"El monto del refuerzo debería ser tres veces superior si se aplicara la actualización por inflación.\",\n      \"sourceUrl\": \"https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://www.iprofesional.com/impuestos/473131-confirman-para-enero-2027-el-pago-del-bono-anses-de-70-000-que-jubilados-lo-cobran\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877\",\n      \"tone\": \"critico\"\n    },\n    {\n      \"url\": \"https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900\",\n      \"tone\": \"critico\"\n    }\n  ]\n}\n```",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3108,
+    "completion_tokens": 1894,
+    "total_tokens": 5002,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 79.90908813476562
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 10,
+    "max_run_span": "un bono de hasta 70 000 para jubilados y pensionados",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 5,
+      "critico": 2
+    },
+    "output": {
+      "headline": "El Gobierno oficializó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027",
+      "sharedFacts": [
+        {
+          "text": "Mediante el Decreto 1524/2026, el Poder Ejecutivo estableció un refuerzo previsional de hasta $70.000 para beneficiarios de la ANSES en enero de 2027.",
+          "urls": [
+            "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+            "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/"
+          ]
+        },
+        {
+          "text": "El beneficio alcanza a titulares de prestaciones contributivas, beneficiarios de la PUAM y pensiones no contributivas por invalidez, vejez o maternidad.",
+          "urls": [
+            "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+            "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877"
+          ]
+        },
+        {
+          "text": "El monto de $70.000 se otorgará de forma íntegra a quienes perciban ingresos iguales o inferiores al haber mínimo garantizado.",
+          "urls": [
+            "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+            "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "iProfesional",
+          "claim": "El pago del beneficio extraordinario está programado para realizarse durante el mes de enero de 2027.",
+          "sourceUrl": "https://www.iprofesional.com/impuestos/473131-confirman-para-enero-2027-el-pago-del-bono-anses-de-70-000-que-jubilados-lo-cobran"
+        },
+        {
+          "source": "Agencia Noticias Argentinas",
+          "claim": "La suma adicional posee carácter no remunerativo y no estará sujeta a descuentos de ley.",
+          "sourceUrl": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c"
+        },
+        {
+          "source": "TN",
+          "claim": "La jubilación mínima alcanzará los $530.603,65 al sumar el aumento por inflación y el bono.",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/"
+        },
+        {
+          "source": "La Nación",
+          "claim": "Las pensiones no contributivas tendrán un ajuste del 1,52% basado en la inflación de noviembre.",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/"
+        },
+        {
+          "source": "El Destape",
+          "claim": "El monto del refuerzo debería ser tres veces superior si se aplicara la actualización por inflación.",
+          "sourceUrl": "https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.iprofesional.com/impuestos/473131-confirman-para-enero-2027-el-pago-del-bono-anses-de-70-000-que-jubilados-lo-cobran",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+          "tone": "critico"
+        },
+        {
+          "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900",
+          "tone": "critico"
+        }
+      ]
+    }
+  }
+}

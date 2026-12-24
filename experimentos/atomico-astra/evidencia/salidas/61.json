@@ -1,0 +1,163 @@
+{
+  "salida": {
+    "titular": "Murió Clint Eastwood, leyenda de Hollywood, a los 96 años",
+    "comun": [
+      "Clint Eastwood murió en California",
+      "Tenía 96 años cuando falleció",
+      "Fue un actor y director estadounidense"
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "Murió en su casa de Carmel, California"
+      },
+      {
+        "quien": "cronista",
+        "texto": "Murió por causas naturales"
+      },
+      {
+        "quien": "perfil",
+        "texto": "Falleció en su rancho de California"
+      },
+      {
+        "quien": "cronista",
+        "texto": "Dirigió el drama judicial Jurado N°2 en 2024"
+      },
+      {
+        "quien": "cronista",
+        "texto": "Fue elegido alcalde de Carmel en 1986"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Murió Clint Eastwood, leyenda de Hollywood, a los 96 años",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Murió Clint Eastwood, leyenda de Hollywood, a los 96 años"
+    },
+    "C0": {
+      "original": "Clint Eastwood murió en California",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood murió en California"
+    },
+    "C1": {
+      "original": "Tenía 96 años cuando falleció",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Tenía 96 años cuando falleció"
+    },
+    "C2": {
+      "original": "Fue un actor y director estadounidense",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Fue un actor y director estadounidense"
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "Murió en su casa de Carmel, California"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Murió en su casa de Carmel, California"
+    },
+    "D1": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Murió por causas naturales"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Murió por causas naturales"
+    },
+    "D2": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Falleció en su rancho de California"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Falleció en su rancho de California"
+    },
+    "D3": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby"
+      },
+      "estados": [
+        "sin_respaldo",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D4": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Tuvo más de 11 nominaciones a los premios Oscar"
+      },
+      "estados": [
+        "sin_respaldo",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D5": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Dirigió el drama judicial Jurado N°2 en 2024"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Dirigió el drama judicial Jurado N°2 en 2024"
+    },
+    "D6": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Dirigió y protagonizó Cry Macho en 2021"
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D7": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Fue elegido alcalde de Carmel en 1986"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Fue elegido alcalde de Carmel en 1986"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+===== ORIGEN 13 f48edad7 llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de aumento de tensión bilateral
+COMUN (2):
+- El Comando Sur de Estados Unidos está realizando una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe, cerca de la base naval estadounidense de la bahía de Guantánamo
+- Las maniobras se llevan a cabo en aguas del Caribe
+DIFERENCIAS (5):
+- [tn] Las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de Cuba, en una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder
+- [tn] El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes
+- [tn] El presidente cubano, Miguel Díaz-Canel, prometió el infierno en la tierra a cualquier posible agresor
+- [tn] Los ejercicios de entrenamiento incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas de Estados Unidos contra todas las amenazas hemisféricas, incluidos los narcoterroristas
+- [pagina12] Cuba descarta la salida de sus principales dirigentes de la isla
+-- DESPUES deepseek-v4.1-flash-1214 llamada 13 fin=stop --
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de aumento de tensión bilateral
+COMUN (1):
+- El Comando Sur de Estados Unidos está realizando una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe, cerca de la base naval estadounidense de la bahía de Guantánamo
+DIFERENCIAS (5):
+- [tn] Las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de Cuba, en una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder
+- [tn] El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes
+- [tn] El presidente cubano, Miguel Díaz-Canel, prometió el infierno en la tierra a cualquier posible agresor
+- [tn] Los ejercicios de entrenamiento incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas de Estados Unidos contra todas las amenazas hemisféricas, incluidos los narcoterroristas
+- [pagina12] Cuba descarta la salida de sus principales dirigentes de la isla
+-- DESPUES gemma-4-26b-a4b-it llamada 77 fin=stop --
+TITULAR: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de aumento de tensión bilateral
+COMUN (2):
+- El Comando Sur de Estados Unidos está realizando una serie de ejercicios de entrenamiento marítimo y anfibio en el Caribe, cerca de la base naval estadounidense de la bahía de Guantánamo
+- Las maniobras se llevan a cabo en aguas del Caribe
+DIFERENCIAS (5):
+- [tn] Las fuerzas militares estadounidenses llevan a cabo ejercicios cerca de Cuba, en una nueva muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder
+- [tn] El presidente estadounidense, Donald Trump, había declarado que algo muy espectacular y positivo ocurriría en Cuba en los próximos dos años, o quizá antes
+- [tn] El presidente cubano, Miguel Díaz-Canel, prometió el infierno en la tierra a cualquier posible agresor
+- [tn] Los ejercicios de entrenamiento incluyen interdicción marítima, recuperación de personal y evacuación de heridos, entre otras actividades que fortalecen la capacidad de las fuerzas de Estados Unidos contra todas las amenazas hemisféricas, incluidos los narcoterroristas
+- [pagina12] Cuba descarta la salida de sus principales dirigentes de la isla

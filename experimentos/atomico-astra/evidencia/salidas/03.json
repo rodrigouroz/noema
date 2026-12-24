@@ -1,0 +1,269 @@
+{
+  "salida": {
+    "titular": "La Corte Suprema declaró inconstitucional la cláusula que permitía a Gildo Insfrán postularse para un noveno mandato en Formosa.",
+    "comun": [
+      "La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria de la Constitución de Formosa que permitía a Gildo Insfrán postularse para un noveno mandato.",
+      "La Corte Suprema falló en contra de Gildo Insfrán, impidiéndole competir por un noveno mandato consecutivo en las elecciones de 2027.",
+      "La decisión de la Corte Suprema fue unánime."
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño."
+      },
+      {
+        "quien": "lpo",
+        "texto": "El fallo de la Corte Suprema preocupa a otros gobernadores, como Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil, que enfrentan impugnaciones a sus intentos de ir por un nuevo mandato."
+      },
+      {
+        "quien": "lpo",
+        "texto": "Jaldo y Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones."
+      },
+      {
+        "quien": "tn",
+        "texto": "La Confederación Frente Amplio Formoseño impugnó la disposición."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "Toda mi vida defendí los intereses de la Patria y de mi provincia."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "En democracia el voto es soberano y el pueblo formoseño es dueño de su propio destino."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "Durante demasiado tiempo decidieron por nosotros desde lejos."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "Conocimos el olvido, la postergación y la injusticia de un poder central que durante generaciones nos condenó a vivir en los márgenes del país."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "Las cuestiones electorales las discutiremos el año que viene."
+      },
+      {
+        "quien": "Gabriela Neme",
+        "texto": "El mandatario buscará impulsar a su hija o a su hermano."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "La Corte Suprema declaró inconstitucional la cláusula que permitía a Gildo Insfrán postularse para un noveno mandato en Formosa.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema declaró inconstitucional la cláusula que permitía a Gildo Insfrán postularse para un noveno mandato en Formosa."
+    },
+    "C0": {
+      "original": "La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria de la Constitución de Formosa que permitía a Gildo Insfrán postularse para un noveno mandato.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria de la Constitución de Formosa que permitía a Gildo Insfrán postularse para un noveno mandato."
+    },
+    "C1": {
+      "original": "La Corte Suprema falló en contra de Gildo Insfrán, impidiéndole competir por un noveno mandato consecutivo en las elecciones de 2027.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema falló en contra de Gildo Insfrán, impidiéndole competir por un noveno mandato consecutivo en las elecciones de 2027."
+    },
+    "C2": {
+      "original": "La decisión de la Corte Suprema fue unánime.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La decisión de la Corte Suprema fue unánime."
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño."
+    },
+    "D1": {
+      "original": {
+        "quien": "lpo",
+        "texto": "El fallo de la Corte Suprema preocupa a otros gobernadores, como Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil, que enfrentan impugnaciones a sus intentos de ir por un nuevo mandato."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El fallo de la Corte Suprema preocupa a otros gobernadores, como Osvaldo Jaldo, Gustavo Sáenz y Raúl Jalil, que enfrentan impugnaciones a sus intentos de ir por un nuevo mandato."
+    },
+    "D2": {
+      "original": {
+        "quien": "lpo",
+        "texto": "Jaldo y Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jaldo y Sáenz viajaron a Buenos Aires para tratar de reunirse con la Corte por sus reelecciones."
+    },
+    "D3": {
+      "original": {
+        "quien": "tn",
+        "texto": "La Confederación Frente Amplio Formoseño impugnó la disposición."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Confederación Frente Amplio Formoseño impugnó la disposición."
+    },
+    "D4": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+    },
+    "D5": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+    },
+    "D6": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "Toda mi vida defendí los intereses de la Patria y de mi provincia."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Toda mi vida defendí los intereses de la Patria y de mi provincia."
+    },
+    "D7": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Nunca me doblegué ante los poderosos, ni cedí ante sus presiones, ni arrié las banderas históricas que los peronistas defendemos."
+    },
+    "D8": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "En democracia el voto es soberano y el pueblo formoseño es dueño de su propio destino."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En democracia el voto es soberano y el pueblo formoseño es dueño de su propio destino."
+    },
+    "D9": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "Durante demasiado tiempo decidieron por nosotros desde lejos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Durante demasiado tiempo decidieron por nosotros desde lejos."
+    },
+    "D10": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "Conocimos el olvido, la postergación y la injusticia de un poder central que durante generaciones nos condenó a vivir en los márgenes del país."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Conocimos el olvido, la postergación y la injusticia de un poder central que durante generaciones nos condenó a vivir en los márgenes del país."
+    },
+    "D11": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "Las cuestiones electorales las discutiremos el año que viene."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las cuestiones electorales las discutiremos el año que viene."
+    },
+    "D12": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Gildo Insfrán podría impulsar a su hija para gobernar Formosa."
+      },
+      "estados": [
+        "parcial",
+        "parcial"
+      ],
+      "accion": "pendiente"
+    },
+    "D13": {
+      "original": {
+        "quien": "Gabriela Neme",
+        "texto": "El mandatario buscará impulsar a su hija o a su hermano."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El mandatario buscará impulsar a su hija o a su hermano."
+    }
+  }
+}

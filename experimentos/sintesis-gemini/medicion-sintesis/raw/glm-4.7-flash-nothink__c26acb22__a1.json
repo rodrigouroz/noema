@@ -1,0 +1,1341 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:05:55.072Z",
+    "slug": "glm-4.7-flash-nothink",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "cluster": "c26acb22",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 31549,
+    "input_tokens": 3022,
+    "output_tokens": 2303,
+    "total_tokens": 5325,
+    "est_usd": 0.001104031,
+    "est_neurons": 100.36645454545453,
+    "shape": "choices_message_content",
+    "reasoning_len": 0,
+    "finish_reason": "stop",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": false,
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "verbatim_12_count": 74,
+    "max_run_len": 27
+  },
+  "extracted_text": "```json\n{\n  \"headline\": \"El Gobierno pagará un bono de hasta $70.000 a jubilados y pensionados en enero de 2027\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"El Gobierno pagará un bono extraordinario previsional de hasta $70.000 a jubilados, pensionados y titulares de pensiones no contributivas en enero de 2027.\",\n      \"urls\": [\n        \"https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c\",\n        \"https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/\",\n        \"https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/\"\n      ]\n    },\n    {\n      \"text\": \"El monto del bono se distribuirá de forma proporcional según el ingreso total de los beneficiarios.\",\n      \"urls\": [\n        \"https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877\",\n        \"https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/\"\n      ]\n    },\n    {\n      \"text\": \"El bono se pagará junto con el haber previsional de enero de 2027, que tendrá un aumento del 1,5%.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/\",\n        \"https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/\"\n      ]\n    },\n    {\n      \"text\": \"El bono no será susceptible de descuentos ni computable para otros conceptos.\",\n      \"urls\": [\n        \"https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c\",\n        \"https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/\"\n      ]\n    },\n    {\n      \"text\": \"El bono se otorgará a titulares de la Pensión Universal para el Adulto Mayor (PUAM) y a pensiones no contributivas.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/\",\n        \"https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/\"\n      ]\n    },\n    {\n      \"text\": \"El decreto 1524/2026 firmado por el presidente Javier Milei y el gabinete oficializó la medida.\",\n      \"urls\": [\n        \"https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/\",\n        \"https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/\"\n      ]\n    },\n    {\n      \"text\": \"El bono se pagará junto con el haber previsional de enero de 2027, que tendrá un aumento del 1,5%.\",\n      \"urls\": [\n        \"https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"NA\",\n      \"claim\": \"El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas.\",\n      \"sourceUrl\": \"https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c\"\n    },\n    {\n      \"source\": \"TN\",\n      \"claim\": \"El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES.\",\n      \"sourceUrl\": \"https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/\"\n    },\n    {\n      \"source\": \"Cronista\",\n      \"claim\": \"El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027.\",\n      \"sourceUrl\": \"https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/\"\n    },\n    {\n      \"source\": \"C5N\",\n      \"claim\": \"El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES).\",\n      \"sourceUrl\": \"https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877\"\n    },\n    {\n      \"source\": \"Lanacion\",\n      \"claim\": \"Los titulares de las PNC (Pensiones No Contributivas) que reparte la Anses tienen en enero un reajuste del 1,52%.\",\n      \"sourceUrl\": \"https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/\"\n    },\n    {\n      \"source\": \"NA\",\n      \"claim\": \"El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor.\",\n      \"sourceUrl\": \"https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c\"\n    },\n    {\n      \"source\": \"NA\",\n      \"claim\": \"El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos.\",\n      \"sourceUrl\": \"https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://www.iprofesional.com/impuestos/473131-confirman-para-enero-2027-el-pago-del-bono-anses-de-70-000-que-jubilados-lo-cobran\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900\",\n      \"tone\": \"critico\"\n    }\n  ]\n}\n```",
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 3022,
+    "completion_tokens": 2303,
+    "total_tokens": 5325,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 100.45020294189453
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Invalid JSON",
+    "parsed_strict": false,
+    "parsed_stripped": true,
+    "schema_ok": false,
+    "schema_issues": [
+      "sharedFacts.6.urls (too_small): Too small: expected array to have >=2 items"
+    ],
+    "unknown_urls": [],
+    "insufficient_sources": [
+      {
+        "index": 6,
+        "text": "El bono se pagará junto con el haber previsional de enero de 2027, que tendrá un aumento del 1,5%.",
+        "urls": [
+          "https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/"
+        ],
+        "distinct_sources": [
+          "lanacion"
+        ]
+      }
+    ],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "sharedFacts[4].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "se otorgara a titulares de la pension universal para el adulto mayor",
+        "field_text": "El bono se otorgará a titulares de la Pensión Universal para el Adulto Mayor (PUAM) y a pensiones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[4].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "otorgara a titulares de la pension universal para el adulto mayor puam",
+        "field_text": "El bono se otorgará a titulares de la Pensión Universal para el Adulto Mayor (PUAM) y a pensiones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "el gobierno confirmo el pago de un bono extraordinario previsional de hasta",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "gobierno confirmo el pago de un bono extraordinario previsional de hasta 70",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "confirmo el pago de un bono extraordinario previsional de hasta 70 000",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "el pago de un bono extraordinario previsional de hasta 70 000 para",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "pago de un bono extraordinario previsional de hasta 70 000 para jubilados",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "de un bono extraordinario previsional de hasta 70 000 para jubilados pensionados",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "un bono extraordinario previsional de hasta 70 000 para jubilados pensionados y",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "bono extraordinario previsional de hasta 70 000 para jubilados pensionados y titulares",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "extraordinario previsional de hasta 70 000 para jubilados pensionados y titulares de",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "previsional de hasta 70 000 para jubilados pensionados y titulares de prestaciones",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "de hasta 70 000 para jubilados pensionados y titulares de prestaciones no",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "hasta 70 000 para jubilados pensionados y titulares de prestaciones no contributivas",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "eldestape",
+        "url": "https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900",
+        "span": "el gobierno confirmo el pago de un bono extraordinario previsional de hasta",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "eldestape",
+        "url": "https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900",
+        "span": "gobierno confirmo el pago de un bono extraordinario previsional de hasta 70",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "eldestape",
+        "url": "https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900",
+        "span": "confirmo el pago de un bono extraordinario previsional de hasta 70 000",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "eldestape",
+        "url": "https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900",
+        "span": "el pago de un bono extraordinario previsional de hasta 70 000 para",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[0].claim",
+        "source_id": "eldestape",
+        "url": "https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900",
+        "span": "pago de un bono extraordinario previsional de hasta 70 000 para jubilados",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "el gobierno confirmo que pagara en enero de 2027 el bono de",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "gobierno confirmo que pagara en enero de 2027 el bono de hasta",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "confirmo que pagara en enero de 2027 el bono de hasta 70",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "que pagara en enero de 2027 el bono de hasta 70 000",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "pagara en enero de 2027 el bono de hasta 70 000 para",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "en enero de 2027 el bono de hasta 70 000 para jubilados",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "enero de 2027 el bono de hasta 70 000 para jubilados y",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "de 2027 el bono de hasta 70 000 para jubilados y pensionados",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "2027 el bono de hasta 70 000 para jubilados y pensionados que",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "el bono de hasta 70 000 para jubilados y pensionados que liquidara",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "bono de hasta 70 000 para jubilados y pensionados que liquidara la",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "de hasta 70 000 para jubilados y pensionados que liquidara la anses",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "el gobierno nacional confirmo este miercoles que los jubilados y pensionados de",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "gobierno nacional confirmo este miercoles que los jubilados y pensionados de menores",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "nacional confirmo este miercoles que los jubilados y pensionados de menores ingresos",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "confirmo este miercoles que los jubilados y pensionados de menores ingresos volveran",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "este miercoles que los jubilados y pensionados de menores ingresos volveran a",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "miercoles que los jubilados y pensionados de menores ingresos volveran a cobrar",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "que los jubilados y pensionados de menores ingresos volveran a cobrar el",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "los jubilados y pensionados de menores ingresos volveran a cobrar el bono",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "jubilados y pensionados de menores ingresos volveran a cobrar el bono de",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "y pensionados de menores ingresos volveran a cobrar el bono de hasta",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "pensionados de menores ingresos volveran a cobrar el bono de hasta 70",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "de menores ingresos volveran a cobrar el bono de hasta 70 000",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "menores ingresos volveran a cobrar el bono de hasta 70 000 en",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "ingresos volveran a cobrar el bono de hasta 70 000 en enero",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "volveran a cobrar el bono de hasta 70 000 en enero de",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "a cobrar el bono de hasta 70 000 en enero de 2027",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "el beneficio alcanzara a jubilados pensionados y titulares de pensiones no contributivas",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "beneficio alcanzara a jubilados pensionados y titulares de pensiones no contributivas de",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "alcanzara a jubilados pensionados y titulares de pensiones no contributivas de la",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "a jubilados pensionados y titulares de pensiones no contributivas de la administracion",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "jubilados pensionados y titulares de pensiones no contributivas de la administracion nacional",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "pensionados y titulares de pensiones no contributivas de la administracion nacional de",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "y titulares de pensiones no contributivas de la administracion nacional de la",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "titulares de pensiones no contributivas de la administracion nacional de la seguridad",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "de pensiones no contributivas de la administracion nacional de la seguridad social",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "pensiones no contributivas de la administracion nacional de la seguridad social anses",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[4].claim",
+        "source_id": "lanacion",
+        "url": "https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/",
+        "span": "los titulares de las pnc pensiones no contributivas que reparte la anses",
+        "field_text": "Los titulares de las PNC (Pensiones No Contributivas) que reparte la Anses tienen en enero un reajuste del 1,52%."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "establecio el mecanismo con el que se definira quienes recibiran el monto",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "el mecanismo con el que se definira quienes recibiran el monto completo",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "mecanismo con el que se definira quienes recibiran el monto completo y",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "con el que se definira quienes recibiran el monto completo y quienes",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "el que se definira quienes recibiran el monto completo y quienes accederan",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "que se definira quienes recibiran el monto completo y quienes accederan a",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "se definira quienes recibiran el monto completo y quienes accederan a una",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "definira quienes recibiran el monto completo y quienes accederan a una suma",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "quienes recibiran el monto completo y quienes accederan a una suma menor",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[6].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "el bono tendra caracter no remunerativo no estara sujeto a descuentos y",
+        "field_text": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[6].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "bono tendra caracter no remunerativo no estara sujeto a descuentos y no",
+        "field_text": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[6].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "tendra caracter no remunerativo no estara sujeto a descuentos y no se",
+        "field_text": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[6].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "caracter no remunerativo no estara sujeto a descuentos y no se computara",
+        "field_text": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[6].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "no remunerativo no estara sujeto a descuentos y no se computara para",
+        "field_text": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[6].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "remunerativo no estara sujeto a descuentos y no se computara para otros",
+        "field_text": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      },
+      {
+        "n": 12,
+        "field": "attributedClaims[6].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "no estara sujeto a descuentos y no se computara para otros conceptos",
+        "field_text": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      }
+    ],
+    "verbatim_15": [
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "el gobierno confirmo el pago de un bono extraordinario previsional de hasta 70 000 para",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "gobierno confirmo el pago de un bono extraordinario previsional de hasta 70 000 para jubilados",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "confirmo el pago de un bono extraordinario previsional de hasta 70 000 para jubilados pensionados",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "el pago de un bono extraordinario previsional de hasta 70 000 para jubilados pensionados y",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "pago de un bono extraordinario previsional de hasta 70 000 para jubilados pensionados y titulares",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "de un bono extraordinario previsional de hasta 70 000 para jubilados pensionados y titulares de",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "un bono extraordinario previsional de hasta 70 000 para jubilados pensionados y titulares de prestaciones",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "bono extraordinario previsional de hasta 70 000 para jubilados pensionados y titulares de prestaciones no",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "extraordinario previsional de hasta 70 000 para jubilados pensionados y titulares de prestaciones no contributivas",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "eldestape",
+        "url": "https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900",
+        "span": "el gobierno confirmo el pago de un bono extraordinario previsional de hasta 70 000 para",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[0].claim",
+        "source_id": "eldestape",
+        "url": "https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900",
+        "span": "gobierno confirmo el pago de un bono extraordinario previsional de hasta 70 000 para jubilados",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "el gobierno confirmo que pagara en enero de 2027 el bono de hasta 70 000",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "gobierno confirmo que pagara en enero de 2027 el bono de hasta 70 000 para",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "confirmo que pagara en enero de 2027 el bono de hasta 70 000 para jubilados",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "que pagara en enero de 2027 el bono de hasta 70 000 para jubilados y",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "pagara en enero de 2027 el bono de hasta 70 000 para jubilados y pensionados",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "en enero de 2027 el bono de hasta 70 000 para jubilados y pensionados que",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "enero de 2027 el bono de hasta 70 000 para jubilados y pensionados que liquidara",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "de 2027 el bono de hasta 70 000 para jubilados y pensionados que liquidara la",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "2027 el bono de hasta 70 000 para jubilados y pensionados que liquidara la anses",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "el gobierno nacional confirmo este miercoles que los jubilados y pensionados de menores ingresos volveran",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "gobierno nacional confirmo este miercoles que los jubilados y pensionados de menores ingresos volveran a",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "nacional confirmo este miercoles que los jubilados y pensionados de menores ingresos volveran a cobrar",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "confirmo este miercoles que los jubilados y pensionados de menores ingresos volveran a cobrar el",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "este miercoles que los jubilados y pensionados de menores ingresos volveran a cobrar el bono",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "miercoles que los jubilados y pensionados de menores ingresos volveran a cobrar el bono de",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "que los jubilados y pensionados de menores ingresos volveran a cobrar el bono de hasta",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "los jubilados y pensionados de menores ingresos volveran a cobrar el bono de hasta 70",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "jubilados y pensionados de menores ingresos volveran a cobrar el bono de hasta 70 000",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "y pensionados de menores ingresos volveran a cobrar el bono de hasta 70 000 en",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "pensionados de menores ingresos volveran a cobrar el bono de hasta 70 000 en enero",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "de menores ingresos volveran a cobrar el bono de hasta 70 000 en enero de",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "menores ingresos volveran a cobrar el bono de hasta 70 000 en enero de 2027",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "el beneficio alcanzara a jubilados pensionados y titulares de pensiones no contributivas de la administracion",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "beneficio alcanzara a jubilados pensionados y titulares de pensiones no contributivas de la administracion nacional",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "alcanzara a jubilados pensionados y titulares de pensiones no contributivas de la administracion nacional de",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "a jubilados pensionados y titulares de pensiones no contributivas de la administracion nacional de la",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "jubilados pensionados y titulares de pensiones no contributivas de la administracion nacional de la seguridad",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "pensionados y titulares de pensiones no contributivas de la administracion nacional de la seguridad social",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "y titulares de pensiones no contributivas de la administracion nacional de la seguridad social anses",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "establecio el mecanismo con el que se definira quienes recibiran el monto completo y quienes",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "el mecanismo con el que se definira quienes recibiran el monto completo y quienes accederan",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "mecanismo con el que se definira quienes recibiran el monto completo y quienes accederan a",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "con el que se definira quienes recibiran el monto completo y quienes accederan a una",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "el que se definira quienes recibiran el monto completo y quienes accederan a una suma",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "que se definira quienes recibiran el monto completo y quienes accederan a una suma menor",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[6].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "el bono tendra caracter no remunerativo no estara sujeto a descuentos y no se computara",
+        "field_text": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[6].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "bono tendra caracter no remunerativo no estara sujeto a descuentos y no se computara para",
+        "field_text": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[6].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "tendra caracter no remunerativo no estara sujeto a descuentos y no se computara para otros",
+        "field_text": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      },
+      {
+        "n": 15,
+        "field": "attributedClaims[6].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "caracter no remunerativo no estara sujeto a descuentos y no se computara para otros conceptos",
+        "field_text": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos."
+      }
+    ],
+    "verbatim_20": [
+      {
+        "n": 20,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "el gobierno confirmo el pago de un bono extraordinario previsional de hasta 70 000 para jubilados pensionados y titulares de",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "gobierno confirmo el pago de un bono extraordinario previsional de hasta 70 000 para jubilados pensionados y titulares de prestaciones",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "confirmo el pago de un bono extraordinario previsional de hasta 70 000 para jubilados pensionados y titulares de prestaciones no",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[0].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "el pago de un bono extraordinario previsional de hasta 70 000 para jubilados pensionados y titulares de prestaciones no contributivas",
+        "field_text": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "el gobierno confirmo que pagara en enero de 2027 el bono de hasta 70 000 para jubilados y pensionados que",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "gobierno confirmo que pagara en enero de 2027 el bono de hasta 70 000 para jubilados y pensionados que liquidara",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "confirmo que pagara en enero de 2027 el bono de hasta 70 000 para jubilados y pensionados que liquidara la",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[1].claim",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+        "span": "que pagara en enero de 2027 el bono de hasta 70 000 para jubilados y pensionados que liquidara la anses",
+        "field_text": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "el gobierno nacional confirmo este miercoles que los jubilados y pensionados de menores ingresos volveran a cobrar el bono de",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "gobierno nacional confirmo este miercoles que los jubilados y pensionados de menores ingresos volveran a cobrar el bono de hasta",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "nacional confirmo este miercoles que los jubilados y pensionados de menores ingresos volveran a cobrar el bono de hasta 70",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "confirmo este miercoles que los jubilados y pensionados de menores ingresos volveran a cobrar el bono de hasta 70 000",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "este miercoles que los jubilados y pensionados de menores ingresos volveran a cobrar el bono de hasta 70 000 en",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "miercoles que los jubilados y pensionados de menores ingresos volveran a cobrar el bono de hasta 70 000 en enero",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "que los jubilados y pensionados de menores ingresos volveran a cobrar el bono de hasta 70 000 en enero de",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[2].claim",
+        "source_id": "cronista",
+        "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+        "span": "los jubilados y pensionados de menores ingresos volveran a cobrar el bono de hasta 70 000 en enero de 2027",
+        "field_text": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "el beneficio alcanzara a jubilados pensionados y titulares de pensiones no contributivas de la administracion nacional de la seguridad social",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[3].claim",
+        "source_id": "c5n",
+        "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+        "span": "beneficio alcanzara a jubilados pensionados y titulares de pensiones no contributivas de la administracion nacional de la seguridad social anses",
+        "field_text": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES)."
+      },
+      {
+        "n": 20,
+        "field": "attributedClaims[5].claim",
+        "source_id": "na",
+        "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+        "span": "establecio el mecanismo con el que se definira quienes recibiran el monto completo y quienes accederan a una suma menor",
+        "field_text": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor."
+      }
+    ],
+    "max_run_len": 27,
+    "max_run_span": "el gobierno nacional confirmo este miercoles que los jubilados y pensionados de menores ingresos volveran a cobrar el bono de hasta 70 000 en enero de 2027",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 6,
+      "critico": 1
+    },
+    "output": {
+      "headline": "El Gobierno pagará un bono de hasta $70.000 a jubilados y pensionados en enero de 2027",
+      "sharedFacts": [
+        {
+          "text": "El Gobierno pagará un bono extraordinario previsional de hasta $70.000 a jubilados, pensionados y titulares de pensiones no contributivas en enero de 2027.",
+          "urls": [
+            "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+            "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+            "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/"
+          ]
+        },
+        {
+          "text": "El monto del bono se distribuirá de forma proporcional según el ingreso total de los beneficiarios.",
+          "urls": [
+            "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+            "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/"
+          ]
+        },
+        {
+          "text": "El bono se pagará junto con el haber previsional de enero de 2027, que tendrá un aumento del 1,5%.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+            "https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/"
+          ]
+        },
+        {
+          "text": "El bono no será susceptible de descuentos ni computable para otros conceptos.",
+          "urls": [
+            "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+            "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/"
+          ]
+        },
+        {
+          "text": "El bono se otorgará a titulares de la Pensión Universal para el Adulto Mayor (PUAM) y a pensiones no contributivas.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+            "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/"
+          ]
+        },
+        {
+          "text": "El decreto 1524/2026 firmado por el presidente Javier Milei y el gabinete oficializó la medida.",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+            "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/"
+          ]
+        },
+        {
+          "text": "El bono se pagará junto con el haber previsional de enero de 2027, que tendrá un aumento del 1,5%.",
+          "urls": [
+            "https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "NA",
+          "claim": "El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas.",
+          "sourceUrl": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c"
+        },
+        {
+          "source": "TN",
+          "claim": "El Gobierno confirmó que pagará en enero de 2027 el bono de hasta $70.000 para jubilados y pensionados que liquidará la ANSES.",
+          "sourceUrl": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/"
+        },
+        {
+          "source": "Cronista",
+          "claim": "El Gobierno nacional confirmó este miércoles que los jubilados y pensionados de menores ingresos volverán a cobrar el bono de hasta $70.000 en enero de 2027.",
+          "sourceUrl": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/"
+        },
+        {
+          "source": "C5N",
+          "claim": "El beneficio alcanzará a jubilados, pensionados y titulares de pensiones no contributivas de la Administración Nacional de la Seguridad Social (ANSES).",
+          "sourceUrl": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877"
+        },
+        {
+          "source": "Lanacion",
+          "claim": "Los titulares de las PNC (Pensiones No Contributivas) que reparte la Anses tienen en enero un reajuste del 1,52%.",
+          "sourceUrl": "https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/"
+        },
+        {
+          "source": "NA",
+          "claim": "El decreto estableció el mecanismo con el que se definirá quiénes recibirán el monto completo y quiénes accederán a una suma menor.",
+          "sourceUrl": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c"
+        },
+        {
+          "source": "NA",
+          "claim": "El bono tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos.",
+          "sourceUrl": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.iprofesional.com/impuestos/473131-confirman-para-enero-2027-el-pago-del-bono-anses-de-70-000-que-jubilados-lo-cobran",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://noticiasargentinas.com/economia/el-gobierno-confirmo-el-pago-del-bono-de--70-000-para-jubilados-y-pensionados_a6b2b98afedb09bb1838b6d4c",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/23/el-gobierno-confirmo-que-pagara-en-enero-un-bono-de-hasta-70000-para-jubilados-y-pensionados/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.c5n.com/economia/el-gobierno-confirmo-el-bono-jubilados-enero-y-el-monto-sigue-congelado-70-mil-cuando-se-cobra-n257877",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.cronista.com/economia-politica/jubilados-y-pensionados-anses-con-bono-y-aumento-confirmado-cuanto-cobro-en-enero-2027/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/pnc-de-anses-cual-es-el-monto-de-las-pensiones-no-contributivas-en-enero-de-2027-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.eldestapeweb.com/economia/atencion-jubilados-anses-decreto-n-1524-2026-definio-futuro-bono-70-000-minima-20261223091900",
+          "tone": "critico"
+        }
+      ]
+    }
+  }
+}

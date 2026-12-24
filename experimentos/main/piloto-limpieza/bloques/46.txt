@@ -1,0 +1,60 @@
+===== ORIGEN 46 e1449a2f deepseek-v4.1-flash-1214 =====
+-- ANTES --
+TITULAR: El Niño alcanzará su pico máximo en los próximos meses y sus efectos se prolongarían durante 2027
+COMUN (4):
+- El fenómeno de El Niño se aproxima a su punto de máxima intensidad.
+- Las temperaturas del océano Pacífico registraron anomalías significativas.
+- Los efectos del fenómeno continuarán durante buena parte de 2027, incluso después de que comience a debilitarse.
+- El calentamiento del océano altera la circulación atmosférica y favorece la llegada de humedad al centro de la Argentina.
+DIFERENCIAS (12):
+- [tiempoar] El Niño es el más intenso desde que comenzaron los registros modernos, en 1950.
+- [tiempoar] Las temperaturas del Pacífico frente a las costas de Ecuador y Perú registraron anomalías diarias de hasta nueve grados por encima de los valores habituales.
+- [tiempoar] Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos.
+- [tiempoar] En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales.
+- [tiempoar] Los datos surgen del último informe del Centro Internacional para la Investigación del Fenómeno de El Niño (CIIFEN), difundido en diciembre.
+- [tiempoar] La Organización Meteorológica Mundial (OMM) viene alertando desde mediados de año sobre la magnitud que alcanzaría el fenómeno durante el verano del hemisferio sur.
+- [perfil] El Niño alcanzará su pico máximo en enero.
+- [perfil] En Argentina se anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA.
+- [Inti Bonomo] El pico va a ser en diciembre.
+- [Inti Bonomo] El fenómeno seguirá creciendo y sus consecuencias no desaparecerían inmediatamente después de ese máximo.
+- [Inti Bonomo] La nubosidad persistente reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas.
+- [Inti Bonomo] El calentamiento del océano favorece el aporte de humedad hacia la región y la formación de una extensa cobertura nubosa.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 46 fin=stop --
+TITULAR: El Niño alcanzará su pico máximo en los próximos meses y sus efectos se prolongarían durante 2027
+COMUN (3):
+- El fenómeno de El Niño se aproxima a su punto de máxima intensidad.
+- Las temperaturas del océano Pacífico registraron anomalías significativas.
+- El calentamiento del océano altera la circulación atmosférica y favorece la llegada de humedad al centro de la Argentina.
+DIFERENCIAS (13):
+- [tiempoar] El Niño es el más intenso desde que comenzaron los registros modernos, en 1950.
+- [tiempoar] Las temperaturas del Pacífico frente a las costas de Ecuador y Perú registraron anomalías diarias de hasta nueve grados por encima de los valores habituales.
+- [tiempoar] Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos.
+- [tiempoar] En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales.
+- [tiempoar] Los datos surgen del último informe del Centro Internacional para la Investigación del Fenómeno de El Niño (CIIFEN), difundido en diciembre.
+- [tiempoar] La Organización Meteorológica Mundial (OMM) viene alertando desde mediados de año sobre la magnitud que alcanzaría el fenómeno durante el verano del hemisferio sur.
+- [tiempoar] Los efectos del fenómeno continuarán durante buena parte de 2027, incluso después de que comience a debilitarse.
+- [perfil] El Niño alcanzará su pico máximo en enero.
+- [perfil] En Argentina se anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA.
+- [Inti Bonomo] El pico va a ser en diciembre.
+- [Inti Bonomo] El fenómeno seguirá creciendo y sus consecuencias no desaparecerían inmediatamente después de ese máximo.
+- [Inti Bonomo] La nubosidad persistente reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas.
+- [Inti Bonomo] El calentamiento del océano favorece el aporte de humedad hacia la región y la formación de una extensa cobertura nubosa.
+-- DESPUES gemma-4-26b-a4b-it llamada 110 fin=stop --
+TITULAR: El Niño se aproxima a su punto de máxima intensidad y sus efectos podrían prolongarse durante 2027
+COMUN (3):
+- El fenómeno de El Niño se aproxima a su punto de máxima intensidad.
+- Las temperaturas del océano Pacífico registraron anomalías significativas.
+- Los efectos del fenómeno podrían continuar durante 2027.
+DIFERENCIAS (12):
+- [tiempoar] El Niño es el más intenso desde que comenzaron los registros modernos, en 1950.
+- [tiempoar] Las temperaturas del Pacífico frente a las costas de Ecuador y Perú registraron anomalías diarias de hasta nueve grados por encima de los valores habituales.
+- [tiempoar] Durante noviembre, los registros superficiales del Pacífico ecuatorial mostraron diferencias térmicas de entre 2,5 y siete grados respecto de los promedios históricos.
+- [tiempoar] En los primeros 300 metros de profundidad se detectaron sectores con temperaturas superiores en más de ocho grados a las habituales.
+- [tiempoar] Los datos surgen del último informe del Centro Internacional para la Investigación del Fenómeno de El Niño (CIIFEN), difundido en diciembre.
+- [tiempoar] La Organización Meteorológica Mundial (OMM) viene alertando desde mediados de año sobre la magnitud que alcanzaría el fenómeno durante el verano del hemisferio sur.
+- [perfil] El Niño alcanzará su pico máximo en enero.
+- [perfil] En Argentina se anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA.
+- [Inti Bonomo] El pico va a ser en diciembre.
+- [Inti Bonomo] El fenómeno seguirá creciendo y sus consecuencias no desaparecerían inmediatamente después de ese máximo.
+- [Inti Bonomo] La nubosidad persistente reduce parte de la radiación solar que alcanza la superficie y contribuye a demorar el ascenso de las temperaturas.
+- [Inti Bonomo] El calentamiento del océano favorece el aporte de humedad hacia la región y la formación de una extensa cobertura nubosa.

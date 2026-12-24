@@ -1,0 +1,100 @@
+===== ORIGEN 40 fd9c5ee4 deepseek-v4.1-flash-1214 =====
+-- ANTES --
+TITULAR: Diputados convirtió en ley el Presupuesto 2027 con los cambios del Senado y el aumento para las universidades
+COMUN (6):
+- La Cámara de Diputados aprobó este martes el Presupuesto 2027, que incluye los cambios introducidos por el Senado.
+- La votación fue de 144 votos a favor, 6 en contra y 85 abstenciones.
+- El peronismo se abstuvo en la votación.
+- El proyecto incluye un aumento en los fondos para las universidades nacionales acordado entre el oficialismo y los rectores.
+- El Gobierno proyecta una inflación del 18% interanual a diciembre de 2027.
+- El Presupuesto 2027 establece como meta sostener el equilibrio fiscal.
+DIFERENCIAS (23):
+- [cronista] La inflación bajaría a 10% en 2028 y 6% en 2029, según las proyecciones oficiales.
+- [cronista] Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027.
+- [cronista] La inflación pasó de 211,4% en 2023 a 117,8% en 2024 y a 31,5% en 2025, según el proyecto.
+- [tn] El Gobierno calcula que la economía crecerá 4% en 2027.
+- [tn] La previsión para el dólar oficial es de $1600 a fines de 2026 y de $1847,60 en diciembre de 2027, una suba del 15,5%.
+- [tn] La estimación de aumento promedio de los salarios es de 25,4%.
+- [tn] La meta es un resultado financiero positivo del 0,2% del PBI, después de pagar los intereses de la deuda.
+- [tn] Los gastos previstos suman $202,1 billones.
+- [tn] Las partidas crecieron unos $2,6 billones frente al proyecto original durante la negociación parlamentaria.
+- [tiempoar] Los recursos estimados para las universidades nacionales son de 9,3 billones de pesos.
+- [tiempoar] El presupuesto universitario se divide en dos partidas: una de 7,4 billones de pesos correspondiente a los recursos originales del Poder Ejecutivo y otra adicional.
+- [Germán Martínez] «Si no hubiera existido el rechazo en la Cámara de Diputados a la propuesta original de financiamiento de universidades, y si no hubiera habido esa amplia mayoría en defensa de las universidades públicas para llegar a los 11 billones, jamás se hubiera logrado el acuerdo en el Senado de la Nación».
+- [Germán Martínez] El texto no contempla «plata para las provincias, para las Pymes y comercios» y «tampoco especifica las partidas para el sistema de discapacidad».
+- [tn] Los diputados de izquierda Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano votaron en contra porque el Senado redujo el aumento de fondos universitarios que habían apoyado en Diputados.
+- [lpo] El dictamen original del oficialismo mantenía las partidas para las universidades en $7,4 billones, mientras el Consejo Interuniversitario Nacional (CIN) reclamaba $11 billones.
+- [lpo] Patricia Bullrich y Diego Santilli acordaron con los rectores que acepten en total $9,3 billones.
+- [lpo] Se incorporaron $598 mil millones para los fondos de Discapacidad.
+- [lpo] Se incorporaron recursos para el INTA, el Conicet, el Senasa y el INTI por un 0,35% del valor total de las importaciones computadas en recaudación aduanera.
+- [lpo] Se incorporó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo (CENARD).
+- [lpo] Además de los cuatro legisladores de izquierda, votaron en contra Marcela Pagano y Lourdes Arrieta.
+- [ambito] También se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante.
+- [ambito] Milei llegó al recinto después de grabar su mensaje en cadena nacional.
+- [pagina12] La oposición calificó al Súper RIGI como una «terrible entrega de soberanía».
+-- DESPUES deepseek-v4.1-flash-1214 llamada 40 fin=stop --
+TITULAR: Diputados convirtió en ley el Presupuesto 2027 con los cambios del Senado y el aumento para las universidades
+COMUN (5):
+- La Cámara de Diputados aprobó este martes el Presupuesto 2027, que incluye los cambios introducidos por el Senado.
+- La votación fue de 144 votos a favor, 6 en contra y 85 abstenciones.
+- El peronismo se abstuvo en la votación.
+- El proyecto incluye un aumento en los fondos para las universidades nacionales acordado entre el oficialismo y los rectores.
+- El Presupuesto 2027 establece como meta sostener el equilibrio fiscal.
+DIFERENCIAS (24):
+- [cronista] La inflación bajaría a 18% interanual a diciembre de 2027, frente al 29% que el Gobierno proyecta para el cierre de 2026.
+- [cronista] La inflación bajaría a 10% en 2028 y 6% en 2029, según las proyecciones oficiales.
+- [cronista] Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027.
+- [cronista] La inflación pasó de 211,4% en 2023 a 117,8% en 2024 y a 31,5% en 2025, según el proyecto.
+- [tn] El Gobierno calcula que la economía crecerá 4% en 2027.
+- [tn] La previsión para el dólar oficial es de $1600 a fines de 2026 y de $1847,60 en diciembre de 2027, una suba del 15,5%.
+- [tn] La estimación de aumento promedio de los salarios es de 25,4%.
+- [tn] La meta es un resultado financiero positivo del 0,2% del PBI, después de pagar los intereses de la deuda.
+- [tn] Los gastos previstos suman $202,1 billones.
+- [tn] Las partidas crecieron unos $2,6 billones frente al proyecto original durante la negociación parlamentaria.
+- [tiempoar] Los recursos estimados para las universidades nacionales son de 9,3 billones de pesos.
+- [tiempoar] El presupuesto universitario se divide en dos partidas: una de 7,4 billones de pesos correspondiente a los recursos originales del Poder Ejecutivo y otra adicional.
+- [Germán Martínez] «Si no hubiera existido el rechazo en la Cámara de Diputados a la propuesta original de financiamiento de universidades, y si no hubiera habido esa amplia mayoría en defensa de las universidades públicas para llegar a los 11 billones, jamás se hubiera logrado el acuerdo en el Senado de la Nación».
+- [Germán Martínez] El texto no contempla «plata para las provincias, para las Pymes y comercios» y «tampoco especifica las partidas para el sistema de discapacidad».
+- [tn] Los diputados de izquierda Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano votaron en contra porque el Senado redujo el aumento de fondos universitarios que habían apoyado en Diputados.
+- [lpo] El dictamen original del oficialismo mantenía las partidas para las universidades en $7,4 billones, mientras el Consejo Interuniversitario Nacional (CIN) reclamaba $11 billones.
+- [lpo] Patricia Bullrich y Diego Santilli acordaron con los rectores que acepten en total $9,3 billones.
+- [lpo] Se incorporaron $598 mil millones para los fondos de Discapacidad.
+- [lpo] Se incorporaron recursos para el INTA, el Conicet, el Senasa y el INTI por un 0,35% del valor total de las importaciones computadas en recaudación aduanera.
+- [lpo] Se incorporó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo (CENARD).
+- [lpo] Además de los cuatro legisladores de izquierda, votaron en contra Marcela Pagano y Lourdes Arrieta.
+- [ambito] También se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante.
+- [ambito] Milei llegó al recinto después de grabar su mensaje en cadena nacional.
+- [pagina12] La oposición calificó al Súper RIGI como una «terrible entrega de soberanía».
+-- DESPUES gemma-4-26b-a4b-it llamada 104 fin=stop --
+TITULAR: Diputados convirtió en ley el Presupuesto 2027 con los cambios del Senado y el aumento para las universidades
+COMUN (6):
+- La Cámara de Diputados aprobó este martes el Presupuesto 2027, que incluye los cambios introducidos por el Senado.
+- La votación fue de 144 votos a favor, 6 en contra y 85 abstenciones.
+- El peronismo se abstuvo en la votación.
+- El proyecto incluye un aumento en los fondos para las universidades nacionales acordado entre el oficialismo y los rectores.
+- El Gobierno proyecta una inflación del 18% interanual a diciembre de 2027.
+- El Presupuesto 2027 establece como meta sostener el equilibrio fiscal.
+DIFERENCIAS (23):
+- [cronista] La inflación bajaría a 10% en 2028 y 6% en 2029, según las proyecciones oficiales.
+- [cronista] Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027.
+- [cronista] La inflación pasó de 211,4% en 2023 a 117,8% en 2024 y a 31,5% en 2025, según el proyecto.
+- [tn] El Gobierno calcula que la economía crecerá 4% en 2027.
+- [tn] La previsión para el dólar oficial es de $1600 a fines de 2026 y de $1847,60 en diciembre de 2027, una suba del 15,5%.
+- [tn] La estimación de aumento promedio de los salarios es de 25,4%.
+- [tn] La meta es un resultado financiero positivo del 0,2% del PBI, después de pagar los intereses de la deuda.
+- [tn] Los gastos previstos suman $202,1 billones.
+- [tn] Las partidas crecieron unos $2,6 billones frente al proyecto original durante la negociación parlamentaria.
+- [tiempoar] Los recursos estimados para las universidades nacionales son de 9,3 billones de pesos.
+- [tiempoar] El presupuesto universitario se divide en dos partidas: una de 7,4 billones de pesos correspondiente a los recursos originales del Poder Ejecutivo y otra adicional.
+- [Germán Martínez] «Si no hubiera existido el rechazo en la Cámara de Diputados a la propuesta original de financiamiento de universidades, y si no hubiera habido esa amplia mayoría en defensa de las universidades públicas para llegar a los 11 billones, jamás se hubiera logrado el acuerdo en el Senado de la Nación».
+- [Germán Martínez] El texto no contempla «plata para las provincias, para las Pymes y comercios» y «tampoco especifica las partidas para el sistema de discapacidad».
+- [tn] Los diputados de izquierda Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano votaron en contra porque el Senado redujo el aumento de fondos universitarios que habían apoyado en Diputados.
+- [lpo] El dictamen original del oficialismo mantenía las partidas para las universidades en $7,4 billones, mientras el Consejo Interuniversitario Nacional (CIN) reclamaba $11 billones.
+- [lpo] Patricia Bullrich y Diego Santilli acordaron con los rectores que acepten en total $9,3 billones.
+- [lpo] Se incorporaron $598 mil millones para los fondos de Discapacidad.
+- [lpo] Se incorporaron recursos para el INTA, el Conicet, el Senasa y el INTI por un 0,35% del valor total de las importaciones computadas en recaudación aduanera.
+- [lpo] Se incorporó una partida extra de $45 mil millones para el Ente Nacional de Alto Rendimiento Deportivo (CENARD).
+- [lpo] Además de los cuatro legisladores de izquierda, votaron en contra Marcela Pagano y Lourdes Arrieta.
+- [ambito] También se aprobaron el Súper RIGI y la reforma del régimen de cabotaje y Marina Mercante.
+- [ambito] Milei llegó al recinto después de grabar su mensaje en cadena nacional.
+- [pagina12] La oposición calificó al Súper RIGI como una «terrible entrega de soberanía».

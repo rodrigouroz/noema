@@ -1,0 +1,290 @@
+{
+  "meta": {
+    "ts": "2026-12-23T13:57:43.608Z",
+    "slug": "llama-3.3-70b",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "cluster": "911d6b30",
+    "attempt": 2,
+    "mode": "prompt",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 43392,
+    "input_tokens": 2429,
+    "output_tokens": 1565,
+    "total_tokens": 3994,
+    "est_usd": 0.004237642,
+    "est_neurons": 385.24018181818184,
+    "shape": "response_obj",
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "verbatim_12_count": 3,
+    "max_run_len": 14,
+    "error": null
+  },
+  "extracted_text": {
+    "headline": "YPF y Shell solicitan incentivos para invertir en Vaca Muerta",
+    "sharedFacts": [
+      {
+        "text": "YPF y Shell presentaron una solicitud de incentivos para invertir en Vaca Muerta",
+        "urls": [
+          "https://www.perfil.com/economia/ypf-y-shell-presentaron-una-solicitud-de-rigi-por-usd-23.000-millones-en-vaca-muerta-aduZE2f3MeL8",
+          "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/"
+        ]
+      },
+      {
+        "text": "El proyecto contempla una inversión de USD 23.068 millones entre 2026 y 2051",
+        "urls": [
+          "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+          "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+        ]
+      },
+      {
+        "text": "El proyecto se desarrollará en las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta",
+        "urls": [
+          "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+          "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+        ]
+      },
+      {
+        "text": "La producción de petróleo alcanzará una meseta de 110.000 barriles diarios entre 2030 y 2050",
+        "urls": [
+          "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+          "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+        ]
+      },
+      {
+        "text": "El proyecto generará exportaciones por USD 52.325 millones durante su vida útil",
+        "urls": [
+          "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+          "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+        ]
+      },
+      {
+        "text": "El proyecto contempla la perforación de 1163 pozos en Vaca Muerta",
+        "urls": [
+          "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+          "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+        ]
+      },
+      {
+        "text": "El proyecto será desarrollado a través de una unión transitoria de empresas",
+        "urls": [
+          "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+          "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+        ]
+      },
+      {
+        "text": "La unión transitoria estará integrada por Shell Argentina, YPF, Pluspetrol y Gas y Petróleo del Neuquén",
+        "urls": [
+          "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+          "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+        ]
+      },
+      {
+        "text": "El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén",
+        "urls": [
+          "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+          "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+        ]
+      },
+      {
+        "text": "El proyecto prevé la construcción de una planta de tratamiento de crudo y cuatro plantas compresoras",
+        "urls": [
+          "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+          "https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta"
+        ]
+      }
+    ],
+    "attributedClaims": [
+      {
+        "source": "YPF",
+        "claim": "El proyecto generará exportaciones por USD 52.325 millones durante su vida útil",
+        "sourceUrl": "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/"
+      }
+    ],
+    "tones": [
+      {
+        "url": "https://www.perfil.com/economia/ypf-y-shell-presentaron-una-solicitud-de-rigi-por-usd-23.000-millones-en-vaca-muerta-aduZE2f3MeL8",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "tone": "descriptivo"
+      }
+    ]
+  },
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2429,
+    "completion_tokens": 1565,
+    "total_tokens": 3994,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 385.296142578125
+  },
+  "audit": {
+    "exact_ok": false,
+    "exact_reason": "Verbatim excerpt",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "el proyecto abarca una superficie de 463 kilometros cuadrados en la provincia",
+        "field_text": "El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "proyecto abarca una superficie de 463 kilometros cuadrados en la provincia de",
+        "field_text": "El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén"
+      },
+      {
+        "n": 12,
+        "field": "sharedFacts[8].text",
+        "source_id": "tn",
+        "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+        "span": "abarca una superficie de 463 kilometros cuadrados en la provincia de neuquen",
+        "field_text": "El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén"
+      }
+    ],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 14,
+    "max_run_span": "el proyecto abarca una superficie de 463 kilometros cuadrados en la provincia de neuquen",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 5
+    },
+    "output": {
+      "headline": "YPF y Shell solicitan incentivos para invertir en Vaca Muerta",
+      "sharedFacts": [
+        {
+          "text": "YPF y Shell presentaron una solicitud de incentivos para invertir en Vaca Muerta",
+          "urls": [
+            "https://www.perfil.com/economia/ypf-y-shell-presentaron-una-solicitud-de-rigi-por-usd-23.000-millones-en-vaca-muerta-aduZE2f3MeL8",
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/"
+          ]
+        },
+        {
+          "text": "El proyecto contempla una inversión de USD 23.068 millones entre 2026 y 2051",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+          ]
+        },
+        {
+          "text": "El proyecto se desarrollará en las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+          ]
+        },
+        {
+          "text": "La producción de petróleo alcanzará una meseta de 110.000 barriles diarios entre 2030 y 2050",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+          ]
+        },
+        {
+          "text": "El proyecto generará exportaciones por USD 52.325 millones durante su vida útil",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+          ]
+        },
+        {
+          "text": "El proyecto contempla la perforación de 1163 pozos en Vaca Muerta",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+          ]
+        },
+        {
+          "text": "El proyecto será desarrollado a través de una unión transitoria de empresas",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+          ]
+        },
+        {
+          "text": "La unión transitoria estará integrada por Shell Argentina, YPF, Pluspetrol y Gas y Petróleo del Neuquén",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+          ]
+        },
+        {
+          "text": "El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén",
+          "urls": [
+            "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+            "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/"
+          ]
+        },
+        {
+          "text": "El proyecto prevé la construcción de una planta de tratamiento de crudo y cuatro plantas compresoras",
+          "urls": [
+            "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+            "https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "YPF",
+          "claim": "El proyecto generará exportaciones por USD 52.325 millones durante su vida útil",
+          "sourceUrl": "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.perfil.com/economia/ypf-y-shell-presentaron-una-solicitud-de-rigi-por-usd-23.000-millones-en-vaca-muerta-aduZE2f3MeL8",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.cronista.com/economia-politica/vaca-muerta-ypf-presento-otro-proyecto-multimillonario-al-rigi/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/ypf-shell-pluspetrol-y-la-petrolera-de-neuquen-presentaron-un-rigi-por-us23068-millones-para-vaca-nid22122026/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.iprofesional.com/energia/473110-ypf-presenta-un-rigi-con-shell-y-pluspetrol-por-23068-millones-dolares-en-vaca-muerta",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/economia/2026/12/22/ypf-y-sus-socios-pidieron-ingresar-al-rigi-con-una-inversion-de-us23068-millones-en-vaca-muerta/",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  },
+  "api_errors": null
+}

@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "ts": "2026-12-23T13:59:17.056Z",
+    "slug": "llama-4-scout",
+    "model": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "cluster": "aafb829e",
+    "attempt": 1,
+    "mode": "prompt",
+    "useJsonSchema": true,
+    "http_status": 0,
+    "ok": false,
+    "latency_ms": 120003,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null,
+    "est_usd": null,
+    "est_neurons": null,
+    "shape": "api_error",
+    "exact_ok": false,
+    "exact_reason": "The operation was aborted due to timeout",
+    "verbatim_12_count": 0,
+    "max_run_len": 0,
+    "error": "The operation was aborted due to timeout"
+  },
+  "extracted_text": null,
+  "reasoning_len": 0,
+  "finish_reason": null,
+  "usage": null,
+  "audit": null,
+  "api_errors": "The operation was aborted due to timeout"
+}

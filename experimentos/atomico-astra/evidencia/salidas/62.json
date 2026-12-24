@@ -1,0 +1,517 @@
+{
+  "salida": {
+    "titular": "Murió Clint Eastwood a los 96 años, leyenda del cine y ganador del Oscar",
+    "comun": [
+      "Clint Eastwood murió a los 96 años.",
+      "Clint Eastwood era actor y director estadounidense.",
+      "La muerte de Clint Eastwood fue confirmada por una vocera de la familia.",
+      "Clint Eastwood ganó cuatro premios Oscar.",
+      "Clint Eastwood tuvo una carrera de más de seis décadas en la industria cinematográfica.",
+      "Clint Eastwood falleció en California.",
+      "Clint Eastwood murió este martes."
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "Clint Eastwood murió en su casa de Carmel, California, según confirmaron su familia al New York Times."
+      },
+      {
+        "quien": "tn",
+        "texto": "Clint Eastwood nació en San Francisco el 31 de mayo de 1930."
+      },
+      {
+        "quien": "tn",
+        "texto": "Clint Eastwood dirigió títulos recientes como Jurado No. 2."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Clint Eastwood vivía en California junto a su familia."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Clint Eastwood llevaba varios meses retirado de los sets."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Una portavoz de la familia también informó las circunstancias del fallecimiento de Clint Eastwood."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Clint Eastwood falleció en California tras siete décadas de trayectoria."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Clint Eastwood ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby."
+      },
+      {
+        "quien": "c5n",
+        "texto": "La familia de Clint Eastwood sugirió canalizar las muestras de afecto hacia organizaciones benéficas."
+      },
+      {
+        "quien": "c5n",
+        "texto": "La familia de Clint Eastwood confirmó que el funeral será privado."
+      },
+      {
+        "quien": "c5n",
+        "texto": "La familia de Clint Eastwood dijo que él 'se habría sentido honrado'."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Entre las películas más icónicas de Clint Eastwood se incluyen Harry el sucio y Gran Torino."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Clint Eastwood falleció en su rancho de California."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Clint Eastwood falleció por causas naturales."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Clint Eastwood tuvo una carrera de siete décadas."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Entre las películas de Clint Eastwood se incluyen Harry el Sucio, Sin perdón y Los Puentes de Madison."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Clint Eastwood falleció este martes por causas naturales."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Susie Arons, portavoz de la familia, confirmó que el actor murió en su rancho de Carmel, California, según informó la agencia Reuters."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Clint Eastwood dirigió el drama judicial Jurado N°2 en 2024."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Clint Eastwood dirigió y protagonizó Cry Macho tres años antes."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Clint Eastwood ganó dos premios Oscar por la producción y dirección de Sin perdón (1992) y otros dos por desempeñar las mismas funciones en Million Dollar Baby (2004)."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Clint Eastwood recibió otras siete nominaciones a los premios de la Academia."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Clint Eastwood fue distinguido por el conjunto de su trayectoria."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Clint Eastwood fue elegido alcalde de Carmel en 1986."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Clint Eastwood tuvo más de 11 nominaciones a los premios Oscar."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Clint Eastwood falleció este martes en su casa de Carmel-by-the-Sea acompañado de sus seres queridos."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Murió Clint Eastwood a los 96 años, leyenda del cine y ganador del Oscar",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Murió Clint Eastwood a los 96 años, leyenda del cine y ganador del Oscar"
+    },
+    "C0": {
+      "original": "Clint Eastwood murió a los 96 años.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood murió a los 96 años."
+    },
+    "C1": {
+      "original": "Clint Eastwood era actor y director estadounidense.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood era actor y director estadounidense."
+    },
+    "C2": {
+      "original": "La muerte de Clint Eastwood fue confirmada por una vocera de la familia.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La muerte de Clint Eastwood fue confirmada por una vocera de la familia."
+    },
+    "C3": {
+      "original": "Clint Eastwood ganó cuatro premios Oscar.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood ganó cuatro premios Oscar."
+    },
+    "C4": {
+      "original": "Clint Eastwood tuvo una carrera de más de seis décadas en la industria cinematográfica.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood tuvo una carrera de más de seis décadas en la industria cinematográfica."
+    },
+    "C5": {
+      "original": "Clint Eastwood falleció en California.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood falleció en California."
+    },
+    "C6": {
+      "original": "Clint Eastwood murió este martes.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood murió este martes."
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "Clint Eastwood murió en su casa de Carmel, California, según confirmaron su familia al New York Times."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood murió en su casa de Carmel, California, según confirmaron su familia al New York Times."
+    },
+    "D1": {
+      "original": {
+        "quien": "tn",
+        "texto": "Clint Eastwood nació en San Francisco el 31 de mayo de 1930."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood nació en San Francisco el 31 de mayo de 1930."
+    },
+    "D2": {
+      "original": {
+        "quien": "tn",
+        "texto": "Clint Eastwood dirigió títulos recientes como Jurado No. 2."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood dirigió títulos recientes como Jurado No. 2."
+    },
+    "D3": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Clint Eastwood vivía en California junto a su familia."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood vivía en California junto a su familia."
+    },
+    "D4": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Clint Eastwood llevaba varios meses retirado de los sets."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood llevaba varios meses retirado de los sets."
+    },
+    "D5": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Una portavoz de la familia también informó las circunstancias del fallecimiento de Clint Eastwood."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Una portavoz de la familia también informó las circunstancias del fallecimiento de Clint Eastwood."
+    },
+    "D6": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Clint Eastwood falleció en California tras siete décadas de trayectoria."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood falleció en California tras siete décadas de trayectoria."
+    },
+    "D7": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Clint Eastwood ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood ganó cuatro premios Oscar por Los imperdonables y Million Dollar Baby."
+    },
+    "D8": {
+      "original": {
+        "quien": "c5n",
+        "texto": "La familia de Clint Eastwood sugirió canalizar las muestras de afecto hacia organizaciones benéficas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La familia de Clint Eastwood sugirió canalizar las muestras de afecto hacia organizaciones benéficas."
+    },
+    "D9": {
+      "original": {
+        "quien": "c5n",
+        "texto": "La familia de Clint Eastwood confirmó que el funeral será privado."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La familia de Clint Eastwood confirmó que el funeral será privado."
+    },
+    "D10": {
+      "original": {
+        "quien": "c5n",
+        "texto": "La familia de Clint Eastwood dijo que él 'se habría sentido honrado'."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La familia de Clint Eastwood dijo que él 'se habría sentido honrado'."
+    },
+    "D11": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Clint Eastwood dirigió y actuó en sus últimos días."
+      },
+      "estados": [
+        "sin_respaldo",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D12": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Entre las películas más icónicas de Clint Eastwood se incluyen Harry el sucio y Gran Torino."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Entre las películas más icónicas de Clint Eastwood se incluyen Harry el sucio y Gran Torino."
+    },
+    "D13": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Clint Eastwood falleció en su rancho de California."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood falleció en su rancho de California."
+    },
+    "D14": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Clint Eastwood falleció por causas naturales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood falleció por causas naturales."
+    },
+    "D15": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Clint Eastwood tuvo una carrera de siete décadas."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood tuvo una carrera de siete décadas."
+    },
+    "D16": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Entre las películas de Clint Eastwood se incluyen Harry el Sucio, Sin perdón y Los Puentes de Madison."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Entre las películas de Clint Eastwood se incluyen Harry el Sucio, Sin perdón y Los Puentes de Madison."
+    },
+    "D17": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Clint Eastwood falleció este martes por causas naturales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood falleció este martes por causas naturales."
+    },
+    "D18": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Susie Arons, portavoz de la familia, confirmó que el actor murió en su rancho de Carmel, California, según informó la agencia Reuters."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Susie Arons, portavoz de la familia, confirmó que el actor murió en su rancho de Carmel, California, según informó la agencia Reuters."
+    },
+    "D19": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Clint Eastwood dirigió el drama judicial Jurado N°2 en 2024."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood dirigió el drama judicial Jurado N°2 en 2024."
+    },
+    "D20": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Clint Eastwood dirigió y protagonizó Cry Macho tres años antes."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood dirigió y protagonizó Cry Macho tres años antes."
+    },
+    "D21": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Clint Eastwood ganó dos premios Oscar por la producción y dirección de Sin perdón (1992) y otros dos por desempeñar las mismas funciones en Million Dollar Baby (2004)."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood ganó dos premios Oscar por la producción y dirección de Sin perdón (1992) y otros dos por desempeñar las mismas funciones en Million Dollar Baby (2004)."
+    },
+    "D22": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Clint Eastwood recibió otras siete nominaciones a los premios de la Academia."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood recibió otras siete nominaciones a los premios de la Academia."
+    },
+    "D23": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Clint Eastwood fue distinguido por el conjunto de su trayectoria."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood fue distinguido por el conjunto de su trayectoria."
+    },
+    "D24": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Clint Eastwood fue elegido alcalde de Carmel en 1986."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood fue elegido alcalde de Carmel en 1986."
+    },
+    "D25": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Clint Eastwood tuvo más de 11 nominaciones a los premios Oscar."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood tuvo más de 11 nominaciones a los premios Oscar."
+    },
+    "D26": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Clint Eastwood falleció este martes en su casa de Carmel-by-the-Sea acompañado de sus seres queridos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood falleció este martes en su casa de Carmel-by-the-Sea acompañado de sus seres queridos."
+    }
+  }
+}

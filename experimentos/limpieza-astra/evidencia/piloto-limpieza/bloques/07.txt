@@ -1,0 +1,42 @@
+===== ORIGEN 7 2754aecc llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: El Gobierno concretó la privatización de Aysa y recibirá US$340 millones
+COMUN (3):
+- El Gobierno concretó la privatización de Aysa
+- El Estado vendió el 90% de las acciones de la empresa
+- El Tesoro nacional recibirá recursos frescos para aliviar obligaciones financieras inmediatas
+DIFERENCIAS (7):
+- [tn] La privatización de Aysa le permitirá al Tesoro incorporar US$340,2 millones
+- [clarin] Los empresarios, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años
+- [Luis Caputo] Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional
+- [c5n] Representa un hito que redundará en más obras y un mejor servicio
+- [tn] Aysa designó nuevas autoridades y Emilio Basavilbaso como Presidente y Maximiliano Kassai como CEO
+- [tn] La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero
+-- DESPUES deepseek-v4.1-flash-1214 llamada 7 fin=stop --
+TITULAR: El Gobierno concretó la privatización de Aysa y recibirá US$340 millones
+COMUN (2):
+- El Gobierno concretó la privatización de Aysa
+- El Estado vendió el 90% de las acciones de la empresa
+DIFERENCIAS (8):
+- [tn] La privatización de Aysa le permitirá al Tesoro incorporar US$340,2 millones
+- [clarin] Los empresarios, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años
+- [Luis Caputo] Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional
+- [c5n] Representa un hito que redundará en más obras y un mejor servicio
+- [tn] Aysa designó nuevas autoridades y Emilio Basavilbaso como Presidente y Maximiliano Kassai como CEO
+- [tn] La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero
+- [iprofesional] El Tesoro nacional recibirá recursos frescos para aliviar obligaciones financieras inmediatas
+-- DESPUES gemma-4-26b-a4b-it llamada 71 fin=stop --
+TITULAR: El Gobierno concretó la privatización de Aysa y recibirá US$340 millones
+COMUN (2):
+- El Gobierno concretó la privatización de Aysa
+- El Estado vendió el 90% de las acciones de la empresa
+DIFERENCIAS (7):
+- [tn] La privatización de Aysa le permitirá al Tesoro incorporar US$340,2 millones
+- [clarin] Los empresarios, entre ellos Walter Román y Mauricio Filiberti, quedan con el servicio por los próximos 30 años
+- [Luis Caputo] Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional
+- [c5n] Representa un hito que redundará en más obras y un mejor servicio
+- [tn] Aysa designó nuevas autoridades y Emilio Basavilbaso como Presidente y Maximiliano Kassai como CEO
+- [tn] La firma se llamará Compañía Aguas del Plata S.A. (CAPSA)
+- [ambito] Los fondos se destinarán a afrontar vencimientos de deuda en enero

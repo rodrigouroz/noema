@@ -1,0 +1,104 @@
+{
+  "salida": {
+    "titular": "El calentamiento del océano Pacífico ecuatorial es una característica del fenómeno",
+    "comun": [
+      "El calentamiento del océano Pacífico ecuatorial es una característica del fenómeno"
+    ],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados"
+      },
+      {
+        "quien": "perfil",
+        "texto": "En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA"
+      },
+      {
+        "quien": "Inti Bonomo",
+        "texto": "El pico va a ser en diciembre"
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El licenciado analizó la relación entre la nubosidad persistente y las temperaturas frescas de octubre"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El Niño alcanza su pico y tendrá impacto en la Argentina",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "reemplazo desde común",
+      "alerta": "pronostico_o_opinion",
+      "texto": "El calentamiento del océano Pacífico ecuatorial es una característica del fenómeno"
+    },
+    "C0": {
+      "original": "El fenómeno de El Niño se prolongará durante 2027",
+      "estados": [
+        "parcial",
+        "parcial"
+      ],
+      "accion": "pendiente",
+      "alerta": "pronostico_o_opinion"
+    },
+    "C1": {
+      "original": "El calentamiento del océano Pacífico ecuatorial es una característica del fenómeno",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El calentamiento del océano Pacífico ecuatorial es una característica del fenómeno"
+    },
+    "D0": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las temperaturas del Pacífico ecuatorial registraron anomalías de hasta nueve grados"
+    },
+    "D1": {
+      "original": {
+        "quien": "perfil",
+        "texto": "En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En Argentina anticipan más lluvias y ríos crecidos en el Litoral y sequías en el NOA"
+    },
+    "D2": {
+      "original": {
+        "quien": "Inti Bonomo",
+        "texto": "El pico va a ser en diciembre"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El pico va a ser en diciembre"
+    },
+    "D3": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El licenciado analizó la relación entre la nubosidad persistente y las temperaturas frescas de octubre"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El licenciado analizó la relación entre la nubosidad persistente y las temperaturas frescas de octubre"
+    }
+  }
+}

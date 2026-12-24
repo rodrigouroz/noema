@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "ts": "2026-12-23T14:03:56.454Z",
+    "slug": "gpt-oss-120b",
+    "model": "@cf/openai/gpt-oss-120b",
+    "cluster": "f48edad7",
+    "attempt": 1,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 34955,
+    "input_tokens": 1084,
+    "output_tokens": 1464,
+    "total_tokens": 2548,
+    "est_usd": 0.0014774,
+    "est_neurons": 134.3090909090909,
+    "shape": "choices_message_content",
+    "reasoning_len": 2916,
+    "finish_reason": "stop",
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "exact_ok": true,
+    "exact_reason": null,
+    "verbatim_12_count": 0,
+    "max_run_len": 10
+  },
+  "extracted_text": "{\n  \"headline\": \"EE.UU. ejecuta entrenamientos militares cerca de Guantánamo mientras aumenta la tensión con Cuba\",\n  \"sharedFacts\": [\n    {\n      \"text\": \"El Comando Sur de EE.UU. está realizando entrenamientos marítimos y anfibios en aguas del Caribe, en las proximidades de la base naval estadounidense de la bahía de Guantánamo, Cuba.\",\n      \"urls\": [\n        \"https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html\",\n        \"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\",\n        \"https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546\",\n        \"https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/\"\n      ]\n    }\n  ],\n  \"attributedClaims\": [\n    {\n      \"source\": \"TN\",\n      \"claim\": \"El presidente de EE.UU., Donald Trump, dijo que ocurrirá “algo muy espectacular y positivo” en Cuba en los próximos dos años o antes.\",\n      \"sourceUrl\": \"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\"\n    },\n    {\n      \"source\": \"TN\",\n      \"claim\": \"El presidente cubano, Miguel Díaz‑Canel, advirtió que cualquier agresor enfrentará “el infierno en la tierra”.\",\n      \"sourceUrl\": \"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\"\n    }\n  ],\n  \"tones\": [\n    {\n      \"url\": \"https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546\",\n      \"tone\": \"descriptivo\"\n    },\n    {\n      \"url\": \"https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/\",\n      \"tone\": \"descriptivo\"\n    }\n  ]\n}",
+  "reasoning_len": 2916,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1084,
+    "completion_tokens": 1464,
+    "total_tokens": 2548,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 134.30886840820312
+  },
+  "audit": {
+    "exact_ok": true,
+    "exact_reason": null,
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 10,
+    "max_run_span": "de la base naval estadounidense de la bahia de guantanamo",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 4
+    },
+    "output": {
+      "headline": "EE.UU. ejecuta entrenamientos militares cerca de Guantánamo mientras aumenta la tensión con Cuba",
+      "sharedFacts": [
+        {
+          "text": "El Comando Sur de EE.UU. está realizando entrenamientos marítimos y anfibios en aguas del Caribe, en las proximidades de la base naval estadounidense de la bahía de Guantánamo, Cuba.",
+          "urls": [
+            "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+            "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+            "https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546",
+            "https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "TN",
+          "claim": "El presidente de EE.UU., Donald Trump, dijo que ocurrirá “algo muy espectacular y positivo” en Cuba en los próximos dos años o antes.",
+          "sourceUrl": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/"
+        },
+        {
+          "source": "TN",
+          "claim": "El presidente cubano, Miguel Díaz‑Canel, advirtió que cualquier agresor enfrentará “el infierno en la tierra”.",
+          "sourceUrl": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.clarin.com/mundo/estados-unidos-anuncio-ejercicios-militares-cerca-cuba-pleno-aumento-tension-bilateral_0_vKc5aDz8y1.html",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://tn.com.ar/internacional/2026/12/22/fuerzas-militares-de-eeuu-realizan-ejercicios-cerca-de-cuba-en-medio-de-la-creciente-tension-con-el-gobierno-de-diaz-canel/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.eldestapeweb.com/internacionales/despliegue-caribe-dispara-alertas-habana-estados-unidos-refuerza-guantanamo-hace-maniobras-cercanias-20261222185546",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/22/eeuu-realiza-ejercicios-militares-cerca-de-cuba-en-pleno-aumento-de-la-tension/",
+          "tone": "descriptivo"
+        }
+      ]
+    }
+  }
+}

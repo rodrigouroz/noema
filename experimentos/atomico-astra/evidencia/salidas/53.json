@@ -1,0 +1,114 @@
+{
+  "salida": {
+    "titular": "Falleció Jorge Bocacci, presentador de Titanes en el Ring y referente del tango",
+    "comun": [
+      "Jorge Bocacci falleció a los 81 años.",
+      "El fallecido fue el presentador del programa Titanes en el Ring.",
+      "Bocacci fue un referente de la difusión del tango en la radio."
+    ],
+    "diferencias": [
+      {
+        "quien": "clarin",
+        "texto": "Estaba internado en la ciudad de Mar de Ajó tras atravesar problemas de salud."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Su trayectoria abarca más de medio siglo."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Estaba internado desde hacía semanas en el Hospital de Mar de Ajó."
+      },
+      {
+        "quien": "perfil",
+        "texto": "Llegó a la popularidad junto a Martín Karadagián."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Falleció Jorge Bocacci, presentador de Titanes en el Ring y referente del tango",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Falleció Jorge Bocacci, presentador de Titanes en el Ring y referente del tango"
+    },
+    "C0": {
+      "original": "Jorge Bocacci falleció a los 81 años.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Jorge Bocacci falleció a los 81 años."
+    },
+    "C1": {
+      "original": "El fallecido fue el presentador del programa Titanes en el Ring.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El fallecido fue el presentador del programa Titanes en el Ring."
+    },
+    "C2": {
+      "original": "Bocacci fue un referente de la difusión del tango en la radio.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Bocacci fue un referente de la difusión del tango en la radio."
+    },
+    "D0": {
+      "original": {
+        "quien": "clarin",
+        "texto": "Estaba internado en la ciudad de Mar de Ajó tras atravesar problemas de salud."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Estaba internado en la ciudad de Mar de Ajó tras atravesar problemas de salud."
+    },
+    "D1": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Su trayectoria abarca más de medio siglo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Su trayectoria abarca más de medio siglo."
+    },
+    "D2": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Estaba internado desde hacía semanas en el Hospital de Mar de Ajó."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Estaba internado desde hacía semanas en el Hospital de Mar de Ajó."
+    },
+    "D3": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Llegó a la popularidad junto a Martín Karadagián."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Llegó a la popularidad junto a Martín Karadagián."
+    }
+  }
+}

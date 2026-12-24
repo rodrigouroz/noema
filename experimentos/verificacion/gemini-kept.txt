@@ -1,0 +1,307 @@
+== 00f4950a A llama-3. core=True hl=True
+  T: Senadores de La Libertad Avanza celebran con tragos y guitarra tras sesión fallida
+  H: Los senadores de La Libertad Avanza se fueron a tomar tragos y cantar zambas después de la sesión fallida
+  H: Patricia Bullrich no se sumó a la ronda de tragos y guitarreada de su bloque
+== 00f4950a B gemma-4- core=True hl=True
+  T: Senadores de La Libertad Avanza almorzaron en un bodegón tras la caída de la sesión en el Senado
+  H: Los senadores de La Libertad Avanza almorzaron en el restaurante El Tropezón, ubicado cerca del Congreso, tras no alcanzar el quórum para tratar el acuerdo comercial con Estados Unidos.
+== 00f4950a C deepseek core=True hl=True
+  T: Senadores libertarios se reunieron en un bodegón tras la sesión fallida por el acuerdo comercial con EE.UU.
+  H: Los senadores de La Libertad Avanza se reunieron en el bodegón El Tropezón, a la vuelta del Congreso, después de que no alcanzara el quórum para tratar el acuerdo comercial con Estados Unidos.
+  H: En el encuentro hubo tragos y una guitarreada, y la jefa del bloque, Patricia Bullrich, no participó.
+== 00f4950a D mistral- core=True hl=True
+  T: Senadores de La Libertad Avanza y oficialistas se reunieron en bodegones tras sesión fallida
+  H: Los senadores de La Libertad Avanza se reunieron en un bodegón tras la sesión fallida en la que no pudieron aprobar el acuerdo comercial con EEUU.
+  H: Patricia Bullrich no asistió al almuerzo del bloque oficialista.
+  V: Joaquín Benegas Lynch | Los senadores libertarios tocaron la guitarra y cantaron zambas.
+== 14c31d5b A gemma-4- core=True hl=True
+  T: Murió el actor y director Clint Eastwood a los 96 años
+  H: El actor y director estadounidense Clint Eastwood falleció a los 96 años en su residencia de California.
+  H: La trayectoria de Eastwood en la industria cinematográfica se extendió por más de seis décadas.
+== 14c31d5b B llama-3. core=True hl=True
+  T: Murió Clint Eastwood a los 96 años
+  H: Clint Eastwood murió a los 96 años
+  H: La muerte de Clint Eastwood fue confirmada por su familia
+  H: Clint Eastwood falleció en su casa de Carmel, California
+== 14c31d5b C mistral- core=False hl=False
+  T: Murió Clint Eastwood, leyenda de Hollywood, a los 96 años
+  H: El actor y director estadounidense tenía una carrera de más de seis décadas en la industria cinematográfica.
+  H: Eastwood ganó cuatro premios Oscar a lo largo de su carrera.
+  V: Susie Arons | El actor murió en su rancho de Carmel, California, por causas naturales.
+== 14c31d5b D deepseek core=True hl=True
+  T: Murió Clint Eastwood a los 96 años
+  H: Clint Eastwood murió a los 96 años en California.
+  H: La muerte fue confirmada por una vocera de la familia.
+  V: Susie Arons, portavoz de la familia | Falleció este martes por causas naturales en su rancho de Carmel, California.
+== 2754aecc A gemma-4- core=True hl=False
+  T: El Gobierno concretó la privatización de AySA por US$340 millones
+  H: El Gobierno nacional concretó la venta del 90% de las acciones de Agua y Saneamientos Argentinos (AySA) al sector privado.
+  V: Luis Caputo | Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional.
+== 2754aecc B llama-3. core=True hl=True
+  T: Gobierno concreta privatización de Aysa por US$340 millones
+  H: El Gobierno concretó la privatización de Aysa y recibirá US$340 millones
+  H: El Estado vendió el 90% de las acciones de la empresa de agua y cloacas
+  H: Los fondos se destinarán a afrontar vencimientos de deuda
+== 2754aecc C mistral- core=True hl=False
+  T: El Gobierno concretó la privatización de Aysa y recibirá US$340 millones
+  H: El Gobierno concretó la privatización de Aysa y vendió el 90% de las acciones a manos privadas.
+  V: Luis Caputo | Este es un paso más en el programa de privatizaciones que lleva adelante el Gobierno Nacional.
+== 2754aecc D deepseek core=True hl=True
+  T: El Gobierno concretó la privatización de AySA y recibirá US$340 millones
+  H: El Gobierno concretó la privatización de AySA y recibirá US$340 millones.
+  H: El Estado transfirió el 90% de las acciones de la compañía a un consorcio privado.
+  V: ámbito | Los fondos se destinarán a cubrir vencimientos de deuda en enero.
+  V: iProfesional | El Tesoro nacional recibirá recursos frescos tras la venta mayoritaria de Aysa, destinados a aliviar obligaciones financieras inmediatas.
+== 27817b2c A deepseek core=True hl=True
+  T: Diputados convirtió en ley la reforma de cabotaje y Marina Mercante que abre el transporte a buques extranjeros
+  H: La Cámara de Diputados aprobó este martes con 137 votos afirmativos, 102 negativos y 2 abstenciones la reforma de la ley de Marina Mercante y cabotaje que impulsa el Gobierno nacional.
+  H: La nueva ley habilita a embarcaciones de bandera extranjera a operar en el transporte marítimo y fluvial entre puertos argentinos.
+  V: promotores del proyecto | Los promotores del proyecto sostienen que se abaratarían costos logísticos al habilitar la circulación de buques con banderas extranjeras.
+  V: gremios marítimos | El Gobierno busca bajar costos logísticos, pero los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.
+  V: Ciara-CEC | Desde Ciara-CEC celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca.
+== 27817b2c B llama-3. core=True hl=True
+  T: Diputados aprueban reforma de Marina Mercante y cabotaje
+  H: La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante que impulsa el Gobierno nacional
+  H: La reforma habilita a los buques de bandera extranjera a competir con la flota nacional en el transporte marítimo y fluvial dentro del país
+  H: La propuesta reunió 137 votos afirmativos, 102 rechazos y dos abstenciones
+  V: Gremios marítimos | Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional
+== 27817b2c C gemma-4- core=True hl=True
+  T: Diputados aprobó la reforma de la Marina Mercante que habilita el cabotaje a buques extranjeros
+  H: La Cámara de Diputados sancionó la nueva ley de Cabotaje, Marina Mercante y Admisión Temporaria con 137 votos afirmativos, 102 negativos y 2 abstenciones.
+  V: Promotores del proyecto | La apertura del cabotaje a buques extranjeros busca abaratar los costos logísticos.
+  V: Ciara-CEC | La reforma es celebrada porque abre el cabotaje, reduce costos operativos y brinda herramientas para el crecimiento de la flota nacional.
+  V: Gremios marítimos | La medida es rechazada por su impacto en el empleo nacional.
+== 27817b2c D mistral- core=True hl=True
+  T: Diputados aprobó la reforma de Sturzenegger a la Marina Mercante
+  H: La Cámara de Diputados aprobó este martes la reforma de la ley de Marina Mercante que permite la apertura del cabotaje a embarcaciones de bandera extranjera.
+  H: La iniciativa obtuvo 137 votos afirmativos, 102 negativos y 2 abstenciones.
+  V: Los gremios marítimos | Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.
+== 6692d760 A deepseek core=True hl=True
+  T: Corte Suprema declara inconstitucional cláusula que habilitaba noveno mandato de Insfrán en Formosa
+  H: La Corte Suprema de Justicia declaró por unanimidad la inconstitucionalidad de la cláusula transitoria cuarta de la Constitución de Formosa, incorporada en la reforma de 2025, que habilitaba a Gildo Insfrán a postularse para un noveno mandato consecutivo en las elecciones de 2027.
+  H: El fallo, adoptado por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti, consideró que la cláusula vulnera el principio republicano de gobierno consagrado en la Constitución Nacional.
+  H: Insfrán cuestionó la decisión y afirmó que condiciona el escenario electoral de 2027 con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino.
+== 6692d760 B llama-3. core=True hl=True
+  T: Corte Suprema falla contra Gildo Insfrán y le impide postularse para noveno mandato en Formosa
+  H: La Corte Suprema de Justicia declaró inconstitucional la cláusula transitoria cuarta de la Constitución de Formosa que permitía a Gildo Insfrán postularse para un noveno mandato consecutivo
+  H: El fallo se produjo después de que el procurador general interino de la Nación, Eduardo Casal, dictaminara en contra de la posibilidad de una nueva reelección del mandatario formoseño
+  H: La decisión de la Corte Suprema fue unánime y consideró que la cláusula transitoria atentaba contra el principio republicano de gobierno consagrado en la Constitución Nacional
+  V: Gildo Insfrán | Consideramos que lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino
+== 6692d760 C gemma-4- core=True hl=True
+  T: La Corte Suprema declaró inconstitucional la cláusula que habilitaba la reelección de Gildo Insfrán en Formosa
+  H: La Corte Suprema de Justicia declaró la inconstitucionalidad de la cláusula transitoria cuarta de la Constitución de Formosa, la cual permitía al gobernador Gildo Insfrán postularse para un noveno mandato consecutivo en las elecciones de 2027.
+  H: El fallo unánime de los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti sostuvo que la disposición vulneraba el principio republicano de gobierno y la Constitución Nacional.
+== 6692d760 D mistral- core=True hl=True
+  T: La Corte Suprema impide a Gildo Insfrán postularse para un noveno mandato en Formosa
+  H: La Corte Suprema de Justicia falló contra Gildo Insfrán y determinó que no podrá competir por un noveno mandato consecutivo en las elecciones de 2027.
+  H: La decisión se basó en la inconstitucionalidad de la Cláusula Transitoria Cuarta de la Constitución de Formosa, incorporada durante la reforma de 2025.
+  H: El procurador general interino de la Nación, Eduardo Casal, dictaminó en contra de la posibilidad de una nueva reelección del mandatario formoseño.
+== 797abecf A gemma-4- core=True hl=False
+  T: Condenaron a seis profesionales por la muerte de Diego Maradona
+  H: El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a Leopoldo Luque a diez años de prisión e inhabilitación por homicidio simple con dolo eventual.
+  H: La sentencia fue dictada de forma unánime por los jueces Alberto Gaig, Alberto Ortolani y Pablo Rolón.
+== 797abecf B deepseek core=True hl=True
+  T: Condenaron a seis acusados por la muerte de Diego Maradona; Luque recibió diez años de prisión
+  H: El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis acusados por la muerte de Diego Maradona, entre ellos el neurocirujano Leopoldo Luque, quien recibió diez años de prisión.
+== 797abecf C mistral- core=True hl=True
+  T: Condenan a seis profesionales por la muerte de Diego Maradona
+  H: El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a seis profesionales por la muerte de Diego Maradona.
+  H: El neurocirujano Leopoldo Luque recibió una pena de diez años de prisión e inhabilitación por diez años para ejercer la medicina.
+  H: La psiquiatra Agustina Cosachov fue condenada a nueve años de prisión e inhabilitación por nueve años.
+== 797abecf D llama-3. core=True hl=True
+  T: Condenan a Leopoldo Luque a 10 años de prisión por la muerte de Diego Maradona
+  H: Leopoldo Luque fue condenado a 10 años de prisión por la muerte de Diego Maradona
+  H: La psiquiatra Agustina Cosachov fue condenada a 9 años de prisión
+== 7c48c59d A gemma-4- core=True hl=True
+  T: El dólar oficial cotiza a $1605 para la compra y $1655 para la venta este miércoles 23 de diciembre
+  H: El dólar oficial opera este miércoles 23 de diciembre a $1605 para la compra y $1655 para la venta en las pantallas del Banco Nación.
+  H: El dólar blue se ofrece a $1685 para la compra y $1705 para la venta en la jornada de este miércoles.
+== 7c48c59d B llama-3. core=True hl=False
+  T: Dólar blue y oficial: cotizaciones del miércoles 23 de diciembre
+  H: El dólar blue cotiza a $1685 para la compra y $1705 para la venta
+  H: El dólar oficial cotiza estable a $1605 para la compra y $1655 para la venta
+  V: Cronista | El dólar blue se ubica $25 por encima del valor en el que arrancó diciembre
+  V: Cronista | El dólar oficial acumula una suba de $25 en lo que va de diciembre
+== 7c48c59d C deepseek core=True hl=True
+  T: Dólar oficial cotiza estable a $1655 y el blue se ofrece a $1705 este miércoles 23 de diciembre
+  H: El dólar oficial cotiza estable a $1605 para la compra y $1655 para la venta en el Banco Nación este miércoles 23 de diciembre.
+  H: El dólar blue se ofrece a $1685 para la compra y $1705 para la venta en la Ciudad de Buenos Aires este miércoles 23 de diciembre.
+  V: cronista | La brecha entre el blue y el oficial es de 3,32%.
+  V: cronista | La brecha entre el blue y el oficial es de 3,02%.
+== 7c48c59d D mistral- core=True hl=False
+  T: El dólar blue baja $5 y se ofrece a $1705 para la venta este miércoles 23 de diciembre
+  H: El dólar oficial cotiza estable a $1605 para la compra y $1655 para la venta en el Banco Nación.
+  H: El dólar mayorista se ubica en $1651,70 para la venta, aún lejos del tope de la banda cambiaria que el BCRA fija hoy en $2021,49.
+  V: Cronista | La brecha entre el dólar blue y el oficial es de 3,32%.
+  V: Cronista | La brecha entre el dólar blue y el oficial es de 3,02%.
+== 911d6b30 A gemma-4- core=True hl=True
+  T: YPF y sus socios solicitaron adhesión al RIGI por USD 23.068 millones para desarrollar áreas en Vaca Muerta
+  H: YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al Régimen de Incentivo para Grandes Inversiones (RIGI) para el desarrollo de las áreas La Escalonada y Rincón la Ceniza, en Vaca Muerta, con una inversión prevista de USD 23.068 millones entre 2026 y 2051.
+  H: El proyecto, que se ejecutará mediante una Unión Transitoria con participaciones de Shell Argentina (45%), YPF (25%), Pluspetrol (20%) y Gas y Petróleo del Neuquén (10%), contempla la perforación de 1.163 pozos y una superficie de 463 kilómetros cuadrados.
+== 911d6b30 B mistral- core=True hl=True
+  T: YPF y socios presentan proyecto de USD 23.068 millones en Vaca Muerta
+  H: YPF, Shell, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al Régimen de Incentivo para Grandes Inversiones (RIGI) para desarrollar las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta.
+  H: El proyecto contempla una inversión de USD 23.068 millones entre 2026 y 2051.
+  H: El proyecto prevé la perforación de 1.163 pozos y la generación de 4.200 puestos de trabajo directos.
+== 911d6b30 C llama-3. core=True hl=True
+  T: YPF y socios presentan proyecto en Vaca Muerta con inversión de USD 23.068 millones
+  H: YPF y socios presentaron un proyecto en Vaca Muerta con una inversión de USD 23.068 millones
+  H: El proyecto prevé la generación de exportaciones por USD 52.325 millones
+  H: El proyecto abarca una superficie de 463 kilómetros cuadrados en la provincia de Neuquén
+== 911d6b30 D deepseek core=True hl=False
+  T: YPF y socios presentaron solicitud al RIGI por US$23.068 millones para dos áreas de Vaca Muerta
+  H: YPF, Shell Argentina, Pluspetrol y Gas y Petróleo del Neuquén presentaron una solicitud de adhesión al RIGI para desarrollar las áreas La Escalonada y Rincón la Ceniza, en Vaca Muerta, con una inversión prevista de US$23.068 millones entre 2026 y 2051.
+  H: El proyecto abarca 463 kilómetros cuadrados en Neuquén y será desarrollado mediante una unión transitoria integrada por Shell Argentina (45%), YPF (25%), Pluspetrol (20%) y Gas y Petróleo del Neuquén (10%).
+== aafb829e A deepseek core=True hl=True
+  T: AySA pasó a manos privadas: CAPSA asumió la concesión por 30 años con compromiso de inversión de US$2.000 millones
+  H: Compañía Aguas del Plata SA (CAPSA), consorcio integrado por Rowing y Transclor, asumió la conducción de AySA tras pagar US$340,2 millones por el 90% de las acciones, mientras el 10% restante quedó en manos de los trabajadores.
+  H: La concesión se firmó por 30 años con opción a otros 10, y el nuevo operador se comprometió a invertir US$2.000 millones en el período 2027-2031.
+  H: Emilio Basavilbaso será el presidente de la empresa y Maximiliano Kassai el CEO.
+== aafb829e B llama-3. core=False hl=True
+  T: AySA pasa a manos privadas con un plan de inversión de u$s 2000 millones
+  H: El Gobierno concretó la privatización de la empresa de agua del AMBA por u$s 340 millones.
+  H: Compañía Aguas del Plata SA (CAPSA) asume con un compromiso de inversión de u$s 2000 millones para el período 2027-2031.
+  H: El consorcio integrado por grupo Rowing del empresario Walter Román y Transclor de Mauricio Filiberti tomó posesión de la empresa que tiene más de 10 millones de usuarios en el Área Metropolitana de Buenos Aires (AMBA).
+  V: Luis Caputo | Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA
+== aafb829e C gemma-4- core=True hl=True
+  T: El Gobierno privatizó el 90% de AySA por u$s 340 millones
+  H: El consorcio Compañía Aguas del Plata SA (CAPSA), integrado por el grupo Rowing y Transclor, adquirió el 90% de las acciones de AySA por un monto de u$s 340 millones.
+  H: La nueva concesión se estableció por un período de 30 años, con la posibilidad de una prórroga por 10 años adicionales.
+  H: El nuevo operador asumió un compromiso de inversión de u$s 2.000 millones para el período 2027-2031.
+  V: Luis Caputo | Entre 2027 y 2031, el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA.
+== aafb829e D mistral- core=True hl=True
+  T: AySA pasa a manos privadas tras ser vendida por u$s 340 millones
+  H: El Gobierno concretó la privatización de AySA, la empresa de agua del Área Metropolitana de Buenos Aires (AMBA), por u$s 340 millones.
+  H: La concesión de AySA fue adjudicada a Compañía Aguas del Plata SA (CAPSA) por 30 años, con opción a una prórroga de otros 10 años.
+  V: Luis Caputo | El ministro de Economía, Luis Caputo, destacó que el nuevo operador deberá ejecutar un Plan de Acción obligatorio de $2,89 billones (a valores de diciembre de 2025, sin IVA), equivalente a más de USD 2.000 millones en obras de infraestructura para el AMBA.
+== c26acb22 A mistral- core=True hl=True
+  T: El Gobierno confirmó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027
+  H: El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas que cobran a través de la ANSES en enero de 2027.
+  H: El bono se pagará junto con los haberes del primer mes de 2027 y tendrá carácter no remunerativo, no estará sujeto a descuentos y no se computará para otros conceptos.
+  H: El bono completo de $70.000 será para quienes perciban un ingreso igual o inferior al haber mínimo garantizado.
+  V: iprofesional | El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM) y a los titulares de pensiones no contributivas con ingresos mínimos.
+  V: NA | El decreto aclaró que el cálculo contempla el conjunto de las prestaciones de cada persona y no solo una jubilación o pensión individual.
+  V: TN | El bono se otorga para mantener el poder adquisitivo de las prestaciones previsionales de los adultos mayores.
+== c26acb22 B gemma-4- core=True hl=True
+  T: El Gobierno oficializó el pago de un bono de hasta $70.000 para jubilados y pensionados en enero de 2027
+  H: El Gobierno nacional confirmó mediante el Decreto 1524/2026 el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de pensiones no contributivas de la ANSES en enero de 2027.
+  H: El beneficio alcanzará a beneficiarios de la PUAM, pensiones no contributivas por vejez, invalidez, madres de siete hijos o más y otras pensiones graciables.
+  H: Los titulares que perciban un ingreso igual o inferior al haber mínimo garantizado cobrarán el monto íntegro de $70.000.
+  V: eldestape | El Gobierno volvió a congelar el bono de $70.000 para jubilados en enero, cuando debería ser más del triple.
+== c26acb22 C deepseek core=True hl=True
+  T: Gobierno confirmó bono de hasta $70.000 para jubilados y pensionados en enero de 2027
+  H: El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados, pensionados y titulares de prestaciones no contributivas que cobran a través de la ANSES, que se abonará en enero de 2027.
+  H: El bono también alcanza a beneficiarios de la PUAM y a titulares de pensiones no contributivas por vejez, invalidez, madres de siete hijos o más y demás pensiones no contributivas y graciables.
+  V: Cronista | El refuerzo se pagará junto con un nuevo aumento por movilidad, que sería del 1,52% por la inflación de noviembre de 2026.
+== c26acb22 D llama-3. core=True hl=True
+  T: Gobierno confirmó pago de bono de hasta $70.000 para jubilados y pensionados en enero 2027
+  H: El Gobierno confirmó el pago de un bono extraordinario previsional de hasta $70.000 para jubilados y pensionados en enero 2027
+  H: El bono también incluye a los beneficiarios de la Pensión Universal para el Adulto Mayor (PUAM) y a los titulares de pensiones no contributivas con ingresos mínimos
+  H: El monto del bono se pagará junto con los haberes del primer mes de 2027 y no estará sujeto a descuentos ni se computará para otros conceptos
+  V: Eldestape | El bono debería ser más del triple si se actualiza por inflación
+== dcf173e8 A llama-3. core=True hl=True
+  T: Dólar oficial y blue cotizan con estabilidad y suba
+  H: El dólar oficial cotiza estable a $1605 para la compra y $1655 para la venta
+  V: Lanacion | El dólar oficial cotizó a $1655 en el Banco Nación
+  V: Lanacion | El dólar blue se ubicó en los $1705 para la misma operación
+== dcf173e8 B mistral- core=True hl=False
+  T: El dólar oficial y el blue subieron este martes 22 de diciembre
+  H: El dólar oficial cotizó este martes 22 de diciembre a $1605 para la compra y $1655 para la venta.
+== dcf173e8 C gemma-4- core=True hl=True
+  T: El dólar oficial cotiza a $1605 para la compra y $1655 para la venta este martes 22 de diciembre
+  H: El dólar oficial se ubicó en $1605 para la compra y $1655 para la venta en la jornada de este martes 22 de diciembre.
+  V: cronista | El dólar blue operó a $1690 para la compra y $1710 para la venta.
+  V: lanacion | El dólar blue operó a $1685 para la compra y $1705 para la venta.
+== dcf173e8 D deepseek core=True hl=False
+  T: Dólar oficial estable a $1655 y blue a $1705, con brecha de 3,32%
+  H: El dólar oficial cotizó estable a $1605 para la compra y $1655 para la venta el martes 22 de diciembre.
+  V: cronista | El dólar blue subió $5 y se ofreció a $1690 para la compra y $1710 para la venta.
+  V: lanacion | El dólar blue operó a $1685 para la compra y $1705 para la venta.
+== e1449a2f A mistral- core=False hl=False
+  T: El Niño alcanza su pico máximo en diciembre con anomalías de hasta nueve grados en el Pacífico
+  H: Los organismos internacionales advierten que las consecuencias del fenómeno continuarán durante buena parte de 2027.
+  V: Perfil | El Niño alcanzará su pico máximo en enero.
+== e1449a2f B llama-3. core=False hl=False
+  T: El Niño alcanza su pico máximo
+  H: El fenómeno se prolongará durante 2027
+== e1449a2f C gemma-4- core=True hl=True
+  T: El fenómeno de El Niño registra un calentamiento intenso en el Pacífico y se aproxima a su pico máximo
+  H: El fenómeno de El Niño se aproxima a su punto de máxima intensidad y sus efectos podrían prolongarse durante parte de 2027.
+== e1449a2f D deepseek core=False hl=False
+  T: El Niño más intenso en 76 años se acerca a su pico con anomalías de hasta nueve grados en el Pacífico
+  V: Perfil | El Niño alcanzará su pico máximo en enero.
+== ecabf4c2 A mistral- core=False hl=False
+  T: El Gobierno argentino asegura tener fondos para cubrir el 80% del vencimiento de deuda de enero
+  V: Federico Furiase | El secretario de Finanzas, Federico Furiase, explicó que el swap chino puede ser utilizado para reemplazar el refinanciamiento de deuda local en dólares.
+== ecabf4c2 B llama-3. core=False hl=True
+  T: Gobierno reúne fondos para cubrir vencimiento de deuda en enero
+== ecabf4c2 C deepseek core=False hl=False
+  T: El Gobierno cubre más del 80% del vencimiento de deuda de enero con fondos del Tesoro, privatización de AySA, crédito de la CAF y swap con China
+  H: La estrategia combina fondos depositados en el Tesoro, ingresos por la privatización de AySA, un nuevo crédito de la CAF y la activación de una parte del swap con China, informó TN.
+  V: TN | El vencimiento con bonistas es de US$4400 millones.
+  V: El Cronista | El vencimiento con bonistas es de US$4500 millones.
+== ecabf4c2 D gemma-4- core=True hl=True
+  T: El Gobierno busca cubrir los vencimientos de deuda de enero con el swap de China y otros fondos
+  H: El Gobierno utiliza la activación del swap con China y otros recursos para afrontar los pagos de deuda de enero.
+  V: cronista | El monto total de los vencimientos con bonistas para los primeros días de enero se sitúa en US$4500 millones.
+  V: Federico Furiase, secretario de Finanzas | El swap con China puede reemplazar el refinanciamiento de deuda local en dólares para asegurar la capacidad de pago.
+== f12db42d A mistral- core=True hl=True
+  T: Murió Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango en la radio
+  H: Murió Jorge Bocacci a los 81 años.
+  H: Bocacci estaba internado en Mar de Ajó.
+  V: C5N | Bocacci atravesaba un delicado cuadro de salud.
+  V: Perfil | El animador sufría de algunos problemas de salud.
+  V: Perfil | El locutor estaba internado debido a un delicado cuadro médico.
+== f12db42d B deepseek core=True hl=True
+  T: Murió Jorge Bocacci, histórico presentador de Titanes en el Ring, a los 81 años
+  H: Murió Jorge Bocacci, el histórico presentador de Titanes en el Ring y referente del tango en la radio, a los 81 años.
+  H: Bocacci estaba internado en el Hospital de Mar de Ajó tras atravesar problemas de salud.
+== f12db42d C llama-3. core=True hl=True
+  T: Murió Jorge Bocacci, histórico presentador de Titanes en el Ring
+  H: Jorge Bocacci murió a los 81 años
+  H: Estaba internado en la ciudad de Mar de Ajó debido a problemas de salud
+== f12db42d D gemma-4- core=True hl=True
+  T: Murió Jorge Bocacci, presentador de Titanes en el Ring y referente del tango
+  H: Jorge Bocacci, histórico presentador de Titanes en el Ring y referente del tango, falleció a los 81 años.
+  H: El locutor se encontraba internado en la ciudad de Mar de Ajó debido a problemas de salud.
+== f48edad7 A llama-3. core=True hl=True
+  T: Estados Unidos realiza ejercicios militares cerca de Cuba
+  H: Estados Unidos anunció ejercicios militares cerca de Cuba en pleno aumento de la tensión bilateral
+  H: Las maniobras se llevan a cabo en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo
+  V: Miguel Díaz-Canel | El presidente cubano, Miguel Díaz-Canel, prometió el sábado 'el infierno en la tierra' a cualquier posible agresor
+  V: Donald Trump | El presidente estadounidense, Donald Trump, había declarado que 'algo muy espectacular y positivo' ocurriría en Cuba en los próximos dos años
+== f48edad7 B deepseek core=True hl=True
+  T: EE.UU. realiza ejercicios militares en el Caribe cerca de Cuba en medio de la tensión bilateral
+  H: El Comando Sur de Estados Unidos confirmó que lleva a cabo una serie de entrenamientos marítimos y anfibios en aguas del Caribe, incluso en las inmediaciones de la base naval estadounidense de la bahía de Guantánamo, en Cuba.
+== f48edad7 C gemma-4- core=True hl=True
+  T: Estados Unidos realiza ejercicios militares cerca de Cuba en un contexto de tensión bilateral
+  H: El Comando Sur de Estados Unidos confirmó la realización de maniobras de entrenamiento marítimo y anfibio en aguas del Caribe, específicamente en las inmediaciones de la base naval de la bahía de Guantánamo.
+  V: tn | Los ejercicios son una muestra de presión sobre la Revolución cubana para que sus gobernantes abandonen el poder.
+  V: Miguel Díaz-Canel | El presidente cubano prometió el infierno en la tierra a cualquier posible agresor.
+== f48edad7 D mistral- core=True hl=True
+  T: Estados Unidos realiza ejercicios militares cerca de Cuba en medio de la tensión bilateral
+  H: El Comando Sur de Estados Unidos confirmó que desarrolla una serie de entrenamientos marítimos y anfibios en aguas del Caribe, cerca de la base naval de Guantánamo.
+  V: Donald Trump | El presidente estadounidense, Donald Trump, había declarado que “algo muy espectacular y positivo” ocurriría en Cuba en los próximos dos años, o quizá “antes”, cuando se le preguntó sobre la posibilidad de derrocar a los dirigentes de La Habana.
+== fd9c5ee4 A mistral- core=True hl=True
+  T: Diputados aprobó el Presupuesto 2027 con ajustes en universidades y equilibrio fiscal
+  H: La Cámara de Diputados aprobó este martes el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones.
+  H: El presupuesto incluye un aumento en los fondos para las universidades nacionales, que alcanzará los 9,3 billones de pesos.
+  H: El Gobierno proyecta una inflación del 18% interanual para diciembre de 2027 y un crecimiento económico del 4%.
+== fd9c5ee4 B gemma-4- core=True hl=True
+  T: Diputados convirtió en ley el Presupuesto 2027 con un aumento en las partidas universitarias
+  H: La Cámara de Diputados aprobó este martes el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones.
+  H: El proyecto sancionado establece recursos para las universidades nacionales por un total de 9,3 billones de pesos.
+  H: El Gobierno proyecta una inflación del 18% interanual para diciembre de 2027.
+  V: Germán Martínez, presidente del bloque de Unión por la Patria | El acuerdo en el Senado fue posible gracias al rechazo previo de Diputados a la propuesta original de financiamiento universitario.
+  V: Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano | El aumento de los fondos universitarios fue el único ítem que votaron a favor, pero no lo hicieron esta vez porque en el Senado se redujo el importe.
+  V: FocusEconomics | Un relevamiento de FocusEconomics entre más de 50 bancos y consultoras prevé una inflación de 22,4% para diciembre de 2027.
+== fd9c5ee4 C llama-3. core=True hl=True
+  T: Diputados aprueba Presupuesto 2027 con cambios en fondos para universidades
+  H: La Cámara de Diputados aprobó el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones
+  H: El proyecto incluye un aumento en los fondos para las universidades, que alcanza los 9,3 billones de pesos
+  H: El Gobierno proyecta una inflación del 18% para 2027 y un crecimiento económico del 4%
+  V: Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano | El aumento de los fondos universitarios fue el único ítem que votaron a favor en la sesión de la Cámara de Diputados
+== fd9c5ee4 D deepseek core=True hl=True
+  T: Diputados convirtió en ley el Presupuesto 2027 con 144 votos a favor y cambios en fondos universitarios
+  H: La Cámara de Diputados convirtió en ley este martes el Presupuesto 2027 con 144 votos a favor, 6 en contra y 85 abstenciones.
+  H: El texto sancionado incluye un aumento en las partidas para las universidades nacionales, que totalizan 9,3 billones de pesos.

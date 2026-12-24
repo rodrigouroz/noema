@@ -1,0 +1,41 @@
+===== ORIGEN 26 911d6b30 llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: YPF y socios presentan solicitud de RIGI para proyecto en Vaca Muerta
+COMUN (6):
+- El proyecto se desarrollará en las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta
+- La inversión prevista es de US$23.068 millones entre 2026 y 2051
+- El proyecto será desarrollado a través de una unión transitoria de empresas integrada por Shell Argentina, YPF, Pluspetrol y Gas y Petróleo del Neuquén
+- La producción de petróleo alcanzará una meseta de 110.000 barriles diarios entre 2030 y 2050
+- La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030
+- El proyecto prevé la perforación de 1163 pozos
+DIFERENCIAS (3):
+- [Cronista] El proyecto generará exportaciones por US$52.325 millones y contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión
+- [TN] El proyecto generará aproximadamente 4200 puestos de trabajo directos
+- [Horacio Marín, presidente y CEO de YPF] La petrolera tiene en carpeta proyectos bajo el RIGI por US$189.000 millones
+-- DESPUES deepseek-v4.1-flash-1214 llamada 26 fin=stop --
+TITULAR: YPF y socios presentan solicitud de RIGI para proyecto en Vaca Muerta
+COMUN (6):
+- El proyecto se desarrollará en las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta
+- La inversión prevista es de US$23.068 millones entre 2026 y 2051
+- El proyecto será desarrollado a través de una unión transitoria de empresas integrada por Shell Argentina, YPF, Pluspetrol y Gas y Petróleo del Neuquén
+- La producción de petróleo alcanzará una meseta de 110.000 barriles diarios entre 2030 y 2050
+- La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030
+- El proyecto prevé la perforación de 1163 pozos
+DIFERENCIAS (3):
+- [TN] El proyecto contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión
+- [TN] El proyecto generará aproximadamente 4200 puestos de trabajo directos
+- [Horacio Marín, presidente y CEO de YPF] La petrolera tiene en carpeta proyectos bajo el RIGI por US$189.000 millones
+-- DESPUES gemma-4-26b-a4b-it llamada 90 fin=stop --
+TITULAR: YPF y socios presentan solicitud de RIGI para proyecto en Vaca Muerta
+COMUN (6):
+- El proyecto se desarrollará en las áreas La Escalonada y Rincón la Ceniza en Vaca Muerta
+- La inversión prevista es de US$23.068 millones entre 2026 y 2051
+- El proyecto será desarrollado a través de una unión transitoria de empresas integrada por Shell Argentina, YPF, Pluspetrol y Gas y Petróleo del Neuquén
+- La producción de petróleo alcanzará una meseta de 110.000 barriles diarios entre 2030 y 2050
+- La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030
+- El proyecto prevé la perforación de 1163 pozos
+DIFERENCIAS (4):
+- [Perfil] El proyecto estima que generará exportaciones por USD 52.325 millones
+- [Cronista] Prevé generar 4200 puestos de trabajo directos
+- [Horacio Marín, presidente y CEO de YPF] La petrolera tiene en carpeta proyectos bajo el RIGI por u$s 189.000 millones, incluidas las expansiones, frente a los u$s 130.000 millones que ya había presentado hasta ese momento
+- [TN] El desarrollo también contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión

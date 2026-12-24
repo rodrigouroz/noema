@@ -1,0 +1,140 @@
+{
+  "salida": {
+    "titular": "Condenaron a seis profesionales por la muerte de Diego Maradona.",
+    "comun": [
+      "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a seis profesionales por la muerte de Diego Maradona.",
+      "Leopoldo Luque, el neurocirujano y médico personal de Maradona, recibió una condena de diez años de prisión.",
+      "Agustina Cosachov, la psiquiatra, fue condenada a nueve años de prisión.",
+      "Nancy Forlini, la coordinadora de Swiss Medical, recibió una pena de ocho años de prisión."
+    ],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "El tribunal rechazó los pedidos de detención inmediata de aquellos condenados con pena mayor a los tres años."
+      },
+      {
+        "quien": "ambito",
+        "texto": "El proceso llevó más de ocho meses."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El tribunal también dictó veredictos condenatorios contra el psicólogo Carlos Díaz, el coordinador de enfermería Mariano Perroni y el enfermero Carlos Almirón."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Según el fallo, seis días antes de la muerte ya había señales: taquicardia, hinchazón, días en cama."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El vínculo entre Luque y Maradona comenzó años atrás."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Condenaron a seis profesionales por la muerte de Diego Maradona.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Condenaron a seis profesionales por la muerte de Diego Maradona."
+    },
+    "C0": {
+      "original": "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a seis profesionales por la muerte de Diego Maradona.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a seis profesionales por la muerte de Diego Maradona."
+    },
+    "C1": {
+      "original": "Leopoldo Luque, el neurocirujano y médico personal de Maradona, recibió una condena de diez años de prisión.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Leopoldo Luque, el neurocirujano y médico personal de Maradona, recibió una condena de diez años de prisión."
+    },
+    "C2": {
+      "original": "Agustina Cosachov, la psiquiatra, fue condenada a nueve años de prisión.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Agustina Cosachov, la psiquiatra, fue condenada a nueve años de prisión."
+    },
+    "C3": {
+      "original": "Nancy Forlini, la coordinadora de Swiss Medical, recibió una pena de ocho años de prisión.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Nancy Forlini, la coordinadora de Swiss Medical, recibió una pena de ocho años de prisión."
+    },
+    "D0": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El tribunal rechazó los pedidos de detención inmediata de aquellos condenados con pena mayor a los tres años."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El tribunal rechazó los pedidos de detención inmediata de aquellos condenados con pena mayor a los tres años."
+    },
+    "D1": {
+      "original": {
+        "quien": "ambito",
+        "texto": "El proceso llevó más de ocho meses."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proceso llevó más de ocho meses."
+    },
+    "D2": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El tribunal también dictó veredictos condenatorios contra el psicólogo Carlos Díaz, el coordinador de enfermería Mariano Perroni y el enfermero Carlos Almirón."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El tribunal también dictó veredictos condenatorios contra el psicólogo Carlos Díaz, el coordinador de enfermería Mariano Perroni y el enfermero Carlos Almirón."
+    },
+    "D3": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Según el fallo, seis días antes de la muerte ya había señales: taquicardia, hinchazón, días en cama."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Según el fallo, seis días antes de la muerte ya había señales: taquicardia, hinchazón, días en cama."
+    },
+    "D4": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El vínculo entre Luque y Maradona comenzó años atrás."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El vínculo entre Luque y Maradona comenzó años atrás."
+    }
+  }
+}

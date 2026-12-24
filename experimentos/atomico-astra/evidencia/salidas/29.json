@@ -1,0 +1,125 @@
+{
+  "salida": {
+    "titular": "La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante que permite la apertura del cabotaje a embarcaciones de bandera extranjera",
+    "comun": [
+      "La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante",
+      "La reforma permite la apertura del cabotaje a embarcaciones de bandera extranjera",
+      "La ley habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos"
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "La iniciativa consiguió media sanción del Senado en noviembre"
+      },
+      {
+        "quien": "Ciara-CEC",
+        "texto": "Desde Ciara-CEC celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Con 137 votos afirmativos, 102 negativos y 2 abstenciones, la Cámara de Diputados le dio sanción definitiva a la nueva Ley de Cabotaje, Marina Mercante y Admisión Temporaria"
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante que permite la apertura del cabotaje a embarcaciones de bandera extranjera",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante que permite la apertura del cabotaje a embarcaciones de bandera extranjera"
+    },
+    "C0": {
+      "original": "La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Cámara de Diputados aprobó la reforma de la ley de Marina Mercante"
+    },
+    "C1": {
+      "original": "La reforma permite la apertura del cabotaje a embarcaciones de bandera extranjera",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La reforma permite la apertura del cabotaje a embarcaciones de bandera extranjera"
+    },
+    "C2": {
+      "original": "La ley habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La ley habilita a los buques de bandera extranjera a transportar mercaderías entre puertos argentinos"
+    },
+    "D0": {
+      "original": {
+        "quien": "cronista",
+        "texto": "La iniciativa consiguió media sanción del Senado en noviembre"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La iniciativa consiguió media sanción del Senado en noviembre"
+    },
+    "D1": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El oficialismo y sus aliados defendieron el proyecto con el argumento de que"
+      },
+      "estados": [
+        "sin_respaldo",
+        "parcial"
+      ],
+      "accion": "pendiente"
+    },
+    "D2": {
+      "original": {
+        "quien": "Ciara-CEC",
+        "texto": "Desde Ciara-CEC celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Desde Ciara-CEC celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca"
+    },
+    "D3": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Con 137 votos afirmativos, 102 negativos y 2 abstenciones, la Cámara de Diputados le dio sanción definitiva a la nueva Ley de Cabotaje, Marina Mercante y Admisión Temporaria"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Con 137 votos afirmativos, 102 negativos y 2 abstenciones, la Cámara de Diputados le dio sanción definitiva a la nueva Ley de Cabotaje, Marina Mercante y Admisión Temporaria"
+    },
+    "D4": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras"
+    }
+  }
+}

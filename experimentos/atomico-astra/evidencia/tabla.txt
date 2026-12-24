@@ -1,0 +1,65 @@
+1 deepseek-ai 38 14
+2 google 15 5
+3 mistralai 18 3 D12:pen
+4 meta 10 3
+5 google 13 3
+6 mistralai 12 3
+7 meta 14 2 C2:atr
+8 deepseek-ai 13 4
+9 mistralai 14 7
+10 meta 9 4
+11 deepseek-ai 29 9 D5:pen
+12 google 16 6
+13 meta 8 2 D0:pen
+14 deepseek-ai 11 3 D0:pen
+15 google 9 2
+16 mistralai 9 2
+17 deepseek-ai 41 13 C11:atr C12:rec D0:pen D6:pen D7:pen D8:pen D20:pen D22:pen D23:pen
+18 google 12 5
+19 mistralai 15 4 D0:pen D9:pen
+20 meta 8 3 C1:rec
+21 google 15 2 C1:rec
+22 mistralai 15 1 T:ree C1:atr
+23 meta 8 2
+24 deepseek-ai 20 2 T:ree C1:pen C3:pen
+25 mistralai 17 6
+26 meta 12 6 D0:pen
+27 deepseek-ai 19 10
+28 google 16 6
+29 meta 9 3 D1:pen
+30 deepseek-ai 17 4 C3:atr C4:rec C5:pen
+31 google 14 3
+32 mistralai 11 3 D1:pen
+33 deepseek-ai 44 5 C2:atr C4:atr C5:atr C6:rec C7:atr C8:atr C9:atr
+34 google 17 2 D5:pen
+35 mistralai 39 2 D3:pen D13:pen D14:pen D16:pen
+36 meta 9 1 C1:pen D1:pen
+37 google 22 4 D12:pen
+38 mistralai 25 4 C2:pen
+39 meta 10 3
+40 deepseek-ai 29 7 D4:pen
+41 mistralai 11 3
+42 meta 11 3
+43 deepseek-ai 10 3
+44 google 10 3
+45 meta 7 1 T:ree C0:pen
+46 deepseek-ai 16 1 T:ree C0:pen C2:pen D6:pen
+47 google 12 2
+48 mistralai 12 1 T:ree C0:atr C1:pen
+49 deepseek-ai 21 4 C4:atr
+50 google 12 2 C1:pen
+51 mistralai 14 2 C1:atr D8:pen
+52 meta 8 3 C2:rec
+53 google 8 3
+54 mistralai 10 4
+55 meta 7 2
+56 deepseek-ai 10 4
+57 mistralai 10 4
+58 meta 10 4
+59 deepseek-ai 28 6 C4:atr C5:atr C6:atr C8:atr C9:atr C11:pen
+60 google 11 4
+61 meta 12 3 D3:pen D4:pen D6:pen
+62 deepseek-ai 35 7 D11:pen
+63 google 13 4
+64 mistralai 13 3 D4:pen
+Counter({'conservar': 922, 'pendiente': 42, 'atribuir': 18, 'recorte literal': 6, 'reemplazo desde común': 5})

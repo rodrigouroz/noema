@@ -1,0 +1,393 @@
+{
+  "salida": {
+    "titular": "La Justicia de San Isidro condenó a los seis acusados por la muerte de Diego Maradona, con penas de 10 años para Leopoldo Luque y 9 para Agustina Cosachov.",
+    "comun": [
+      "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis acusados por la muerte de Diego Maradona.",
+      "Leopoldo Luque fue condenado a diez años de prisión.",
+      "Agustina Cosachov fue condenada a nueve años de prisión.",
+      "Nancy Forlini fue condenada a ocho años de prisión.",
+      "El tribunal estuvo integrado por los jueces Alberto Gaig, Alberto Ortolani y Pablo Rolón.",
+      "Luque fue hallado responsable del delito de homicidio simple con dolo eventual."
+    ],
+    "diferencias": [
+      {
+        "quien": "tiempoar",
+        "texto": "Carlos Díaz fue condenado a cuatro años de prisión."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Mariano Perroni fue condenado a tres años de prisión."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Carlos Almirón fue condenado a tres años de prisión."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "La decisión fue adoptada por unanimidad."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El tribunal rechazó los pedidos de detención inmediata de los condenados con penas mayores a tres años."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Luque recibió además diez años de inhabilitación para ejercer la medicina."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Cosachov recibió nueve años de inhabilitación."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Forlini recibió ocho años de inhabilitación."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Díaz recibió cinco años de inhabilitación."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Perroni recibió cinco años de inhabilitación."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "El debate oral duró más de seis meses."
+      },
+      {
+        "quien": "ambito",
+        "texto": "El proceso llevó más de ocho meses."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "La muerte de Maradona ocurrió hace más de seis años."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La muerte de Maradona ocurrió el 25 de noviembre de 2020."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Luque operó a Maradona de un hematoma subdural en octubre de 2020."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Según el fallo, seis días antes de la muerte ya había señales como taquicardia, hinchazón y días en cama."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Nadie hizo nada ante esas señales."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Hubo un primer juicio anulado por un escándalo judicial."
+      },
+      {
+        "quien": "tiempoar",
+        "texto": "Los fiscales del caso fueron Cosme Iribarren y Patricio Ferrar."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "Luque relató en una entrevista: \"Le dije que esto dependía de él, que quería ayudarlo. Me preguntó si tenía auto y me pidió que me fuera. Retrocedí y le dije que él me...\""
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "La Justicia de San Isidro condenó a los seis acusados por la muerte de Diego Maradona, con penas de 10 años para Leopoldo Luque y 9 para Agustina Cosachov.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Justicia de San Isidro condenó a los seis acusados por la muerte de Diego Maradona, con penas de 10 años para Leopoldo Luque y 9 para Agustina Cosachov."
+    },
+    "C0": {
+      "original": "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis acusados por la muerte de Diego Maradona.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis acusados por la muerte de Diego Maradona."
+    },
+    "C1": {
+      "original": "Leopoldo Luque fue condenado a diez años de prisión.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Leopoldo Luque fue condenado a diez años de prisión."
+    },
+    "C2": {
+      "original": "Agustina Cosachov fue condenada a nueve años de prisión.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Agustina Cosachov fue condenada a nueve años de prisión."
+    },
+    "C3": {
+      "original": "Nancy Forlini fue condenada a ocho años de prisión.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Nancy Forlini fue condenada a ocho años de prisión."
+    },
+    "C4": {
+      "original": "Carlos Díaz fue condenado a cuatro años de prisión.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "atribuido": "tiempoar"
+    },
+    "C5": {
+      "original": "Mariano Perroni fue condenado a tres años de prisión.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "atribuido": "tiempoar"
+    },
+    "C6": {
+      "original": "Carlos Almirón fue condenado a tres años de prisión.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "atribuido": "tiempoar"
+    },
+    "C7": {
+      "original": "El tribunal estuvo integrado por los jueces Alberto Gaig, Alberto Ortolani y Pablo Rolón.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El tribunal estuvo integrado por los jueces Alberto Gaig, Alberto Ortolani y Pablo Rolón."
+    },
+    "C8": {
+      "original": "La decisión fue adoptada por unanimidad.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "atribuido": "tiempoar"
+    },
+    "C9": {
+      "original": "El tribunal rechazó los pedidos de detención inmediata de los condenados con penas mayores a tres años.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "atribuir",
+      "atribuido": "tiempoar"
+    },
+    "C10": {
+      "original": "Luque fue hallado responsable del delito de homicidio simple con dolo eventual.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Luque fue hallado responsable del delito de homicidio simple con dolo eventual."
+    },
+    "C11": {
+      "original": "Cosachov y Forlini fueron halladas culpables de homicidio simple con dolo eventual.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "pendiente"
+    },
+    "D0": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Luque recibió además diez años de inhabilitación para ejercer la medicina."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Luque recibió además diez años de inhabilitación para ejercer la medicina."
+    },
+    "D1": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Cosachov recibió nueve años de inhabilitación."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Cosachov recibió nueve años de inhabilitación."
+    },
+    "D2": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Forlini recibió ocho años de inhabilitación."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Forlini recibió ocho años de inhabilitación."
+    },
+    "D3": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Díaz recibió cinco años de inhabilitación."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Díaz recibió cinco años de inhabilitación."
+    },
+    "D4": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Perroni recibió cinco años de inhabilitación."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Perroni recibió cinco años de inhabilitación."
+    },
+    "D5": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "El debate oral duró más de seis meses."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El debate oral duró más de seis meses."
+    },
+    "D6": {
+      "original": {
+        "quien": "ambito",
+        "texto": "El proceso llevó más de ocho meses."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proceso llevó más de ocho meses."
+    },
+    "D7": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "La muerte de Maradona ocurrió hace más de seis años."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La muerte de Maradona ocurrió hace más de seis años."
+    },
+    "D8": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "La muerte de Maradona ocurrió el 25 de noviembre de 2020."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La muerte de Maradona ocurrió el 25 de noviembre de 2020."
+    },
+    "D9": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Luque operó a Maradona de un hematoma subdural en octubre de 2020."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Luque operó a Maradona de un hematoma subdural en octubre de 2020."
+    },
+    "D10": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Según el fallo, seis días antes de la muerte ya había señales como taquicardia, hinchazón y días en cama."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Según el fallo, seis días antes de la muerte ya había señales como taquicardia, hinchazón y días en cama."
+    },
+    "D11": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Nadie hizo nada ante esas señales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Nadie hizo nada ante esas señales."
+    },
+    "D12": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Hubo un primer juicio anulado por un escándalo judicial."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Hubo un primer juicio anulado por un escándalo judicial."
+    },
+    "D13": {
+      "original": {
+        "quien": "tiempoar",
+        "texto": "Los fiscales del caso fueron Cosme Iribarren y Patricio Ferrar."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los fiscales del caso fueron Cosme Iribarren y Patricio Ferrar."
+    },
+    "D14": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "Luque relató en una entrevista: \"Le dije que esto dependía de él, que quería ayudarlo. Me preguntó si tenía auto y me pidió que me fuera. Retrocedí y le dije que él me...\""
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Luque relató en una entrevista: \"Le dije que esto dependía de él, que quería ayudarlo. Me preguntó si tenía auto y me pidió que me fuera. Retrocedí y le dije que él me...\""
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "salida": {
+    "titular": "Falleció el actor y director Clint Eastwood a los 96 años",
+    "comun": [
+      "Clint Eastwood murió a los 96 años.",
+      "El actor y director falleció en California.",
+      "El fallecimiento fue confirmado por su familia.",
+      "Eastwood ganó cuatro premios Oscar."
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "El actor murió este martes 22 de diciembre en su casa de Carmel, California."
+      },
+      {
+        "quien": "c5n",
+        "texto": "Su trayectoria se extendió por siete décadas."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El artista murió por causas naturales."
+      },
+      {
+        "quien": "Susie Arons",
+        "texto": "Confirmó que el actor murió en su rancho de Carmel, California."
+      },
+      {
+        "quien": "pagina12",
+        "texto": "Tuvo más de 11 nominaciones."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Recibió otras siete nominaciones a los premios de la Academia."
+      },
+      {
+        "quien": "familia",
+        "texto": "Sugirió canalizar las muestras de afecto hacia organizaciones benéficas y confirmó que el funeral será privado."
+      },
+      {
+        "quien": "c5n",
+        "texto": "El actor llevaba varios meses retirado de los sets."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "Falleció el actor y director Clint Eastwood a los 96 años",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Falleció el actor y director Clint Eastwood a los 96 años"
+    },
+    "C0": {
+      "original": "Clint Eastwood murió a los 96 años.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Clint Eastwood murió a los 96 años."
+    },
+    "C1": {
+      "original": "El actor y director falleció en California.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El actor y director falleció en California."
+    },
+    "C2": {
+      "original": "El fallecimiento fue confirmado por su familia.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El fallecimiento fue confirmado por su familia."
+    },
+    "C3": {
+      "original": "Eastwood ganó cuatro premios Oscar.",
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Eastwood ganó cuatro premios Oscar."
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "El actor murió este martes 22 de diciembre en su casa de Carmel, California."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El actor murió este martes 22 de diciembre en su casa de Carmel, California."
+    },
+    "D1": {
+      "original": {
+        "quien": "c5n",
+        "texto": "Su trayectoria se extendió por siete décadas."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Su trayectoria se extendió por siete décadas."
+    },
+    "D2": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El artista murió por causas naturales."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El artista murió por causas naturales."
+    },
+    "D3": {
+      "original": {
+        "quien": "Susie Arons",
+        "texto": "Confirmó que el actor murió en su rancho de Carmel, California."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Confirmó que el actor murió en su rancho de Carmel, California."
+    },
+    "D4": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "Tuvo más de 11 nominaciones."
+      },
+      "estados": [
+        "parcial",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Tuvo más de 11 nominaciones."
+    },
+    "D5": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Recibió otras siete nominaciones a los premios de la Academia."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Recibió otras siete nominaciones a los premios de la Academia."
+    },
+    "D6": {
+      "original": {
+        "quien": "familia",
+        "texto": "Sugirió canalizar las muestras de afecto hacia organizaciones benéficas y confirmó que el funeral será privado."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Sugirió canalizar las muestras de afecto hacia organizaciones benéficas y confirmó que el funeral será privado."
+    },
+    "D7": {
+      "original": {
+        "quien": "c5n",
+        "texto": "El actor llevaba varios meses retirado de los sets."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El actor llevaba varios meses retirado de los sets."
+    }
+  }
+}

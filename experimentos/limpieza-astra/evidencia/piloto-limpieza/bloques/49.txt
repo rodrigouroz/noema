@@ -1,0 +1,48 @@
+===== ORIGEN 49 ecabf4c2 deepseek-v4.1-flash-1214 =====
+-- ANTES --
+TITULAR: El Gobierno reúne fondos para cubrir el vencimiento de deuda de enero con bonistas
+COMUN (3):
+- El Gobierno busca cubrir el vencimiento de deuda de enero con acreedores privados.
+- La estrategia de financiamiento incluye la activación de una parte del swap con China.
+- También se suman fondos por la privatización de AySA y un crédito de la CAF.
+DIFERENCIAS (9):
+- [tn] El vencimiento con los bonistas es de US$4400 millones.
+- [cronista] El vencimiento con los bonistas es de US$4500 millones.
+- [tn] Al 17 de diciembre el Tesoro tenía depósitos en dólares por US$1663 millones, según la consultora Outlier.
+- [tn] La privatización de AySA aporta US$340 millones.
+- [tn] La CAF aprobó un crédito por US$250 millones, con desembolso previsto para el 28 de diciembre.
+- [cronista] El Banco Central anunció la activación de US$1788 millones del swap con China.
+- [cronista] El total pedido del swap es de US$5000 millones.
+- [Federico Furiase] Explicó que se ejecutó un tercio del tramo de US$5000 millones ya activados y que, según el contrato, pueden tomarse como de libre disponibilidad; que esto responde a quienes argumentaban que el programa financiero de 2027 no cuadraba porque incluía US$5000 millones de refinanciamiento de deuda local en dólares que no iba a ser posible refinanciar; y que, para que no hubiera duda sobre la capacidad de pago, dijeron que si ese fuera el caso podrían reemplazar ese refinanciamiento con el swap chino.
+- [perfil] El mercado teme que Beijing cobre primero y hay alertas por la independencia del BCRA y una incógnita sobre los vencimientos de julio.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 49 fin=stop --
+TITULAR: El Gobierno reúne fondos para cubrir el vencimiento de deuda de enero con bonistas
+COMUN (2):
+- El Gobierno busca cubrir el vencimiento de deuda de enero con acreedores privados.
+- La estrategia de financiamiento incluye la activación de una parte del swap con China.
+DIFERENCIAS (9):
+- [tn] El vencimiento con los bonistas es de US$4400 millones.
+- [cronista] El vencimiento con los bonistas es de US$4500 millones.
+- [tn] Al 17 de diciembre el Tesoro tenía depósitos en dólares por US$1663 millones, según la consultora Outlier.
+- [tn] La privatización de AySA aporta US$340 millones.
+- [tn] La CAF aprobó un crédito por US$250 millones, con desembolso previsto para el 28 de diciembre.
+- [cronista] El Banco Central anunció la activación de US$1788 millones del swap con China.
+- [cronista] El total pedido del swap es de US$5000 millones.
+- [Federico Furiase] Explicó que se ejecutó un tercio del tramo de US$5000 millones ya activados y que, según el contrato, pueden tomarse como de libre disponibilidad; que esto responde a quienes argumentaban que el programa financiero de 2027 no cuadraba porque incluía US$5000 millones de refinanciamiento de deuda local en dólares que no iba a ser posible refinanciar; y que, para que no hubiera duda sobre la capacidad de pago, dijeron que si ese fuera el caso podrían reemplazar ese refinanciamiento con el swap chino.
+- [perfil] El mercado teme que Beijing cobre primero y hay alertas por la independencia del BCRA y una incógnita sobre los vencimientos de julio.
+-- DESPUES gemma-4-26b-a4b-it llamada 113 fin=stop --
+TITULAR: El Gobierno reúne fondos para cubrir el vencimiento de deuda de enero con bonistas
+COMUN (3):
+- El Gobierno busca cubrir el vencimiento de deuda de enero con acreedores privados.
+- La estrategia de financiamiento incluye la activación de una parte del swap con China.
+- También se suman fondos por la privatización de AySA y un crédito de la CAF.
+DIFERENCIAS (9):
+- [tn] El vencimiento con los bonistas es de US$4400 millones.
+- [cronista] El vencimiento con los bonistas es de US$4500 millones.
+- [tn] Al 17 de diciembre el Tesoro tenía depósitos en dólares por US$1663 millones, según la consultora Outlier.
+- [tn] La privatización de AySA aporta US$340 millones.
+- [tn] La CAF aprobó un crédito por US$250 millones, con desembolso previsto para el 28 de diciembre.
+- [cronista] El Banco Central anunció la activación de US$1788 millones del swap con China.
+- [cronista] El total pedido del swap es de US$5000 millones.
+- [Federico Furiase] Explicó que se ejecutó un tercio del tramo de US$5000 millones ya activados y que, según el contrato, pueden tomarse como de libre disponibilidad; que esto responde a quienes argumentaban que el programa financiero de 2027 no cuadraba porque incluía US$5000 millones de refinanciamiento de deuda local en dólares que no iba a ser posible refinanciar; y que, para que no hubiera duda sobre la capacidad de pago, dijeron que si ese fuera el caso podrían reemplazar ese refinanciamiento con el swap chino.
+- [perfil] El mercado teme que Beijing cobre primero y hay alertas por la independencia del BCRA y una incógnita sobre los vencimientos de julio.

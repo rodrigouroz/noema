@@ -1,0 +1,2626 @@
+[
+ {
+  "n": 1,
+  "origen": 1,
+  "caso": "6692d760",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0078426,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|1"
+ },
+ {
+  "n": 2,
+  "origen": 2,
+  "caso": "6692d760",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.007452,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|2"
+ },
+ {
+  "n": 3,
+  "origen": 3,
+  "caso": "6692d760",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0073761,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|3"
+ },
+ {
+  "n": 4,
+  "origen": 4,
+  "caso": "6692d760",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0072432,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|4"
+ },
+ {
+  "n": 5,
+  "origen": 5,
+  "caso": "2754aecc",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0041898,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|5"
+ },
+ {
+  "n": 6,
+  "origen": 6,
+  "caso": "2754aecc",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0041226,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|6"
+ },
+ {
+  "n": 7,
+  "origen": 7,
+  "caso": "2754aecc",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0041001,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|7"
+ },
+ {
+  "n": 8,
+  "origen": 8,
+  "caso": "2754aecc",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0042201,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|8"
+ },
+ {
+  "n": 9,
+  "origen": 9,
+  "caso": "aafb829e",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0051312,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|9"
+ },
+ {
+  "n": 10,
+  "origen": 10,
+  "caso": "aafb829e",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0050712,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|10"
+ },
+ {
+  "n": 11,
+  "origen": 11,
+  "caso": "aafb829e",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0059142,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|11"
+ },
+ {
+  "n": 12,
+  "origen": 12,
+  "caso": "aafb829e",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0051711,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|12"
+ },
+ {
+  "n": 13,
+  "origen": 13,
+  "caso": "f48edad7",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0040578,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|13"
+ },
+ {
+  "n": 14,
+  "origen": 14,
+  "caso": "f48edad7",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.004323,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|14"
+ },
+ {
+  "n": 15,
+  "origen": 15,
+  "caso": "f48edad7",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0040776,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|15"
+ },
+ {
+  "n": 16,
+  "origen": 16,
+  "caso": "f48edad7",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0041889,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|16"
+ },
+ {
+  "n": 17,
+  "origen": 17,
+  "caso": "c26acb22",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0067428,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|17"
+ },
+ {
+  "n": 18,
+  "origen": 18,
+  "caso": "c26acb22",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0055602,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|18"
+ },
+ {
+  "n": 19,
+  "origen": 19,
+  "caso": "c26acb22",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0059751,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|19"
+ },
+ {
+  "n": 20,
+  "origen": 20,
+  "caso": "c26acb22",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0055311,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|20"
+ },
+ {
+  "n": 21,
+  "origen": 21,
+  "caso": "dcf173e8",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0049995,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|21"
+ },
+ {
+  "n": 22,
+  "origen": 22,
+  "caso": "dcf173e8",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0050982,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|22"
+ },
+ {
+  "n": 23,
+  "origen": 23,
+  "caso": "dcf173e8",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0048984,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|23"
+ },
+ {
+  "n": 24,
+  "origen": 24,
+  "caso": "dcf173e8",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0053904,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|24"
+ },
+ {
+  "n": 25,
+  "origen": 25,
+  "caso": "911d6b30",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0055146,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|25"
+ },
+ {
+  "n": 26,
+  "origen": 26,
+  "caso": "911d6b30",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0049962,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|26"
+ },
+ {
+  "n": 27,
+  "origen": 27,
+  "caso": "911d6b30",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0053775,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|27"
+ },
+ {
+  "n": 28,
+  "origen": 28,
+  "caso": "911d6b30",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0053262,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|28"
+ },
+ {
+  "n": 29,
+  "origen": 29,
+  "caso": "27817b2c",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0053121,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|29"
+ },
+ {
+  "n": 30,
+  "origen": 30,
+  "caso": "27817b2c",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0060594,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|30"
+ },
+ {
+  "n": 31,
+  "origen": 31,
+  "caso": "27817b2c",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0055524,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|31"
+ },
+ {
+  "n": 32,
+  "origen": 32,
+  "caso": "27817b2c",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0059889,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|32"
+ },
+ {
+  "n": 33,
+  "origen": 33,
+  "caso": "7c48c59d",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0064023,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|33"
+ },
+ {
+  "n": 34,
+  "origen": 34,
+  "caso": "7c48c59d",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0056919,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|34"
+ },
+ {
+  "n": 35,
+  "origen": 35,
+  "caso": "7c48c59d",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0058074,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|35"
+ },
+ {
+  "n": 36,
+  "origen": 36,
+  "caso": "7c48c59d",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0054639,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|36"
+ },
+ {
+  "n": 37,
+  "origen": 37,
+  "caso": "fd9c5ee4",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0064737,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|37"
+ },
+ {
+  "n": 38,
+  "origen": 38,
+  "caso": "fd9c5ee4",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0079299,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|38"
+ },
+ {
+  "n": 39,
+  "origen": 39,
+  "caso": "fd9c5ee4",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0061023,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|39"
+ },
+ {
+  "n": 40,
+  "origen": 40,
+  "caso": "fd9c5ee4",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.007086,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|40"
+ },
+ {
+  "n": 41,
+  "origen": 41,
+  "caso": "00f4950a",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0039138,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|41"
+ },
+ {
+  "n": 42,
+  "origen": 42,
+  "caso": "00f4950a",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0037332,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|42"
+ },
+ {
+  "n": 43,
+  "origen": 43,
+  "caso": "00f4950a",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0039543,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|43"
+ },
+ {
+  "n": 44,
+  "origen": 44,
+  "caso": "00f4950a",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0038595,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|44"
+ },
+ {
+  "n": 45,
+  "origen": 45,
+  "caso": "e1449a2f",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0044175,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|45"
+ },
+ {
+  "n": 46,
+  "origen": 46,
+  "caso": "e1449a2f",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0048585,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|46"
+ },
+ {
+  "n": 47,
+  "origen": 47,
+  "caso": "e1449a2f",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0046233,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|47"
+ },
+ {
+  "n": 48,
+  "origen": 48,
+  "caso": "e1449a2f",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0046656,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|48"
+ },
+ {
+  "n": 49,
+  "origen": 49,
+  "caso": "ecabf4c2",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0046362,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|49"
+ },
+ {
+  "n": 50,
+  "origen": 50,
+  "caso": "ecabf4c2",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0044772,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|50"
+ },
+ {
+  "n": 51,
+  "origen": 51,
+  "caso": "ecabf4c2",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0047592,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|51"
+ },
+ {
+  "n": 52,
+  "origen": 52,
+  "caso": "ecabf4c2",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0043278,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|52"
+ },
+ {
+  "n": 53,
+  "origen": 53,
+  "caso": "f12db42d",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0034494,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|53"
+ },
+ {
+  "n": 54,
+  "origen": 54,
+  "caso": "f12db42d",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0034689,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|54"
+ },
+ {
+  "n": 55,
+  "origen": 55,
+  "caso": "f12db42d",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0034662,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|55"
+ },
+ {
+  "n": 56,
+  "origen": 56,
+  "caso": "f12db42d",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0035022,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|56"
+ },
+ {
+  "n": 57,
+  "origen": 57,
+  "caso": "797abecf",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0054657,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|57"
+ },
+ {
+  "n": 58,
+  "origen": 58,
+  "caso": "797abecf",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0054282,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|58"
+ },
+ {
+  "n": 59,
+  "origen": 59,
+  "caso": "797abecf",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0060819,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|59"
+ },
+ {
+  "n": 60,
+  "origen": 60,
+  "caso": "797abecf",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0056853,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|60"
+ },
+ {
+  "n": 61,
+  "origen": 61,
+  "caso": "14c31d5b",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0051282,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|61"
+ },
+ {
+  "n": 62,
+  "origen": 62,
+  "caso": "14c31d5b",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0057156,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|62"
+ },
+ {
+  "n": 63,
+  "origen": 63,
+  "caso": "14c31d5b",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0050532,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|63"
+ },
+ {
+  "n": 64,
+  "origen": 64,
+  "caso": "14c31d5b",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.3,
+   1.2
+  ],
+  "reserva_usd": 0.0051912,
+  "clave": "@cf/deepseek-ai/deepseek-v4.1-flash-1214|64"
+ },
+ {
+  "n": 65,
+  "origen": 1,
+  "caso": "6692d760",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0024094,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|1"
+ },
+ {
+  "n": 66,
+  "origen": 2,
+  "caso": "6692d760",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0022792,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|2"
+ },
+ {
+  "n": 67,
+  "origen": 3,
+  "caso": "6692d760",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0022539,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|3"
+ },
+ {
+  "n": 68,
+  "origen": 4,
+  "caso": "6692d760",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0022096,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|4"
+ },
+ {
+  "n": 69,
+  "origen": 5,
+  "caso": "2754aecc",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0011918,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|5"
+ },
+ {
+  "n": 70,
+  "origen": 6,
+  "caso": "2754aecc",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0011694,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|6"
+ },
+ {
+  "n": 71,
+  "origen": 7,
+  "caso": "2754aecc",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0011619,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|7"
+ },
+ {
+  "n": 72,
+  "origen": 8,
+  "caso": "2754aecc",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0012019,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|8"
+ },
+ {
+  "n": 73,
+  "origen": 9,
+  "caso": "aafb829e",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0015056,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|9"
+ },
+ {
+  "n": 74,
+  "origen": 10,
+  "caso": "aafb829e",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0014856,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|10"
+ },
+ {
+  "n": 75,
+  "origen": 11,
+  "caso": "aafb829e",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0017666,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|11"
+ },
+ {
+  "n": 76,
+  "origen": 12,
+  "caso": "aafb829e",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0015189,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|12"
+ },
+ {
+  "n": 77,
+  "origen": 13,
+  "caso": "f48edad7",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0011478,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|13"
+ },
+ {
+  "n": 78,
+  "origen": 14,
+  "caso": "f48edad7",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0012362,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|14"
+ },
+ {
+  "n": 79,
+  "origen": 15,
+  "caso": "f48edad7",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0011544,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|15"
+ },
+ {
+  "n": 80,
+  "origen": 16,
+  "caso": "f48edad7",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0011915,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|16"
+ },
+ {
+  "n": 81,
+  "origen": 17,
+  "caso": "c26acb22",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0020428,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|17"
+ },
+ {
+  "n": 82,
+  "origen": 18,
+  "caso": "c26acb22",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0016486,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|18"
+ },
+ {
+  "n": 83,
+  "origen": 19,
+  "caso": "c26acb22",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0017869,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|19"
+ },
+ {
+  "n": 84,
+  "origen": 20,
+  "caso": "c26acb22",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0016389,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|20"
+ },
+ {
+  "n": 85,
+  "origen": 21,
+  "caso": "dcf173e8",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0014617,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|21"
+ },
+ {
+  "n": 86,
+  "origen": 22,
+  "caso": "dcf173e8",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0014946,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|22"
+ },
+ {
+  "n": 87,
+  "origen": 23,
+  "caso": "dcf173e8",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.001428,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|23"
+ },
+ {
+  "n": 88,
+  "origen": 24,
+  "caso": "dcf173e8",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.001592,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|24"
+ },
+ {
+  "n": 89,
+  "origen": 25,
+  "caso": "911d6b30",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0016334,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|25"
+ },
+ {
+  "n": 90,
+  "origen": 26,
+  "caso": "911d6b30",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0014606,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|26"
+ },
+ {
+  "n": 91,
+  "origen": 27,
+  "caso": "911d6b30",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0015877,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|27"
+ },
+ {
+  "n": 92,
+  "origen": 28,
+  "caso": "911d6b30",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0015706,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|28"
+ },
+ {
+  "n": 93,
+  "origen": 29,
+  "caso": "27817b2c",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0015659,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|29"
+ },
+ {
+  "n": 94,
+  "origen": 30,
+  "caso": "27817b2c",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.001815,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|30"
+ },
+ {
+  "n": 95,
+  "origen": 31,
+  "caso": "27817b2c",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.001646,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|31"
+ },
+ {
+  "n": 96,
+  "origen": 32,
+  "caso": "27817b2c",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0017915,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|32"
+ },
+ {
+  "n": 97,
+  "origen": 33,
+  "caso": "7c48c59d",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0019293,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|33"
+ },
+ {
+  "n": 98,
+  "origen": 34,
+  "caso": "7c48c59d",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0016925,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|34"
+ },
+ {
+  "n": 99,
+  "origen": 35,
+  "caso": "7c48c59d",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.001731,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|35"
+ },
+ {
+  "n": 100,
+  "origen": 36,
+  "caso": "7c48c59d",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0016165,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|36"
+ },
+ {
+  "n": 101,
+  "origen": 37,
+  "caso": "fd9c5ee4",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0019531,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|37"
+ },
+ {
+  "n": 102,
+  "origen": 38,
+  "caso": "fd9c5ee4",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0024385,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|38"
+ },
+ {
+  "n": 103,
+  "origen": 39,
+  "caso": "fd9c5ee4",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0018293,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|39"
+ },
+ {
+  "n": 104,
+  "origen": 40,
+  "caso": "fd9c5ee4",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0021572,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|40"
+ },
+ {
+  "n": 105,
+  "origen": 41,
+  "caso": "00f4950a",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0010998,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|41"
+ },
+ {
+  "n": 106,
+  "origen": 42,
+  "caso": "00f4950a",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0010396,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|42"
+ },
+ {
+  "n": 107,
+  "origen": 43,
+  "caso": "00f4950a",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0011133,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|43"
+ },
+ {
+  "n": 108,
+  "origen": 44,
+  "caso": "00f4950a",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0010817,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|44"
+ },
+ {
+  "n": 109,
+  "origen": 45,
+  "caso": "e1449a2f",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0012677,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|45"
+ },
+ {
+  "n": 110,
+  "origen": 46,
+  "caso": "e1449a2f",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0014147,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|46"
+ },
+ {
+  "n": 111,
+  "origen": 47,
+  "caso": "e1449a2f",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0013363,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|47"
+ },
+ {
+  "n": 112,
+  "origen": 48,
+  "caso": "e1449a2f",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0013504,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|48"
+ },
+ {
+  "n": 113,
+  "origen": 49,
+  "caso": "ecabf4c2",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0013406,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|49"
+ },
+ {
+  "n": 114,
+  "origen": 50,
+  "caso": "ecabf4c2",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0012876,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|50"
+ },
+ {
+  "n": 115,
+  "origen": 51,
+  "caso": "ecabf4c2",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0013816,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|51"
+ },
+ {
+  "n": 116,
+  "origen": 52,
+  "caso": "ecabf4c2",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0012378,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|52"
+ },
+ {
+  "n": 117,
+  "origen": 53,
+  "caso": "f12db42d",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.000945,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|53"
+ },
+ {
+  "n": 118,
+  "origen": 54,
+  "caso": "f12db42d",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0009515,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|54"
+ },
+ {
+  "n": 119,
+  "origen": 55,
+  "caso": "f12db42d",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0009506,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|55"
+ },
+ {
+  "n": 120,
+  "origen": 56,
+  "caso": "f12db42d",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0009626,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|56"
+ },
+ {
+  "n": 121,
+  "origen": 57,
+  "caso": "797abecf",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0016171,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|57"
+ },
+ {
+  "n": 122,
+  "origen": 58,
+  "caso": "797abecf",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0016046,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|58"
+ },
+ {
+  "n": 123,
+  "origen": 59,
+  "caso": "797abecf",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0018225,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|59"
+ },
+ {
+  "n": 124,
+  "origen": 60,
+  "caso": "797abecf",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0016903,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|60"
+ },
+ {
+  "n": 125,
+  "origen": 61,
+  "caso": "14c31d5b",
+  "modelo_origen": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0015046,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|61"
+ },
+ {
+  "n": 126,
+  "origen": 62,
+  "caso": "14c31d5b",
+  "modelo_origen": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0017004,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|62"
+ },
+ {
+  "n": 127,
+  "origen": 63,
+  "caso": "14c31d5b",
+  "modelo_origen": "@cf/google/gemma-4-26b-a4b-it",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0014796,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|63"
+ },
+ {
+  "n": 128,
+  "origen": 64,
+  "caso": "14c31d5b",
+  "modelo_origen": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+  "modelo": "@cf/google/gemma-4-26b-a4b-it",
+  "parametros": {
+   "temperature": 0,
+   "max_tokens": 2048,
+   "chat_template_kwargs": {
+    "enable_thinking": false,
+    "thinking": false
+   }
+  },
+  "usd_millon": [
+   0.1,
+   0.3
+  ],
+  "reserva_usd": 0.0015256,
+  "clave": "@cf/google/gemma-4-26b-a4b-it|64"
+ }
+]

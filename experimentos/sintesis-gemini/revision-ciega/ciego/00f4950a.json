@@ -1,0 +1,55 @@
+{
+  "caso": "00f4950a",
+  "notas": [
+    {
+      "nota": 1,
+      "medio": "lpo",
+      "fragmentos": {
+        "1": "Tras la sesión fallida, los senadores libertarios se fueron a tomar tragos y cantar unas zambas",
+        "2": "El bloque oficialista almorzó en El Tropezón. Hubo Negronis, Fernet, Aperol y caipirinhas. No estuvo Bullrich.",
+        "3": "Los senadores de La Libertad Avanza no acusaron el golpe de la sesión fallida en la que no pudieron aprobar el acuerdo comercial con EEUU y se fueron a tomar unos tragos y tocar la guitarra a un restaurante.",
+        "4": "El bloque oficialista se cruzó al bodegón El Tropezón, a la vuelta del Congreso.",
+        "5": "Corrieron Negronis, Fernet con Coca, Aperoles y caipirinhas.",
+        "6": "El entrerriano Joaquín Benegas Lynch se animó con la guitarra para tocar unas zambas.",
+        "7": "Agustín Monteverde, senador por la Capital, publicó un video en el que todo el bloque interpreta una alegre versión de Zamba por vos, un clásico de Alfredo Zitarrosa.",
+        "8": "En simultáneo, en la Rosada no ocultaban el fastidio con Patricia Bullrich por no haber conseguido el quórum para sesionar. \"Jugó mal, a media máquina como viene haciendo\", dijeron a LPO fuentes de Casa de Gobierno.",
+        "9": "Por lo menos la ex ministra tuvo la astucia para no acudir al fogón. \"No existen los almuerzos gratis\" dijeron a este medio los libertarios que recordaron la célebre frase de Milton Friedman, uno de los máximos referentes liberales de Javier Milei:"
+      }
+    },
+    {
+      "nota": 2,
+      "medio": "pagina12",
+      "fragmentos": {
+        "1": "Los senadores de Milei ahogaron las penas en un bodegón con guitarreada y unos tragos",
+        "2": "El bloque de senadores de La Libertad Avanza decidió ahogar las penas de no alcanzar el quórum necesario para tratar el Acuerdo Comercial con Estados Unidos entre tragos y guitarreada en el bodegón El Tropezón, a la vuelta del Congreso.",
+        "3": "La jefa del bloque, Patricia Bullrich, una de las señaladas por la fallida sesión, no se sumó a la ronda ."
+      }
+    },
+    {
+      "nota": 3,
+      "medio": "eldestape",
+      "fragmentos": {
+        "1": "Entre los regalos de Bullrich y la guitarreada libertaria: el doble cierre del Senado",
+        "2": "Tras la sesión caída en el Senado, Patricia Bullrich reunió a su equipo con regalos y los senadores libertarios almorzaron con guitarra en El Tropezón."
+      }
+    }
+  ],
+  "salidas": {
+    "A": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 1,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 1,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"Los senadores de La Libertad Avanza se fueron a tomar tragos y cantar zambas después de la sesión fallida\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 5,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"El bloque oficialista almorzó en El Tropezón con Negronis, Fernet, Aperol y caipirinhas\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 8,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"Patricia Bullrich no se sumó a la ronda de tragos y guitarreada de su bloque\"\n    }\n  ],\n  \"titular\": \"Senadores de La Libertad Avanza celebran con tragos y guitarra tras sesión fallida\",\n  \"versiones\": [\n    {\n      \"fragmento\": 8,\n      \"nota\": 1,\n      \"texto\": \"Jugó mal, a media máquina como viene haciendo\",\n      \"vocero\": \"Fuentes de Casa de Gobierno\"\n    },\n    {\n      \"fragmento\": 9,\n      \"nota\": 1,\n      \"texto\": \"No existen los almuerzos gratis\",\n      \"vocero\": \"Libertarios\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    },
+    "B": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 3,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"Los senadores de La Libertad Avanza almorzaron en el restaurante El Tropezón, ubicado cerca del Congreso, tras no alcanzar el quórum para tratar el acuerdo comercial con Estados Unidos.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 1,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"Durante el encuentro en el bodegón hubo consumo de bebidas como Negronis, fernet, aperol y caipirinhas, además de una actividad con guitarras.\"\n    }\n  ],\n  \"titular\": \"Senadores de La Libertad Avanza almorzaron en un bodegón tras la caída de la sesión en el Senado\",\n  \"versiones\": [\n    {\n      \"fragmento\": 2,\n      \"nota\": 1,\n      \"texto\": \"Patricia Bullrich no participó del almuerzo de los senadores.\",\n      \"vocero\": \"Desconocido\"\n    },\n    {\n      \"fragmento\": 3,\n      \"nota\": 2,\n      \"texto\": \"Patricia Bullrich, señalada por la fallida sesión, no se sumó a la ronda.\",\n      \"vocero\": \"Desconocido\"\n    },\n    {\n      \"fragmento\": 8,\n      \"nota\": 1,\n      \"texto\": \"Fuentes de Casa de Gobierno manifestaron fastidio con Bullrich por no haber conseguido el quórum, afirmando que 'jugó mal, a media máquina'.\",\n      \"vocero\": \"Fuentes de Casa de Gobierno\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    },
+    "C": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 4,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"Los senadores de La Libertad Avanza se reunieron en el bodegón El Tropezón, a la vuelta del Congreso, después de que no alcanzara el quórum para tratar el acuerdo comercial con Estados Unidos.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 5,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"En el encuentro hubo tragos y una guitarreada, y la jefa del bloque, Patricia Bullrich, no participó.\"\n    }\n  ],\n  \"titular\": \"Senadores libertarios se reunieron en un bodegón tras la sesión fallida por el acuerdo comercial con EE.UU.\",\n  \"versiones\": []\n}",
+      "estado": "recibida"
+    },
+    "D": {
+      "texto": "{\n  \"hechos\": [\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 3,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 2,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"Los senadores de La Libertad Avanza se reunieron en un bodegón tras la sesión fallida en la que no pudieron aprobar el acuerdo comercial con EEUU.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 5,\n          \"nota\": 1\n        }\n      ],\n      \"texto\": \"El bloque oficialista almorzó en El Tropezón, donde consumieron diversas bebidas alcohólicas.\"\n    },\n    {\n      \"referencias\": [\n        {\n          \"fragmento\": 2,\n          \"nota\": 1\n        },\n        {\n          \"fragmento\": 3,\n          \"nota\": 2\n        }\n      ],\n      \"texto\": \"Patricia Bullrich no asistió al almuerzo del bloque oficialista.\"\n    }\n  ],\n  \"titular\": \"Senadores de La Libertad Avanza y oficialistas se reunieron en bodegones tras sesión fallida\",\n  \"versiones\": [\n    {\n      \"fragmento\": 6,\n      \"nota\": 1,\n      \"texto\": \"Los senadores libertarios tocaron la guitarra y cantaron zambas.\",\n      \"vocero\": \"Joaquín Benegas Lynch\"\n    },\n    {\n      \"fragmento\": 5,\n      \"nota\": 1,\n      \"texto\": \"El bloque oficialista consumió Negronis, Fernet con Coca, Aperoles y caipirinhas.\",\n      \"vocero\": \"Fuentes de Casa de Gobierno\"\n    },\n    {\n      \"fragmento\": 9,\n      \"nota\": 1,\n      \"texto\": \"Patricia Bullrich no asistió al almuerzo del bloque oficialista.\",\n      \"vocero\": \"Senadores libertarios\"\n    }\n  ]\n}",
+      "estado": "recibida"
+    }
+  }
+}

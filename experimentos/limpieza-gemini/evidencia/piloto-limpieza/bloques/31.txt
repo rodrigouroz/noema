@@ -1,0 +1,48 @@
+===== ORIGEN 31 27817b2c gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: Diputados aprobó la reforma de la ley de Marina Mercante y cabotaje que habilita a buques extranjeros
+COMUN (3):
+- La Cámara de Diputados sancionó la reforma que permite a embarcaciones de bandera extranjera realizar transporte marítimo y fluvial entre puertos argentinos.
+- La nueva normativa busca reducir los costos logísticos mediante la apertura del cabotaje.
+- La votación contó con 137 votos afirmativos, 102 negativos y 2 abstenciones.
+DIFERENCIAS (9):
+- [cronista] La iniciativa consiguió media sanción del Senado en noviembre.
+- [cronista] Las advertencias sobre las implicancias en la soberanía sobre las Islas Malvinas tuvieron impacto en las negociaciones.
+- [lanacion] Tras la aprobación del Presupuesto 2027 y el Súper RIGI, el oficialismo convirtió en ley los cambios en materia de cabotaje y marina mercante.
+- [lanacion] Resta debatir la creación de un mercado de carbono, el Régimen de Incentivos de Inversiones Relevantes (RIIR), una iniciativa contra el juego ilegal y cinco tratados internacionales.
+- [perfil] Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.
+- [lanacion] En el agro celebraron la ley, pero piden cuidar la competencia leal de la bandera local y destrabar trabas burocráticas.
+- [Ciara-CEC] Celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca.
+- [Ciara-CEC] Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo.
+- [pagina12] La iniciativa contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 31 fin=stop --
+TITULAR: Diputados aprobó la reforma de la ley de Marina Mercante y cabotaje que habilita a buques extranjeros
+COMUN (3):
+- La Cámara de Diputados sancionó la reforma que permite a embarcaciones de bandera extranjera realizar transporte marítimo y fluvial entre puertos argentinos.
+- La nueva normativa busca reducir los costos logísticos mediante la apertura del cabotaje.
+- La votación contó con 137 votos afirmativos, 102 negativos y 2 abstenciones.
+DIFERENCIAS (9):
+- [cronista] La iniciativa consiguió media sanción del Senado en noviembre.
+- [cronista] Las advertencias sobre las implicancias en la soberanía sobre las Islas Malvinas tuvieron impacto en las negociaciones.
+- [lanacion] Tras la aprobación del Presupuesto 2027 y el Súper RIGI, el oficialismo convirtió en ley los cambios en materia de cabotaje y marina mercante.
+- [lanacion] Resta debatir la creación de un mercado de carbono, el Régimen de Incentivos de Inversiones Relevantes (RIIR), una iniciativa contra el juego ilegal y cinco tratados internacionales.
+- [perfil] Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.
+- [lanacion] En el agro celebraron la ley, pero piden cuidar la competencia leal de la bandera local y destrabar trabas burocráticas.
+- [Ciara-CEC] Celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca.
+- [Ciara-CEC] Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo.
+- [pagina12] La iniciativa contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras.
+-- DESPUES gemma-4-26b-a4b-it llamada 95 fin=stop --
+TITULAR: Diputados aprobó la reforma de la ley de Marina Mercante y cabotaje que habilita a buques extranjeros
+COMUN (2):
+- La Cámara de Diputados sancionó la reforma que permite a embarcaciones de bandera extranjera realizar transporte marítimo y fluvial entre puertos argentinos.
+- La votación contó con 137 votos afirmativos, 102 negativos y 2 abstenciones.
+DIFERENCIAS (9):
+- [cronista] La iniciativa consiguió media sanción del Senado en noviembre.
+- [cronista] Las advertencias sobre las implicancias que podría tener la apertura del cabotaje en materia de soberanía sobre las Islas Malvinas tuvieron impacto en las negociaciones parlamentarias.
+- [lanacion] Tras la aprobación del Presupuesto 2027 y el Súper RIGI, el oficialismo convirtió en ley los cambios en materia de cabotaje y marina mercante.
+- [lanacion] Resta debatir la creación de un mercado de carbono, el Régimen de Incentivos de Inversiones Relevantes (RIIR), una iniciativa para combatir el juego ilegal y cinco tratados internacionales.
+- [perfil] Los gremios marítimos rechazan la reforma por su impacto en el empleo nacional.
+- [lanacion] En el agro celebraron la ley, pero piden cuidar la competencia leal de la bandera local y destrabar trabas burocráticas.
+- [Ciara-CEC] Celebramos una ley que abre el cabotaje a buques de bandera argentina y extranjera, reduce costos operativos y da herramientas para que la flota nacional crezca.
+- [Ciara-CEC] Con esta ley, nuestros ríos y nuestro mar pueden mover más granos y fertilizantes, a menor costo.
+- [pagina12] La iniciativa contempla excepciones para determinadas actividades y un nuevo régimen para contenedores y operaciones aduaneras.

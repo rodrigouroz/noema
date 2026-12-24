@@ -1,0 +1,54 @@
+===== ORIGEN 60 797abecf gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: Condenaron a los seis acusados por la muerte de Diego Maradona, con penas de hasta diez años de prisión
+COMUN (4):
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis profesionales acusados por la muerte de Diego Maradona.
+- El neurocirujano Leopoldo Luque recibió una condena de diez años de prisión.
+- La psiquiatra Agustina Cosachov fue condenada a nueve años de prisión.
+- Los acusados fueron hallados culpables de homicidio simple con dolo eventual.
+DIFERENCIAS (10):
+- [tiempoar] La psiquiatra Agustina Cosachov recibió además diez años de inhabilitación para ejercer la medicina.
+- [tiempoar] Nancy Forlini, coordinadora de Swiss Medical, recibió ocho años de prisión y ocho de inhabilitación.
+- [tiempoar] El psicólogo Carlos Díaz fue sentenciado a cuatro años de prisión y cinco de inhabilitación.
+- [tiempoar] El coordinador de enfermeros Mariano Perroni recibió tres años de prisión y cinco de inhabilitación.
+- [tiempoar] El enfermero Carlos Almirón fue condenado a tres años de prisión.
+- [tiempoar] El tribunal rechazó los pedidos de detención inmediata para los condenados con penas mayores a tres años.
+- [ambito] El proceso judicial tuvo una duración de más de 8 meses.
+- [pagina12] El fallo señala que seis días antes de la muerte ya existían señales como taquicardia e hinchazón.
+- [lanacion] Leopoldo Luque operó a Maradona de un hematoma subdural en octubre de 2020.
+- [lanacion] Leopoldo Luque relató en una entrevista que su estrategia médica se denominó 'Maradona fitness'.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 60 fin=stop --
+TITULAR: Condenaron a los seis acusados por la muerte de Diego Maradona, con penas de hasta diez años de prisión
+COMUN (3):
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis profesionales acusados por la muerte de Diego Maradona.
+- El neurocirujano Leopoldo Luque recibió una condena de diez años de prisión.
+- La psiquiatra Agustina Cosachov fue condenada a nueve años de prisión.
+DIFERENCIAS (10):
+- [tiempoar] La psiquiatra Agustina Cosachov recibió además nueve años de inhabilitación para ejercer la medicina.
+- [tiempoar] Nancy Forlini, coordinadora de Swiss Medical, recibió ocho años de prisión y ocho de inhabilitación.
+- [tiempoar] El psicólogo Carlos Díaz fue sentenciado a cuatro años de prisión y cinco de inhabilitación.
+- [tiempoar] El coordinador de enfermeros Mariano Perroni recibió tres años de prisión y cinco de inhabilitación.
+- [tiempoar] El enfermero Carlos Almirón fue condenado a tres años de prisión.
+- [tiempoar] El tribunal rechazó los pedidos de detención inmediata para los condenados con penas mayores a tres años.
+- [ambito] El proceso judicial tuvo una duración de más de 8 meses.
+- [pagina12] El fallo señala que seis días antes de la muerte ya existían señales como taquicardia e hinchazón.
+- [lanacion] Leopoldo Luque operó a Maradona de un hematoma subdural en octubre de 2020.
+- [lanacion] Leopoldo Luque relató en una entrevista que su estrategia médica se denominó 'Maradona fitness'.
+-- DESPUES gemma-4-26b-a4b-it llamada 124 fin=stop --
+TITULAR: Condenaron a los seis acusados por la muerte de Diego Maradona, con penas de hasta diez años de prisión
+COMUN (4):
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro condenó a los seis profesionales acusados por la muerte de Diego Maradona.
+- El neurocirujano Leopoldo Luque recibió una condena de diez años de prisión.
+- La psiquiatra Agustina Cosachov fue condenada a nueve años de prisión.
+- Los acusados fueron hallados culpables de homicidio simple con dolo eventual.
+DIFERENCIAS (10):
+- [tiempoar] La psiquiatra Agustina Cosachov recibió además nueve años de inhabilitación.
+- [tiempoar] Nancy Forlini, coordinadora de Swiss Medical, recibió ocho años de prisión y ocho de inhabilitación.
+- [tiempoar] El psicólogo Carlos Díaz fue sentenciado a cuatro años de prisión y cinco de inhabilitación.
+- [tiempoar] El coordinador de enfermeros Mariano Perroni recibió tres años de prisión y cinco de inhabilitación.
+- [tiempoar] El enfermero Carlos Almirón fue condenado a tres años de prisión.
+- [tiempoar] El tribunal rechazó los pedidos de detención inmediata para los condenados con penas mayores a tres años.
+- [ambito] El proceso judicial tuvo una duración de más de 8 meses.
+- [pagina12] El fallo señala que seis días antes de la muerte ya existían señales como taquicardia e hinchazón.
+- [lanacion] Leopoldo Luque operó a Maradona de un hematoma subdural en octubre de 2020.
+- [lanacion] Leopoldo Luque relató en una entrevista que su estrategia médica se denominó 'Maradona fitness'.

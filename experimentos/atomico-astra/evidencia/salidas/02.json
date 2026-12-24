@@ -1,0 +1,214 @@
+{
+  "salida": {
+    "titular": "La Corte Suprema declaró inconstitucional la cláusula que permitía la reelección de Gildo Insfrán en Formosa",
+    "comun": [
+      "La Corte Suprema de Justicia de la Nación falló en contra del gobernador de Formosa, Gildo Insfrán.",
+      "El máximo tribunal declaró la inconstitucionalidad de una cláusula transitoria de la Constitución provincial.",
+      "La decisión impide que el mandatario se postule para un noveno mandato consecutivo en las elecciones de 2027.",
+      "El fallo fue dictado por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.",
+      "La Corte sostuvo que la cláusula vulneraba el principio republicano de gobierno y la Constitución Nacional."
+    ],
+    "diferencias": [
+      {
+        "quien": "LPO",
+        "texto": "El fallo fue unánime."
+      },
+      {
+        "quien": "LPO",
+        "texto": "La resolución sostiene que la cláusula se dictó solo para beneficiar de manera directa a Insfrán."
+      },
+      {
+        "quien": "NA",
+        "texto": "La decisión también alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado para competir por un tercer mandato consecutivo."
+      },
+      {
+        "quien": "Perfil",
+        "texto": "La dirigente opositora Gabriela Neme advirtió que el mandatario buscará impulsar a su hija o a su hermano."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "Consideramos que la decisión lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      {
+        "quien": "Gildo Insfrán",
+        "texto": "En estos momentos, todos nuestros esfuerzos están puestos en atender las consecuencias del extraordinario fenómeno hídrico que afecta a toda la región."
+      },
+      {
+        "quien": "Eduardo Casal",
+        "texto": "La cláusula no satisface las exigencias del sistema republicano de gobierno consagrado por la Constitución Nacional."
+      },
+      {
+        "quien": "Referentes del PJ",
+        "texto": "Los van a cagar a ellos también (refiriéndose a Jaldo y Sáenz)."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "La Corte Suprema declaró inconstitucional la cláusula que permitía la reelección de Gildo Insfrán en Formosa",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema declaró inconstitucional la cláusula que permitía la reelección de Gildo Insfrán en Formosa"
+    },
+    "C0": {
+      "original": "La Corte Suprema de Justicia de la Nación falló en contra del gobernador de Formosa, Gildo Insfrán.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte Suprema de Justicia de la Nación falló en contra del gobernador de Formosa, Gildo Insfrán."
+    },
+    "C1": {
+      "original": "El máximo tribunal declaró la inconstitucionalidad de una cláusula transitoria de la Constitución provincial.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El máximo tribunal declaró la inconstitucionalidad de una cláusula transitoria de la Constitución provincial."
+    },
+    "C2": {
+      "original": "La decisión impide que el mandatario se postule para un noveno mandato consecutivo en las elecciones de 2027.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La decisión impide que el mandatario se postule para un noveno mandato consecutivo en las elecciones de 2027."
+    },
+    "C3": {
+      "original": "El fallo fue dictado por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El fallo fue dictado por los jueces Horacio Rosatti, Carlos Rosenkrantz y Ricardo Lorenzetti."
+    },
+    "C4": {
+      "original": "La Corte sostuvo que la cláusula vulneraba el principio republicano de gobierno y la Constitución Nacional.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Corte sostuvo que la cláusula vulneraba el principio republicano de gobierno y la Constitución Nacional."
+    },
+    "D0": {
+      "original": {
+        "quien": "LPO",
+        "texto": "El fallo fue unánime."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El fallo fue unánime."
+    },
+    "D1": {
+      "original": {
+        "quien": "LPO",
+        "texto": "La resolución sostiene que la cláusula se dictó solo para beneficiar de manera directa a Insfrán."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La resolución sostiene que la cláusula se dictó solo para beneficiar de manera directa a Insfrán."
+    },
+    "D2": {
+      "original": {
+        "quien": "NA",
+        "texto": "La decisión también alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado para competir por un tercer mandato consecutivo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La decisión también alcanza al vicegobernador Eber Walter Solis, quien estaba habilitado para competir por un tercer mandato consecutivo."
+    },
+    "D3": {
+      "original": {
+        "quien": "Perfil",
+        "texto": "La dirigente opositora Gabriela Neme advirtió que el mandatario buscará impulsar a su hija o a su hermano."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La dirigente opositora Gabriela Neme advirtió que el mandatario buscará impulsar a su hija o a su hermano."
+    },
+    "D4": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "Consideramos que la decisión lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Consideramos que la decisión lo hace con discutibles argumentos de naturaleza política que sientan un peligroso precedente para el federalismo argentino."
+    },
+    "D5": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La decisión de la Corte Suprema de Justicia de la Nación condiciona el escenario electoral de 2027."
+    },
+    "D6": {
+      "original": {
+        "quien": "Gildo Insfrán",
+        "texto": "En estos momentos, todos nuestros esfuerzos están puestos en atender las consecuencias del extraordinario fenómeno hídrico que afecta a toda la región."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "En estos momentos, todos nuestros esfuerzos están puestos en atender las consecuencias del extraordinario fenómeno hídrico que afecta a toda la región."
+    },
+    "D7": {
+      "original": {
+        "quien": "Eduardo Casal",
+        "texto": "La cláusula no satisface las exigencias del sistema republicano de gobierno consagrado por la Constitución Nacional."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La cláusula no satisface las exigencias del sistema republicano de gobierno consagrado por la Constitución Nacional."
+    },
+    "D8": {
+      "original": {
+        "quien": "Referentes del PJ",
+        "texto": "Los van a cagar a ellos también (refiriéndose a Jaldo y Sáenz)."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Los van a cagar a ellos también (refiriéndose a Jaldo y Sáenz)."
+    }
+  }
+}

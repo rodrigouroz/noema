@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "ts": "2026-12-23T13:56:37.184Z",
+    "slug": "llama-3.3-70b",
+    "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "cluster": "aafb829e",
+    "attempt": 2,
+    "mode": "prompt",
+    "useJsonSchema": true,
+    "http_status": 200,
+    "ok": true,
+    "latency_ms": 21976,
+    "input_tokens": 2093,
+    "output_tokens": 773,
+    "total_tokens": 2866,
+    "est_usd": 0.0023548180000000003,
+    "est_neurons": 214.07436363636367,
+    "shape": "response_obj",
+    "exact_ok": true,
+    "exact_reason": "Missing response",
+    "verbatim_12_count": 0,
+    "max_run_len": 11,
+    "error": null
+  },
+  "extracted_text": {
+    "headline": "AySA pasa a manos privadas",
+    "sharedFacts": [
+      {
+        "text": "El consorcio Compañía Aguas del Plata SA asumió la concesión de AySA por 30 años, con opción a prórroga por otros 10 años, y se comprometió a invertir u$s 2000 millones entre 2027 y 2031",
+        "urls": [
+          "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+        ]
+      },
+      {
+        "text": "El consorcio pagó u$s 340 millones por el 90% de las acciones de AySA, mientras que el 10% restante sigue en poder de los trabajadores",
+        "urls": [
+          "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+        ]
+      },
+      {
+        "text": "El nuevo operador de AySA se comprometió a realizar obras de mantenimiento y ampliación de la red, incluyendo la renovación de 500 kilómetros de redes de agua y 125 kilómetros de redes de cloacas",
+        "urls": [
+          "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+        ]
+      }
+    ],
+    "attributedClaims": [
+      {
+        "source": "Luis Caputo",
+        "claim": "El nuevo operador de AySA deberá ejecutar un plan de acción obligatorio de $2,89 billones entre 2027 y 2031",
+        "sourceUrl": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/"
+      }
+    ],
+    "tones": [
+      {
+        "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+        "tone": "descriptivo"
+      },
+      {
+        "url": "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/",
+        "tone": "critico"
+      },
+      {
+        "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+        "tone": "favorable"
+      },
+      {
+        "url": "https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/",
+        "tone": "alarmista"
+      }
+    ]
+  },
+  "reasoning_len": 0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2093,
+    "completion_tokens": 773,
+    "total_tokens": 2866,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 214.12994384765625
+  },
+  "audit": {
+    "exact_ok": true,
+    "exact_reason": null,
+    "parsed_strict": true,
+    "parsed_stripped": false,
+    "schema_ok": true,
+    "schema_issues": [],
+    "unknown_urls": [],
+    "insufficient_sources": [],
+    "verbatim_12": [],
+    "verbatim_15": [],
+    "verbatim_20": [],
+    "max_run_len": 11,
+    "max_run_span": "u s 340 millones por el 90 de las acciones de",
+    "unexpected_tone_urls": [],
+    "missing_tone_urls": [],
+    "tone_counts": {
+      "descriptivo": 1,
+      "critico": 1,
+      "favorable": 1,
+      "alarmista": 1
+    },
+    "output": {
+      "headline": "AySA pasa a manos privadas",
+      "sharedFacts": [
+        {
+          "text": "El consorcio Compañía Aguas del Plata SA asumió la concesión de AySA por 30 años, con opción a prórroga por otros 10 años, y se comprometió a invertir u$s 2000 millones entre 2027 y 2031",
+          "urls": [
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+            "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+          ]
+        },
+        {
+          "text": "El consorcio pagó u$s 340 millones por el 90% de las acciones de AySA, mientras que el 10% restante sigue en poder de los trabajadores",
+          "urls": [
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+            "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/"
+          ]
+        },
+        {
+          "text": "El nuevo operador de AySA se comprometió a realizar obras de mantenimiento y ampliación de la red, incluyendo la renovación de 500 kilómetros de redes de agua y 125 kilómetros de redes de cloacas",
+          "urls": [
+            "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+            "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448"
+          ]
+        }
+      ],
+      "attributedClaims": [
+        {
+          "source": "Luis Caputo",
+          "claim": "El nuevo operador de AySA deberá ejecutar un plan de acción obligatorio de $2,89 billones entre 2027 y 2031",
+          "sourceUrl": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/"
+        }
+      ],
+      "tones": [
+        {
+          "url": "https://www.cronista.com/economia-politica/aysa-volvio-a-manos-privadas-y-caputo-sumo-dolares-como-es-el-plan-de-inversion-de-la-empresa/",
+          "tone": "descriptivo"
+        },
+        {
+          "url": "https://www.lanacion.com.ar/economia/despues-de-20-anos-y-us13400-millones-de-subsidios-aysa-vuelve-a-manos-privadas-nid22122026/",
+          "tone": "critico"
+        },
+        {
+          "url": "https://noticiasargentinas.com/economia/aysa-inicia-una-nueva-etapa-bajo-una-conduccion-privada_a6b2b0518eb91485e9696c448",
+          "tone": "favorable"
+        },
+        {
+          "url": "https://www.pagina12.com.ar/2026/12/23/el-regreso-del-negocio-privado/",
+          "tone": "alarmista"
+        }
+      ]
+    }
+  },
+  "api_errors": null
+}

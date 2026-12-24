@@ -1,0 +1,40 @@
+===== ORIGEN 44 00f4950a gemma-4-26b-a4b-it =====
+-- ANTES --
+TITULAR: Los senadores de La Libertad Avanza se reunieron en un restaurante tras la sesión fallida en el Senado
+COMUN (3):
+- El bloque de senadores de La Libertad Avanza almorzó en el restaurante El Tropezón tras no alcanzar el quórum para sesionar.
+- Durante el encuentro hubo música con guitarras.
+- La senadora Patricia Bullrich no participó de la reunión en el restaurante.
+DIFERENCIAS (6):
+- [LPO] El bloque oficialista consumió Negronis, Fernet, Aperol y caipirinhas.
+- [LPO] El senador Joaquín Benegas Lynch tocó la guitarra.
+- [LPO] Agustín Monteverde publicó un video del bloque interpretando 'Zamba por vos'.
+- [Fuentes de Casa de Gobierno a LPO] Manifestaron fastidio con Patricia Bullrich por no haber conseguido el quórum, afirmando que 'jugó mal, a media máquina como viene haciendo'.
+- [Senadores libertarios a LPO] Dijeron que 'no existen los almuerzos gratis'.
+- [Eldestape] Patricia Bullrich reunió a su equipo con regalos.
+-- DESPUES deepseek-v4.1-flash-1214 llamada 44 fin=stop --
+TITULAR: Los senadores de La Libertad Avanza se reunieron en un restaurante tras la sesión fallida en el Senado
+COMUN (3):
+- El bloque de senadores de La Libertad Avanza almorzó en el restaurante El Tropezón tras no alcanzar el quórum para sesionar.
+- Durante el encuentro hubo música con guitarras.
+- La senadora Patricia Bullrich no participó de la reunión en el restaurante.
+DIFERENCIAS (6):
+- [LPO] El bloque oficialista consumió Negronis, Fernet, Aperol y caipirinhas.
+- [LPO] El senador Joaquín Benegas Lynch tocó la guitarra.
+- [LPO] Agustín Monteverde publicó un video del bloque interpretando 'Zamba por vos'.
+- [Fuentes de Casa de Gobierno a LPO] Manifestaron fastidio con Patricia Bullrich por no haber conseguido el quórum, afirmando que 'jugó mal, a media máquina como viene haciendo'.
+- [Senadores libertarios a LPO] Dijeron que 'no existen los almuerzos gratis'.
+- [Eldestape] Patricia Bullrich reunió a su equipo con regalos.
+-- DESPUES gemma-4-26b-a4b-it llamada 108 fin=stop --
+TITULAR: Los senadores de La Libertad Avanza se reunieron en un restaurante tras la sesión fallida en el Senado
+COMUN (3):
+- El bloque de senadores de La Libertad Avanza almorzó en el restaurante El Tropezón tras no alcanzar el quórum para sesionar.
+- Durante el encuentro hubo música con guitarras.
+- La senadora Patricia Bullrich no participó de la reunión en el restaurante.
+DIFERENCIAS (6):
+- [LPO] El bloque oficialista consumió Negronis, Fernet, Aperol y caipirinhas.
+- [LPO] El senador Joaquín Benegas Lynch tocó la guitarra.
+- [LPO] Agustín Monteverde publicó un video del bloque interpretando 'Zamba por vos'.
+- [Fuentes de Casa de Gobierno a LPO] Manifestaron fastidio con Patricia Bullrich por no haber conseguido el quórum, afirmando que 'jugó mal, a media máquina como viene haciendo'.
+- [Senadores libertarios a LPO] Dijeron que 'no existen los almuerzos gratis'.
+- [Eldestape] Patricia Bullrich reunió a su equipo con regalos.

@@ -1,0 +1,41 @@
+===== ORIGEN 58 797abecf llama-3.3-70b-instruct-fp8-fast =====
+-- ANTES --
+TITULAR: Seis profesionales fueron condenados por la muerte de Diego Maradona
+COMUN (4):
+- El neurocirujano Leopoldo Luque fue condenado a 10 años de prisión
+- La psiquiatra Agustina Cosachov fue condenada a 9 años de prisión
+- La médica Nancy Forlini fue condenada a 8 años de prisión
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro dictó las sentencias
+DIFERENCIAS (5):
+- [tiempoar] El psicólogo Carlos Díaz fue condenado a 4 años de prisión y 5 de inhabilitación
+- [tiempoar] El coordinador de enfermería Mariano Perroni fue condenado a 3 años de prisión y 5 de inhabilitación
+- [tn] La familia de Maradona estuvo presente en la sala durante el juicio
+- [pagina12] Seis días antes de la muerte de Maradona, ya había señales de taquicardia, hinchazón y días en cama, pero nadie hizo nada
+- [lanacion] Leopoldo Luque operó a Diego Maradona de un hematoma subdural en octubre de 2020
+-- DESPUES deepseek-v4.1-flash-1214 llamada 58 fin=stop --
+TITULAR: Seis profesionales fueron condenados por la muerte de Diego Maradona
+COMUN (4):
+- El neurocirujano Leopoldo Luque fue condenado a 10 años de prisión
+- La psiquiatra Agustina Cosachov fue condenada a 9 años de prisión
+- La médica Nancy Forlini fue condenada a 8 años de prisión
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro dictó las sentencias
+DIFERENCIAS (5):
+- [tiempoar] El psicólogo Carlos Díaz fue condenado a 4 años de prisión y 5 de inhabilitación
+- [tiempoar] El coordinador de enfermería Mariano Perroni fue condenado a 3 años de prisión y 5 de inhabilitación
+- [tn] La familia de Maradona estuvo presente en la sala durante el juicio
+- [pagina12] Seis días antes de la muerte de Maradona, ya había señales de taquicardia, hinchazón y días en cama, pero nadie hizo nada
+- [lanacion] Leopoldo Luque operó a Diego Maradona de un hematoma subdural en octubre de 2020
+-- DESPUES gemma-4-26b-a4b-it llamada 122 fin=stop --
+TITULAR: Seis profesionales fueron condenados por la muerte de Diego Maradona
+COMUN (4):
+- El neurocirujano Leopoldo Luque fue condenado a 10 años de prisión
+- La psiquiatra Agustina Cosachov fue condenada a 9 años de prisión
+- La médica Nancy Forlini fue condenada a 8 años de prisión
+- El Tribunal Oral en lo Criminal N° 7 de San Isidro dictó las sentencias
+DIFERENCIAS (6):
+- [tiempoar] El psicólogo Carlos Díaz fue condenado a 4 años de prisión y 5 de inhabilitación
+- [tiempoar] El coordinador de enfermería Mariano Perroni fue condenado a 3 años de prisión y 5 de inhabilitación
+- [tiempoar] El enfermero Carlos Almirón fue condenado a 3 años de prisión
+- [tn] La familia de Maradona estuvo presente en la sala durante el juicio
+- [pagina12] Seis días antes de la muerte de Maradona, ya había señales de taquicardia, hinchazón y días en cama, pero nadie hizo nada
+- [lanacion] Leopoldo Luque operó a Diego Maradona de un hematoma subdural en octubre de 2020

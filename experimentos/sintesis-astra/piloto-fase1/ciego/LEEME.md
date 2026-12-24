@@ -1,0 +1,2 @@
+# Revisión independiente
+Cada archivo reúne las notas numeradas y cuatro salidas sin metadatos del proveedor. Para evitar pistas se normalizó la presentación del JSON válido (bloque Markdown, orden de claves y espacios), preservando textos, listas y referencias. Las letras se sortean de nuevo en cada hecho. Evaluar primero por caso y letra, sin consultar el registro, la clave o los dictámenes. Usar la rúbrica adjunta. Informar por separado titular, núcleo, cada oración con sus dos referencias, versiones y gravedad. No puntuar fichas en esta fase.

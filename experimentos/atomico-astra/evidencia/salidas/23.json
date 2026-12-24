@@ -1,0 +1,120 @@
+{
+  "salida": {
+    "titular": "El dólar oficial y el dólar blue cotizan en distintos valores este martes 22 de diciembre",
+    "comun": [
+      "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta",
+      "El dólar blue opera a un valor superior al dólar oficial"
+    ],
+    "diferencias": [
+      {
+        "quien": "cronista",
+        "texto": "El dólar blue sube $5 y se ofrece a $1690 para la compra y $1710 para la venta"
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar blue se ubicó en los $1705 para la venta"
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar tarjeta se ubicó en $2151,50 para la venta"
+      },
+      {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,32%"
+      },
+      {
+        "quien": "lanacion",
+        "texto": "El dólar mayorista cotizó a $1628,00"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "El dólar oficial y el dólar blue cotizan en distintos valores este martes 22 de diciembre",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar oficial y el dólar blue cotizan en distintos valores este martes 22 de diciembre"
+    },
+    "C0": {
+      "original": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar oficial cotiza a $1605 para la compra y $1655 para la venta"
+    },
+    "C1": {
+      "original": "El dólar blue opera a un valor superior al dólar oficial",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue opera a un valor superior al dólar oficial"
+    },
+    "D0": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El dólar blue sube $5 y se ofrece a $1690 para la compra y $1710 para la venta"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue sube $5 y se ofrece a $1690 para la compra y $1710 para la venta"
+    },
+    "D1": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El dólar blue se ubicó en los $1705 para la venta"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar blue se ubicó en los $1705 para la venta"
+    },
+    "D2": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El dólar tarjeta se ubicó en $2151,50 para la venta"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar tarjeta se ubicó en $2151,50 para la venta"
+    },
+    "D3": {
+      "original": {
+        "quien": "cronista",
+        "texto": "La brecha entre el blue y el oficial es de 3,32%"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La brecha entre el blue y el oficial es de 3,32%"
+    },
+    "D4": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "El dólar mayorista cotizó a $1628,00"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El dólar mayorista cotizó a $1628,00"
+    }
+  }
+}

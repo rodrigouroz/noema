@@ -1,0 +1,224 @@
+{
+  "salida": {
+    "titular": "YPF y sus socios presentaron una solicitud de RIGI por 23.068 millones de dólares para Vaca Muerta",
+    "comun": [
+      "El proyecto busca desarrollar las áreas La Escalonada y Rincón la Ceniza.",
+      "La iniciativa contempla una inversión de 23.068 millones de dólares entre 2026 y 2051.",
+      "El desarrollo se realizará mediante una unión transitoria integrada por Shell Argentina, YPF, Pluspetrol y Gas y Petróleo del Neuquén.",
+      "Se prevé la perforación de 1.163 pozos durante la vida del proyecto.",
+      "La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050.",
+      "La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030."
+    ],
+    "diferencias": [
+      {
+        "quien": "perfil",
+        "texto": "Estima que el proyecto generará exportaciones por USD 52.325 millones."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Prevé generar 4200 puestos de trabajo directos."
+      },
+      {
+        "quien": "cronista",
+        "texto": "El proyecto es el tercer que impulsa YPF bajo el RIGI para la zona norte de Vaca Muerta."
+      },
+      {
+        "quien": "cronista",
+        "texto": "Las tres iniciativas de YPF representan inversiones por aproximadamente u$s 44.000 millones durante los próximos 26 años."
+      },
+      {
+        "quien": "Horacio Marín",
+        "texto": "Anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por u$s 189.000 millones, incluidas las expansiones."
+      },
+      {
+        "quien": "lanacion",
+        "texto": "La superficie de 463 kilómetros cuadrados se divide en 242 para La Escalonada y 221 para Rincón de la Ceniza."
+      },
+      {
+        "quien": "iprofesional",
+        "texto": "El consorcio proyecta exportaciones por u$s 52.325 millones."
+      },
+      {
+        "quien": "tn",
+        "texto": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión."
+      },
+      {
+        "quien": "tn",
+        "texto": "Se estima la generación de aproximadamente 4200 puestos de trabajo."
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "YPF y sus socios presentaron una solicitud de RIGI por 23.068 millones de dólares para Vaca Muerta",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "YPF y sus socios presentaron una solicitud de RIGI por 23.068 millones de dólares para Vaca Muerta"
+    },
+    "C0": {
+      "original": "El proyecto busca desarrollar las áreas La Escalonada y Rincón la Ceniza.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto busca desarrollar las áreas La Escalonada y Rincón la Ceniza."
+    },
+    "C1": {
+      "original": "La iniciativa contempla una inversión de 23.068 millones de dólares entre 2026 y 2051.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La iniciativa contempla una inversión de 23.068 millones de dólares entre 2026 y 2051."
+    },
+    "C2": {
+      "original": "El desarrollo se realizará mediante una unión transitoria integrada por Shell Argentina, YPF, Pluspetrol y Gas y Petróleo del Neuquén.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El desarrollo se realizará mediante una unión transitoria integrada por Shell Argentina, YPF, Pluspetrol y Gas y Petróleo del Neuquén."
+    },
+    "C3": {
+      "original": "Se prevé la perforación de 1.163 pozos durante la vida del proyecto.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Se prevé la perforación de 1.163 pozos durante la vida del proyecto."
+    },
+    "C4": {
+      "original": "La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La producción de petróleo alcanzaría una meseta de 110.000 barriles diarios entre 2030 y 2050."
+    },
+    "C5": {
+      "original": "La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030.",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La extracción de gas asociado llegaría a los 11,7 millones de metros cúbicos diarios a partir de 2030."
+    },
+    "D0": {
+      "original": {
+        "quien": "perfil",
+        "texto": "Estima que el proyecto generará exportaciones por USD 52.325 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Estima que el proyecto generará exportaciones por USD 52.325 millones."
+    },
+    "D1": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Prevé generar 4200 puestos de trabajo directos."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Prevé generar 4200 puestos de trabajo directos."
+    },
+    "D2": {
+      "original": {
+        "quien": "cronista",
+        "texto": "El proyecto es el tercer que impulsa YPF bajo el RIGI para la zona norte de Vaca Muerta."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto es el tercer que impulsa YPF bajo el RIGI para la zona norte de Vaca Muerta."
+    },
+    "D3": {
+      "original": {
+        "quien": "cronista",
+        "texto": "Las tres iniciativas de YPF representan inversiones por aproximadamente u$s 44.000 millones durante los próximos 26 años."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Las tres iniciativas de YPF representan inversiones por aproximadamente u$s 44.000 millones durante los próximos 26 años."
+    },
+    "D4": {
+      "original": {
+        "quien": "Horacio Marín",
+        "texto": "Anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por u$s 189.000 millones, incluidas las expansiones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Anticipó que la petrolera tiene en carpeta proyectos bajo el RIGI por u$s 189.000 millones, incluidas las expansiones."
+    },
+    "D5": {
+      "original": {
+        "quien": "lanacion",
+        "texto": "La superficie de 463 kilómetros cuadrados se divide en 242 para La Escalonada y 221 para Rincón de la Ceniza."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La superficie de 463 kilómetros cuadrados se divide en 242 para La Escalonada y 221 para Rincón de la Ceniza."
+    },
+    "D6": {
+      "original": {
+        "quien": "iprofesional",
+        "texto": "El consorcio proyecta exportaciones por u$s 52.325 millones."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El consorcio proyecta exportaciones por u$s 52.325 millones."
+    },
+    "D7": {
+      "original": {
+        "quien": "tn",
+        "texto": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El desarrollo contempla la construcción de una planta de tratamiento de crudo, cuatro plantas compresoras, dos instalaciones de producción temprana y alrededor de 1040 kilómetros de ductos de conexión."
+    },
+    "D8": {
+      "original": {
+        "quien": "tn",
+        "texto": "Se estima la generación de aproximadamente 4200 puestos de trabajo."
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Se estima la generación de aproximadamente 4200 puestos de trabajo."
+    }
+  }
+}

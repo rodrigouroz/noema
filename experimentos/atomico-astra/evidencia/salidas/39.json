@@ -1,0 +1,146 @@
+{
+  "salida": {
+    "titular": "La Cámara de Diputados aprobó el Presupuesto 2027",
+    "comun": [
+      "El Presupuesto 2027 fue aprobado por la Cámara de Diputados",
+      "El proyecto de Presupuesto 2027 incluye cambios en los fondos para las universidades",
+      "La aprobación del Presupuesto 2027 se logró con 144 votos a favor, 6 en contra y 85 abstenciones"
+    ],
+    "diferencias": [
+      {
+        "quien": "tn",
+        "texto": "La inflación bajaría a 18% interanual a diciembre de 2027"
+      },
+      {
+        "quien": "cronista",
+        "texto": "La norma anticipa que la baja seguiría en los años siguientes, hasta 10% en 2028 y 6% en 2029"
+      },
+      {
+        "quien": "German Martínez",
+        "texto": "Si no hubiera existido el rechazo de diputados a la propuesta original sobre universidades, sin esa amplia mayoría para esa defensa, jamás se hubiera logrado el acuerdo en el Senado"
+      },
+      {
+        "quien": "Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano",
+        "texto": "El aumento de los fondos universitarios fue el único ítem que votaron a favor en la sesión de la Cámara de Diputados"
+      },
+      {
+        "quien": "lpo",
+        "texto": "La principal traba era el ajuste sobre las partidas para las universidades, una jurisdicción que el dictamen original del oficialismo mantenía en $7,4 billones"
+      },
+      {
+        "quien": "pagina12",
+        "texto": "La oposición calificó la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI) como una “terrible entrega de soberanía”"
+      }
+    ]
+  },
+  "traza": {
+    "T": {
+      "original": "La Cámara de Diputados aprobó el Presupuesto 2027",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La Cámara de Diputados aprobó el Presupuesto 2027"
+    },
+    "C0": {
+      "original": "El Presupuesto 2027 fue aprobado por la Cámara de Diputados",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El Presupuesto 2027 fue aprobado por la Cámara de Diputados"
+    },
+    "C1": {
+      "original": "El proyecto de Presupuesto 2027 incluye cambios en los fondos para las universidades",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El proyecto de Presupuesto 2027 incluye cambios en los fondos para las universidades"
+    },
+    "C2": {
+      "original": "La aprobación del Presupuesto 2027 se logró con 144 votos a favor, 6 en contra y 85 abstenciones",
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La aprobación del Presupuesto 2027 se logró con 144 votos a favor, 6 en contra y 85 abstenciones"
+    },
+    "D0": {
+      "original": {
+        "quien": "tn",
+        "texto": "La inflación bajaría a 18% interanual a diciembre de 2027"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La inflación bajaría a 18% interanual a diciembre de 2027"
+    },
+    "D1": {
+      "original": {
+        "quien": "cronista",
+        "texto": "La norma anticipa que la baja seguiría en los años siguientes, hasta 10% en 2028 y 6% en 2029"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La norma anticipa que la baja seguiría en los años siguientes, hasta 10% en 2028 y 6% en 2029"
+    },
+    "D2": {
+      "original": {
+        "quien": "German Martínez",
+        "texto": "Si no hubiera existido el rechazo de diputados a la propuesta original sobre universidades, sin esa amplia mayoría para esa defensa, jamás se hubiera logrado el acuerdo en el Senado"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "Si no hubiera existido el rechazo de diputados a la propuesta original sobre universidades, sin esa amplia mayoría para esa defensa, jamás se hubiera logrado el acuerdo en el Senado"
+    },
+    "D3": {
+      "original": {
+        "quien": "Myriam Bregman, Nicolás del Caño, Romina del Plá y Juan Carlos Giordano",
+        "texto": "El aumento de los fondos universitarios fue el único ítem que votaron a favor en la sesión de la Cámara de Diputados"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "El aumento de los fondos universitarios fue el único ítem que votaron a favor en la sesión de la Cámara de Diputados"
+    },
+    "D4": {
+      "original": {
+        "quien": "lpo",
+        "texto": "La principal traba era el ajuste sobre las partidas para las universidades, una jurisdicción que el dictamen original del oficialismo mantenía en $7,4 billones"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La principal traba era el ajuste sobre las partidas para las universidades, una jurisdicción que el dictamen original del oficialismo mantenía en $7,4 billones"
+    },
+    "D5": {
+      "original": {
+        "quien": "pagina12",
+        "texto": "La oposición calificó la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI) como una “terrible entrega de soberanía”"
+      },
+      "estados": [
+        "ok",
+        "ok"
+      ],
+      "accion": "conservar",
+      "texto": "La oposición calificó la ampliación del Régimen de Incentivo a las Grandes Inversiones (Súper RIGI) como una “terrible entrega de soberanía”"
+    }
+  }
+}
