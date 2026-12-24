@@ -1,24 +1,18 @@
 import { parseScope } from "../sources/scope";
 import type { Env } from "../env";
-import { pipelineLease, sqliteNow } from "./lease";
+import { pipelineLease } from "./lease";
 import { RepairProviderError, repairVectors } from "./reembed";
 import { pollFeeds } from "./feeds";
 import { expireShadow, runShadow, twoStage } from "./two-stage";
 import { triage } from "./triage";
 import { WINDOW, clusterer, embeddingInput } from "./cluster";
-import {
-  SYNTHESIS_PROMPT_VERSION,
-  synthesizeCluster,
-  generateSynthesis,
-  synthesisReason,
-} from "../prompts/neutral-synthesis";
+import { editionStats, processEditions } from "./editions";
+import { boundedProviders } from "./deadline";
 
 const PENDING_BUDGET_MS = 60_000;
 const REPAIR_BUDGET_MS = 75_000;
 const RUN_BUDGET_MS = 90_000;
-const MAX_SYNTHESIS_ATTEMPTS = 3;
-const RESYNTH_SOURCE_DELTA = 2;
-const RESYNTH_COOLDOWN_MS = 3_600_000;
+const PROVIDER_BUDGET_MS = 210_000; // Leave 30 seconds to finish D1 writes before the lease expires.
 type Article = {
   published_at: number;
   id: string;
@@ -30,6 +24,9 @@ type Article = {
 };
 export async function runPipeline(env: Env, now = Date.now()) {
   const started = Date.now();
+  const ai = env.AI;
+  const deadline = started + PROVIDER_BUDGET_MS;
+  env = boundedProviders(env, deadline);
   const scope = parseScope(env.NOEMA_SCOPE);
   const run = crypto.randomUUID();
   const lease = pipelineLease(env.DB, run);
@@ -43,14 +40,32 @@ export async function runPipeline(env: Env, now = Date.now()) {
   const admit = () => Date.now() - started < RUN_BUDGET_MS;
   const created = new Set<string>(),
     updated = new Set<string>();
-  const reasons: Record<string, number> = Object.create(null);
+  const editions = editionStats();
+  const timings: Record<string, number> = {};
+  let checkpoint = started;
+  const mark = (stage: string) => {
+    const t = Date.now();
+    timings[stage] = t - checkpoint;
+    checkpoint = t;
+  };
+  const delayed: Record<string, number> = Object.create(null);
+  async function postpone(id: string, reason: string) {
+    delayed[reason] = (delayed[reason] ?? 0) + 1;
+    await write([
+      sql(
+        "INSERT INTO article_retries(article_id,attempts,due_at,reason) VALUES(?,1,?+900000,?) " +
+          "ON CONFLICT(article_id) DO UPDATE SET attempts=attempts+1,due_at=?+900000*(1<<min(attempts,3)),reason=excluded.reason",
+        id,
+        Date.now(),
+        reason,
+        Date.now(),
+      ),
+    ]);
+  }
   const stats = { ok: 0, failed: 0, fetched: 0, kept: 0 };
   const repair = { recomputed: 0, regrouped: 0, merged: 0 };
   const indexed: string[] = [];
-  let attempted = 0,
-    rejected = 0,
-    clustered = 0,
-    synthesized = 0;
+  let clustered = 0;
   const errors: string[] = [];
   try {
     await write([
@@ -60,7 +75,14 @@ export async function runPipeline(env: Env, now = Date.now()) {
         now,
       ),
     ]);
-    await pollFeeds(lease, admit, stats, errors, scope);
+    await pollFeeds(
+      lease,
+      () => Date.now() - started < 30_000,
+      stats,
+      errors,
+      scope,
+    );
+    mark("feeds");
     if (!admit()) return;
     const apply = env.CLUSTER_MODE === "on";
     const shadow = env.CLUSTER_MODE === "shadow";
@@ -117,10 +139,11 @@ export async function runPipeline(env: Env, now = Date.now()) {
           await sql(
             `WITH ranked AS (
         SELECT a.*,ROW_NUMBER() OVER (PARTITION BY source_id ORDER BY published_at DESC,id ASC) AS rn
-        FROM articles a WHERE published_at>=? AND is_hard_news IS NULL)
+        FROM articles a LEFT JOIN article_retries ar ON ar.article_id=a.id WHERE published_at>=? AND is_hard_news IS NULL AND (ar.article_id IS NULL OR ar.due_at<=?))
         SELECT id,source_id,url,title,COALESCE(description,'') AS description,excerpt,published_at FROM ranked
         ORDER BY rn ASC,published_at DESC,id ASC LIMIT 80`,
             now - WINDOW,
+            Date.now(),
           ).all<Article>()
         ).results
       : [];
@@ -135,8 +158,12 @@ export async function runPipeline(env: Env, now = Date.now()) {
         decision.isHardNews ? null : "triage",
         a.id,
       );
+      const complete = sql(
+        "DELETE FROM article_retries WHERE article_id=?",
+        a.id,
+      );
       if (!decision.isHardNews) {
-        await write([update]);
+        await write([update, complete]);
         continue;
       }
       let match;
@@ -154,6 +181,12 @@ export async function runPipeline(env: Env, now = Date.now()) {
         }
       } catch {
         errors.push("cluster " + a.id);
+        await postpone(a.id, "provider");
+        continue;
+      }
+      if ("retry" in match && match.retry) {
+        errors.push("cluster " + match.retry + " " + a.id);
+        await postpone(a.id, match.retry);
         continue;
       }
       const attached = Date.now();
@@ -185,6 +218,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
           match.id,
         ),
         ...("statements" in match ? match.statements : []),
+        complete,
       ]);
       // Never replay a publication on an ambiguous queue failure.
       if (shadow) {
@@ -208,7 +242,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
       if ("commit" in match) match.commit();
       else await index(a.id, match);
     }
-    const ai = env.AI;
+    mark("articles");
     const admitRepair = () => Date.now() - started < REPAIR_BUDGET_MS;
     if (!apply && env.AI && env.VECTORIZE && admitRepair()) {
       try {
@@ -227,114 +261,18 @@ export async function runPipeline(env: Env, now = Date.now()) {
         await write([]); // Recheck the lease after a failed provider call.
       }
     }
-    // An admitted repair batch can overrun even the synthesis reserve.
-    const admitSynthesis = () => attempted === 0 || admit();
-    if (ai) {
-      const time = Date.now();
-      const ready = await sql(
-        `SELECT id,revision FROM clusters WHERE first_seen_at>=? AND source_count>=3
-        AND synthesis_attempts<? AND next_synthesis_at<=? AND (status='pending' OR
-        (status='ready' AND source_count>=synthesized_source_count+? AND synthesized_at+?<=?))
-        ORDER BY CASE WHEN status='pending' THEN 0 ELSE 1 END,source_count DESC,updated_at DESC LIMIT 10`,
-        time - WINDOW,
-        MAX_SYNTHESIS_ATTEMPTS,
-        time,
-        RESYNTH_SOURCE_DELTA,
-        RESYNTH_COOLDOWN_MS,
-        time,
-      ).all<{ id: string; revision: number }>();
-      for (const { id, revision } of ready.results) {
-        if (!admitSynthesis()) break;
-        const { results } = await sql(
-          `SELECT a.id,title,url,source_id,COALESCE(excerpt,'') AS excerpt FROM articles a
-          JOIN cluster_articles ca ON ca.article_id=a.id JOIN clusters c ON c.id=ca.cluster_id
-          JOIN pipeline_leases l ON l.name='pipeline' AND l.owner_id=?
-          WHERE c.id=? AND c.revision=? AND l.expires_at>${sqliteNow}`,
-          run,
-          id,
-          revision,
-        ).all<Article>();
-        if (!results.length) continue;
-        if (!admitSynthesis()) break;
-        const stale = () =>
-          console.warn(
-            JSON.stringify({
-              event: "synthesis_stale",
-              run_id: run,
-              cluster_id: id,
-            }),
-          );
-        attempted++;
-        const logRejection = (reason: string, retry: boolean) =>
-          console.warn(
-            JSON.stringify({
-              event: "synthesis_rejected",
-              run_id: run,
-              cluster_id: id,
-              reason,
-              retry,
-            }),
-          );
-        let out;
-        try {
-          out = await synthesizeCluster(
-            results,
-            (prompt) => generateSynthesis(ai, prompt),
-            (reason) => logRejection(reason, true),
-          );
-        } catch (error) {
-          const [failure] = await write([
-            sql(
-              `UPDATE clusters SET synthesis_attempts=synthesis_attempts+1,
-            status=CASE WHEN status='ready' THEN 'ready' WHEN synthesis_attempts+1>=? THEN 'failed' ELSE status END,
-            next_synthesis_at=CASE WHEN synthesis_attempts+1>=? THEN 0 ELSE ?+900000*(1<<synthesis_attempts) END
-            WHERE id=? AND revision=? AND synthesis_attempts<?`,
-              MAX_SYNTHESIS_ATTEMPTS,
-              MAX_SYNTHESIS_ATTEMPTS,
-              Date.now(),
-              id,
-              revision,
-              MAX_SYNTHESIS_ATTEMPTS,
-            ),
-          ]);
-          if (!failure.meta.changes) {
-            stale();
-            continue;
-          }
-          const reason = synthesisReason(error);
-          logRejection(reason, false);
-          rejected++;
-          reasons[reason] = (reasons[reason] ?? 0) + 1;
-          errors.push("synthesis " + id);
-          continue;
-        }
-        const committed = await write([
-          ...out.tones.map((t) =>
-            sql(
-              "UPDATE cluster_articles SET headline_tone=? WHERE cluster_id=? AND article_id=? AND EXISTS (SELECT 1 FROM clusters WHERE id=cluster_articles.cluster_id AND revision=?)",
-              t.tone,
-              id,
-              results.find((a) => a.url === t.url)!.id,
-              revision,
-            ),
-          ),
-          sql(
-            `UPDATE clusters SET canonical_headline=?,shared_facts_json=?,attributed_claims_json=?,
-            status='ready',prompt_version=?,synthesized_source_count=source_count,synthesized_at=?,
-            synthesis_attempts=0,next_synthesis_at=0,revision=revision+1 WHERE id=? AND revision=?`,
-            out.headline,
-            JSON.stringify(out.sharedFacts),
-            JSON.stringify(out.attributedClaims),
-            SYNTHESIS_PROMPT_VERSION,
-            Date.now(),
-            id,
-            revision,
-          ),
-        ]);
-        if (!committed.at(-1)!.meta.changes) stale();
-        else synthesized++;
-      }
-    }
+    mark("repair");
+    if (ai && Date.now() < deadline)
+      await processEditions(
+        lease,
+        scope,
+        ai,
+        admit,
+        deadline,
+        editions,
+        errors,
+      );
+    mark("editions");
     if ((shadow || apply) && admit()) {
       try {
         await expireShadow(lease, now);
@@ -353,20 +291,30 @@ export async function runPipeline(env: Env, now = Date.now()) {
       : errors.length
         ? "partial"
         : "ok";
+    mark("finish");
+    const trace = { timings, delayed, editions };
     let saved = false;
     try {
-      await sql(
-        `UPDATE pipeline_runs SET finished_at=?,status=?,fetched_count=?,kept_count=?,clustered_count=?,synthesized_count=?,estimated_neurons=?,error_message=? WHERE id=?`,
-        Date.now(),
-        status,
-        fetched,
-        kept,
-        clustered,
-        synthesized,
-        env.AI ? null : 0,
-        errors.join(", ").slice(0, 2048) || null,
-        run,
-      ).run();
+      await env.DB.batch([
+        sql(
+          `UPDATE pipeline_runs SET finished_at=?,status=?,fetched_count=?,kept_count=?,clustered_count=?,synthesized_count=?,estimated_neurons=?,error_message=? WHERE id=?`,
+          Date.now(),
+          status,
+          fetched,
+          kept,
+          clustered,
+          editions.succeeded,
+          env.AI ? null : 0,
+          errors.join(", ").slice(0, 2048) || null,
+          run,
+        ),
+        sql(
+          "INSERT INTO pipeline_diagnostics(run_id,trace) SELECT ?,? WHERE EXISTS (SELECT 1 FROM pipeline_runs WHERE id=?)",
+          run,
+          JSON.stringify(trace),
+          run,
+        ),
+      ]);
       saved = true;
     } finally {
       try {
@@ -384,7 +332,9 @@ export async function runPipeline(env: Env, now = Date.now()) {
           feeds: { ok: feedsOk, failed: feedsFailed },
           articles: { fetched, kept },
           clusters: { created: created.size, updated: updated.size },
-          syntheses: { attempted, succeeded: synthesized, rejected, reasons },
+          syntheses: editions,
+          timings,
+          delayed,
           repair,
           budget_reached: !admit(),
           duration_ms: Date.now() - started,

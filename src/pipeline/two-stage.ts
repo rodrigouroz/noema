@@ -125,15 +125,17 @@ export function candidates(members: Member[], vector: Float32Array) {
     if (score >= Math.fround(0.65)) hits.push({ id: m.cluster_id, score });
   }
   const seen = new Set<string>();
-  return hits
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 15)
-    .filter(({ id }) => {
-      if (seen.has(id)) return false;
-      seen.add(id);
-      return true;
-    })
-    .slice(0, 5);
+  return (
+    hits
+      .sort((a, b) => b.score - a.score)
+      // Syndicated copies from a busy cluster must not crowd out another fact.
+      .filter(({ id }) => {
+        if (seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      })
+      .slice(0, 5)
+  );
 }
 
 async function judge(ai: Ai, model: string, a: Headline, reps: Headline[]) {
@@ -272,6 +274,11 @@ export async function twoStage(
     return {
       id,
       score: hit?.score ?? 0,
+      retry:
+        !shadow &&
+        ["timeout", "budget", "judge_error"].includes(decision.outcome)
+          ? decision.outcome
+          : null,
       statements: shadow
         ? [log]
         : [

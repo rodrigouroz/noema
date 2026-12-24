@@ -509,27 +509,24 @@ main {
   font-size: 13.5px;
 }
 
-.agree {
+.edition-time {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.agree p {
   margin: 0;
-  padding: 0;
-  list-style: none;
+  max-width: 65ch;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.45;
 }
-.agree li {
-  position: relative;
-  padding: 0 0 12px 20px;
-  font-size: 16.5px;
-  line-height: 1.5;
-  max-width: 68ch;
-}
-.agree li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: calc(0.5lh - 3px);
-  width: 6px;
-  height: 6px;
-  background: var(--foreground);
-  transform: rotate(45deg);
+.citations {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
 }
 .agree .separator,
 .agree a.src {
@@ -555,12 +552,14 @@ main {
   padding: 0;
   max-width: 68ch;
 }
-.version blockquote {
+.version p {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 20px;
-  line-height: 1.38;
-  font-weight: 400;
+  line-height: 1.5;
+  font-size: 16px;
+}
+.version .kind {
+  font-weight: 600;
+  color: var(--foreground);
 }
 .version figcaption {
   margin-top: 6px;
@@ -599,7 +598,7 @@ main {
   font-weight: 500;
 }
 .cmp .c-hora {
-  width: 92px;
+  width: 110px;
   white-space: nowrap;
   color: var(--muted-foreground);
 }
@@ -607,17 +606,35 @@ main {
   font-size: 12.5px;
 }
 .cmp .c-tono {
-  width: 150px;
+  width: 104px;
 }
 .cmp .c-link {
   width: 36px;
   padding-right: 0;
   text-align: right;
 }
+.cmp .focus,
+.cmp .same-origin {
+  margin: 5px 0 0;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.cmp .same-origin {
+  font-size: 13px;
+}
 .cmp .orig {
   font-family: var(--font-serif);
   font-size: 17.5px;
   line-height: 1.3;
+}
+.cmp .orig mark {
+  color: inherit;
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
 .cmp a.ext {
   display: inline-flex;
@@ -659,21 +676,6 @@ main {
 .tone[data-tone="cita"] {
   border-style: dashed;
 }
-.tone[data-tone="alerta"] {
-  color: var(--tone-alert);
-  border-color: var(--alert-border);
-  background: var(--tone-alert-bg);
-}
-.tone[data-tone="alerta"]::before {
-  opacity: 1;
-}
-.tone[data-tone="critico"] {
-  border-color: var(--foreground);
-}
-.tone[data-tone="critico"]::before {
-  opacity: 1;
-}
-
 /* reportar */
 .report-row {
   display: flex;
@@ -968,11 +970,8 @@ main {
   .block h2 {
     font-size: 22px;
   }
-  .agree li {
-    font-size: 16px;
-  }
-  .version blockquote {
-    font-size: 19px;
+  .agree p {
+    font-size: 20px;
   }
   .footer-in {
     flex-direction: column;

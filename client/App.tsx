@@ -68,7 +68,7 @@ function Cover() {
         <h1>Lo que pasó en las últimas 24 horas</h1>
         <div className="subbar">
           <p className="edition-meta">
-            {date[0].toUpperCase() + date.slice(1)} · 14 medios cruzados{" "}
+            {date[0].toUpperCase() + date.slice(1)} · 14 medios en el catálogo{" "}
             {latest && latest > 0 ? (
               <>
                 · actualizado hace <span className="mono">{ago(latest)}</span>
@@ -283,7 +283,8 @@ export function App() {
             <p className="footer-brand">Noema</p>
             <p>
               Agrupa las notas de 14 medios argentinos sobre un mismo hecho y
-              muestra en qué coinciden y qué dice cada versión.
+              muestra los hechos corroborados, las versiones atribuidas y el
+              enfoque de cada titular.
             </p>
           </div>
           <nav className="footer-links">

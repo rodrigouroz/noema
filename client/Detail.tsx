@@ -18,13 +18,27 @@ import {
 
 type FullStory = Story & {
   status: string;
-  sharedFacts: { text: string; urls: string[] }[];
-  attributedClaims: { source: string; claim: string; sourceUrl: string }[];
+  sharedFacts: {
+    text: string;
+    urls: string[];
+    evidence: { url: string; field: string }[];
+  }[];
+  attributedClaims: {
+    source: string;
+    claim: string;
+    sourceUrl: string;
+    kind: keyof typeof attribution;
+    evidence: { field: string };
+  }[];
   articles: {
     url: string;
     name: string;
     title: string;
     headline_tone: string | null;
+    focus?: string;
+    focusEvidence?: { phrase: string };
+    origin?: number;
+    wording?: { kind: string; text: string } | null;
     published_at: number;
   }[];
 };
@@ -110,22 +124,36 @@ function Report({ id }: { id: string }) {
     </form>
   );
 }
+const attribution = {
+  declaracion: "Declaración",
+  pronostico: "Pronóstico",
+  discrepancia: "Versiones en conflicto",
+  dato: "Dato atribuido",
+};
+const date = (time: number, full = false) =>
+  new Intl.DateTimeFormat("es-AR", {
+    timeZone: zone,
+    day: "2-digit",
+    month: full ? "long" : "2-digit",
+    year: full ? "numeric" : undefined,
+    hourCycle: "h23",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(time);
 const toneLabels = new Map([
-  ["descriptivo", "Descriptivo"],
-  ["critico", "Énfasis crítico"],
-  ["cita", "Cita textual"],
-  ["alerta", "Alerta"],
-  ["favorable", "Énfasis positivo"],
+  ["pregunta", "Pregunta"],
+  ["cita", "Comillas"],
+  ["cifras", "Cifras"],
+  ["exclamacion", "Exclamación"],
+  ["enunciativo", "Enunciado"],
 ]);
-
-function HeadlineTone({ tone }: { tone: string | null }) {
-  const key = tone === "alarmista" ? "alerta" : tone;
+function HeadlineTone({ tone: key }: { tone: string | null }) {
   const label = key && toneLabels.get(key);
   if (!label)
     return (
       <>
         <span aria-hidden="true">—</span>
-        <span className="sr-only">Sin clasificar</span>
+        <span className="sr-only">Sin marca destacada</span>
       </>
     );
   return (
@@ -134,22 +162,48 @@ function HeadlineTone({ tone }: { tone: string | null }) {
     </span>
   );
 }
+function Original({ article }: { article: FullStory["articles"][number] }) {
+  const phrase = article.focusEvidence?.phrase;
+  const at = phrase ? article.title.indexOf(phrase) : -1;
+  if (!phrase || at < 0) return <>{article.title}</>;
+  return (
+    <>
+      {article.title.slice(0, at)}
+      <mark>{phrase}</mark>
+      {article.title.slice(at + phrase.length)}
+    </>
+  );
+}
 function Comparison({ articles }: { articles: FullStory["articles"] }) {
+  const byOutlet = new Map<string, FullStory["articles"]>();
+  for (const a of articles)
+    byOutlet.set(a.name, [...(byOutlet.get(a.name) ?? []), a]);
+  const sharedOrigin = (a: FullStory["articles"][number]) => {
+    if (!a.origin) return;
+    const others = new Set(
+      articles
+        .filter((b) => b.origin === a.origin && b.name !== a.name)
+        .map((b) => b.name),
+    );
+    return others.size ? [...others].join(", ") : undefined;
+  };
   return (
     <section className="block">
-      <h2>Cómo lo tituló cada medio</h2>
+      <h2>Cómo lo cubrió cada medio</h2>
       <p className="block-note">
-        Titulares originales, tal como los publicó cada medio. El tono describe
-        cómo está escrito el titular, no la postura del medio.
+        {articles.some((a) => a.focusEvidence?.phrase)
+          ? "El subrayado indica qué palabras del titular sustentan cada enfoque. "
+          : ""}
+        Las horas corresponden a la Argentina.
       </p>
       <table className="cmp">
         <thead>
           <tr>
             {[
               "Medio",
-              "Titular original",
-              "Hora",
-              "Tono del titular",
+              "Titular y enfoque",
+              "Fecha y hora",
+              "Forma",
               "Nota original",
             ].map((label, i) => (
               <th scope="col" key={label}>
@@ -159,21 +213,36 @@ function Comparison({ articles }: { articles: FullStory["articles"] }) {
           </tr>
         </thead>
         <tbody>
-          {articles.map((a) => (
+          {[...byOutlet.values()].flat().map((a) => (
             <tr key={a.url}>
               <td className="c-medio">{a.name}</td>
               <td className="orig-cell">
-                <span className="orig">{a.title}</span>
+                <span className="orig">
+                  <Original article={a} />
+                </span>
+                {a.focus && <p className="focus">{a.focus}</p>}
+                {a.wording && (
+                  <p className="same-origin">
+                    {a.wording.kind === "comillas"
+                      ? "Entre comillas"
+                      : "Expresión destacada"}{" "}
+                    · «{a.wording.text}»
+                  </p>
+                )}
+                {sharedOrigin(a) && (
+                  <p className="same-origin">
+                    Posible origen común con {sharedOrigin(a)}. Se cuenta una
+                    sola vez.
+                  </p>
+                )}
               </td>
               <td className="c-hora">
-                <span className="mono">
-                  {new Date(a.published_at).toLocaleTimeString("es-AR", {
-                    timeZone: zone,
-                    hourCycle: "h23",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </span>
+                <time
+                  className="mono"
+                  dateTime={new Date(a.published_at).toISOString()}
+                >
+                  {date(a.published_at)}
+                </time>
               </td>
               <td className="c-tono">
                 <HeadlineTone tone={a.headline_tone} />
@@ -207,7 +276,14 @@ export function Detail({ id }: { id: string }) {
       Volver a la portada
     </a>
   );
-  if (error === 404)
+  if (
+    error === 404 ||
+    (s &&
+      s.source_count >= 3 &&
+      (s.status !== "ready" ||
+        !s.sharedFacts.length ||
+        !s.articles.every((a) => a.focus)))
+  )
     return (
       <section className="state">
         <h1>No encontramos este hecho</h1>
@@ -227,56 +303,70 @@ export function Detail({ id }: { id: string }) {
     <>
       {back}
       <header className="fact-head">
+        <time
+          className="edition-time"
+          dateTime={new Date(s.updated_at).toISOString()}
+        >
+          {date(s.updated_at, true)} ART
+        </time>
         <h1>{s.canonical_headline}</h1>
         <div className="fact-actions">
           {voteButton(s, true)}
           <Meta story={s} />
         </div>
       </header>
-      <section className="block">
-        <h2>En qué coinciden los medios</h2>
-        {s.sharedFacts.length ? (
-          <ul className="agree">
-            {s.sharedFacts.map(({ text, urls }) => (
-              <li key={text}>
-                {text}{" "}
-                {urls.map((url, i) => (
-                  <Fragment key={url}>
-                    {i > 0 && <span className="separator"> · </span>}
-                    <External className="src" url={url} label={outlet(url)} />
-                  </Fragment>
-                ))}
-              </li>
+      {s.sharedFacts.length > 0 ? (
+        <section className="block">
+          <h2>Hechos corroborados</h2>
+          <div className="agree">
+            {s.sharedFacts.map(({ text, evidence }) => (
+              <div key={text}>
+                <p>{text}</p>
+                <div className="citations">
+                  {evidence.map(({ url, field }, i) => (
+                    <Fragment key={url}>
+                      {i > 0 && <span className="separator"> · </span>}
+                      <External
+                        className="src"
+                        url={url}
+                        label={outlet(url) + " (" + field + ")"}
+                      />
+                    </Fragment>
+                  ))}
+                </div>
+              </div>
             ))}
-          </ul>
-        ) : (
-          <p>Todavía no hay coincidencias confirmadas por dos medios.</p>
-        )}
-      </section>
-      <section className="block">
-        <h2>Qué dice cada versión</h2>
-        {s.attributedClaims.length ? (
+          </div>
+        </section>
+      ) : (
+        <p className="block">
+          Cobertura limitada. Todavía no hay una síntesis corroborada.
+        </p>
+      )}
+      {s.attributedClaims.length > 0 && (
+        <section className="block">
+          <h2>Versiones atribuidas</h2>
           <div className="versions">
             {s.attributedClaims.map((c) => (
-              <figure className="version" key={c.claim}>
-                <blockquote>{c.claim}</blockquote>
+              <figure className="version" key={c.sourceUrl + c.claim}>
                 <figcaption>
-                  <span className="who">{c.source}</span> /{" "}
-                  <External url={c.sourceUrl} label={outlet(c.sourceUrl)} />
+                  <span className="kind">{attribution[c.kind]}</span> ·{" "}
+                  {c.source !== outlet(c.sourceUrl) && (
+                    <>
+                      <span className="who">{c.source}</span> en{" "}
+                    </>
+                  )}
+                  <External
+                    url={c.sourceUrl}
+                    label={outlet(c.sourceUrl) + " (" + c.evidence.field + ")"}
+                  />
                 </figcaption>
+                <p>{c.claim}</p>
               </figure>
             ))}
           </div>
-        ) : (
-          <p>
-            {s.source_count === 1
-              ? "Solo un medio publicó este hecho."
-              : s.status !== "ready"
-                ? "Todavía no hay versiones comparadas."
-                : `Los ${s.source_count} medios cuentan el hecho de la misma manera: no hay versiones distintas para comparar.`}
-          </p>
-        )}
-      </section>
+        </section>
+      )}
       <Comparison articles={s.articles} />
       <div className="report-row">
         <Modal trigger="Reportar error o duplicado">

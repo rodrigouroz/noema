@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { it, expect, vi } from "vitest";
 import {
   fetchFeed,
   parseFeedXml,
@@ -7,10 +7,6 @@ import {
 } from "../src/pipeline/rss";
 import { filterNoise } from "../src/pipeline/noise-filter";
 import { score } from "../src/ranking";
-import {
-  validateSynthesisOutput,
-  synthesizeCluster,
-} from "../src/prompts/neutral-synthesis";
 import {
   assignToCluster,
   cosineSimilarity,
@@ -141,84 +137,6 @@ it("falls back from Jev to AI and then local rules", async () => {
   expect(await triage({ ...env, AI: undefined }, "El Senado votó", "")).toEqual(
     { isHardNews: true, isLoadedHeadline: false },
   );
-});
-describe("synthesis", () => {
-  const urls = ["https://a.ar/n", "https://b.ar/n"];
-  const valid = {
-    headline: "Nota",
-    sharedFacts: [{ text: "Hecho", urls }],
-    attributedClaims: [{ source: "A", claim: "Según A", sourceUrl: urls[0] }],
-    tones: urls.map((url) => ({ url, tone: "descriptivo" })),
-  };
-  it("accepts valid JSON", () =>
-    expect(validateSynthesisOutput(JSON.stringify(valid), urls)).toEqual(
-      valid,
-    ));
-  it.each([
-    { attributedClaims: [{ text: "Sin fuente" }] },
-    {
-      attributedClaims: [
-        { ...valid.attributedClaims[0], sourceUrl: "https://c.ar/" },
-      ],
-    },
-    { tones: [{ tone: "biased", url: urls[0] }, valid.tones[1]] },
-    { headline: "x".repeat(181) },
-    { sharedFacts: [{ text: "x".repeat(321), urls }] },
-    {
-      attributedClaims: [
-        { ...valid.attributedClaims[0], claim: "x".repeat(321) },
-      ],
-    },
-    { attributedClaims: [{ ...valid.attributedClaims[0], source: " " }] },
-    { attributedClaims: [{ claim: "Texto", sourceUrl: urls[0] }] },
-    { tones: [] },
-    { sharedFacts: [{ text: "Solo", urls: [urls[0], urls[0]] }] },
-  ])("rejects invalid attribution or tone %j", (change) =>
-    expect(() =>
-      validateSynthesisOutput({ ...valid, ...change }, urls),
-    ).toThrow(),
-  );
-  it("retries once and propagates repeated failures", async () => {
-    const input = urls.map((url) => ({
-      url,
-      source_id: url,
-      title: "Nota",
-      excerpt: "",
-    }));
-    const generate = vi
-      .fn()
-      .mockResolvedValueOnce("invalid")
-      .mockResolvedValueOnce(valid);
-    const retry = vi.fn();
-    expect(await synthesizeCluster(input, generate, retry)).toEqual(valid);
-    expect(retry).toHaveBeenCalledWith("Invalid JSON");
-    await expect(synthesizeCluster(input, generate)).rejects.toThrow();
-    expect(generate).toHaveBeenCalledTimes(4);
-  });
-
-  it("retries generation errors and rejects normalized copies in facts and claims", async () => {
-    const copy =
-      "uno dos tres cuatro cinco seis siete ocho nueve diez once doce";
-    const input = urls.map((url) => ({
-      url,
-      source_id: url,
-      title: "Nota",
-      excerpt: copy.replace("uno dos", "Uno, dós"),
-    }));
-    const generate = vi
-      .fn()
-      .mockRejectedValueOnce(Error())
-      .mockResolvedValueOnce(valid);
-    expect(await synthesizeCluster(input, generate)).toEqual(valid);
-    expect(generate).toHaveBeenCalledTimes(2);
-    for (const change of [
-      { sharedFacts: [{ text: copy, urls }] },
-      { attributedClaims: [{ ...valid.attributedClaims[0], claim: copy }] },
-    ])
-      await expect(
-        synthesizeCluster(input, async () => ({ ...valid, ...change })),
-      ).rejects.toThrow("Verbatim");
-  });
 });
 it("keeps Spanish news and filters clear title patterns", () => {
   const keep = (title: string) =>

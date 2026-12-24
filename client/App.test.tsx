@@ -22,16 +22,34 @@ const row = {
 const detail = {
   status: "ready",
   ...row,
-  sharedFacts: [{ text: "Nuevo precio", urls: [url, "https://otro.com/nota"] }],
+  sharedFacts: [
+    {
+      text: "Nuevo precio",
+      urls: [url, "https://otro.com/nota"],
+      evidence: [
+        { url, field: "título" },
+        { url: "https://otro.com/nota", field: "bajada" },
+      ],
+    },
+  ],
   attributedClaims: [
-    { claim: "Se mantiene el descuento", source: "Transporte", sourceUrl: url },
+    {
+      claim: "Se mantiene el descuento",
+      source: "Transporte",
+      sourceUrl: url,
+      kind: "declaracion",
+      evidence: { field: "extracto" },
+    },
   ],
   articles: [
     {
       name: "Clarín",
       url,
       title: "Aumentó el boleto",
-      headline_tone: "alarmista",
+      headline_tone: "cifras",
+      focus: "Destaca el costo del viaje.",
+      focusEvidence: { phrase: "el boleto", url },
+      origin: 1,
       published_at: Date.now(),
     },
   ],
@@ -123,22 +141,78 @@ it("shows facts, attributed versions, original headlines and origin tab", async 
   history.replaceState(null, "", "/hecho/a?vista=pocos");
   render(<App />);
   const fact = await screen.findByText("Nuevo precio");
-  expect(fact.querySelector("a + span:has(+ a)")?.textContent).toBe(" · ");
+  expect(
+    fact.nextElementSibling?.querySelector("a + span:has(+ a)")?.textContent,
+  ).toBe(" · ");
+  expect(screen.getByText("Clarín (título)").getAttribute("href")).toBe(url);
+  expect(screen.getByText("Clarín (extracto)").getAttribute("href")).toBe(url);
+  expect(
+    screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
+  ).toEqual([
+    "Hechos corroborados",
+    "Versiones atribuidas",
+    "Cómo lo cubrió cada medio",
+  ]);
+  expect(document.querySelector("blockquote")).toBeNull();
+  expect(document.querySelector(".orig")?.textContent).toBe(
+    "Aumentó el boleto",
+  );
+  expect(document.querySelector(".orig mark")?.textContent).toBe("el boleto");
+  expect(
+    screen
+      .getByRole("link", { name: /^Leer en Clarín \(/ })
+      .getAttribute("href"),
+  ).toBe(url);
   for (const text of [
     "Se mantiene el descuento",
-    "Aumentó el boleto",
-    "Alerta",
+    "Cifras",
+    "Declaración",
+    "Destaca el costo del viaje.",
   ])
     expect(screen.getByText(text)).toBeTruthy();
   expect(screen.getByText("Volver a la portada").getAttribute("href")).toBe(
     "/?vista=pocos",
   );
 });
+it("explains syndication while preserving each outlet link", async () => {
+  history.replaceState(null, "", "/hecho/a");
+  const other = "https://otro.com/nota";
+  api.mockResolvedValueOnce(
+    json({
+      ...detail,
+      articles: [
+        ...detail.articles,
+        {
+          ...detail.articles[0],
+          name: "Otro",
+          url: other,
+          focusEvidence: { phrase: "el boleto", url: other },
+        },
+        {
+          ...detail.articles[0],
+          name: "Tercero",
+          url: "https://tercero.com/nota",
+          origin: 2,
+        },
+      ],
+    }),
+  );
+  render(<App />);
+  await screen.findByText("Cómo lo cubrió cada medio");
+  expect(screen.getAllByText(/Posible origen común con/)).toHaveLength(2);
+  expect(
+    screen.getByRole("link", { name: /^Leer en Otro / }).getAttribute("href"),
+  ).toBe(other);
+  expect(screen.getByText("Otro (bajada)").getAttribute("href")).toBe(other);
+});
 it("retains the comparison without discrepancies", async () => {
   history.replaceState(null, "", "/hecho/a");
   api.mockResolvedValueOnce(json({ ...detail, attributedClaims: [] }));
   render(<App />);
-  await screen.findByText(/Los 3 medios cuentan/);
+  await screen.findByText("Cómo lo cubrió cada medio");
+  expect(
+    screen.queryByText(/Los 3 medios cuentan|Versiones atribuidas/),
+  ).toBeNull();
   expect(screen.getByRole("table")).toBeTruthy();
 });
 it("validates reports, preserves input on failure and confirms submission", async () => {
@@ -218,7 +292,7 @@ it.each([
   },
 );
 
-it.each([null, "", "favorable"])(
+it.each([null, "favorable", "pregunta"])(
   "renders headline tone %s accurately",
   async (headline_tone) => {
     history.replaceState(null, "", "/hecho/a");
@@ -227,9 +301,9 @@ it.each([null, "", "favorable"])(
     );
     render(<App />);
     await screen.findByText(
-      headline_tone ? "Énfasis positivo" : "Sin clasificar",
+      headline_tone === "pregunta" ? "Pregunta" : "Sin marca destacada",
     );
-    expect(screen.queryByText("Descriptivo")).toBeNull();
+    expect(screen.queryByText(/Descriptivo|Énfasis positivo/)).toBeNull();
     if (!headline_tone)
       expect(screen.getByText("—").getAttribute("aria-hidden")).toBe("true");
   },
@@ -246,6 +320,7 @@ it("does not imply agreement when synthesis failed", async () => {
     }),
   );
   render(<App />);
-  await screen.findByText("Todavía no hay versiones comparadas.");
+  await screen.findByText("No encontramos este hecho");
+  expect(screen.queryByText("Aumentó el boleto")).toBeNull();
   expect(screen.queryByText(/Los 3 medios cuentan/)).toBeNull();
 });

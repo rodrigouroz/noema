@@ -39,6 +39,11 @@ it("ranks by best member, filters low scores and offers up to five different fac
     member("a", 1),
   ];
   expect(candidates(rows, vector).map((h) => h.id)).toEqual(["a", "c"]);
+  const copies = Array.from({ length: 20 }, () => member("a", 0.9));
+  expect(candidates([...copies, ...rows], vector).map((h) => h.id)).toEqual([
+    "a",
+    "c",
+  ]);
   expect(
     candidates(
       [...rows, ...Array.from("defgh", (id) => member(id, 0.8))],

@@ -1,3 +1,8 @@
+import { generateEdition } from "./editorial-mock";
+import {
+  EDITORIAL,
+  SYNTHESIS_PROMPT_VERSION,
+} from "../src/prompts/neutral-synthesis";
 import { fakeVectorize } from "./vectorize";
 import { getPlatformProxy } from "wrangler";
 import { readFileSync } from "node:fs";
@@ -10,8 +15,10 @@ let dispose: () => Promise<void>;
 let env: Env;
 const urls = SOURCES.slice(0, 3).map((s) => "https://" + s.domain + "/story");
 const articles = urls.map(
-  (url) =>
-    "<item><title>El Senado aprueba la reforma tributaria</title><link>" +
+  (url, i) =>
+    "<item><title>El Senado aprueba la reforma tributaria " +
+    (i + 1) +
+    "</title><link>" +
     url +
     "</link></item>",
 );
@@ -45,6 +52,12 @@ beforeAll(async () => {
     .split(/;\s*/)
     .filter(Boolean))
     await DB.prepare(statement).run();
+  for (const file of ["0005_cluster_decisions", "0006_editorial"]) {
+    for (const statement of readFileSync("migrations/" + file + ".sql", "utf8")
+      .split(/;\s*/)
+      .filter(Boolean))
+      await DB.prepare(statement).run();
+  }
 });
 afterAll(() => dispose());
 function api(path: string, body?: unknown) {
@@ -67,16 +80,21 @@ const fetcher = vi.fn(async (url: string) => {
       : (articles[i] ?? "");
   return new Response("<rss><channel>" + item + "</channel></rss>");
 });
-const run = vi.fn(async (_model: string, { prompt }: { prompt: string }) => ({
-  response: prompt.includes("AP/Reuters")
-    ? JSON.stringify({
-        headline: "Reforma",
-        sharedFacts: [{ text: "Aprobada", urls }],
-        attributedClaims: [],
-        tones: urls.map((url) => ({ url, tone: "critico" })),
-      })
-    : '{"isHardNews":"yes","isLoadedHeadline":"no"}',
-}));
+const run = vi.fn(
+  async (
+    _model: string,
+    input: { max_tokens?: number; max_completion_tokens?: number },
+  ) =>
+    input.max_tokens === 80
+      ? { response: { isHardNews: true, isLoadedHeadline: false } }
+      : generateEdition(
+          input,
+          3,
+          "Reforma tributaria aprobada",
+          "El Senado aprobó la reforma tributaria.",
+          1,
+        ),
+);
 beforeAll(async () => {
   vi.stubGlobal("fetch", fetcher);
   try {
@@ -102,13 +120,15 @@ it("runs cron, deduplicates, groups distinct outlets, synthesizes and respects p
   });
   await runPipeline(aiEnv, Date.now() + 60000);
   expect(fetcher).toHaveBeenCalledTimes(23);
-  expect(run).toHaveBeenCalledTimes(5);
+  expect(run).toHaveBeenCalledTimes(8);
   expect(run).toHaveBeenCalledWith(
-    "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    EDITORIAL.reviewer,
     expect.objectContaining({
-      max_tokens: 4096,
-      response_format: expect.objectContaining({ type: "json_schema" }),
+      max_completion_tokens: EDITORIAL.reviewTokens,
+      temperature: 0,
+      messages: expect.any(Array),
     }),
+    expect.objectContaining({ signal: expect.anything() }),
   );
 });
 it("exposes sources and stats", async () => {
@@ -116,15 +136,15 @@ it("exposes sources and stats", async () => {
   expect(data.sources).toHaveLength(14);
   expect(data.excluded).toHaveLength(3);
   expect(data.latestRun.status).toBe("ok");
-  expect(data.promptVersion).toBe("v1.1.1");
+  expect(data.promptVersion).toBe(SYNTHESIS_PROMPT_VERSION);
 });
 it("separates feeds and returns attributed detail", async () => {
   const { stories } = await (await api("stories")).json<any>();
   expect(stories).toMatchObject([
     {
       source_count: 3,
-      canonical_headline: "Reforma",
-      summary: "Aprobada",
+      canonical_headline: "Reforma tributaria aprobada",
+      summary: "El Senado aprobó la reforma tributaria.",
       sources: expect.arrayContaining(["Clarín", "La Nación", "Infobae AR"]),
     },
   ]);
@@ -138,7 +158,11 @@ it("separates feeds and returns attributed detail", async () => {
   expect(story).not.toHaveProperty("revision");
   expect(story.sharedFacts[0].urls.sort()).toEqual([...urls].sort());
   expect(story.articles).toHaveLength(3);
-  expect(story.articles[0].headline_tone).toBe("critico");
+  expect(story.articles[0]).toMatchObject({
+    headline_tone: "cifras",
+    focus: "Destaca la aprobación.",
+  });
+  expect(story.sharedFacts[0].evidence).toHaveLength(3);
 });
 it("counts one vote per voter and enforces Turnstile", async () => {
   const id = await env.DB.prepare("SELECT id FROM clusters LIMIT 1").first(
@@ -302,9 +326,15 @@ it("discards stale synthesis and tones after a concurrent membership change", as
   );
   expect(await cluster.first("revision")).toBe(5);
   await DB.prepare(
-    "UPDATE clusters SET status='pending' WHERE source_count=3",
+    "UPDATE clusters SET status='pending',revision=revision+1 WHERE source_count=3",
   ).run();
-  const generate = async (model: string, input: { prompt: string }) => {
+  await DB.prepare(
+    "UPDATE story_editions SET published_at=0 WHERE source_count=3",
+  ).run();
+  let changed = false;
+  const generate = async (model: string, input: Parameters<typeof run>[1]) => {
+    if (changed) return run(model, input);
+    changed = true;
     await DB.prepare(
       "UPDATE clusters SET revision=revision+1,canonical_headline='Nueva' WHERE source_count=3",
     ).run();
@@ -313,7 +343,7 @@ it("discards stale synthesis and tones after a concurrent membership change", as
   };
   await runPipeline({ ...env, AI: { run: generate } as unknown as Ai });
   expect(await cluster.first()).toEqual({
-    revision: 6,
+    revision: 7,
     status: "pending",
     canonical_headline: "Nueva",
   });
@@ -350,16 +380,16 @@ it("logs both rejected outputs and counts the cluster once", async () => {
     { cluster_id: expect.any(String), reason: "Invalid JSON", retry: true },
     {
       cluster_id: failures[0].cluster_id,
-      reason: "Schema: headline (invalid_type)",
+      reason: "Schema: lecturas (invalid_type)",
       retry: false,
     },
   ]);
   expect(log).toHaveBeenCalledTimes(1);
-  expect(JSON.parse(log.mock.calls[0][0]).syntheses).toEqual({
+  expect(JSON.parse(log.mock.calls[0][0]).syntheses).toMatchObject({
     attempted: 1,
     succeeded: 0,
     rejected: 1,
-    reasons: { "Schema: headline (invalid_type)": 1 },
+    reasons: { "Schema: lecturas (invalid_type)": 1 },
   });
 });
 

@@ -65,6 +65,43 @@ try {
         time,
       ),
     );
+    if (articles.length >= 3) {
+      const ref = (url: string) => ({
+        url,
+        field: "título",
+        passage: articles.findIndex((a) => a.url === url) + 1,
+      });
+      const content = {
+        headline: row.title,
+        sharedFacts: facts.map((f) => ({ ...f, evidence: f.urls.map(ref) })),
+        attributedClaims: claims.map((c) => ({
+          ...c,
+          kind: "declaracion",
+          evidence: ref(c.sourceUrl),
+        })),
+        articles: articles.map((a, j) => ({
+          name: a.name,
+          source_id: a.source,
+          url: a.url,
+          title: a.title,
+          published_at: time - j * 60000,
+          headline_tone: "enunciativo",
+          focus: "Titular de una nota ficticia de demostración.",
+          focusEvidence: {
+            ...ref(a.url),
+            phrase: a.title.split(" ").slice(0, 3).join(" "),
+          },
+          origin: j + 1,
+        })),
+      };
+      statements.push(
+        DB.prepare(
+          "INSERT INTO story_editions(cluster_id,revision,scope,version,published_at,source_count,content) " +
+            "VALUES(?,1,'AR','demo',?,?,?) ON CONFLICT(cluster_id,scope) DO UPDATE SET " +
+            "published_at=excluded.published_at,content=excluded.content,source_count=excluded.source_count",
+        ).bind(id, time, articles.length, JSON.stringify(content)),
+      );
+    }
     for (const [j, a] of articles.entries()) {
       const key = id + "-" + a.source;
       statements.push(
