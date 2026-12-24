@@ -179,6 +179,34 @@ it("shows facts, attributed versions, original headlines and origin tab", async 
     "/?vista=pocos",
   );
 });
+it("shows both the extract and its supporting title as a single citation", async () => {
+  history.replaceState(null, "", "/hecho/a");
+  api.mockResolvedValueOnce(
+    json({
+      ...detail,
+      sharedFacts: [
+        {
+          ...detail.sharedFacts[0],
+          evidence: [
+            {
+              url,
+              field: "extracto",
+              titleContext: { passage: 1, phrase: "Línea B" },
+            },
+            detail.sharedFacts[0].evidence[1],
+          ],
+        },
+      ],
+    }),
+  );
+  render(<App />);
+  expect(
+    (
+      await screen.findByText("Clarín (extracto y título «Línea B»)")
+    ).getAttribute("href"),
+  ).toBe(url);
+  expect(document.querySelectorAll(".citations a")).toHaveLength(2);
+});
 it("explains syndication while preserving each outlet link", async () => {
   history.replaceState(null, "", "/hecho/a");
   const other = "https://otro.com/nota";

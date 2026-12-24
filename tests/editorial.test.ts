@@ -21,6 +21,7 @@ import {
   ProviderError,
   synthesizeCluster,
   validateSynthesisOutput,
+  validateNarrative,
   verifyEdition,
   type Draft,
   type Inference,
@@ -199,6 +200,36 @@ it("keeps an exclusive detail distinct from a pair of conflicting accounts", () 
     articles.slice(0, 2).map((a) => ["discrepancia", a.name]),
   );
 });
+it.each([
+  ["Crecieron el Paraná y el Uruguay.", "Crecieron el Paraná y Paraguay."],
+  ["Confirmaron al menos cuatro heridos.", "Confirmaron cinco heridos."],
+])(
+  "attributes compatible reports without claiming a contradiction %#",
+  (left, right) => {
+    const prices = [left, right];
+    const evidence = prepareEvidence(
+      articles.map((a, i) => ({ ...a, excerpt: prices[i] ?? "" })),
+    );
+    const result = validateSynthesisOutput(
+      {
+        ...valid,
+        hechos: [{ ...facts[0], pasajes: [1, 3] }],
+        versiones: prices.map((texto, i) => ({
+          texto,
+          pasaje: i ? 4 : 2,
+          vocero: "",
+          tipo: "discrepancia",
+        })),
+      },
+      evidence,
+    );
+    expect(result.attributedClaims.map((v) => v.kind)).toEqual([
+      "dato",
+      "dato",
+    ]);
+    expect(result.attributedClaims.map((v) => v.claim)).toEqual(prices);
+  },
+);
 it("does not label opening and closing prices as a contradiction", () => {
   const prices = [
     "El dólar cotizó a $1500 en la apertura.",
@@ -341,6 +372,39 @@ it.each([
   (written, original) => {
     expect(() => check(written, original)).toThrow();
     expect(() => check(written, original, "version")).toThrow();
+  },
+);
+it.each([
+  [
+    "Los participantes realizan una entrevista en vivo.",
+    "El entrevistado brindó una entrevista en vivo.",
+  ],
+  [
+    "El funcionario reprochó al conductor las acusaciones por los audios del ente.",
+    "El funcionario reprochó al conductor las acusaciones por el ente.",
+  ],
+  [
+    "El legislador afirmó que el electorado rechaza la medida.",
+    "Una parte del electorado rechaza la medida, afirmó el legislador.",
+  ],
+  [
+    "El Gobierno informó que los productores cobrarán el beneficio.",
+    "El Gobierno informó que un sector de los productores cobrará el beneficio.",
+  ],
+  [
+    "El Consejo de la Magistratura rechazó el pedido.",
+    "El Consejo de la Magistratura de la Ciudad de Buenos Aires rechazó el pedido.",
+  ],
+  [
+    "Se duplicó la cantidad de productores sin inversión.",
+    "Se duplicó la proporción de productores sin inversión.",
+  ],
+])(
+  "preserves the object, population and jurisdiction of a report %#",
+  (text, passage) => {
+    expect(() => check(text, passage)).toThrow();
+    expect(() => check(text, passage, "version")).toThrow();
+    expect(() => check(passage, passage)).not.toThrow();
   },
 );
 it("accepts comparable notation without interchanging pesos and dollars", () => {
@@ -493,6 +557,72 @@ it("blocks a spelled-out count added by the headline or the outlet focus", () =>
   expect(() => validateSynthesisOutput(changed, input)).toThrow(
     "quantity or limit #1",
   );
+});
+it("cites a line identifier in its own title without treating it as a second source", async () => {
+  const story =
+    "La estación Central de la línea B reabrió tras permanecer cerrada por obras.";
+  const heading = "La Línea B vuelve a sumar una estación a su recorrido";
+  const sentence =
+    "Este miércoles reabre Central tras permanecer cerrada por obras.";
+  const sources = [
+    { ...articles[0], title: story },
+    { ...articles[1], title: heading, excerpt: sentence },
+    { ...articles[2], title: "Reabre una estación de subte" },
+  ];
+  const data = prepareEvidence(sources);
+  const report = {
+    titular: "Reabrió la estación Central de la línea B",
+    hechos: [{ texto: story, pasajes: [1, 3] }],
+    versiones: [],
+    enfoques: sources.map((a, i) => ({
+      nota: i + 1,
+      enfoque: "Destaca la estación.",
+      apoyo: a.title,
+    })),
+  };
+  const result = validateSynthesisOutput(report, data);
+  expect(result.sharedFacts[0].evidence).toEqual([
+    { url: articles[0].url, passage: 1, field: "título" },
+    {
+      url: articles[1].url,
+      passage: 3,
+      field: "extracto",
+      titleContext: { passage: 2, phrase: "Línea B" },
+    },
+  ]);
+  const approve = (title?: string) =>
+    vi
+      .fn()
+      .mockResolvedValueOnce({ ...review, hechos: [story, sentence] })
+      .mockResolvedValueOnce({ cita: story, faltan: [] })
+      .mockResolvedValueOnce({ cita: sentence, faltan: [], titulo: title });
+  await expect(verifyEdition(report, data, approve())).rejects.toThrow(
+    "Incomplete proof",
+  );
+  await expect(
+    verifyEdition(report, data, approve("La Línea C")),
+  ).rejects.toThrow("Incomplete proof");
+  await verifyEdition(report, data, approve("La Línea B"));
+  for (const bad of [
+    { title: "La línea C vuelve a funcionar" },
+    {
+      excerpt:
+        "Central de la línea 42 reabre tras permanecer cerrada por obras.",
+    },
+    { title: "La Línea B y la línea C recuperan dos estaciones" },
+    {
+      excerpt:
+        "Central de la línea C reabre tras permanecer cerrada por obras.",
+    },
+    { excerpt: "La estación Central permanecerá cerrada por obras." },
+  ]) {
+    const other = prepareEvidence([
+      sources[0],
+      { ...sources[1], ...bad },
+      sources[2],
+    ]);
+    expect(() => validateNarrative(report, other)).toThrow();
+  }
 });
 it("merges nearly identical headlines when only a modifier differs", () => {
   const same = prepareEvidence([

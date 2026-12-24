@@ -153,6 +153,42 @@ export function passage(input: Evidence, id: number) {
   };
 }
 
+// A one-letter identifier is meaningful only with its label. An isolated
+// "B" elsewhere in the article is not evidence for "línea B".
+function identifiers(text: string) {
+  return [
+    ...text.matchAll(
+      /\b(?:[Ll][íi]nea|[Rr]amal|[Ss]ubte|[Tt]erminal|[Ss]ector|[Gg]rupo|[Ss]erie|[Cc]ategor[íi]a)\s+([A-ZÑ]|\d{1,4})(?![\p{L}\p{N}])/gu,
+    ),
+  ].map(([phrase, letter]) => ({
+    phrase,
+    letter,
+    key: normalize(phrase.split(/\s+/)[0]),
+  }));
+}
+
+export function titleIdentifier(text: string, p: Passage, title?: string) {
+  const local = identifiers(p.text);
+  let support: string | undefined;
+  for (const { key, letter } of identifiers(text)) {
+    const matches = local.filter((v) => v.key === key);
+    if (matches.length && matches.every((v) => v.letter === letter)) continue;
+    const heads = identifiers(title ?? "").filter((v) => v.key === key);
+    // A heading may identify the subject but never override a different
+    // identifier. Leave actions, names, quantities and dates in the passage.
+    if (
+      matches.length ||
+      heads.length !== 1 ||
+      heads[0].letter !== letter ||
+      support ||
+      p.field === "título"
+    )
+      throw new EvidenceError("Unsupported identifier #" + p.id);
+    support = heads[0].phrase;
+  }
+  return support;
+}
+
 const numberPattern =
   /(?:us\s*\$|u\$s|usd|ars|\$|€)?\s*\d+(?:[.,]\d+)*(?:\s*%|\s*por ciento|\s*(?:millones?|billones?|mil)?(?:\s+de)?\s+(?:dólares|pesos|euros)|\s+(?:millones?|billones?|mil)\b)?/giu;
 function quantities(s: string) {
@@ -304,6 +340,41 @@ function checkDetails(written: string, source: string, p: Passage) {
   }
 }
 
+function checkScope(written: string, source: string, id: number) {
+  // A report on a live broadcast may describe an event that has ended.
+  const ongoing =
+    /\b(realizan?|brindan?|transmiten?|mantienen?|participan?|entrevistan? a|estan? en (?:vivo|directo))\b/;
+  if (
+    /\ben (?:vivo|directo)\b/.test(written) &&
+    ongoing.test(written) &&
+    !ongoing.test(source)
+  )
+    throw new EvidenceError("Unsupported live status #" + id);
+  // An accusation about an agency does not substantiate a specific piece
+  // of evidence ("por los audios de ...") mentioned in a different note.
+  for (const [, object] of written.matchAll(
+    /\b(?:por|sobre|tras|ante) (?:el|la|los|las) ([a-z]{4,}) (?:de|del) /g,
+  )) {
+    if (!words(source).some((word) => word.slice(0, 5) === object.slice(0, 5)))
+      throw new EvidenceError("Unsupported object #" + id);
+  }
+  // Keep the population of a partial claim attached to its qualifier.
+  const subset =
+    /\b(?:una parte|un sector|una porcion|una fraccion|la mayoria|una minoria) (?:del |de (?:la |los |las )?)([a-z]{4,})\b/g;
+  for (const [phrase, population] of source.matchAll(subset)) {
+    if (words(written).includes(population) && !written.includes(phrase))
+      throw new EvidenceError("Lost scope #" + id);
+  }
+  // A municipal or provincial institution must not turn into an
+  // unqualified national one in the abstract or the headline.
+  for (const [, body, scope] of source.matchAll(
+    /\b(consejo de la magistratura|ministerio de [a-z]+|camara de [a-z]+|gobierno|legislatura|justicia) de la (ciudad|provincia)\b/g,
+  )) {
+    if (written.includes(body) && !words(written).includes(scope))
+      throw new EvidenceError("Lost jurisdiction #" + id);
+  }
+}
+
 function requiredQualifier(source: string, text: string) {
   for (const qualifier of [
     "hasta",
@@ -413,6 +484,7 @@ export function checkText(
       throw new EvidenceError("Unsupported quantity in " + field + " #" + p.id);
   }
   if (field === "focus") {
+    titleIdentifier(text, p);
     if (
       /\b(el medio|el titular|el diario|la nota|el periodista|la cobertura)\b.{0,30}\b(pretende|quiere|busca|intenta|oculta|manipula|defiende|ataca)\b|^(pretende|busca|quiere|intenta|oculta|manipula|defiende|ataca)\b|\b(propaganda|intencion (?:editorial|del medio|del autor)|sesgo)\b/.test(
         written,
@@ -422,10 +494,19 @@ export function checkText(
     return;
   }
   if (field === "fact" || field === "version") namedDetails(text, p);
+  titleIdentifier(
+    text,
+    p,
+    field === "fact" && "article" in p
+      ? (p as Passage & { article: SourceArticle }).article.title
+      : undefined,
+  );
+  checkScope(written, source, p.id);
+  const ratio = /\b(proporcion|porcentaje|participacion|tasa|por ciento)\b|%/;
+  const count = /\b(cantidad|numero|total)\b/;
   if (
-    /\b(proporcion|porcentaje|participacion|tasa)\b/.test(written) &&
-    /\b(cantidad|numero|total)\b/.test(source) &&
-    !/\b(proporcion|porcentaje|participacion|tasa|por ciento)\b|%/.test(source)
+    (ratio.test(written) && count.test(source) && !ratio.test(source)) ||
+    (count.test(written) && ratio.test(source) && !count.test(source))
   )
     throw new EvidenceError("Different measure #" + p.id);
   for (const day of written.match(days) ?? [])
@@ -491,6 +572,7 @@ export function checkText(
   checkActions(written, source, p.id);
   checkDetails(written, source, p);
   for (const action of [
+    /\b(rea(?:br|per)\w*|vuelv\w* a funcionar|volvio a funcionar)\b/,
     /\b(almorz\w*|almuerz\w*)\b/,
     /\b(causas? naturales?)\b/,
     /\b(conden\w*|sentenci\w*|culpable)\b/,

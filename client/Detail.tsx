@@ -21,7 +21,11 @@ type FullStory = Story & {
   sharedFacts: {
     text: string;
     urls: string[];
-    evidence: { url: string; field: string }[];
+    evidence: {
+      url: string;
+      field: string;
+      titleContext?: { passage: number; phrase: string };
+    }[];
   }[];
   attributedClaims: {
     source: string;
@@ -323,13 +327,21 @@ export function Detail({ id }: { id: string }) {
               <div key={text}>
                 <p>{text}</p>
                 <div className="citations">
-                  {evidence.map(({ url, field }, i) => (
+                  {evidence.map(({ url, field, titleContext }, i) => (
                     <Fragment key={url}>
                       {i > 0 && <span className="separator"> · </span>}
                       <External
                         className="src"
                         url={url}
-                        label={outlet(url) + " (" + field + ")"}
+                        label={
+                          outlet(url) +
+                          " (" +
+                          field +
+                          (titleContext
+                            ? " y título «" + titleContext.phrase + "»"
+                            : "") +
+                          ")"
+                        }
                       />
                     </Fragment>
                   ))}

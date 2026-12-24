@@ -791,7 +791,7 @@ it("a late result cannot be published after the provider budget expires", async 
   expect(await sql("SELECT * FROM pipeline_leases").first()).toBeNull();
 });
 
-it("serves the oldest due editions first and makes progress after a full batch", async () => {
+async function seedEditionBatch() {
   await runPipeline({ DB });
   const start = Date.now();
   for (let i = 0; i < 11; i++) {
@@ -814,6 +814,30 @@ it("serves the oldest due editions first and makes progress after a full batch",
     ]);
   }
   await sql("UPDATE articles SET is_hard_news=1").run();
+  return start;
+}
+
+it("tries fresh private groups before repeating a previous version's sample", async () => {
+  await seedEditionBatch();
+  await sql("UPDATE edition_policy SET live_version=NULL").run();
+  await runPipeline(bindings(valid(3)));
+  expect(
+    await sql(
+      "SELECT cluster_id FROM edition_jobs WHERE attempted_at IS NULL",
+    ).first("cluster_id"),
+  ).toBe("10");
+  await sql("UPDATE edition_jobs SET version='previous'").run();
+  await runPipeline(bindings(valid(3)));
+  expect(
+    await sql(
+      "SELECT count(*) n FROM edition_evaluations WHERE cluster_id='10'",
+    ).first("n"),
+  ).toBe(1);
+  expect(await sql("SELECT count(*) n FROM story_editions").first("n")).toBe(0);
+}, 30000);
+
+it("serves the oldest due editions first and makes progress after a full batch", async () => {
+  const start = await seedEditionBatch();
   // The oldest cluster is eligible for the archive but has aged out of today's edition.
   await sql(
     "UPDATE articles SET published_at=? WHERE id IN ('0','1','2')",

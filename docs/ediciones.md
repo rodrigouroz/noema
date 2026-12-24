@@ -58,6 +58,16 @@ Los controles locales retuvieron los 15 negativos graves y dejaron pasar el posi
 
 Se ensayaron además ocho grupos de producción ya conocidos, con 34 notas. Los controles nuevos retuvieron las cuatro redacciones defectuosas y una quinta por similitud entre los titulares de respaldo. También rechazaron una sexta, respaldada por las dos notas, porque el titular incluía una entidad omitida por el relato neutral. Al generar de nuevo se aceptaron cuatro grupos, entre ellos una edición que atribuyó por separado las dos listas de ríos. Las demás diferencias, las cifras escritas con palabras y los orígenes comunes sin crédito explícito requieren evaluación humana. La detección automática cubre solo ciertos recuentos y enumeraciones en los titulares. Una coincidencia entre titulares tampoco demuestra por sí sola que haya un cable compartido.
 
+### Candidata en evaluación privada v2.1.1
+
+Se separó la identificación de un sujeto de la acción atribuida. Si una letra que identifica una línea solo figura en el título de la misma nota, el verificador exige dos citas literales y la interfaz identifica ambos pasajes. La referencia conserva una única URL y un único origen. Su campo opcional `titleContext` registra el número de pasaje del título y el texto que identifica al sujeto. El control impide usar ese título para agregar una segunda acción o reemplazar una identificación contradictoria. Debe existir además un respaldo directo de otro origen.
+
+Los controles adicionales detectan pérdidas de alcance de una afirmación parcial, de jurisdicción y de precisiones sobre el objeto de la noticia. También comprueban si los pasajes respaldan que una emisión continúa en vivo. Se atribuyen sin rotular como contradictorias las enumeraciones no exhaustivas y los recuentos con límites cuando la diferencia no basta para demostrar incompatibilidad. Son controles parciales basados en patrones, con riesgo de omisiones y rechazos excesivos.
+
+La repetición con Workers AI sobre las mismas 103 notas aceptó 7 de 16 grupos y cubrió 55 notas. Hubo 72 llamadas, diez correcciones y 1 795,38 neuronas informadas. La mediana fue 5 321,5 ms y el máximo 12 107 ms. Ningún caso superó 45 s. La reproducción de los 72 pedidos con el código final mantuvo las decisiones. Los 33 pedidos guardados del revisor para los 16 controles coincidieron por hash y mantuvieron las decisiones descritas en v2.1.0, incluido el falso rechazo del positivo.
+
+En una muestra separada de doce grupos ya conocidos de producción con 65 notas, la reproducción final aceptó cuatro y retuvo ocho. En una de las cuatro ediciones aceptadas, una referencia combina el extracto con el título del mismo medio. Otra distingue dos listas de ríos y atribuye cada una a su fuente. Esta prueba incluye casos usados para ajustar los controles. La validación sobre noticias nuevas y la revisión editorial deben realizarse por separado.
+
 ### Reproducción
 
 `npm test` incluye los negativos históricos y casos sintéticos de cable repetido, vocero, pronóstico, cifras, discrepancias, horario, pérdida de permiso de escritura, revisión obsoleta y recuperación tras fallas. No consume inferencias remotas.

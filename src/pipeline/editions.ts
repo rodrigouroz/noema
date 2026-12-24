@@ -66,7 +66,14 @@ const attempts = 3;
 
 // Keep queue age across membership changes. A new outlet or a new prompt
 // can unblock an editorial rejection. Republishing from one outlet cannot.
-async function enroll(lease: Lease, scope: string, now: number) {
+// On an evaluation version change, put previously attempted jobs at the
+// back of their age band so they cannot crowd out fresh samples.
+async function enroll(
+  lease: Lease,
+  scope: string,
+  now: number,
+  evaluate: boolean,
+) {
   const { sql, write } = lease;
   const f = articleFilter(scope);
   const reset = `(j.scope<>excluded.scope OR j.version<>excluded.version OR
@@ -86,7 +93,8 @@ async function enroll(lease: Lease, scope: string, now: number) {
     GROUP BY c.id HAVING count(DISTINCT a.source_id)>=3
     ON CONFLICT(cluster_id) DO UPDATE SET revision=excluded.revision,scope=excluded.scope,
       version=excluded.version,source_count=excluded.source_count,
-      queued_at=CASE WHEN j.state='waiting' THEN j.queued_at ELSE excluded.queued_at END,
+      queued_at=CASE WHEN ?=1 AND j.version<>excluded.version AND j.attempted_at IS NOT NULL THEN excluded.due_at
+        WHEN j.state='waiting' THEN j.queued_at ELSE excluded.queued_at END,
       attempted_at=CASE WHEN ${reset} THEN NULL ELSE j.attempted_at END,
       due_at=CASE WHEN ${reset} THEN excluded.due_at ELSE j.due_at END,
       rejections=CASE WHEN ${reset} THEN 0 ELSE j.rejections END,
@@ -102,6 +110,7 @@ async function enroll(lease: Lease, scope: string, now: number) {
       ...f.params,
       version,
       now,
+      Number(evaluate),
     ),
   ]);
 }
@@ -272,7 +281,7 @@ export async function processEditions(
       scope,
     ).first<string>("live_version")) === version;
   stats.mode = publish ? "publish" : "evaluate";
-  await enroll(lease, scope, now);
+  await enroll(lease, scope, now, !publish);
   const active = `FROM edition_jobs j JOIN clusters c ON c.id=j.cluster_id AND j.revision=c.revision
     WHERE c.first_seen_at>=? AND c.source_count>=3 AND j.scope=? AND j.version=?`;
   const args = [now - WINDOW, scope, version];

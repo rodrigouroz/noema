@@ -69,6 +69,26 @@ function labels(text: string) {
   }
   return found;
 }
+// Two non-exhaustive lists can both be true. The same holds for a
+// qualified count and a different estimate. Attribute the observations
+// without presenting the difference as a proven contradiction.
+export function uncertainDifference(a: string, b: string) {
+  const right = labels(b);
+  return labels(a).some((left) =>
+    right.some(
+      (r) =>
+        r.key === left.key &&
+        r.value !== left.value &&
+        (left.limit ||
+          r.limit ||
+          (left.key.startsWith("list:") &&
+            !/\b(solo|unicamente|exclusivamente|no|excepto)\b/.test(
+              normalize(a + " " + b),
+            ))),
+    ),
+  );
+}
+
 // Keep the counted object attached to its number, including when a
 // cardinal is spelled out. A lower bound cannot become an exact count.
 export function checkCounts(text: string, source: string, id: number) {
