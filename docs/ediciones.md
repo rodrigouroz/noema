@@ -88,6 +88,23 @@ Las reglas locales rechazaron los 15 negativos graves y conservaron el positivo 
 
 La comparación en otros doce grupos de 58 notas mantuvo cinco admisiones frente a v2.2.0. La selección pasó de 58 a 168 pasajes y la mediana de 5 972 a 6 355,5 ms. La extracción de varios pasajes no aseguró que la redacción conservara todos los datos relevantes. Cinco interrupciones HTTP 401 del adaptador local se conservaron y se repitieron por separado sin cambiar la configuración. Las cifras comparan los doce grupos completos una vez resuelto el problema de acceso. Los resultados editoriales requieren revisión antes de considerar cualquier cambio de política.
 
+### Titular literal y controles de v2.3.2
+
+Si el título falla una comprobación de contenido identificable, se puede usar literalmente el primer hecho de hasta 180 caracteres. No se recorta ni se borra una versión. La propuesta completa debe superar otra vez las reglas, la revisión y la comprobación de cada pasaje. Se conserva el límite de una corrección generativa. Si el título ya contiene el hecho, la interfaz conserva las citas, el segundo hecho si existe y el contexto atribuido. Se comprueban también los identificadores breves, los períodos de comparación, los futuros y condicionales irregulares y expresiones valorativas en el núcleo neutral.
+
+Se reprodujeron los pedidos idénticos por su hash y se hicieron las llamadas nuevas solo a partir del primer cambio. Las duraciones son la suma de tiempos guardados de inferencia. La muestra histórica y las dos muestras reservadas ya habían sido examinadas al introducir los controles. La comparación de v2.3.2 es una regresión y no una nueva evaluación ciega.
+
+| Muestra | v2.3.1 | v2.3.2 | Notas en ediciones admitidas de v2.3.2 | Mediana en ms | Máximo en ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Histórica, 103 notas | 3/16 | 4/16 | 26 | 6 189,5 | 19 731 |
+| Grupos de las 17:15 ART, 56 notas | 3/10 | 4/10 | 26 | 6 810,5 | 14 956 |
+| Primera reserva, 58 notas | 2/12 | 4/12 | 21 | 5 608,5 | 14 064 |
+| Segunda reserva, 32 notas | 2/7 | 0/7 | 0 | 6 357 | 10 915 |
+
+En la segunda reserva, los controles frenaron dos textos admitidos antes. Uno daba por vigente una condición futura y otro incorporaba una valoración. En otros dos grupos se superó el control de título pero faltó aprobación de un pasaje aislado. La comparación de las dos reservas juntas queda en cuatro admisiones de 19 con ambas versiones, con grupos distintos. Varias redacciones omiten datos que sí figuran en las fuentes. No hay evidencia para habilitar publicación automática.
+
+En la muestra histórica se usaron 97 llamadas, con 16 correcciones, cuatro hechos, cuatro versiones y dos coincidencias de 12 palabras. Las reglas rechazaron 63 de 64 controles, incluidos los 15 negativos graves. El verificador aislado rechazó los 15 negativos y también el positivo 5. D1 local confirmó cuatro evaluaciones privadas, cero publicaciones y los 16 detalles ocultos. En otra base local con permiso se observaron cuatro ediciones en archivo y doce detalles ocultos. Ninguna prueba modifica los permisos remotos.
+
 ### Reproducción
 
 `npm test` incluye los negativos históricos y casos sintéticos de cable repetido, vocero, pronóstico, cifras, discrepancias, horario, pérdida de permiso de escritura, revisión obsoleta y recuperación tras fallas. No consume inferencias remotas.

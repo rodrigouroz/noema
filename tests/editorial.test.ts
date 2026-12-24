@@ -389,7 +389,7 @@ it("retitles only from the first fact, preserving all references and verificatio
     .mockResolvedValueOnce(verified);
   const retry = vi.fn();
   const result = await synthesizeCluster(articles, generate, retry);
-  expect(result.headline).toEqual(facts[0].texto.replace(/\.$/, ""));
+  expect(result.headline).toBe(facts[0].texto);
   expect(result.sharedFacts[0].evidence.map((p) => p.passage)).toEqual([1, 2]);
   expect(generate.mock.calls.map(([r]) => r.stage)).toEqual([
     "extract",
@@ -400,6 +400,85 @@ it("retitles only from the first fact, preserving all references and verificatio
     "proof",
   ]);
   expect(retry).toHaveBeenCalledOnce();
+});
+it("uses a literal headline on the last attempt without losing an attributed claim", async () => {
+  const generate = vi
+    .fn()
+    .mockResolvedValueOnce(reading)
+    .mockResolvedValueOnce("invalid json")
+    .mockResolvedValueOnce({
+      ...proposal,
+      titular: "El Congreso aprobó una reforma sugestiva",
+      primera: {
+        tipo: "dato",
+        texto: "El Congreso aprobó la reforma de los impuestos.",
+        pasaje: 2,
+        vocero: "",
+      },
+    })
+    .mockResolvedValueOnce(selections)
+    .mockResolvedValueOnce({
+      ...review,
+      versiones: ["El Congreso aprobó la reforma"],
+    })
+    .mockResolvedValueOnce(verified)
+    .mockResolvedValueOnce(verified)
+    .mockResolvedValueOnce(verified);
+  const retry = vi.fn();
+  const result = await synthesizeCluster(articles, generate, retry);
+  expect(result.headline).toBe(facts[0].texto);
+  expect(result.attributedClaims[0].evidence.passage).toBe(2);
+  expect(retry).toHaveBeenCalledOnce();
+  expect(generate.mock.calls.map(([request]) => request.stage)).toEqual([
+    "extract",
+    "draft",
+    "repair",
+    "coverage",
+    "review",
+    "proof",
+    "proof",
+    "proof",
+  ]);
+});
+it("uses the exact first fact after a reviewer flags the title and submits it for fresh review", async () => {
+  const generate = vi
+    .fn()
+    .mockResolvedValueOnce(reading)
+    .mockResolvedValueOnce(proposal)
+    .mockResolvedValueOnce(selections)
+    .mockResolvedValueOnce({ ...review, titular: false })
+    .mockResolvedValueOnce(review)
+    .mockResolvedValueOnce(verified)
+    .mockResolvedValueOnce(verified);
+  const result = await synthesizeCluster(articles, generate);
+  expect(result.headline).toBe(facts[0].texto);
+  expect(generate.mock.calls.map(([request]) => request.stage)).toEqual([
+    "extract",
+    "draft",
+    "coverage",
+    "review",
+    "review",
+    "proof",
+    "proof",
+  ]);
+});
+it.each([
+  "El Congreso aprobó la sugestiva reforma tributaria.",
+  "El Congreso ya aprobó la reforma tributaria con 50 votos.",
+])("never selects an invalid first fact as a title %#", async (texto) => {
+  const generate = vi
+    .fn()
+    .mockResolvedValueOnce(reading)
+    .mockResolvedValueOnce("invalid json")
+    .mockResolvedValueOnce({
+      ...proposal,
+      titular: "El Congreso aprobó la reforma con 99 votos",
+      hecho: { texto, pasajes: [1, 2] },
+    });
+  await expect(synthesizeCluster(articles, generate)).rejects.toThrow(
+    /Subjective wording|Unsupported quantity/,
+  );
+  expect(generate).toHaveBeenCalledTimes(3);
 });
 it("keeps a bad secondary claim from slipping through a repaired headline", async () => {
   const generate = vi
@@ -1012,6 +1091,32 @@ it("separates an observed action from a later planned action", () => {
   expect(() =>
     check("El Estado cobró el bono.", "El Estado anunció el cobro del bono."),
   ).toThrow();
+});
+it.each([
+  ["El servicio mantiene sus horarios.", "El servicio mantendrá sus horarios."],
+  ["Los pasajeros disponen de trenes.", "Los pasajeros dispondrán de trenes."],
+  ["El piloto va al encuentro.", "El piloto irá al encuentro."],
+  ["La oficina tendrá seis puestos.", "La oficina tendría seis puestos."],
+  ["El tren sale del puerto.", "El tren saldría del puerto."],
+  ["La feria tuvo visitas.", "La feria tendría visitas."],
+] as const)(
+  "retains irregular future and conditional verbs %#",
+  (claim, source) => {
+    for (const kind of ["fact", "version"] as const) {
+      const action = () => check(claim, source, kind);
+      expect(action).toThrow(/modality|forecast/);
+      check(source, source, kind);
+    }
+  },
+);
+it("keeps evaluations confined to attributed coverage and preserves negative actions", () => {
+  const line = "La comisión difundió un mensaje sugestivo.";
+  expect(() => check(line, line)).toThrow("Subjective wording");
+  check(line, line, "focus");
+  check("El tribunal rechaza el pedido.", "El tribunal rechazó el pedido.");
+  expect(() =>
+    check("El tribunal acepta el pedido.", "El tribunal rechaza el pedido."),
+  ).toThrow("Polarity");
 });
 it("keeps future events attributed and does not infer intent", () => {
   expect(() =>

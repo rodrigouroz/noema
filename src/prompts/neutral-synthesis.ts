@@ -31,7 +31,7 @@ import {
   type SourceArticle,
 } from "./evidence";
 
-export const SYNTHESIS_PROMPT_VERSION = "v2.3.1";
+export const SYNTHESIS_PROMPT_VERSION = "v2.3.2";
 export const EDITORIAL = {
   extractor: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   writer: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
@@ -698,6 +698,34 @@ function correction(reason: string, previous: unknown) {
   );
 }
 
+function validateAccount(draft: Omit<Draft, "enfoques">, input: Evidence) {
+  const [first, extra] = draft.hechos;
+  validateNarrative({ ...draft, enfoques: [] }, input);
+  requireContrasts(input, draft.versiones);
+  if (extra) {
+    if (normalize(extra.texto) === normalize(first.texto))
+      throw new EvidenceError("Repeated fact");
+    // The second fact cannot provide a missing detail in the headline.
+    checkHeadlineDetails(
+      draft.titular,
+      first.texto,
+      first.pasajes.map((id) => passage(input, id)),
+    );
+    checkCounts(draft.titular, first.texto, 0);
+    checkText(
+      draft.titular,
+      { id: 0, note: 0, field: "título", text: first.texto },
+      "fact",
+    );
+  }
+}
+
+function canUseFirstFact(reason: string, first: Draft["hechos"][number]) {
+  return (
+    first.texto.length <= 180 && /(?:#0$|^Unsupported headline)/.test(reason)
+  );
+}
+
 export async function synthesizeCluster(
   articles: SourceArticle[],
   generate: Generate,
@@ -717,6 +745,7 @@ export async function synthesizeCluster(
   let pair: ReturnType<typeof recoveryPair>;
   let previous: unknown;
   let retitled: z.infer<typeof proposal> | undefined;
+  let usedLiteralTitle = false;
   for (const stage of ["draft", "repair"] as const) {
     try {
       while (offset < input.notes.length) {
@@ -819,27 +848,20 @@ export async function synthesizeCluster(
         if (!pair)
           for (const h of draft.hechos)
             h.pasajes = h.pasajes.map((id) => alignPassage(input, id, h.texto));
-        const provisional = { ...draft, enfoques: [] };
-        validateNarrative(provisional, input);
-        requireContrasts(input, draft.versiones);
-        if (result.complemento) {
+        try {
+          validateAccount(draft, input);
+        } catch (error) {
           if (
-            normalize(result.complemento.texto) ===
-            normalize(result.hecho.texto)
+            !(error instanceof EvidenceError) ||
+            !canUseFirstFact(error.message, result.hecho)
           )
-            throw new EvidenceError("Repeated fact");
-          // The second fact cannot provide a missing detail in the headline.
-          checkHeadlineDetails(
-            draft.titular,
-            result.hecho.texto,
-            result.hecho.pasajes.map((id) => passage(input, id)),
-          );
-          checkCounts(draft.titular, result.hecho.texto, 0);
-          checkText(
-            draft.titular,
-            { id: 0, note: 0, field: "título", text: result.hecho.texto },
-            "fact",
-          );
+            throw error;
+          // Even on a corrected draft, the exact first fact is an available
+          // headline. Never shorten it, drop context or skip any checks.
+          draft.titular = result.hecho.texto;
+          usedLiteralTitle = true;
+          if (stage === "draft") onRetry?.(error.message);
+          validateAccount(draft, input);
         }
         if (pair && !draft.versiones.length) {
           const extra = contextRequest(
@@ -878,7 +900,7 @@ export async function synthesizeCluster(
               "\nCantidad exacta de fichas: " +
               articles.length +
               "." +
-              (!previous || stage === "draft"
+              (!previous || (stage === "draft" && !usedLiteralTitle)
                 ? ""
                 : " Nueva revisión independiente. Elegí para cada apoyo el número de un fragmento de su propio titular. Escribí una oración breve y verificable centrada en esa expresión sin atribuir consecuencias, intención o valoración al medio. No confundas el hecho con su presentación ni conviertas una pregunta, cita o presunción en certeza."),
           ),
@@ -908,6 +930,7 @@ export async function synthesizeCluster(
     } catch (e) {
       if (
         stage === "repair" ||
+        usedLiteralTitle ||
         isTransient(e) ||
         !(
           e instanceof SyntaxError ||
@@ -929,12 +952,11 @@ export async function synthesizeCluster(
         if (
           failed.success &&
           failed.data.hecho &&
-          failed.data.hecho.texto.length <= 180 &&
-          /(?:#0$|^Unsupported headline)/.test(reason)
+          canUseFirstFact(reason, failed.data.hecho)
         ) {
           retitled = {
             ...failed.data,
-            titular: failed.data.hecho.texto.replace(/\.$/u, ""),
+            titular: failed.data.hecho.texto,
           };
         } else if (
           failed.success &&

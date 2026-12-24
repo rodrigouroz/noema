@@ -251,7 +251,7 @@ const uncertainty =
 const speech =
   /\b(dijo|dice|dicen|aclaro|aclara|afirma|afirmo|asegura|aseguro|anuncia|anuncio|advierte|advirtio|adelanto|declaro|segun|prometio|propuso|manifesto|informo|informa|sostuvo|sostiene|preve|estimo|explico|comunico|atribuyo|denuncio|indico|indica|confirmo|confirma|argumento|senalo|senala|expreso|celebro|detallo|admitio|sugirio|preciso)\b/;
 const negative =
-  /\b(no|nunca|jamas|nego|rechazo|desmintio|descarto|impidio|impide|impedir|prohibio)\b/;
+  /\b(no|nunca|jamas|nego|niegan?|rechaz(?:a|an|o|aron)|desmintio|desmiente|descarto|descarta|impidio|impide|impedir|prohibio)\b/;
 function relativeTime(text: string) {
   return (
     /\b(hoy|ayer|anteayer|anoche|ahora|esta (?:manana|tarde|noche|madrugada|semana)|(?:la (?:semana|noche|tarde) (?:pasada|anterior|proxima)|el (?:mes|ano) (?:pasado|proximo))|(?:este|el proximo|el pasado) (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|mes|ano)|la proxima semana)\b/.test(
@@ -290,11 +290,11 @@ function impliesCompletion(text: string, raw: string) {
   return false;
 }
 const futureVerb = (s: string) =>
-  /\b(?:\p{L}+(?:ará|arán|erá|erán|irá|irán)|será|serán|habrá|hará|harán)(?!\p{L})/iu.test(
+  /\b(?:\p{L}+(?:ar|er|ir)|\p{L}*(?:tendr|pondr|vendr|saldr|har|dir)|habr|podr|querr|sabr|valdr|cabr|ir)án?(?!\p{L})/iu.test(
     s,
   );
 const conditional = (s: string) =>
-  /\b\p{L}{2,}(?:aría|arían|ería|erían|iría|irían)(?!\p{L})/iu.test(
+  /\b(?:\p{L}{2,}(?:ar|er|ir)|\p{L}*(?:tendr|pondr|vendr|saldr|har|dir)|habr|podr|querr|sabr|valdr|cabr|ser|ir)ían?(?!\p{L})/iu.test(
     s.replace(
       /\b(?:secretaría|subsecretaría|maría|mayoría|minoría|ingeniería|minería|policía|cancillería|librería)\b/giu,
       "",
@@ -651,11 +651,11 @@ export function checkText(
   if (relativeTime(written)) throw new EvidenceError("Relative date #" + p.id);
   if (
     (field === "fact" || field === "headline") &&
-    /\b(leyenda|legendari[oa]|icono|eufori[ac]\w*|triunfalis\w*|furi[ao]\w*|indignacion|desesperacion|desolacion|pol[eé]mic[oa]|dramatic[oa]|brutal|insolit[oa]|insuperable|escandalos[oa]|sorprendente|demoledor|alarmante|impactante|contundente|destroz[oa])\b/.test(
+    /\b(leyenda|legendari[oa]|icono|eufori[ac]\w*|triunfalis\w*|furi[ao]\w*|indignacion|desesperacion|desolacion|pol[eé]mic[oa]|dramatic[oa]|brutal|insolit[oa]|insuperable|escandalos[oa]|sorprendentes?|sugestiv[oa]s?|provocativ[oa]s?|desafiantes?|demoledor(?:a|es|as)?|alarmantes?|impactantes?|contundentes?|destroz[oa])\b/.test(
       written,
     )
   )
-    throw new EvidenceError("Subjective wording");
+    throw new EvidenceError("Subjective wording #" + p.id);
   const values = quantities(raw);
   for (const q of quantities(text)) {
     if (!values.some((v) => sameAmount(q, v)))
