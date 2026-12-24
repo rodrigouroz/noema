@@ -424,6 +424,26 @@ function checkDetails(written: string, source: string, p: Passage) {
 }
 
 function checkScope(written: string, source: string, id: number) {
+  // An annual or monthly high must not be reported as an all-time high.
+  const record =
+    /\b(?:mayor|menor|maxim[oa]|minim[oa]|mas alt[oa]|mas baj[oa]|record|pico mas)\b/;
+  if (record.test(written) && record.test(source)) {
+    const window =
+      /\b(?:en lo que va (?:del? )?|del? |durante (?:el )?|en (?:el )?)(ano|mes|semana|semestre|trimestre|temporada|20\d{2})\b/;
+    const period = window.exec(source)?.[1];
+    if (
+      period &&
+      (!new RegExp("\\b" + period + "\\b").test(written) ||
+        (!source.includes("historic") && written.includes("historic")))
+    )
+      throw new EvidenceError("Lost comparison period #" + id);
+    const since = source.match(/\bdesde (?:el ano )?(20\d{2}|19\d{2})\b/)?.[1];
+    if (
+      since &&
+      !new RegExp("\\bdesde (?:el ano )?" + since + "\\b").test(written)
+    )
+      throw new EvidenceError("Lost comparison period #" + id);
+  }
   // An institution can decide for its own staff and only invite outsiders.
   // A third party's voluntary adoption is a separate action by another actor.
   const decision =
@@ -535,7 +555,7 @@ export function checkPrecision(text: string, sources: Passage[]) {
 export function checkHeadlineDetails(
   title: string,
   fact: string,
-  refs: Passage[],
+  refs: ReturnType<typeof passage>[],
 ) {
   const stems = (s: string) =>
     new Set(
@@ -544,10 +564,14 @@ export function checkHeadlineDetails(
         .map((w) => w.slice(0, 5)),
     );
   const core = stems(fact),
-    evidence = refs.map((p) => stems(p.text));
+    evidence = refs.map((p) => stems(p.text)),
+    titles = refs.map((p) => stems(p.article.title));
   for (const w of stems(title)) {
     if (core.has(w)) continue;
-    if (evidence.some((s) => s.has(w)) && evidence.some((s) => !s.has(w)))
+    if (
+      (evidence.some((s) => s.has(w)) || titles.some((s) => s.has(w))) &&
+      evidence.some((s) => !s.has(w))
+    )
       throw new EvidenceError("Unsupported headline detail");
   }
 }
@@ -636,6 +660,14 @@ export function checkText(
   for (const q of quantities(text)) {
     if (!values.some((v) => sameAmount(q, v)))
       throw new EvidenceError("Unsupported quantity in " + field + " #" + p.id);
+  }
+  // A one-letter name (a venue, platform, route, etc.) is still a name.
+  // Labelled identifiers are handled by titleIdentifier with explicit refs.
+  for (const [, letter] of text.matchAll(
+    /\b(?:en|por|desde|mediante|vía|red|plataforma|canal) ([A-ZÑ])(?!\p{L})/gu,
+  )) {
+    if (!new RegExp("(?<!\\p{L})" + letter + "(?!\\p{L})", "u").test(raw))
+      throw new EvidenceError("Unsupported identifier #" + p.id);
   }
   if (field === "focus") {
     titleIdentifier(text, p);
@@ -744,6 +776,21 @@ export function checkText(
     throw new EvidenceError("Unconfirmed completion #" + p.id);
   checkActions(written, source, p.id);
   checkDetails(written, source, p);
+  // A description or a planned presentation does not prove completion.
+  for (const [, root] of text.matchAll(
+    /\b(lanz|estren|present|inaugur)(?:ó|aron)(?!\p{L})/giu,
+  )) {
+    const happened = new RegExp(
+      "\\b(?:" +
+        root +
+        "(?:ó|aron)|(?:fue|fueron|ha sido|han sido) " +
+        root +
+        "ad[oa]s?)(?!\\p{L})",
+      "iu",
+    );
+    if (!happened.test(raw))
+      throw new EvidenceError("Unsupported action #" + p.id);
+  }
   // Keep the accent: "público" is not proof that someone "publicó".
   const published =
     /\b(publicó|publicaron|difundió|difundieron|compartió|compartieron|divulgó|divulgaron)(?!\p{L})/iu;

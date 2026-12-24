@@ -375,6 +375,110 @@ it("prefers an action with matching inflections over an incidental list of offic
   );
   expect(pair?.map((p) => p.id)).toEqual([1, 3]);
 });
+it("retitles only from the first fact, preserving all references and verification", async () => {
+  const generate = vi
+    .fn()
+    .mockResolvedValueOnce(reading)
+    .mockResolvedValueOnce({
+      ...proposal,
+      titular: "El Congreso aprobó la reforma con 99 votos",
+    })
+    .mockResolvedValueOnce(selections)
+    .mockResolvedValueOnce(review)
+    .mockResolvedValueOnce(verified)
+    .mockResolvedValueOnce(verified);
+  const retry = vi.fn();
+  const result = await synthesizeCluster(articles, generate, retry);
+  expect(result.headline).toEqual(facts[0].texto.replace(/\.$/, ""));
+  expect(result.sharedFacts[0].evidence.map((p) => p.passage)).toEqual([1, 2]);
+  expect(generate.mock.calls.map(([r]) => r.stage)).toEqual([
+    "extract",
+    "draft",
+    "coverage",
+    "review",
+    "proof",
+    "proof",
+  ]);
+  expect(retry).toHaveBeenCalledOnce();
+});
+it("keeps a bad secondary claim from slipping through a repaired headline", async () => {
+  const generate = vi
+    .fn()
+    .mockResolvedValueOnce(reading)
+    .mockResolvedValueOnce({
+      ...proposal,
+      titular: "El Congreso aprobó la reforma con 99 votos",
+      primera: {
+        tipo: "dato",
+        texto: "El Congreso obtuvo 57 votos.",
+        pasaje: 1,
+        vocero: "",
+      },
+    });
+  await expect(synthesizeCluster(articles, generate)).rejects.toThrow(
+    "Unsupported quantity in version",
+  );
+});
+it("blocks details taken only from contextual headlines or another outlet", () => {
+  const sources = prepareEvidence([
+    {
+      ...articles[0],
+      title: "Aprobación de la reforma provincial",
+      description: articles[0].title,
+    },
+    ...articles.slice(1),
+  ]);
+  expect(() =>
+    validateNarrative(
+      {
+        ...draft,
+        titular: "El Congreso aprobó la reforma provincial",
+        hechos: [{ ...facts[0], pasajes: [2, 3] }],
+        enfoques: [],
+      },
+      sources,
+    ),
+  ).toThrow("headline detail");
+  expect(() =>
+    check("El informe llegó por Z.", "El informe llegó por correo."),
+  ).toThrow("identifier");
+  check("El informe llegó por Z.", "El informe llegó por Z.");
+});
+it("preserves the time window of a record, even when the claim contains no digits", () => {
+  const line =
+    "El parque registró el mayor flujo de visitantes en lo que va del año.";
+  expect(() =>
+    check("El parque registró el mayor flujo de visitantes.", line),
+  ).toThrow("comparison period");
+  expect(() =>
+    check("El parque registró el mayor flujo de visitantes del verano.", line),
+  ).toThrow("comparison period");
+  check("El parque registró el mayor flujo de visitantes del año.", line);
+  expect(() =>
+    check(
+      "La producción marcó un máximo.",
+      "La producción marcó un máximo desde 2017.",
+    ),
+  ).toThrow("comparison period");
+});
+it("does not treat a product description or a planned release as a completed launch", () => {
+  expect(() =>
+    check(
+      "Lanzaron el primer sistema.",
+      "El primer sistema sirve para viajes.",
+    ),
+  ).toThrow("action");
+  expect(() =>
+    check(
+      "Lanzaron el primer sistema.",
+      "El lanzamiento del primer sistema está a pocos días.",
+    ),
+  ).toThrow("action");
+  check(
+    "Lanzaron el primer sistema.",
+    "El primer sistema fue lanzado en julio.",
+  );
+});
 it("keeps indexed title spans literal, including accents and internal spaces", () => {
   const title =
     "¿La industria  creció tres meses seguidos? La capital registró una caída";

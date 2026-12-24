@@ -31,7 +31,7 @@ import {
   type SourceArticle,
 } from "./evidence";
 
-export const SYNTHESIS_PROMPT_VERSION = "v2.3.0";
+export const SYNTHESIS_PROMPT_VERSION = "v2.3.1";
 export const EDITORIAL = {
   extractor: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   writer: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
@@ -716,6 +716,7 @@ export async function synthesizeCluster(
   let hint = "";
   let pair: ReturnType<typeof recoveryPair>;
   let previous: unknown;
+  let retitled: z.infer<typeof proposal> | undefined;
   for (const stage of ["draft", "repair"] as const) {
     try {
       while (offset < input.notes.length) {
@@ -780,9 +781,11 @@ export async function synthesizeCluster(
           "\nPasajes literales por afirmación. Cruzá las acciones y los detalles por separado. El tipo sugerido es preliminar. El único respaldo es el pasaje original:\n" +
           JSON.stringify(selections) +
           "\nPara cada hecho elegí DOS pasajes de distinto medio y origen donde se pueda subrayar el mismo sujeto y la misma acción. Si en uno figura solo el apellido, usá solo el apellido. No expandas siglas. Exigí que los nombres propios, destinatarios, cifras y lugares de cada frase aparezcan literalmente en sus dos pasajes. Elegí una acción breve por frase. Verificá los detalles secundarios en sus propios pasajes. Atribuí lo exclusivo de un medio en primera o segunda solo si es relevante y no aporta ambigüedad. Repetí la atribución en el título si el hecho consiste en un dicho. No omitas condiciones ni diferencias de alcance. Recordá las cinco claves titular, hecho, complemento, primera y segunda.";
-        const raw = await generate(
-          request(stage, pair ? recoveryPrompt(pair) : instructions + hint),
-        );
+        const raw =
+          retitled ??
+          (await generate(
+            request(stage, pair ? recoveryPrompt(pair) : instructions + hint),
+          ));
         const result = proposal.parse(parse(raw));
         previous = result;
         if (!result.hecho) throw new EvidenceError("No common fact");
@@ -816,6 +819,9 @@ export async function synthesizeCluster(
         if (!pair)
           for (const h of draft.hechos)
             h.pasajes = h.pasajes.map((id) => alignPassage(input, id, h.texto));
+        const provisional = { ...draft, enfoques: [] };
+        validateNarrative(provisional, input);
+        requireContrasts(input, draft.versiones);
         if (result.complemento) {
           if (
             normalize(result.complemento.texto) ===
@@ -835,9 +841,6 @@ export async function synthesizeCluster(
             "fact",
           );
         }
-        const provisional = { ...draft, enfoques: [] };
-        validateNarrative(provisional, input);
-        requireContrasts(input, draft.versiones);
         if (pair && !draft.versiones.length) {
           const extra = contextRequest(
             input,
@@ -920,7 +923,20 @@ export async function synthesizeCluster(
         const failed = proposal.safeParse(
           typeof previous === "string" ? undefined : previous,
         );
+        // If only the headline introduced a detail, use the complete first
+        // sentence as the headline. No version or citation may be dropped.
+        // The entire edition must pass the same checks, review and proofs.
         if (
+          failed.success &&
+          failed.data.hecho &&
+          failed.data.hecho.texto.length <= 180 &&
+          /(?:#0$|^Unsupported headline)/.test(reason)
+        ) {
+          retitled = {
+            ...failed.data,
+            titular: failed.data.hecho.texto.replace(/\.$/u, ""),
+          };
+        } else if (
           failed.success &&
           !differences.length &&
           !reason.startsWith("Unsupported precision")
