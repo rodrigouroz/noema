@@ -88,11 +88,16 @@ afterEach(() => {
 it("syncs keyboard tabs, links and URL", async () => {
   render(<App />);
   await screen.findByText("Lluvias");
+  expect(screen.getByText("2 noticias en esta edición")).toBeTruthy();
   const [top, few] = screen.getAllByRole("tab");
   top.focus();
   fireEvent.keyDown(top, { key: "ArrowRight" });
   await waitFor(() => expect(location.search).toBe("?vista=pocos"));
   expect(few.getAttribute("aria-selected")).toBe("true");
+  expect(screen.getByText("1 noticia en esta edición")).toBeTruthy();
+  expect(
+    screen.getByText(/Titulares originales de uno o dos medios/),
+  ).toBeTruthy();
   expect(screen.getByText("Pesca en Chubut").getAttribute("href")).toBe(
     "/hecho/b?vista=pocos",
   );

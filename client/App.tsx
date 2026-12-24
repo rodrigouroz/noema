@@ -60,8 +60,7 @@ function Cover() {
     day: "numeric",
     month: "long",
   });
-  const latest =
-    data && Math.max(...[...data.top, ...data.few].map((s) => s.updated_at));
+  const latest = data && Math.max(...data[view].map((s) => s.updated_at));
   return (
     <>
       <section className="edition">
@@ -110,8 +109,8 @@ function Cover() {
           <Tabs.Content key={v} value={v}>
             {few && (
               <p className="tab-help">
-                Hechos que publicaron uno o dos medios. Pueden importar aunque
-                casi nadie los haya levantado.
+                Titulares originales de uno o dos medios. Todavía no hay una
+                síntesis corroborada.
               </p>
             )}
             {error ? (
@@ -134,8 +133,8 @@ function Cover() {
                   <>
                     <h2>Todavía no hay hechos en esta edición</h2>
                     <p>
-                      Estamos cruzando las notas de los 14 medios. La próxima
-                      actualización es en ~15 min.
+                      Estamos comparando las notas recibidas. Actualizamos la
+                      edición cada 15 minutos.
                     </p>
                     <button className="btn btn-primary" onClick={retry}>
                       Actualizar
@@ -177,7 +176,12 @@ function Cover() {
                     <div className="rule">
                       <span />
                     </div>
-                    <p>Leíste los {rows.length} hechos de las últimas 24 h</p>
+                    <p>
+                      {rows.length === 1
+                        ? "1 noticia"
+                        : rows.length + " noticias"}{" "}
+                      en esta edición
+                    </p>
                     <p className="next">
                       Próxima actualización en{" "}
                       <span className="mono">~15 min</span> ·{" "}
