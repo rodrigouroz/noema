@@ -8,6 +8,19 @@ export type Story = {
   source_count: number;
   updated_at: number;
 };
+// Keep a compact edition readable even if the leading fact repeats
+// the headline exactly. Preserve its links and attributed context.
+export function repeatsHeadline(headline: string, text: string) {
+  const key = (s: string) =>
+    s.trim().replace(/\.$/u, "").replace(/\s+/gu, " ").toLowerCase();
+  const title = key(headline),
+    body = key(text);
+  if (title === body) return true;
+  // A common short headline puts just the verb first. Keep the order
+  // of every other word, including negations, roles and qualifiers.
+  const [verb, ...rest] = title.split(" ");
+  return /(?:ó|aron|ieron)$/u.test(verb) && [...rest, verb].join(" ") === body;
+}
 export const zone = "America/Argentina/Buenos_Aires";
 export const fewUrl = "/?vista=pocos";
 export const isFew = () =>

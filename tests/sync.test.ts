@@ -670,6 +670,69 @@ it("holds only the reviewed revision, preserving its record and permitting a new
     await sql("SELECT revision FROM edition_holds").first("revision"),
   ).toBe(published!.revision);
 }, 30000);
+it("counts five articles as four outlets and refuses two references to the same outlet on both routes", async () => {
+  await runPipeline({ DB });
+  await DB.batch([article(0), article(1), article(2), article(3)]);
+  await independentTitles();
+  await runPipeline({ DB });
+  await runPipeline(bindings(valid(4)));
+  const { cluster_id, content } = (await sql(
+    "SELECT cluster_id,content FROM story_editions",
+  ).first<{ cluster_id: string; content: string }>())!;
+  const edition = JSON.parse(content);
+  const first = edition.articles[2];
+  const title2 = "Otra nota sobre la reforma";
+  await article(
+    4,
+    SOURCES.findIndex((s) => s.id === first.source_id),
+    title2,
+  ).run();
+  await sql(
+    "INSERT INTO cluster_articles(cluster_id,article_id) VALUES(?,?)",
+    cluster_id,
+    "4",
+  ).run();
+  const extra = {
+    ...first,
+    url: url(4),
+    title: title2,
+    origin: 5,
+    focusEvidence: {
+      ...first.focusEvidence,
+      url: url(4),
+      phrase: title2,
+      passage: 9,
+    },
+  };
+  edition.articles.push(extra);
+  const detail = () => getStory("/" + cluster_id);
+  const save = async () =>
+    sql("UPDATE story_editions SET content=?", JSON.stringify(edition)).run();
+  await save();
+  const row = await (
+    await getStory()
+  ).json<{ stories: { sources: string[]; source_count: number }[] }>();
+  expect(row.stories[0].source_count).toBe(4);
+  expect(row.stories[0].sources).toHaveLength(4);
+  const story = await (
+    await detail()
+  ).json<{ source_count: number; articles: { url: string }[] }>();
+  expect(story.source_count).toBe(4);
+  expect(story.articles.map((a) => a.url)).toEqual(
+    edition.articles.map((a: { url: string }) => a.url),
+  );
+  expect(story.articles).toHaveLength(5);
+  const f = edition.sharedFacts[0];
+  expect(first.origin).not.toBe(extra.origin);
+  f.urls = [first.url, extra.url];
+  f.evidence = [
+    f.evidence[2],
+    { ...f.evidence[2], url: extra.url, passage: 9 },
+  ];
+  await save();
+  expect((await detail()).status).toBe(404);
+  expect(await (await getStory()).json()).toEqual({ stories: [] });
+});
 it("never serves incomplete citations, missing outlet evidence or a lone discrepancy", async () => {
   await seed();
   await runPipeline(bindings(valid(3)));
@@ -833,6 +896,49 @@ it("tries fresh private groups before repeating a previous version's sample", as
       "SELECT count(*) n FROM edition_evaluations WHERE cluster_id='10'",
     ).first("n"),
   ).toBe(1);
+  expect(await sql("SELECT count(*) n FROM story_editions").first("n")).toBe(0);
+}, 30000);
+
+it("interleaves recent first looks with old work and counts only eligible retries", async () => {
+  const start = await seedEditionBatch();
+  await sql("UPDATE edition_policy SET live_version=NULL").run();
+  // Group 0 is a retry with a recent article; 1 and 2 are over two hours old.
+  // The other eight are untried and ordered by quarter-hour of the newest story.
+  await sql(
+    `UPDATE articles SET published_at=?-60000*CASE WHEN CAST(id AS INTEGER)<3 THEN 1
+      WHEN CAST(id AS INTEGER)<9 THEN 150 ELSE 5+15*(10-CAST(id AS INTEGER)/3) END`,
+    start,
+  ).run();
+  await sql(
+    `INSERT INTO edition_jobs(cluster_id,revision,scope,version,source_count,queued_at,due_at,attempted_at,state)
+      SELECT id,revision,'AR',?,source_count,0,0,?,'waiting' FROM clusters WHERE id='0'`,
+    SYNTHESIS_PROMPT_VERSION,
+    start - 20 * minute,
+  ).run();
+  await runPipeline(bindings(valid(3)));
+  const trace = await sql(
+    "SELECT trace FROM pipeline_diagnostics ORDER BY rowid DESC LIMIT 1",
+  ).first<string>("trace");
+  const { editions } = JSON.parse(trace!);
+  expect(editions.jobs.map((j: { cluster: string }) => j.cluster)).toEqual([
+    "10",
+    "9",
+    "0",
+    "8",
+    "7",
+    "1",
+    "6",
+    "5",
+    "2",
+    "4",
+  ]);
+  expect(editions.jobs[0]).toMatchObject({ lane: "recent", retry: false });
+  expect(editions.jobs[2]).toMatchObject({ lane: "current", retry: true });
+  expect(editions.queue).toMatchObject({
+    due: 1,
+    untried_due: 1,
+    recent_untried_due: 1,
+  });
   expect(await sql("SELECT count(*) n FROM story_editions").first("n")).toBe(0);
 }, 30000);
 

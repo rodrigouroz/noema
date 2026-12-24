@@ -24,16 +24,24 @@ type Job = {
   outages: number;
   source_count: number;
   queued_at: number;
+  latest: number;
+  attempted_at: number | null;
+  lane: number;
 };
 type Attempt = {
   cluster: string;
   revision: number;
   age_ms: number;
+  latest_age_ms: number;
+  lane: "recent" | "current" | "archive";
+  retry: boolean;
   calls: { stage: Inference["stage"]; ms: number }[];
   repair?: string;
+  selection?: { articles: number; multiple: number; passages: number };
   outcome: string;
   accepted?: {
     articles: number;
+    outlets: number;
     origins: number;
     facts: number;
     versions: number;
@@ -55,6 +63,8 @@ export function editionStats() {
     queue: null as {
       waiting: number;
       due: number;
+      untried_due: number;
+      recent_untried_due: number;
       review: number;
       oldest_ms: number;
     } | null,
@@ -286,18 +296,32 @@ export async function processEditions(
     WHERE c.first_seen_at>=? AND c.source_count>=3 AND j.scope=? AND j.version=?`;
   const args = [now - WINDOW, scope, version];
   const f = articleFilter(scope);
-  // A backfill can have dozens of expired front-page items due at the same
-  // time. Give current reporting the first slots, then use spare capacity
-  // for the archive. Preserve the oldest due job within each group.
+  // Two first attempts on recent stories, then one oldest current job.
+  // Interleave even when the time budget stops us before all ten slots.
+  // Use any remaining slots for the other lane, then the 24–36h archive.
+  const recent = 2 * 3_600_000;
+  const latest = `(SELECT max(a.published_at) FROM cluster_articles ca
+    JOIN articles a ON a.id=ca.article_id WHERE ca.cluster_id=j.cluster_id AND (${f.sql}))`;
   const ready = await sql(
-    `SELECT j.* ${active} AND j.state='waiting' AND j.due_at<=?
-    ORDER BY EXISTS (SELECT 1 FROM cluster_articles ca JOIN articles a ON a.id=ca.article_id
-      WHERE ca.cluster_id=j.cluster_id AND a.published_at>=? AND (${f.sql})) DESC,
-      j.due_at,j.queued_at,j.cluster_id LIMIT 10`,
+    `WITH eligible AS (
+      SELECT j.*, ${latest} AS latest ${active}
+      AND j.state='waiting' AND j.due_at<=?
+    ), priority AS (
+      SELECT *, CASE WHEN latest>=? AND attempted_at IS NULL THEN 0
+        WHEN latest>=? THEN 1 ELSE 2 END AS lane FROM eligible
+    ), ranked AS (
+      SELECT *,row_number() OVER (PARTITION BY lane ORDER BY
+        CASE WHEN lane=0 THEN CAST(max(0,?-latest)/900000 AS INTEGER) END,
+        due_at,queued_at,cluster_id) AS n FROM priority
+    )
+    SELECT * FROM ranked ORDER BY lane=2,
+      CASE WHEN lane=0 THEN n+(n-1)/2 ELSE 3*n END LIMIT 10`,
+    ...f.params,
     ...args,
     now,
+    now - recent,
     now - 86_400_000,
-    ...f.params,
+    now,
   ).all<Job>();
   const generate = inference(ai, deadline);
   for (const j of ready.results) {
@@ -320,6 +344,9 @@ export async function processEditions(
       cluster: id,
       revision: j.revision,
       age_ms: Date.now() - j.queued_at,
+      latest_age_ms: Math.max(0, now - j.latest),
+      lane: j.lane === 0 ? "recent" : j.lane === 1 ? "current" : "archive",
+      retry: j.attempted_at !== null,
       calls: [],
       outcome: "started",
     };
@@ -360,6 +387,9 @@ export async function processEditions(
             }),
           );
         },
+        (passages, multiple) => {
+          trace.selection = { articles: results.length, multiple, passages };
+        },
       );
     } catch (error) {
       const reason = synthesisReason(error),
@@ -398,6 +428,7 @@ export async function processEditions(
     const evidence = prepareEvidence(results);
     trace.accepted = {
       articles: results.length,
+      outlets: new Set(results.map((a) => a.source_id)).size,
       origins: new Set(evidence.origin).size,
       facts: out.sharedFacts.length,
       versions: out.attributedClaims.length,
@@ -412,9 +443,16 @@ export async function processEditions(
   stats.queue = await sql(
     `SELECT count(*) FILTER (WHERE j.state='waiting') AS waiting,
     count(*) FILTER (WHERE j.state='waiting' AND j.due_at<=?) AS due,
+    count(*) FILTER (WHERE j.state='waiting' AND j.due_at<=? AND j.attempted_at IS NULL) AS untried_due,
+    count(*) FILTER (WHERE j.state='waiting' AND j.due_at<=? AND j.attempted_at IS NULL
+      AND ${latest}>=?) AS recent_untried_due,
     count(*) FILTER (WHERE j.state='review') AS review,
     COALESCE(?-min(j.queued_at) FILTER (WHERE j.state='waiting'),0) AS oldest_ms ${active}`,
     t,
+    t,
+    t,
+    ...f.params,
+    t - recent,
     t,
     ...args,
   ).first<NonNullable<Stats["queue"]>>();

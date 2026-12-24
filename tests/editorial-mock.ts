@@ -11,12 +11,7 @@ export function generateEdition(
   if (input.max_completion_tokens === EDITORIAL.extractTokens)
     return {
       response: {
-        lecturas: references.map((id, i) => ({
-          nota: i + 1,
-          pasaje: id,
-          afirmacion: statement,
-          tipo: "hecho",
-        })),
+        lecturas: references.map((id, i) => [i + 1, id, "hecho"]),
       },
     };
   if (input.max_completion_tokens === EDITORIAL.coverageTokens)
@@ -25,7 +20,7 @@ export function generateEdition(
         fichas: references.map((_, i) => ({
           nota: i + 1,
           enfoque: "Destaca la aprobación.",
-          apoyo: step === 1 ? "Senado aprueba" : "Congreso aprueba",
+          apoyo: 1,
         })),
       },
     };

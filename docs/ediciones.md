@@ -68,6 +68,26 @@ La repetición con Workers AI sobre las mismas 103 notas aceptó 7 de 16 grupos 
 
 En una muestra separada de doce grupos ya conocidos de producción con 65 notas, la reproducción final aceptó cuatro y retuvo ocho. En una de las cuatro ediciones aceptadas, una referencia combina el extracto con el título del mismo medio. Otra distingue dos listas de ríos y atribuye cada una a su fuente. Esta prueba incluye casos usados para ajustar los controles. La validación sobre noticias nuevas y la revisión editorial deben realizarse por separado.
 
+### Selección de afirmaciones y cola de v2.3.0
+
+Se conservan los identificadores de todas las notas y pasajes. Cada lote de hasta cinco notas tiene un máximo de 1900 tokens de salida. El selector indica el número de nota, el pasaje y el tipo de cada afirmación. El código recupera la frase original. Rechaza referencias a otra nota, repeticiones, más de seis selecciones por nota y notas omitidas. Si un lote falla se puede repetir una vez sin volver a consultar los lotes anteriores. El redactor también ve los textos disponibles completos. Las notas recibidas por feed pueden ser parciales.
+
+El segundo hecho es opcional. Requiere evidencia propia y no habilita a ampliar el titular con detalles exclusivos. Una medida interna, una invitación y la adhesión de un tercero tienen alcances distintos. Se conservan juntos los límites y las aproximaciones de cada cifra. La recuperación por pares se limita a localizar coincidencias de vocabulario entre medios y orígenes distintos. El revisor debe comprobar por separado cada cita. Una corrección fallida mantiene el rechazo completo. El lector agrupa por medio y conserva los enlaces de cada nota.
+
+En la traza de cada intento, `selection` indica cuántas notas tuvieron extracción válida, cuántas aportaron más de un pasaje y cuántos pasajes se seleccionaron. Se registran también la antigüedad de la nota más reciente (`latest_age_ms`), la prioridad (`lane`) y si es reintento (`retry`). La cola informa `due` para trabajos cuyo plazo de espera ya terminó, `untried_due` para los que todavía no se intentaron en esa versión y `recent_untried_due` para el subconjunto con una nota de las últimas dos horas. Son trabajos disponibles. Los errores de proveedor y de plazo se contabilizan por separado.
+
+En un lote completo y con trabajo en ambas prioridades, los turnos 1, 2, 4, 5, 7, 8 y 10 se destinan a primeras lecturas recientes. Los turnos 3, 6 y 9 priorizan los demás grupos de las últimas 24 horas por vencimiento y antigüedad, incluidos los reintentos. Si se agota una prioridad se completa con la otra. Después se procesa el archivo de hasta 36 horas. El límite sigue siendo diez intentos por cron y el plazo de admisión puede acortar el lote.
+
+### Resultados de v2.3.0 en evaluación privada
+
+Para los 16 grupos históricos de 103 notas, la base y la candidata admitieron tres grupos cada una. La mediana por grupo bajó de 29 664,5 a 5 865,5 ms y el máximo de 120 102 a 19 731 ms. Hubo 89 llamadas, 16 correcciones, 21 notas cubiertas y una coincidencia de 12 palabras. Diez grupos se reprodujeron con solicitudes idénticas y seis se consultaron de nuevo. Las duraciones suman el tiempo registrado de las llamadas de cada grupo. No miden el cron completo.
+
+En D1 local, los dos lotes de 10 y 6 trabajos coincidieron con las 89 solicitudes grabadas. En evaluación privada quedaron tres candidatas, ninguna publicación y los 16 detalles ocultos. Con permiso exclusivo en la base temporal se vieron tres ediciones en el archivo y se ocultaron trece. No se habilitó la publicación en producción.
+
+Las reglas locales rechazaron los 15 negativos graves y conservaron el positivo 05. El revisor aislado rechazó los 16 casos, incluido ese positivo, al no encontrar comprador e identificación completa en un solo pasaje. Una frase idéntica al comienzo de dos titulares no basta para corroborar lo que solo consta en ese tramo. La similitud editorial es una señal imperfecta del origen.
+
+La comparación en otros doce grupos de 58 notas mantuvo cinco admisiones frente a v2.2.0. La selección pasó de 58 a 168 pasajes y la mediana de 5 972 a 6 355,5 ms. La extracción de varios pasajes no aseguró que la redacción conservara todos los datos relevantes. Cinco interrupciones HTTP 401 del adaptador local se conservaron y se repitieron por separado sin cambiar la configuración. Las cifras comparan los doce grupos completos una vez resuelto el problema de acceso. Los resultados editoriales requieren revisión antes de considerar cualquier cambio de política.
+
 ### Reproducción
 
 `npm test` incluye los negativos históricos y casos sintéticos de cable repetido, vocero, pronóstico, cifras, discrepancias, horario, pérdida de permiso de escritura, revisión obsoleta y recuperación tras fallas. No consume inferencias remotas.

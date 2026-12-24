@@ -8,6 +8,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { App } from "./App";
+import { repeatsHeadline } from "./shared";
 
 const url = "https://ejemplo.com/nota";
 const row = {
@@ -237,6 +238,89 @@ it("explains syndication while preserving each outlet link", async () => {
     screen.getByRole("link", { name: /^Leer en Otro / }).getAttribute("href"),
   ).toBe(other);
   expect(screen.getByText("Otro (bajada)").getAttribute("href")).toBe(other);
+});
+it("suppresses an inverted headline only when the verb moved and nothing else changed", () => {
+  expect(
+    repeatsHeadline(
+      "Reabrió la biblioteca del barrio",
+      "La biblioteca del barrio reabrió.",
+    ),
+  ).toBe(true);
+  expect(
+    repeatsHeadline("Reabrió la biblioteca", "La biblioteca no reabrió."),
+  ).toBe(false);
+  expect(
+    repeatsHeadline(
+      "Aprobó la propuesta el Congreso",
+      "El Congreso aprobó la propuesta.",
+    ),
+  ).toBe(false);
+  expect(
+    repeatsHeadline(
+      "Ganó el equipo local",
+      "El equipo local ganó en la prórroga.",
+    ),
+  ).toBe(false);
+});
+it("groups both articles under a single outlet heading and keeps both original links", async () => {
+  history.replaceState(null, "", "/hecho/a");
+  const names = ["Uno", "Dos", "Tres", "Cuatro", "Tres"];
+  api.mockResolvedValueOnce(
+    json({
+      ...detail,
+      source_count: 4,
+      articles: names.map((name, i) => ({
+        ...detail.articles[0],
+        source_id: name.toLowerCase(),
+        name,
+        url: url + i,
+        origin: i + 1,
+      })),
+      canonical_headline: "Nuevo precio",
+      sharedFacts: [{ ...detail.sharedFacts[0], text: "Nuevo precio." }],
+    }),
+  );
+  render(<App />);
+  await screen.findByText("Cómo lo cubrió cada medio");
+  expect(document.querySelector(".fact-meta")?.textContent).toContain(
+    "4 medios",
+  );
+  expect(document.querySelectorAll(".cmp tbody")).toHaveLength(4);
+  expect(document.querySelectorAll(".cmp .c-medio")).toHaveLength(4);
+  expect(document.querySelectorAll(".cmp .orig")).toHaveLength(5);
+  const group = screen.getByText("Tres").closest("tbody")!;
+  expect(group.querySelector("th")?.getAttribute("rowspan")).toBe("2");
+  expect(
+    [...group.querySelectorAll("a.ext")].map((a) => a.getAttribute("href")),
+  ).toEqual([url + "2", url + "4"]);
+  expect(
+    screen.getByRole("link", { name: /Leer en Tres, nota 2 de 2/ }),
+  ).toBeTruthy();
+  expect(screen.queryByText("Nuevo precio.")).toBeNull();
+  expect(screen.getByText("Fuentes del hecho")).toBeTruthy();
+  expect(document.querySelectorAll(".citations a")).toHaveLength(2);
+});
+it("keeps both sets of citations when the first of two facts repeats the headline", async () => {
+  history.replaceState(null, "", "/hecho/a");
+  api.mockResolvedValueOnce(
+    json({
+      ...detail,
+      canonical_headline: "Nuevo precio",
+      sharedFacts: [
+        { ...detail.sharedFacts[0], text: "Nuevo precio." },
+        { ...detail.sharedFacts[0], text: "La tarifa se aplica a dos líneas." },
+      ],
+    }),
+  );
+  render(<App />);
+  await screen.findByText("Fuentes del titular");
+  expect(screen.queryByText("Nuevo precio.")).toBeNull();
+  expect(screen.getByText("La tarifa se aplica a dos líneas.")).toBeTruthy();
+  expect(
+    [...document.querySelectorAll(".citations")].map(
+      (g) => g.querySelectorAll("a").length,
+    ),
+  ).toEqual([2, 2]);
 });
 it("retains the comparison without discrepancies", async () => {
   history.replaceState(null, "", "/hecho/a");

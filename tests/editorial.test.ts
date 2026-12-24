@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { it, expect, vi } from "vitest";
 import { controls } from "../scripts/controls";
+import { recoveryPair } from "../src/prompts/recovery";
 import {
   contrasts,
   requireContrasts,
@@ -13,6 +14,8 @@ import {
   prepareEvidence,
   speakerSupported,
   alignPassage,
+  evidencePairs,
+  passage,
   type SourceArticle,
 } from "../src/prompts/evidence";
 import {
@@ -20,6 +23,7 @@ import {
   inference,
   ProviderError,
   synthesizeCluster,
+  titleSpans,
   validateSynthesisOutput,
   validateNarrative,
   verifyEdition,
@@ -61,18 +65,14 @@ const proposal = {
   segunda: null,
 };
 const reading = {
-  lecturas: articles.map((a, i) => ({
-    nota: i + 1,
-    pasaje: i + 1,
-    afirmacion: a.title,
-    tipo: "hecho",
-  })),
+  lecturas: articles.map((_, i) => [i + 1, i + 1, "hecho"]),
 };
 const fichas = articles.map((a, i) => ({
   nota: i + 1,
   enfoque: "Destaca la reforma tributaria.",
   apoyo: a.title.split(" ").slice(0, 3).join(" "),
 }));
+const selections = { fichas: fichas.map((f) => ({ ...f, apoyo: 1 })) };
 const valid: Draft = { ...draft, enfoques: fichas };
 const review = {
   titular: true,
@@ -90,6 +90,359 @@ const check = (
   raw: string,
   kind: "version" | "fact" | "focus" = "fact",
 ) => checkText(text, { field: "extracto", text: raw, id: 1, note: 1 }, kind);
+it("cross-checks secondary claims on their own passages and verifies each citation in isolation", async () => {
+  const notes = articles.map((a, i) => ({
+    ...a,
+    description: [
+      "El proyecto obtuvo 80 votos.",
+      "En la Cámara el proyecto obtuvo 80 votos.",
+      "",
+    ][i],
+  }));
+  const extra = { texto: "El proyecto obtuvo 80 votos.", pasajes: [2, 4] };
+  const primary = { ...facts[0], pasajes: [1, 3] };
+  const lecturas = prepareEvidence(notes).passages.map((p) => [
+    p.note,
+    p.id,
+    "hecho",
+  ]);
+  const generate = vi.fn(async ({ stage, input }: Inference) => {
+    const prompt = (input.messages as { content: string }[])[0].content;
+    if (stage === "extract") return { lecturas };
+    if (stage === "draft") {
+      for (const r of prepareEvidence(notes).passages)
+        expect(prompt).toContain(
+          JSON.stringify({
+            nota: r.note,
+            medio: notes[r.note - 1].source_id,
+            origen: r.note,
+            tipo: "hecho",
+            pasaje: r.id,
+            texto: r.text,
+          }),
+        );
+      return { ...proposal, hecho: primary, complemento: extra };
+    }
+    if (stage === "coverage") return selections;
+    if (stage === "review")
+      return {
+        ...review,
+        hechos: [
+          ...review.hechos,
+          "El proyecto obtuvo 80 votos",
+          "el proyecto obtuvo 80 votos",
+        ],
+      };
+    if (stage === "proof") {
+      const { pasaje } = JSON.parse(prompt.split("\n").at(-1)!);
+      return { cita: pasaje, faltan: [] };
+    }
+    throw Error("Unexpected stage " + stage);
+  });
+  const result = await synthesizeCluster(notes, generate);
+  expect(
+    result.sharedFacts.map((f) => f.evidence.map((p) => p.passage)),
+  ).toEqual([
+    [1, 3],
+    [2, 4],
+  ]);
+  expect(
+    generate.mock.calls.filter(([req]) => req.stage === "proof"),
+  ).toHaveLength(4);
+});
+it.each([
+  ["missing", reading.lecturas.slice(1), "Missing coverage"],
+  ["foreign", [...reading.lecturas, [1, 2, "hecho"]], "Incorrect note"],
+  [
+    "repeat",
+    [...reading.lecturas, reading.lecturas[1]],
+    "Duplicate or excess readings",
+  ],
+] as const)(
+  "rejects %s extraction before drafting",
+  async (_, lecturas, reason) => {
+    const generate = vi.fn(async ({ stage }: Inference) => {
+      expect(stage).toBe("extract");
+      return { lecturas };
+    });
+    await expect(synthesizeCluster(articles, generate)).rejects.toThrow(reason);
+    expect(generate).toHaveBeenCalledTimes(2);
+  },
+);
+it("rejects excessive selections and never infers corroboration from same-note citations", async () => {
+  const notes = articles.map((a, i) =>
+    i === 0
+      ? {
+          ...a,
+          excerpt:
+            "Uno completo. Dos completos. Tres completos. Cuatro completos. Cinco completos. Seis completos.",
+        }
+      : a,
+  );
+  const lecturas = prepareEvidence(notes).passages.map((p) => [
+    p.note,
+    p.id,
+    "hecho",
+  ]);
+  await expect(
+    synthesizeCluster(notes, async () => ({ lecturas })),
+  ).rejects.toThrow("Duplicate or excess readings");
+});
+it("retains successful batches and retries only the incomplete extraction with global passage IDs", async () => {
+  const notes = Array.from({ length: 6 }, (_, i) => ({
+    ...articles[i % 3],
+    id: String(i),
+    source_id: String(i),
+    title: "La reforma tributaria y el debate " + i,
+  }));
+  const batches: number[][] = [];
+  const generate = vi.fn(async ({ stage, input }: Inference) => {
+    if (stage !== "extract") throw Error("draft reached");
+    const notes = JSON.parse(
+      (input.messages as { content: string }[])[0].content
+        .split("\n")
+        .find((line) => line.startsWith("[{"))!,
+    );
+    batches.push(notes.map((n: { note: number }) => n.note));
+    return {
+      lecturas:
+        batches.length === 2
+          ? []
+          : notes.map(
+              (n: { note: number; passages: [number, string, string][] }) => [
+                n.note,
+                n.passages[0][0],
+                "hecho",
+              ],
+            ),
+    };
+  });
+  await expect(synthesizeCluster(notes, generate)).rejects.toThrow(
+    "draft reached",
+  );
+  expect(batches).toEqual([[1, 2, 3, 4, 5], [6], [6]]);
+});
+it("binds compound precision to the relevant number and preserves dates and units", () => {
+  const raw =
+    "Las obras costarán hasta aproximadamente $400 millones y el estudio hasta $10 millones.";
+  check("Las obras costarán hasta aproximadamente $400 millones.", raw);
+  expect(() =>
+    check(
+      "El aumento fue de hasta un 8%.",
+      "El aumento fue de hasta cerca de un 8%.",
+    ),
+  ).toThrow("quantity");
+  for (const phrase of [
+    "hasta $400 millones",
+    "aproximadamente $400 millones",
+    "$400 millones",
+    "hasta aproximadamente $10 millones",
+  ]) {
+    expect(() => check("Las obras costarán " + phrase + ".", raw)).toThrow(
+      "quantity",
+    );
+  }
+  expect(() =>
+    check(
+      "La cosecha alcanzó hasta cerca de 200 toneladas.",
+      "La cosecha alcanzó hasta 200 toneladas.",
+    ),
+  ).toThrow("quantity");
+  expect(() =>
+    checkCounts(
+      "Hubo cerca de seis heridos.",
+      "Hubo hasta cerca de seis heridos.",
+      2,
+    ),
+  ).toThrow("limit");
+  checkCounts(
+    "Hubo hasta cerca de seis heridos.",
+    "Hubo hasta cerca de seis heridos.",
+    2,
+  );
+});
+it("distinguishes a measure for own staff from invitations to other institutions", () => {
+  const raw =
+    "La universidad dispuso un receso para su propio personal e invitó a los colegios a adherir.";
+  expect(() => check("Receso para los colegios.", raw)).toThrow("authority");
+  check("La universidad dispuso un receso para su personal.", raw);
+  expect(() =>
+    check("La universidad dispuso un receso para los colegios.", raw),
+  ).toThrow("authority");
+  expect(() =>
+    check(
+      "La universidad dispuso un receso para su personal y los colegios.",
+      raw,
+    ),
+  ).toThrow("authority");
+  expect(() => check("Los colegios adhirieron al receso.", raw)).toThrow(
+    "participation",
+  );
+  expect(() =>
+    check(
+      "El receso se concretó en enero.",
+      "El receso se verá reflejado en enero.",
+    ),
+  ).toThrow();
+});
+it("does not present a metaphor about an inferred intention as supporting context", () => {
+  const line = "El equipo buscó ahogar la frustración en la fiesta.";
+  expect(() => check(line, line, "version")).toThrow("motivation");
+});
+
+it("does not promote a single outlet’s context to the shared headline", () => {
+  const input = prepareEvidence([
+    { ...articles[0], title: articles[0].title + " en medio de protestas" },
+    ...articles.slice(1),
+  ]);
+  expect(() =>
+    validateNarrative(
+      {
+        ...valid,
+        titular: "El Congreso aprobó la reforma en medio de protestas",
+      },
+      input,
+    ),
+  ).toThrow("Unsupported headline detail");
+});
+it("requires evidence for the narrower kind of an event, even when the generic action matches", () => {
+  const input = prepareEvidence([
+    {
+      ...articles[0],
+      title: "El Congreso aprobó la reforma tributaria en diciembre",
+    },
+    {
+      ...articles[1],
+      title: "El Congreso aprobó la reforma en la sesión final",
+    },
+    articles[2],
+  ]);
+  expect(() => validateNarrative(valid, input)).toThrow(
+    "Unsupported precision #2",
+  );
+});
+it("requires more than two shared opening clauses when the bodies are distinct", () => {
+  const first = "El Congreso aprobó la reforma tributaria luego del debate";
+  const records = [
+    {
+      ...articles[0],
+      title: first + " de todos los bloques",
+      description: "El Congreso aprobó la reforma tributaria por mayoría.",
+    },
+    {
+      ...articles[1],
+      title: first + " que se extendió durante horas",
+      description: "Se aprobaron los cambios después de la sesión.",
+    },
+    articles[2],
+  ];
+  const input = prepareEvidence(records);
+  expect(input.origin[0]).not.toBe(input.origin[1]);
+  expect(() =>
+    validateNarrative(
+      { ...valid, hechos: [{ ...facts[0], pasajes: [1, 3] }] },
+      input,
+    ),
+  ).toThrow("Repeated lead");
+  expect(() =>
+    validateNarrative(
+      { ...valid, hechos: [{ ...facts[0], pasajes: [2, 3] }] },
+      input,
+    ),
+  ).not.toThrow();
+  expect(recoveryPair(input, facts[0].texto)?.map((p) => p.id)).not.toEqual([
+    1, 3,
+  ]);
+});
+it("prefers an action with matching inflections over an incidental list of officials", () => {
+  const data = prepareEvidence([
+    {
+      ...articles[0],
+      title: "La asamblea aprobó el proyecto de becas",
+      description:
+        "La decisión fue de los integrantes del Consejo Nacional de Educación.",
+    },
+    {
+      ...articles[1],
+      title: "Los docentes aprobaron el proyecto de becas",
+      description: "La decisión del Consejo Nacional de Educación fue unánime.",
+    },
+    articles[2],
+  ]);
+  const pair = recoveryPair(
+    data,
+    "El Consejo Nacional de Educación aprobó el proyecto de becas.",
+  );
+  expect(pair?.map((p) => p.id)).toEqual([1, 3]);
+});
+it("keeps indexed title spans literal, including accents and internal spaces", () => {
+  const title =
+    "¿La industria  creció tres meses seguidos? La capital registró una caída";
+  const choices = titleSpans(title);
+  expect(choices).toHaveLength(2);
+  expect(choices[0]).toContain("industria  creció");
+  expect(choices.every((phrase) => title.includes(phrase))).toBe(true);
+  expect(titleSpans("Una espera")).toEqual(["Una espera"]);
+  expect(
+    titleSpans(
+      'Una medida en la capital: "Habrá obras en más de 40 estaciones"',
+    ),
+  ).toEqual([
+    "Una medida en la capital",
+    '"Habrá obras en más de 40 estaciones"',
+  ]);
+  expect(
+    titleSpans(
+      "¿Se aprobaron los cambios? La discusión en la Cámara de Diputados",
+    ),
+  ).toEqual([
+    "¿Se aprobaron los cambios?",
+    "La discusión en la Cámara de Diputados",
+  ]);
+});
+it("labels an indirect question without implying the headline answers it", () => {
+  const data = prepareEvidence(
+    articles.map((a, i) =>
+      i === 2
+        ? {
+            ...a,
+            title:
+              "Reforma tributaria en el Congreso: qué cambia para los trabajadores",
+          }
+        : a,
+    ),
+  );
+  const result = validateSynthesisOutput(
+    {
+      ...valid,
+      enfoques: fichas.map((f, i) =>
+        i === 2
+          ? {
+              ...f,
+              apoyo: "qué cambia para los trabajadores",
+              enfoque: "Pregunta por los cambios para los trabajadores.",
+            }
+          : f,
+      ),
+    },
+    data,
+  );
+  expect(result.articles[2].headline_tone).toBe("pregunta");
+});
+it("rejects a reference outside the available title spans", async () => {
+  const generate = vi
+    .fn()
+    .mockResolvedValueOnce(reading)
+    .mockResolvedValueOnce(proposal)
+    .mockResolvedValue({
+      fichas: selections.fichas.map((f, i) =>
+        i === 1 ? { ...f, apoyo: 2 } : f,
+      ),
+    });
+  await expect(synthesizeCluster(articles, generate)).rejects.toThrow(
+    "Unsupported focus #2",
+  );
+});
 it("derives URLs, sources and framing from the frozen notes, in order", async () => {
   const generate = vi.fn(async ({ stage }: Inference) =>
     stage === "proof"
@@ -99,7 +452,7 @@ it("derives URLs, sources and framing from the frozen notes, in order", async ()
         : stage === "review"
           ? review
           : stage === "coverage"
-            ? { fichas }
+            ? selections
             : proposal,
   );
   const result = await synthesizeCluster(articles, generate);
@@ -285,6 +638,53 @@ it("rejects subjective wording even when the original uses it", () => {
   const claim = "Hubo una polémica reforma.";
   expect(() => check(claim, claim)).toThrow("Subjective wording");
 });
+it("requires distinct outlets even when the two reports have different origins and the group has four outlets", () => {
+  const reports = [
+    ...articles,
+    {
+      ...articles[0],
+      source_id: "3",
+      name: "Medio 3",
+      id: "3",
+      url: "https://medio3.ar/otra",
+      title: "También se debatió el presupuesto",
+    },
+    {
+      ...articles[2],
+      id: "4",
+      url: "https://medio2.ar/otra",
+      title:
+        "El Congreso aprobó la reforma tributaria tras una sesión especial",
+    },
+  ];
+  const data = prepareEvidence(reports);
+  expect(new Set(reports.map((a) => a.source_id)).size).toBe(4);
+  expect(data.origin[2]).not.toBe(data.origin[4]);
+  const fake = {
+    ...valid,
+    hechos: [{ ...facts[0], pasajes: [3, 5] }],
+    enfoques: reports.map((a, i) => ({
+      ...fichas[0],
+      nota: i + 1,
+      apoyo: a.title,
+    })),
+  };
+  expect(() => validateSynthesisOutput(fake, data)).toThrow(
+    "Insufficient sources",
+  );
+  expect(() =>
+    validateSynthesisOutput({ ...fake, hechos: facts }, data),
+  ).not.toThrow();
+  for (const [a, b] of evidencePairs(data)) {
+    expect(passage(data, a).article.source_id).not.toBe(
+      passage(data, b).article.source_id,
+    );
+    expect(passage(data, a).origin).not.toBe(passage(data, b).origin);
+  }
+  const pair = recoveryPair(data, facts[0].texto)!;
+  expect(pair[0].source).not.toBe(pair[1].source);
+  expect(pair[0].origin).not.toBe(pair[1].origin);
+});
 it("never counts two URLs from the same outlet or two copies of the same wire", () => {
   const oneOutlet = prepareEvidence([
     articles[0],
@@ -407,6 +807,175 @@ it.each([
     expect(() => check(passage, passage)).not.toThrow();
   },
 );
+it.each([
+  ["La comisión sesiona hoy.", "La comisión sesiona hoy."],
+  [
+    "La comisión abrió el debate la semana pasada.",
+    "La comisión abrió el debate la semana pasada.",
+  ],
+  [
+    "El comité celebró una reunión.",
+    "El comité celebra una reunión este miércoles.",
+  ],
+  ["Los premios se entregaron.", "Los premios se entregan esta noche."],
+  ["El acto comenzó.", "El acto comienza mañana."],
+  ["Se inauguró el puente.", "Se inaugura el puente el próximo mes."],
+  ["La comisión se reúne este viernes.", "La comisión se reúne este viernes."],
+  [
+    "La asamblea ocurrió el 23 de diciembre.",
+    "La asamblea estaba prevista para el 23 de diciembre.",
+  ],
+  ["El pago se realizó.", "El pago estaba programado para el lunes."],
+  [
+    "El ministro dijo que el pago se realizó.",
+    "El ministro dijo que el pago se realizará.",
+  ],
+])(
+  "rejects stale references and unconfirmed completions in generated text %#",
+  (text, source) => {
+    expect(() => check(text, source)).toThrow();
+    expect(() => check(text, source, "version")).toThrow();
+  },
+);
+it("does not confuse a noun with the present tense of a verb", () => {
+  expect(() =>
+    check(
+      "La comisión votó y el Congreso aprobó el presupuesto.",
+      "La comisión votó y el Congreso aprobó el presupuesto.",
+    ),
+  ).not.toThrow();
+  expect(() =>
+    check(
+      "La radio entrevistó a la ministra.",
+      "La entrevista de la radio a la ministra generó reacciones.",
+    ),
+  ).not.toThrow();
+});
+it("requires the recipient to be identified in each passage", () => {
+  expect(() =>
+    check(
+      "El Estado no pagará a los acreedores.",
+      "El Estado no pagará la deuda.",
+    ),
+  ).toThrow("Unsupported recipient");
+  expect(() =>
+    check(
+      "El Estado no pagará a los acreedores.",
+      "El Estado no pagará a los acreedores en enero.",
+    ),
+  ).not.toThrow();
+});
+it("does not present an interpretation of a group’s emotions as a fact", () => {
+  const sentence = "Hubo euforia entre los socios tras la votación.";
+  expect(() => check(sentence, sentence)).toThrow("Subjective wording");
+  expect(() =>
+    check("Menciona la euforia entre los socios.", sentence, "focus"),
+  ).not.toThrow();
+});
+it("distinguishes a published action from the word público", () => {
+  expect(() =>
+    check(
+      "La agencia publicó un informe.",
+      "La agencia tiene un informe de acceso público.",
+    ),
+  ).toThrow("Unsupported detail");
+  expect(() =>
+    check(
+      "El organismo atendió al público.",
+      "El organismo atendió a los usuarios.",
+    ),
+  ).not.toThrow();
+  expect(() =>
+    check("La agencia publicó un informe.", "La agencia difundió un informe."),
+  ).not.toThrow();
+});
+it("separates an observed action from a later planned action", () => {
+  const raw = "La provincia firmó el contrato y recibirá un anticipo.";
+  expect(() => check("La provincia firmó el contrato.", raw)).not.toThrow();
+  expect(() => check("La provincia recibió un anticipo.", raw)).toThrow();
+  expect(() =>
+    check(
+      "El Estado confirma el pago del bono.",
+      "El Estado confirmó que pagará el bono.",
+    ),
+  ).not.toThrow();
+  expect(() =>
+    check(
+      "El Estado confirmó que pagó el bono.",
+      "El Estado confirmó que pagará el bono.",
+    ),
+  ).toThrow();
+  expect(() =>
+    check("El Estado cobró el bono.", "El Estado anunció el cobro del bono."),
+  ).toThrow();
+});
+it("keeps future events attributed and does not infer intent", () => {
+  expect(() =>
+    check(
+      "El evento comenzará en enero.",
+      "El evento podría comenzar en enero.",
+    ),
+  ).toThrow("forecast");
+  expect(() =>
+    check(
+      "El evento comenzará en enero.",
+      "El evento comenzará en enero.",
+      "version",
+    ),
+  ).not.toThrow();
+  expect(() =>
+    check(
+      "El bloque buscó disimular su derrota.",
+      "El bloque se reunió tras una derrota.",
+      "version",
+    ),
+  ).toThrow();
+  expect(() =>
+    check(
+      "El título intenta manipular al lector.",
+      "Cambios en el Congreso",
+      "focus",
+    ),
+  ).toThrow();
+});
+it("can report a plan with an absolute date while preserving its status", () => {
+  expect(() =>
+    check(
+      "El comité ya celebró una reunión.",
+      "El comité ya celebró una reunión este miércoles.",
+    ),
+  ).not.toThrow();
+  expect(() =>
+    check(
+      "La entrega de premios estaba prevista para el 23 de diciembre.",
+      "Los premios se entregan esta noche, el 23 de diciembre.",
+    ),
+  ).not.toThrow();
+  expect(() =>
+    check(
+      "La asamblea estaba prevista para el 23 de diciembre.",
+      "La asamblea estaba prevista para este miércoles 23 de diciembre.",
+    ),
+  ).not.toThrow();
+  expect(() =>
+    check(
+      "La reunión fue a las diez de la mañana.",
+      "La reunión fue a las diez de la mañana.",
+    ),
+  ).not.toThrow();
+  expect(() =>
+    check(
+      "El Gobierno dijo que no usará el crédito.",
+      "El Gobierno aclaró que no usará el crédito.",
+    ),
+  ).not.toThrow();
+  expect(() =>
+    check(
+      "El Gobierno dijo que no usará el crédito.",
+      "El Gobierno dice que no usará el crédito.",
+    ),
+  ).not.toThrow();
+});
 it("accepts comparable notation without interchanging pesos and dollars", () => {
   expect(() =>
     check(
@@ -509,6 +1078,7 @@ it.each([
     "Un choque entre varios vehículos sobre la autopista dejó cinco heridos",
   ],
   ["Crecieron el Paraná y el Uruguay", "Crecieron el Paraná y Paraguay"],
+  ["El Congreso prevé la votación en junio", "La votación va a ser en julio"],
 ])(
   "does not bury conflicting values in the comparison of headlines %#",
   (a, b) => {
@@ -535,6 +1105,14 @@ it.each([
     expect(() => requireContrasts(evidence, versions)).not.toThrow();
   },
 );
+it("does not invent a discrepancy from separate calendar milestones", () => {
+  const data = prepareEvidence([
+    { ...articles[0], title: "La comisión programó la votación para junio" },
+    { ...articles[1], title: "La publicación será en julio" },
+    articles[2],
+  ]);
+  expect(contrasts(data)).toEqual([]);
+});
 it("keeps a number attached to the correct unit and its stated limit", () => {
   const source = "Hubo cinco fallecidos y al menos cuatro heridos.";
   expect(() => checkCounts("Hubo cinco heridos.", source, 1)).toThrow(
@@ -563,7 +1141,7 @@ it("cites a line identifier in its own title without treating it as a second sou
     "La estación Central de la línea B reabrió tras permanecer cerrada por obras.";
   const heading = "La Línea B vuelve a sumar una estación a su recorrido";
   const sentence =
-    "Este miércoles reabre Central tras permanecer cerrada por obras.";
+    "Este miércoles reabrió Central tras permanecer cerrada por obras.";
   const sources = [
     { ...articles[0], title: story },
     { ...articles[1], title: heading, excerpt: sentence },
@@ -615,6 +1193,14 @@ it("cites a line identifier in its own title without treating it as a second sou
         "Central de la línea C reabre tras permanecer cerrada por obras.",
     },
     { excerpt: "La estación Central permanecerá cerrada por obras." },
+    {
+      excerpt:
+        "Este miércoles reabre Central tras permanecer cerrada por obras.",
+    },
+    {
+      excerpt:
+        "Reabre Central tras las obras que se realizaron durante cuatro meses.",
+    },
   ]) {
     const other = prepareEvidence([
       sources[0],
@@ -659,13 +1245,142 @@ it("does not let a collective review override an isolated missing detail", async
     pasaje: articles[1].title,
   });
 });
+it("repairs a failed account using just two independent passages and rejects a borrowed reference", async () => {
+  const rejected = {
+    ...proposal,
+    hecho: {
+      texto: "El Congreso aprobó la reforma en Córdoba.",
+      pasajes: [1, 2],
+    },
+  };
+  const sources = articles.map((a, i) =>
+    i === 2 ? { ...a, title: "Reforma tributaria en debate" } : a,
+  );
+  const evidence = prepareEvidence(sources);
+  const pair = recoveryPair(evidence, rejected.hecho.texto)!;
+  expect(new Set(pair.map((p) => p.origin)).size).toBe(2);
+  expect(new Set(pair.map((p) => p.source)).size).toBe(2);
+  const chosen = pair.map((p) => p.id);
+  const excluded = evidence.passages.find((p) => !chosen.includes(p.id))!;
+  const fixed = { ...proposal, hecho: { ...facts[0], pasajes: chosen } };
+  const generate = vi
+    .fn()
+    .mockResolvedValueOnce(reading)
+    .mockResolvedValueOnce(rejected)
+    .mockResolvedValueOnce(fixed)
+    .mockResolvedValueOnce(selections)
+    .mockResolvedValueOnce({ ...review, hechos: pair.map((p) => p.text) })
+    .mockResolvedValueOnce({ cita: pair[0].text, faltan: [] })
+    .mockResolvedValueOnce({ cita: pair[1].text, faltan: [] });
+  const result = await synthesizeCluster(sources, generate);
+  expect(result.sharedFacts[0].evidence.map((p) => p.passage)).toEqual(chosen);
+  const retry = generate.mock.calls[2][0].input.messages[0].content;
+  expect(retry).not.toContain("Córdoba");
+  expect(JSON.parse(retry.split("\n").at(-1))).toEqual(pair);
+  const unsafe = vi
+    .fn()
+    .mockResolvedValueOnce(reading)
+    .mockResolvedValueOnce(rejected)
+    .mockResolvedValueOnce({
+      ...fixed,
+      hecho: { ...fixed.hecho, pasajes: [chosen[0], excluded.id] },
+    });
+  await expect(synthesizeCluster(sources, unsafe)).rejects.toThrow(
+    "Unknown recovery passage",
+  );
+});
+it("writes context from one passage only, attributes it and verifies it independently", async () => {
+  const first =
+    "El Congreso aprobó la reforma tributaria después de cinco días de debate por las exenciones al sector rural.";
+  const reports = [
+    { ...articles[0], title: first },
+    articles[1],
+    { ...articles[2], title: "Reforma tributaria en debate" },
+  ];
+  const context = "El debate duró cinco días.";
+  const rejected = {
+    ...proposal,
+    hecho: {
+      ...facts[0],
+      texto: "El Congreso aprobó la reforma tributaria en Córdoba.",
+    },
+  };
+  const detail = "cinco días de debate";
+  const generate = (extra: string) =>
+    vi
+      .fn()
+      .mockResolvedValueOnce(reading)
+      .mockResolvedValueOnce(rejected)
+      .mockResolvedValueOnce(proposal)
+      .mockResolvedValueOnce({ detalle: extra })
+      .mockResolvedValueOnce(selections)
+      .mockResolvedValueOnce({ ...review, versiones: [detail] })
+      .mockResolvedValueOnce(verified)
+      .mockResolvedValueOnce(verified)
+      .mockResolvedValueOnce({ cita: detail, faltan: [] });
+  const run = generate(context);
+  const result = await synthesizeCluster(reports, run);
+  expect(result.sharedFacts[0].text).toBe(facts[0].texto);
+  expect(result.attributedClaims).toMatchObject([
+    {
+      source: articles[0].name,
+      sourceUrl: articles[0].url,
+      claim: context,
+      kind: "dato",
+      evidence: { passage: 1 },
+    },
+  ]);
+  expect(run.mock.calls[3][0].stage).toBe("context");
+  const payload = JSON.parse(
+    run.mock.calls[3][0].input.messages[0].content.split("\n").at(-1),
+  );
+  expect(payload).toEqual({ hecho: facts[0].texto, pasaje: first });
+  const proofBody = JSON.parse(
+    run.mock.calls.at(-1)![0].input.messages[0].content.split("\n").at(-1),
+  );
+  expect(proofBody).toEqual({ texto: context, vocero: "", pasaje: first });
+  await expect(
+    synthesizeCluster(reports, generate("El debate duró 85 días.")),
+  ).rejects.toThrow("Unsupported quantity");
+});
+it("reviews the last outlet of a long list against its own heading", async () => {
+  const notes = Array.from({ length: 7 }, (_, i) => ({
+    ...articles[0],
+    source_id: String(i),
+    title: "La nota sobre la reforma del medio " + i,
+  }));
+  notes[0] = articles[0];
+  notes[1] = articles[1];
+  const d = {
+    ...valid,
+    enfoques: notes.map((a, i) => ({
+      ...fichas[0],
+      nota: i + 1,
+      apoyo: a.title,
+    })),
+  };
+  const generate = vi
+    .fn()
+    .mockResolvedValueOnce({ ...review, enfoques: Array(5).fill(true) })
+    .mockResolvedValueOnce({ ...review, enfoques: [true, false] });
+  await expect(
+    verifyEdition(d, prepareEvidence(notes), generate),
+  ).rejects.toThrow("Unverified enfoques");
+  const batch = JSON.parse(
+    generate.mock.calls[1][0].input.messages[0].content.split("\n").at(-2),
+  );
+  expect(batch.enfoques.map((x: { titulo: string }) => x.titulo)).toEqual(
+    notes.slice(5).map((a) => a.title),
+  );
+  expect(batch.otrosTitulos).toEqual(notes.slice(0, 5).map((a) => a.title));
+});
 it("allows one editorial repair and rechecks the whole draft", async () => {
   const generate = vi
     .fn()
     .mockResolvedValueOnce(reading)
     .mockResolvedValueOnce("invalid")
     .mockResolvedValueOnce(proposal)
-    .mockResolvedValueOnce({ fichas })
+    .mockResolvedValueOnce(selections)
     .mockResolvedValueOnce(review)
     .mockResolvedValue(verified);
   const retry = vi.fn();

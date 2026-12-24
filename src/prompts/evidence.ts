@@ -69,6 +69,27 @@ function closeHeadlines(a: string, b: string) {
     common.length >= 7
   );
 }
+// Similar headlines can lead to otherwise different reporting. Count the two
+// bodies separately, but don't establish a fact using the same lead twice.
+export function repeatedLead(a: Passage, b: Passage, claim?: string) {
+  if (a.field !== "título" || b.field !== "título") return false;
+  const left = words(a.text),
+    right = words(b.text);
+  let length = 0;
+  while (length < left.length && left[length] === right[length]) length++;
+  const prefix = left.slice(0, length);
+  if (length < 9 || prefix.filter((w) => w.length >= 4).length < 4)
+    return false;
+  // Skip such pairs during retrieval. At validation time distinguish a
+  // repeated lead from specific information beyond it in both headlines.
+  if (!claim) return true;
+  const relevant = words(claim).filter(
+    (word) => word.length >= 5 && !prefix.includes(word),
+  );
+  return [left, right].some(
+    (side) => !side.slice(length).some((w) => relevant.includes(w)),
+  );
+}
 function origins(articles: SourceArticle[]) {
   const notes = articles.map((a, i) => {
     const body = cleanText(a.excerpt) || cleanText(a.description);
@@ -155,7 +176,7 @@ export function passage(input: Evidence, id: number) {
 
 // A one-letter identifier is meaningful only with its label. An isolated
 // "B" elsewhere in the article is not evidence for "línea B".
-function identifiers(text: string) {
+export function identifiers(text: string) {
   return [
     ...text.matchAll(
       /\b(?:[Ll][íi]nea|[Rr]amal|[Ss]ubte|[Tt]erminal|[Ss]ector|[Gg]rupo|[Ss]erie|[Cc]ategor[íi]a)\s+([A-ZÑ]|\d{1,4})(?![\p{L}\p{N}])/gu,
@@ -191,8 +212,20 @@ export function titleIdentifier(text: string, p: Passage, title?: string) {
 
 const numberPattern =
   /(?:us\s*\$|u\$s|usd|ars|\$|€)?\s*\d+(?:[.,]\d+)*(?:\s*%|\s*por ciento|\s*(?:millones?|billones?|mil)?(?:\s+de)?\s+(?:dólares|pesos|euros)|\s+(?:millones?|billones?|mil)\b)?/giu;
+// Keep the whole chain bound to this amount. A ceiling may itself be
+// approximate, and a nearby qualifier for a different figure cannot help.
+export function quantityLimit(prefix: string) {
+  return (normalize(prefix).trimEnd() + " ")
+    .match(
+      /\b((?:(?:al menos|como minimo|como maximo|a lo sumo|hasta|mas de|menos de|cerca de|alrededor de|aproximadamente|casi|en torno a|por encima de|por debajo de)\s+)+)(?:los |las |un |una |unos |unas )?$/,
+    )?.[1]
+    ?.trim()
+    .replace(/\s+/g, " ");
+}
 function quantities(s: string) {
-  return [...s.matchAll(numberPattern)].map(([raw]) => {
+  return [...s.matchAll(numberPattern)].map((m) => {
+    const raw = m[0];
+    const limit = quantityLimit(s.slice(0, m.index));
     const value = normalize(raw)
       .replace(/\s/g, "")
       .replace(/porciento/g, "%");
@@ -209,24 +242,71 @@ function quantities(s: string) {
           ? "eur"
           : "";
     const unit = value.match(/millones?|billones?|mil|%/)?.[0] ?? "";
-    return { number, currency, unit };
+    return { number, currency, unit, limit };
   });
 }
 
 const uncertainty =
-  /\b(podria\w*|podran|preve\w*|pronosti\w*|estima\w*|proyectan|proyecta|proyeccion\w*|permitiria\w*|habria\w*|posib\w*|eventual\w*|anticip\w*|advier\w*|espera\w*|debera\w*|seria\w*|sujeto a cambios)\b/;
+  /\b(previst[oa]s?|programad[oa]s?|agendad[oa]s?|podria\w*|podran|preve\w*|pronosti\w*|estima\w*|proyectan|proyecta|proyeccion\w*|permitiria\w*|habria\w*|posib\w*|eventual\w*|anticip\w*|advier\w*|espera\w*|debera\w*|seria\w*|sujeto a cambios)\b/;
 const speech =
-  /\b(dijo|afirmo|aseguro|anuncio|advirtio|adelanto|declaro|segun|prometio|propuso|manifesto|informo|sostuvo|preve|estimo|explico|comunico|atribuyo|denuncio|indico|confirmo|argumento|senalo|expreso|celebro|detallo|admitio|sugirio|preciso)\b/;
+  /\b(dijo|dice|dicen|aclaro|aclara|afirma|afirmo|asegura|aseguro|anuncia|anuncio|advierte|advirtio|adelanto|declaro|segun|prometio|propuso|manifesto|informo|informa|sostuvo|sostiene|preve|estimo|explico|comunico|atribuyo|denuncio|indico|indica|confirmo|confirma|argumento|senalo|senala|expreso|celebro|detallo|admitio|sugirio|preciso)\b/;
 const negative =
   /\b(no|nunca|jamas|nego|rechazo|desmintio|descarto|impidio|impide|impedir|prohibio)\b/;
-const forecast = (s: string) =>
-  uncertainty.test(normalize(s)) ||
-  /\b\p{L}{2,}(?:aría|arían|ería|erían|iría|irían|ará|arán|erá|erán|irá|irán)(?!\p{L})/iu.test(
+function relativeTime(text: string) {
+  return (
+    /\b(hoy|ayer|anteayer|anoche|ahora|esta (?:manana|tarde|noche|madrugada|semana)|(?:la (?:semana|noche|tarde) (?:pasada|anterior|proxima)|el (?:mes|ano) (?:pasado|proximo))|(?:este|el proximo|el pasado) (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|mes|ano)|la proxima semana)\b/.test(
+      text,
+    ) || /\bmanana\b/.test(text.replace(/\b(?:de|por) la manana\b/g, ""))
+  );
+}
+// Present tense plus a relative date can describe a scheduled event.
+// Removing the word "hoy" is not enough to establish that it took place.
+export function pendingSchedule(raw: string) {
+  return (
+    relativeTime(normalize(raw)) &&
+    !/(?:\b(?:fue|hubo|hizo|tuvo|dijo|dio|vio|puso|fueron|hicieron|tuvieron|dieron)|\b\p{L}+(?:ó|aron|ieron))(?!\p{L})/iu.test(
+      raw,
+    )
+  );
+}
+// A different event in the past (for instance, a completed renovation)
+// cannot establish another action described in the present or future.
+function impliesCompletion(text: string, raw: string) {
+  const source = normalize(raw);
+  for (const [verb, root] of text
+    .toLowerCase()
+    .matchAll(/\b(\p{L}{4,}?)(?:ió|ó|aron|ieron)(?!\p{L})/gu)) {
+    const stem = normalize(root);
+    if (
+      !words(source).includes(normalize(verb)) &&
+      new RegExp(
+        "(?<!\\b(?:la|las|el|los|un|una|unas|unos) )\\b" +
+          stem +
+          "(?:a|an|e|en|ara|aran|era|eran|ira|iran)\\b",
+      ).test(source)
+    )
+      return true;
+  }
+  return false;
+}
+const futureVerb = (s: string) =>
+  /\b(?:\p{L}+(?:ará|arán|erá|erán|irá|irán)|será|serán|habrá|hará|harán)(?!\p{L})/iu.test(
+    s,
+  );
+const conditional = (s: string) =>
+  /\b\p{L}{2,}(?:aría|arían|ería|erían|iría|irían)(?!\p{L})/iu.test(
     s.replace(
       /\b(?:secretaría|subsecretaría|maría|mayoría|minoría|ingeniería|minería|policía|cancillería|librería)\b/giu,
       "",
     ),
   );
+const speculative = (s: string) =>
+  conditional(s) ||
+  /\b(?:podrían?|posibles?|probables?|estim[aó]|pronostic[aó]|prevén?|se espera|habría)(?!\p{L})/iu.test(
+    s,
+  );
+export const forecast = (s: string) =>
+  futureVerb(s) || uncertainty.test(normalize(s)) || conditional(s);
 const days =
   /\b(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b/g;
 
@@ -251,7 +331,10 @@ function sameAmount(
   b: ReturnType<typeof quantities>[number],
 ) {
   return (
-    a.number === b.number && a.unit === b.unit && a.currency === b.currency
+    a.number === b.number &&
+    a.unit === b.unit &&
+    a.currency === b.currency &&
+    a.limit === b.limit
   );
 }
 
@@ -269,7 +352,7 @@ export function marketTime(text: string) {
 // explicit infinitives independently of the proper names in the sentence.
 function checkActions(text: string, source: string, id: number) {
   for (const match of text.matchAll(
-    /\b(?:a|para|de|sin|poder|puede|podria|decidio|busca|quiere|ordeno|y) ([a-z]{3,})(ar|er|ir)\b/g,
+    /\b(?:a|para|de|sin|poder|puede|podria|decidio|busca|busco|intento|quiso|pretendio|quiere|ordeno|y) ([a-z]{3,})(ar|er|ir)\b/g,
   )) {
     const [full, stem] = match;
     if (
@@ -281,7 +364,7 @@ function checkActions(text: string, source: string, id: number) {
     const verb = new RegExp(
       "\\b" +
         stem +
-        "(?:ar|er|ir|aron|an|a|o|e|ia|en|emos|ian|io|ieron|ido|ado|ada|iendo|ando|ara|eran|ara[n]?|ira|era)\\b",
+        "(?:(?:ar|er|ir)(?:le|les|lo|la|los|las|se|me|nos)?|aron|an|a|o|e|ia|en|emos|ian|io|ieron|ido|ado|ada|iendo|ando|ara|eran|ara[n]?|ira|era)\\b",
     );
     if (verb.test(source)) continue;
     const payment =
@@ -341,6 +424,47 @@ function checkDetails(written: string, source: string, p: Passage) {
 }
 
 function checkScope(written: string, source: string, id: number) {
+  // An institution can decide for its own staff and only invite outsiders.
+  // A third party's voluntary adoption is a separate action by another actor.
+  const decision =
+    /\b(?:orden\w*|dispus\w*|dispon\w*|dispone|dispong\w*|decret\w*|estableci\w*|resolvi\w*|otorg\w*|declar\w*|defini\w*|autoriz\w*|aprobo|confirmo|decidio|impuso)\b/;
+  const invitation =
+    /\b(?:invit\w*|insto|sugirio|exhort\w*|recomend\w*|pidio (?:la )?adhesion)\b/;
+  const staff =
+    /\b(?:para|a|al|entre|de) (?:su|sus|el|los|las)?\s*(?:propi[oa]s? )?(personal|emplead[oa]s?|trabajador(?:es|as)?|agentes?|integrantes?|miembros?)\b/;
+  const own =
+    /\b(?:su|sus|propi[oa]s?) (?:propi[oa]s? )?(?:personal|emplead[oa]s?|trabajador(?:es|as)?|agentes?|integrantes?|miembros?)\b/;
+  const measure =
+    decision.test(written) ||
+    (invitation.test(source) &&
+      !invitation.test(written) &&
+      /\bpara (?:[a-z]+\b)/.test(written));
+  if (measure && own.test(source) && staff.test(source)) {
+    if (!own.test(written) || !staff.test(written))
+      throw new EvidenceError("Lost authority scope #" + id);
+    // The audience in a second clause must remain an invitation.
+    if (
+      invitation.test(source) &&
+      !invitation.test(written) &&
+      /\b(?:para|a|y|e|inclu(?:ye|yo|so|id\w*)) (?:el |las? |los )?[a-z]+/.test(
+        written.split(staff).at(-1) ?? "",
+      )
+    )
+      throw new EvidenceError("Extended authority #" + id);
+  }
+  if (invitation.test(written) && !invitation.test(source))
+    throw new EvidenceError("Unsupported invitation #" + id);
+  if (
+    invitation.test(source) &&
+    !invitation.test(written) &&
+    /\b(?:adhirio|adhirieron|se sumo|se sumaron|acepto|aceptaron)\b/.test(
+      written,
+    ) &&
+    !/\b(?:adhirio|adhirieron|se sumo|se sumaron|acepto|aceptaron|resolvieron adherir|decidio adherir)\b/.test(
+      source,
+    )
+  )
+    throw new EvidenceError("Unconfirmed participation #" + id);
   // A report on a live broadcast may describe an event that has ended.
   const ongoing =
     /\b(realizan?|brindan?|transmiten?|mantienen?|participan?|entrevistan? a|estan? en (?:vivo|directo))\b/;
@@ -357,6 +481,16 @@ function checkScope(written: string, source: string, id: number) {
   )) {
     if (!words(source).some((word) => word.slice(0, 5) === object.slice(0, 5)))
       throw new EvidenceError("Unsupported object #" + id);
+  }
+  // A generic purpose (for example, paying down debt) cannot identify
+  // a concrete recipient named only by a different source.
+  for (const [, recipient] of written.matchAll(
+    /\b(?:a|para) (?:los|las) ([a-z]{4,})\b/g,
+  )) {
+    if (
+      !words(source).some((word) => word.slice(0, 5) === recipient.slice(0, 5))
+    )
+      throw new EvidenceError("Unsupported recipient #" + id);
   }
   // Keep the population of a partial claim attached to its qualifier.
   const subset =
@@ -375,29 +509,46 @@ function checkScope(written: string, source: string, id: number) {
   }
 }
 
-function requiredQualifier(source: string, text: string) {
-  for (const qualifier of [
-    "hasta",
-    "mas de",
-    "menos de",
-    "al menos",
-    "como maximo",
-    "cerca de",
-    "alrededor de",
-  ]) {
-    const segment = source
-      .split(new RegExp("\\b" + qualifier + "\\b"))
-      .slice(1);
-    for (const part of segment) {
-      if (!/^\s*(?:(?:us|u|ars)\s*)?\$?s?\s*\d/.test(part)) continue;
-      const amount = quantities(part)[0];
-      if (
-        amount &&
-        quantities(text).some((q) => sameAmount(q, amount)) &&
-        !text.includes(qualifier)
-      )
-        throw new EvidenceError("Lost limit");
-    }
+// A generic noun followed by the end of its clause cannot establish the
+// narrower classification that a different source attaches to that noun.
+// A paraphrase such as "reforma de los impuestos" still needs model review.
+export function checkPrecision(text: string, sources: Passage[]) {
+  const evidence = sources.map((p) => ({ ...p, plain: normalize(p.text) }));
+  for (const [, head, qualifier] of normalize(text).matchAll(
+    /\b(?:el|la|las|los|un|una|su|sus) ([a-z]{4,}) ([a-z]{7,})\b/g,
+  )) {
+    const stem = qualifier.slice(0, 6);
+    if (!evidence.some((p) => p.plain.includes(head + " " + stem))) continue;
+    const bare = new RegExp(
+      "\\b" + head + "(?:[.,;:]|$| (?:en|ante|para|contra|con|que)\\b)",
+    );
+    const missing = evidence.find(
+      (p) => bare.test(p.plain) && !p.plain.includes(stem),
+    );
+    if (missing)
+      throw new EvidenceError("Unsupported precision #" + missing.id);
+  }
+}
+
+// Names and numbers have stricter checks below. Also prevent the headline
+// from promoting a long content word unique to one source as a shared fact.
+export function checkHeadlineDetails(
+  title: string,
+  fact: string,
+  refs: Passage[],
+) {
+  const stems = (s: string) =>
+    new Set(
+      words(s)
+        .filter((w) => w.length >= 5)
+        .map((w) => w.slice(0, 5)),
+    );
+  const core = stems(fact),
+    evidence = refs.map((p) => stems(p.text));
+  for (const w of stems(title)) {
+    if (core.has(w)) continue;
+    if (evidence.some((s) => s.has(w)) && evidence.some((s) => !s.has(w)))
+      throw new EvidenceError("Unsupported headline detail");
   }
 }
 
@@ -471,9 +622,12 @@ export function checkText(
   const raw = p.text;
   const source = normalize(raw),
     written = normalize(text);
+  // The reader may return long after both the feed and the scheduled run.
+  // A relative date in a source is not a stable date for the edition.
+  if (relativeTime(written)) throw new EvidenceError("Relative date #" + p.id);
   if (
     (field === "fact" || field === "headline") &&
-    /\b(leyenda|legendari[oa]|icono|pol[eé]mic[oa]|dramatic[oa]|brutal|insolit[oa]|insuperable|escandalos[oa]|sorprendente|demoledor|alarmante|impactante|contundente|destroz[oa])\b/.test(
+    /\b(leyenda|legendari[oa]|icono|eufori[ac]\w*|triunfalis\w*|furi[ao]\w*|indignacion|desesperacion|desolacion|pol[eé]mic[oa]|dramatic[oa]|brutal|insolit[oa]|insuperable|escandalos[oa]|sorprendente|demoledor|alarmante|impactante|contundente|destroz[oa])\b/.test(
       written,
     )
   )
@@ -486,7 +640,7 @@ export function checkText(
   if (field === "focus") {
     titleIdentifier(text, p);
     if (
-      /\b(el medio|el titular|el diario|la nota|el periodista|la cobertura)\b.{0,30}\b(pretende|quiere|busca|intenta|oculta|manipula|defiende|ataca)\b|^(pretende|busca|quiere|intenta|oculta|manipula|defiende|ataca)\b|\b(propaganda|intencion (?:editorial|del medio|del autor)|sesgo)\b/.test(
+      /\b(el medio|el titular|el titulo|el diario|la nota|el periodista|la cobertura|el portal|el autor)\b.{0,30}\b(pretende|quiere|busca|intenta|oculta|manipula|defiende|ataca)\b|^(pretende|busca|quiere|intenta|oculta|manipula|defiende|ataca)\b|\b(propaganda|intencion (?:editorial|del medio|del autor)|sesgo)\b/.test(
         written,
       )
     )
@@ -494,6 +648,14 @@ export function checkText(
     return;
   }
   if (field === "fact" || field === "version") namedDetails(text, p);
+  // Even a verbatim conjecture about motivation is an interpretation.
+  if (
+    !speech.test(written) &&
+    /\b(?:quiso|quisieron|busco|buscaron|intento|intentaron|pretendio|pretendieron|decidio|decidieron|para) \w+(?:ar|er|ir)\b.{0,32}\b(?:penas?|dolor|frustracion|tristeza|angustia|miedo|verguenza|enojo|alegria|culpa|bronca|ansiedad)\b/.test(
+      written,
+    )
+  )
+    throw new EvidenceError("Inferred motivation #" + p.id);
   titleIdentifier(
     text,
     p,
@@ -519,7 +681,6 @@ export function checkText(
     )
   )
     throw new EvidenceError("Unsupported decision #" + p.id);
-  requiredQualifier(source, written);
   if (field === "headline") return; // The reviewer checks meaning against the separate facts.
   if (
     negative.test(written) !== negative.test(source) &&
@@ -530,21 +691,33 @@ export function checkText(
   // Only use a complete leading clause if it contains all the written
   // content words. The rest cannot be used to borrow numbers or conditions.
   const leading = raw.split(
-    /,\s+(?:con|mientras|aunque|pero|según)\b|\s+y\s+(?=\p{L}+(?:ará|erá|irá)\b)/iu,
+    /,\s+(?:con|mientras|aunque|pero|según)\b|\s+y\s+(?=\p{L}+(?:ará|erá|irá|arán|erán|irán)(?!\p{L}))/iu,
   )[0];
   const allInLead =
     leading !== raw &&
+    quantities(text).every((q) =>
+      quantities(leading).some((v) => sameAmount(q, v)),
+    ) &&
     words(text)
-      .filter((w) => w.length >= 4)
+      .filter((w) => w.length >= 3 || /\d/.test(w))
       .every((w) => words(leading).includes(w));
+  // An agreed future action can remain in the future. A conditional or
+  // an estimate must not turn into a promise, even in a future tense.
+  if (futureVerb(text) && speculative(raw) && !speculative(text))
+    throw new EvidenceError("Unattributed forecast #" + p.id);
+  if ((pendingSchedule(raw) && !forecast(text)) || impliesCompletion(text, raw))
+    throw new EvidenceError("Unconfirmed schedule #" + p.id);
   if (
     forecast(allInLead ? leading : raw) &&
     !forecast(text) &&
-    !speech.test(written)
+    (!speech.test(written) ||
+      /\b(?:ocurrió|realizó|cumplió|pagó|depositó|celebró|concretó|entregó|efectuó|comenzó|sucedió|finalizó|llegó|recibió|cobró|fue (?:pagado|depositado|entregado))(?!\p{L})/iu.test(
+        text,
+      ))
   )
     throw new EvidenceError("Lost modality #" + p.id);
   const report =
-    /\b(dijo|aseguro|prometio|afirmo|advirtio|sostuvo|declaro|informo|anuncio|comunico|estimo|confirmo)\b(?! inconstitucional)/;
+    /\b(dijo|dice|aclaro|aclara|aseguro|asegura|prometio|afirmo|afirma|advirtio|advierte|sostuvo|sostiene|declaro|informo|informa|anuncio|anuncia|comunico|estimo|confirmo|confirma)\b(?! inconstitucional)/;
   if (
     speech.test(written.replace(/declaro (?:in)?constitucional/g, "")) &&
     !speech.test(source) &&
@@ -558,19 +731,24 @@ export function checkText(
   )
     throw new EvidenceError("Unattributed statement #" + p.id);
   if (
-    /\b(recibio|cobro|desembolso|concreto|reunio|aseguro|pago|obtuvo|giro|activo)\b/.test(
-      written,
+    /\b(recibió|cobró|desembolsó|concretó|reunió|aseguró|pagó|obtuvo|giró|activó)(?!\p{L})/iu.test(
+      text,
     ) &&
     /\b(previst\w*|aprobad\w*|anunci\w*|recibira|desembolsara|permitiria\w*|identificad\w*)\b/.test(
       source,
     ) &&
-    !/\b(recibio|cobro|desembolso|concreto|reunio|pago|obtuvo|giro|activo)\b/.test(
-      source,
+    !/\b(recibió|cobró|desembolsó|concretó|reunió|pagó|obtuvo|giró|activó)(?!\p{L})/iu.test(
+      raw,
     )
   )
     throw new EvidenceError("Unconfirmed completion #" + p.id);
   checkActions(written, source, p.id);
   checkDetails(written, source, p);
+  // Keep the accent: "público" is not proof that someone "publicó".
+  const published =
+    /\b(publicó|publicaron|difundió|difundieron|compartió|compartieron|divulgó|divulgaron)(?!\p{L})/iu;
+  if (published.test(text) && !published.test(raw))
+    throw new EvidenceError("Unsupported detail #" + p.id);
   for (const action of [
     /\b(rea(?:br|per)\w*|vuelv\w* a funcionar|volvio a funcionar)\b/,
     /\b(almorz\w*|almuerz\w*)\b/,
@@ -648,7 +826,8 @@ export function evidencePairs(input: Evidence) {
   for (const [i, a] of candidates.entries()) {
     for (let j = i + 1; j < candidates.length; j++) {
       const b = candidates[j];
-      if (a.origin === b.origin || a.source === b.source) continue;
+      if (a.origin === b.origin || a.source === b.source || repeatedLead(a, b))
+        continue;
       let common = 0;
       for (const t of a.terms) if (b.terms.has(t)) common++;
       if (common < 3) continue;

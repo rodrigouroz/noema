@@ -88,6 +88,7 @@ if (live) {
     [
       "src/prompts/evidence.ts",
       "src/prompts/contrast.ts",
+      "src/prompts/recovery.ts",
       "src/prompts/neutral-synthesis.ts",
       "src/pipeline/deadline.ts",
       "scripts/evaluate.ts",

@@ -10,6 +10,7 @@ import {
   Meta,
   Modal,
   request,
+  repeatsHeadline,
   useData,
   useVotes,
   isFew,
@@ -165,7 +166,10 @@ function Cover() {
                             {s.canonical_headline}
                           </a>
                         </h2>
-                        {s.summary && <p className="dek">{s.summary}</p>}
+                        {s.summary &&
+                          !repeatsHeadline(s.canonical_headline, s.summary) && (
+                            <p className="dek">{s.summary}</p>
+                          )}
                         <Meta story={s} />
                       </div>
                     </li>

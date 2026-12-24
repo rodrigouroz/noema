@@ -1,4 +1,10 @@
-import { type Evidence, EvidenceError, normalize, passage } from "./evidence";
+import {
+  type Evidence,
+  EvidenceError,
+  normalize,
+  passage,
+  quantityLimit,
+} from "./evidence";
 
 // A difference is a reason to attribute both reports, never proof of a
 // contradiction. The event, time and units must be assessed separately.
@@ -37,11 +43,7 @@ function labels(text: string) {
   const normalized = normalize(text);
   for (const match of normalized.matchAll(countPattern)) {
     const [words, count, unit] = match;
-    const limit = normalized
-      .slice(0, match.index)
-      .match(
-        /\b(al menos|mas de|menos de|cerca de|hasta|como maximo|alrededor de)\s*$/,
-      )?.[1];
+    const limit = quantityLimit(normalized.slice(0, match.index));
     const value = String(
       /^\d+$/.test(count)
         ? Number(count)
@@ -54,6 +56,23 @@ function labels(text: string) {
       value,
       words,
       limit,
+    });
+  }
+  // Match calendar differences only on a shared event noun close to
+  // a month, such as "la votación ... en mayo". The year and time of
+  // the forecast can still differ, so attribute both without adjudicating.
+  for (const m of normalized.matchAll(
+    /\b(?:en|para) (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b/g,
+  )) {
+    const before = normalized.slice(0, m.index).trim();
+    const event = [...before.matchAll(/\b(?:el|la|su|una?) ([a-z]{4,})\b/g)].at(
+      -1,
+    );
+    if (!event || before.slice(event.index).split(/\s+/).length > 6) continue;
+    found.push({
+      key: "month:" + event[1],
+      value: m[1],
+      words: before.slice(event.index) + " " + m[0],
     });
   }
   // Parallel named lists are common in coverage of causes, places or parties.
@@ -79,7 +98,8 @@ export function uncertainDifference(a: string, b: string) {
       (r) =>
         r.key === left.key &&
         r.value !== left.value &&
-        (left.limit ||
+        (left.key.startsWith("month:") ||
+          left.limit ||
           r.limit ||
           (left.key.startsWith("list:") &&
             !/\b(solo|unicamente|exclusivamente|no|excepto)\b/.test(

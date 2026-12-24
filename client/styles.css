@@ -579,7 +579,7 @@ main {
   width: 100%;
   border-collapse: collapse;
 }
-.cmp th {
+.cmp thead th {
   text-align: left;
   font-weight: 500;
   font-size: 12.5px;
@@ -587,13 +587,22 @@ main {
   padding: 0 12px 8px 0;
   border-bottom: 1px solid var(--border-strong);
 }
-.cmp td {
+.cmp td,
+.cmp tbody th {
   vertical-align: top;
   padding: 13px 12px 13px 0;
   border-bottom: 1px solid var(--border);
   font-size: 14.5px;
 }
+.cmp .article-count {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 400;
+}
 .cmp .c-medio {
+  text-align: left;
   width: 132px;
   font-weight: 500;
 }
@@ -1008,7 +1017,16 @@ main {
     padding: 14px 0;
     border-bottom: 1px solid var(--border);
   }
-  .cmp td {
+  .cmp tbody tr + tr {
+    grid-template-areas: "orig orig link" "hora tono tono";
+    padding-top: 10px;
+  }
+  .cmp tbody tr:not(:last-child) {
+    border-bottom: 0;
+    padding-bottom: 5px;
+  }
+  .cmp td,
+  .cmp tbody th {
     padding: 0;
     border: 0;
   }
@@ -1017,6 +1035,10 @@ main {
     width: auto;
     font-size: 14px;
     align-self: center;
+  }
+  .cmp .article-count {
+    display: inline;
+    margin-left: 8px;
   }
   .cmp .c-link {
     grid-area: link;
