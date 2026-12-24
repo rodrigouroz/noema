@@ -94,7 +94,7 @@ it("runs cron, deduplicates, groups distinct outlets, synthesizes and respects p
   });
   await runPipeline(aiEnv, Date.now() + 60000);
   expect(fetcher).toHaveBeenCalledTimes(23);
-  expect(run).toHaveBeenCalledTimes(8);
+  expect(run).toHaveBeenCalledTimes(11);
   expect(run).toHaveBeenCalledWith(
     EDITORIAL.reviewer,
     expect.objectContaining({

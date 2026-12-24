@@ -87,6 +87,7 @@ if (live) {
   const code = hash(
     [
       "src/prompts/evidence.ts",
+      "src/prompts/contrast.ts",
       "src/prompts/neutral-synthesis.ts",
       "src/pipeline/deadline.ts",
       "scripts/evaluate.ts",

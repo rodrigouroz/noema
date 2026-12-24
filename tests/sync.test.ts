@@ -325,12 +325,12 @@ it.each([false, true])(
       await article(3).run();
       await runPipeline({ DB });
       await runPipeline(bindings(success));
-      expect(success).toHaveBeenCalledTimes(4);
+      expect(success).toHaveBeenCalledTimes(7);
       await sql("UPDATE story_editions SET published_at=?", now).run();
       await article(4).run();
       await runPipeline({ DB });
       await runPipeline(bindings(success));
-      expect(success).toHaveBeenCalledTimes(4);
+      expect(success).toHaveBeenCalledTimes(7);
       expect(await cluster()).toMatchObject({
         status: "ready",
         canonical_headline: "Publicado",

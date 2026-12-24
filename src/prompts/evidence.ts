@@ -59,12 +59,23 @@ function repeated(a: Set<string>, b: Set<string>) {
   for (const phrase of a) if (b.has(phrase)) equal++;
   return equal / length >= 0.55;
 }
+function closeHeadlines(a: string, b: string) {
+  const left = a.split(" ").filter((w) => w.length >= 4),
+    right = b.split(" ").filter((w) => w.length >= 4);
+  if (Math.min(left.length, right.length) < 7) return false;
+  const common = left.filter((w) => right.includes(w));
+  return (
+    common.length >= Math.max(left.length, right.length) - 1 &&
+    common.length >= 7
+  );
+}
 function origins(articles: SourceArticle[]) {
   const notes = articles.map((a, i) => {
     const body = cleanText(a.excerpt) || cleanText(a.description);
     return {
       group: i,
       agency:
+        agency(cleanText(a.description)) ??
         agency(body) ??
         (["na", "reuters", "afp", "efe", "ap", "telam"].includes(a.source_id)
           ? a.source_id
@@ -78,7 +89,8 @@ function origins(articles: SourceArticle[]) {
     for (const b of notes.slice(0, i)) {
       if (
         (a.agency && a.agency === b.agency) ||
-        (a.title && a.title === b.title) ||
+        (a.title &&
+          (a.title === b.title || closeHeadlines(a.title, b.title))) ||
         (a.lead && a.lead === b.lead) ||
         repeated(a.body, b.body)
       ) {
@@ -318,6 +330,68 @@ function requiredQualifier(source: string, text: string) {
   }
 }
 
+// A proper name, place or acronym in the neutral account has to occur
+// in EACH cited passage. Never assemble a name from adjacent articles.
+function namedDetails(text: string, p: Passage) {
+  const source = words(p.text);
+  const title =
+    "article" in p
+      ? words((p as Passage & { article: SourceArticle }).article.title)
+      : [];
+  // A generic "la compañía" can be resolved through an initialism in
+  // its own heading. Require each letter of any expansion to match.
+  const company = /\b(empresa|compania|firma|sociedad)\b/.test(
+    normalize(p.text),
+  );
+  const identity = new Set<string>();
+  if (company)
+    for (const [, name] of text.matchAll(/\(([\p{L}]{3,10})\)/gu)) {
+      const initials = normalize(name);
+      if (!title.includes(initials)) continue;
+      const prefix = words(text.split("(" + name + ")")[0]).slice(
+        -initials.length,
+      );
+      if (prefix.map((w) => w[0]).join("") !== initials) continue;
+      identity.add(initials);
+      for (const w of prefix) identity.add(w);
+    }
+  const terms = text.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const stop = new Set([
+    "el",
+    "la",
+    "un",
+    "una",
+    "los",
+    "las",
+    "del",
+    "al",
+    "con",
+    "por",
+    "para",
+    "en",
+    "tras",
+    "segun",
+    "este",
+    "esta",
+    "us",
+    "usd",
+    "ars",
+  ]);
+  for (const [i, term] of terms.entries()) {
+    if (term.length < 2 || !/^\p{Lu}/u.test(term)) continue;
+    const v = normalize(term);
+    if (stop.has(v) || source.includes(v) || identity.has(v)) continue;
+    if (v === "gobierno" && /\bel estado\b/.test(normalize(p.text))) continue;
+    // The first capital is often a verb. Initialisms remain significant.
+    if (i === 0 && !/^\p{Lu}{2}/u.test(term) && !/\p{Lu}.*\p{Lu}/u.test(term))
+      continue;
+    if (/^\p{Lu}\p{L}*\p{Lu}\p{L}*$/u.test(term) && term.length <= 7) {
+      const letters = source.map((s) => s[0]).join("");
+      if (letters.includes(v)) continue;
+    }
+    throw new EvidenceError("Unsupported name #" + p.id);
+  }
+}
 export function checkText(
   text: string,
   p: Passage,
@@ -347,6 +421,13 @@ export function checkText(
       throw new EvidenceError("Speculative focus");
     return;
   }
+  if (field === "fact" || field === "version") namedDetails(text, p);
+  if (
+    /\b(proporcion|porcentaje|participacion|tasa)\b/.test(written) &&
+    /\b(cantidad|numero|total)\b/.test(source) &&
+    !/\b(proporcion|porcentaje|participacion|tasa|por ciento)\b|%/.test(source)
+  )
+    throw new EvidenceError("Different measure #" + p.id);
   for (const day of written.match(days) ?? [])
     if (!source.includes(day))
       throw new EvidenceError("Unsupported date #" + p.id);

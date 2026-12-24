@@ -40,6 +40,24 @@ Los [controles](../scripts/controls.ts) reconstruyen las referencias del piloto 
 
 El revisor de IA probó por separado los 15 negativos graves y el positivo. Dejó pasar los negativos 9, 10 y 24 y conservó el positivo. Las reglas bloquearon los tres por cifras sin respaldo. El revisor y el redactor usan llamadas distintas al mismo modelo y pueden compartir errores. Un anuncio público acredita el acto de anunciar. Antes de presentar un resultado como ocurrido hay que comprobarlo por separado.
 
+### Candidata en evaluación privada v2.1.0
+
+La revisión añade una verificación por pasaje de hasta 230 tokens. Cada llamada recibe solo la afirmación, el vocero si corresponde y un pasaje. Se descarta la edición si falta un componente o la cita devuelta no figura literalmente allí. Conserva el modelo, la temperatura y los límites anteriores. No se cambiaron las entradas de la muestra ni las referencias del piloto.
+
+| Medida | Base histórica | v2.0.0 | v2.1.0 |
+| --- | ---: | ---: | ---: |
+| Grupos aceptados de 16 | 3 | 7 | 7 |
+| Mediana por grupo (ms) | 29 664,5 | 5 318 | 5 010,5 |
+| Máximo (ms) | 120 102 | 10 523 | 10 670 |
+| Grupos por encima de 45 segundos | 6 | 0 | 0 |
+| Llamadas de la candidata | — | 60 | 72 |
+
+La candidata aceptó los mismos siete grupos con 55 de 103 notas, siete hechos y dos datos atribuidos. Hubo diez correcciones y un solapamiento de 12 palabras. La API informó 1 757,90 neuronas. Los 72 pedidos y sus decisiones coincidieron al reproducir la captura con los controles finales. Se reprodujeron también en D1 local en dos lotes de diez y seis. En modo privado se guardaron siete evaluaciones y se ocultaron los 16 detalles. Con permiso local se publicaron las siete en el archivo y se ocultaron nueve.
+
+Los controles locales retuvieron los 15 negativos graves y dejaron pasar el positivo 5. Por separado, el revisor con verificación aislada admitió por error el negativo 22, bloqueado por las reglas de cantidades. Rechazó también el positivo 5 porque el pasaje 18 decía «la compañía» sin nombrar a AySA. En conjunto hubo 15 rechazos correctos y un falso rechazo. No se debe interpretar la tasa de aceptación como precisión.
+
+Se ensayaron además ocho grupos de producción ya conocidos, con 34 notas. Los controles nuevos retuvieron las cuatro redacciones defectuosas y una quinta por similitud entre los titulares de respaldo. También rechazaron una sexta, respaldada por las dos notas, porque el titular incluía una entidad omitida por el relato neutral. Al generar de nuevo se aceptaron cuatro grupos, entre ellos una edición que atribuyó por separado las dos listas de ríos. Las demás diferencias, las cifras escritas con palabras y los orígenes comunes sin crédito explícito requieren evaluación humana. La detección automática cubre solo ciertos recuentos y enumeraciones en los titulares. Una coincidencia entre titulares tampoco demuestra por sí sola que haya un cable compartido.
+
 ### Reproducción
 
 `npm test` incluye los negativos históricos y casos sintéticos de cable repetido, vocero, pronóstico, cifras, discrepancias, horario, pérdida de permiso de escritura, revisión obsoleta y recuperación tras fallas. No consume inferencias remotas.

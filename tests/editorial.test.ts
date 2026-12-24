@@ -2,6 +2,11 @@ import { readFileSync } from "node:fs";
 import { it, expect, vi } from "vitest";
 import { controls } from "../scripts/controls";
 import {
+  contrasts,
+  requireContrasts,
+  checkCounts,
+} from "../src/prompts/contrast";
+import {
   checkText,
   cleanText,
   copied,
@@ -78,6 +83,7 @@ const review = {
   enfoques: [true, true, true],
   conflictoOmitido: false,
 };
+const verified = { cita: "El Congreso aprobó", faltan: [] };
 const check = (
   text: string,
   raw: string,
@@ -85,13 +91,15 @@ const check = (
 ) => checkText(text, { field: "extracto", text: raw, id: 1, note: 1 }, kind);
 it("derives URLs, sources and framing from the frozen notes, in order", async () => {
   const generate = vi.fn(async ({ stage }: Inference) =>
-    stage === "extract"
-      ? reading
-      : stage === "review"
-        ? review
-        : stage === "coverage"
-          ? { fichas }
-          : proposal,
+    stage === "proof"
+      ? verified
+      : stage === "extract"
+        ? reading
+        : stage === "review"
+          ? review
+          : stage === "coverage"
+            ? { fichas }
+            : proposal,
   );
   const result = await synthesizeCluster(articles, generate);
   expect(generate.mock.calls.map(([req]) => req.stage)).toEqual([
@@ -99,7 +107,16 @@ it("derives URLs, sources and framing from the frozen notes, in order", async ()
     "draft",
     "coverage",
     "review",
+    "proof",
+    "proof",
   ]);
+  const proofs = generate.mock.calls
+    .filter(([r]) => r.stage === "proof")
+    .map(([r]) => (r.input.messages as { content: string }[])[0].content);
+  expect(proofs[0]).toContain(articles[0].title);
+  expect(proofs[0]).not.toContain(articles[1].title);
+  expect(proofs[1]).not.toContain(articles[0].name);
+  expect(proofs[1]).toContain(articles[1].title);
   for (const [{ input }] of generate.mock.calls)
     expect(input.temperature).toBe(0);
   expect(result.sharedFacts[0].urls).toEqual(
@@ -396,6 +413,122 @@ it.each([
     ).rejects.toThrow();
   },
 );
+it.each([
+  [
+    "Dos choques en la ruta del ramal Norte dejaron heridos.",
+    "Dos choques en la ruta dejaron heridos.",
+  ],
+  [
+    "Se duplicó la proporción de productores insatisfechos.",
+    "Se duplicó la cantidad de productores insatisfechos.",
+  ],
+  [
+    "El Gobierno oficializó la inversión de Minera Andina.",
+    "El Gobierno oficializó una inversión minera.",
+  ],
+  [
+    "La empresa ingresó al programa de desarrollo en Salta.",
+    "La empresa ingresó al programa de desarrollo.",
+  ],
+])(
+  "requires the same place, entity and statistical measure in each passage %#",
+  (summary, source) => {
+    expect(() => check(summary, source)).toThrow();
+    expect(() => check(summary, source, "version")).toThrow();
+  },
+);
+it.each([
+  ["Un choque dejó cuatro heridos", "Un choque dejó cinco heridos"],
+  ["El choque dejó una víctima", "El choque dejó dos víctimas"],
+  [
+    "Un choque entre varios vehículos sobre la autopista dejó cuatro heridos",
+    "Un choque entre varios vehículos sobre la autopista dejó cinco heridos",
+  ],
+  ["Crecieron el Paraná y el Uruguay", "Crecieron el Paraná y Paraguay"],
+])(
+  "does not bury conflicting values in the comparison of headlines %#",
+  (a, b) => {
+    const evidence = prepareEvidence([
+      { ...articles[0], title: a },
+      { ...articles[1], title: b },
+      articles[2],
+    ]);
+    expect(contrasts(evidence)).toHaveLength(1);
+    const versions = [
+      { pasaje: 1, texto: a },
+      { pasaje: 2, texto: b },
+    ];
+    expect(() => requireContrasts(evidence, [])).toThrow("Missing attributed");
+    expect(() => requireContrasts(evidence, versions.slice(0, 1))).toThrow(
+      "Missing attributed",
+    );
+    expect(() =>
+      requireContrasts(
+        evidence,
+        versions.map((v) => ({ ...v, texto: a })),
+      ),
+    ).toThrow("Missing attributed");
+    expect(() => requireContrasts(evidence, versions)).not.toThrow();
+  },
+);
+it("keeps a number attached to the correct unit and its stated limit", () => {
+  const source = "Hubo cinco fallecidos y al menos cuatro heridos.";
+  expect(() => checkCounts("Hubo cinco heridos.", source, 1)).toThrow(
+    "Unsupported quantity",
+  );
+  expect(() => checkCounts("Hubo cuatro heridos.", source, 1)).toThrow("limit");
+  expect(() =>
+    checkCounts("Hubo al menos cuatro heridos.", source, 1),
+  ).not.toThrow();
+});
+it("blocks a spelled-out count added by the headline or the outlet focus", () => {
+  expect(() =>
+    validateSynthesisOutput(
+      { ...valid, titular: "El Congreso aprobó la reforma con cinco votos" },
+      input,
+    ),
+  ).toThrow("quantity or limit #0");
+  const changed = structuredClone(valid);
+  changed.enfoques[0].enfoque = "Destaca la aprobación con cinco votos.";
+  expect(() => validateSynthesisOutput(changed, input)).toThrow(
+    "quantity or limit #1",
+  );
+});
+it("merges nearly identical headlines when only a modifier differs", () => {
+  const same = prepareEvidence([
+    {
+      ...articles[0],
+      title:
+        "Incendiaron un árbol de Navidad en Beirut durante las protestas de simpatizantes de un partido",
+    },
+    {
+      ...articles[1],
+      title:
+        "Incendiaron un enorme árbol de Navidad en Beirut durante protestas de simpatizantes de un partido",
+    },
+    articles[2],
+  ]);
+  expect(same.origin[0]).toBe(same.origin[1]);
+});
+it("does not let a collective review override an isolated missing detail", async () => {
+  const generate = vi
+    .fn()
+    .mockResolvedValueOnce(review)
+    .mockResolvedValueOnce(verified)
+    .mockResolvedValueOnce({ cita: "El Congreso aprobó", faltan: ["lugar"] });
+  await expect(verifyEdition(valid, input, generate)).rejects.toThrow(
+    "Incomplete proof #2",
+  );
+  expect(generate.mock.calls[2][0].stage).toBe("proof");
+  const body = JSON.parse(
+    generate.mock.calls[2][0].input.messages[0].content.split("\n").at(-1),
+  );
+  expect(body).toEqual({
+    texto: facts[0].texto,
+    vocero: "",
+    pasaje: articles[1].title,
+  });
+});
 it("allows one editorial repair and rechecks the whole draft", async () => {
   const generate = vi
     .fn()
@@ -403,13 +536,14 @@ it("allows one editorial repair and rechecks the whole draft", async () => {
     .mockResolvedValueOnce("invalid")
     .mockResolvedValueOnce(proposal)
     .mockResolvedValueOnce({ fichas })
-    .mockResolvedValueOnce(review);
+    .mockResolvedValueOnce(review)
+    .mockResolvedValue(verified);
   const retry = vi.fn();
   await expect(
     synthesizeCluster(articles, generate, retry),
   ).resolves.toMatchObject({ headline: draft.titular });
   expect(retry).toHaveBeenCalledWith("Invalid JSON");
-  expect(generate).toHaveBeenCalledTimes(5);
+  expect(generate).toHaveBeenCalledTimes(7);
   const fail = vi.fn().mockResolvedValue({});
   await expect(synthesizeCluster(articles, fail)).rejects.toThrow();
   expect(fail).toHaveBeenCalledTimes(2);

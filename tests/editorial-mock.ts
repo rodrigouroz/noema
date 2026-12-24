@@ -29,6 +29,13 @@ export function generateEdition(
         })),
       },
     };
+  if (input.max_completion_tokens === EDITORIAL.proofTokens)
+    return {
+      response: {
+        cita: step === 1 ? "El Senado aprueba" : "Congreso aprueba presupuesto",
+        faltan: [],
+      },
+    };
   if (input.max_completion_tokens === EDITORIAL.reviewTokens)
     return {
       response: {
