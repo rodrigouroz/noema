@@ -60,13 +60,15 @@ app.get("/api/stories", async (c) => {
         json_extract(content,'$.sharedFacts[0].text') AS summary,
         (SELECT json_group_array(DISTINCT json_extract(a.value,'$.name'))
          FROM json_each(content,'$.articles') a) AS sources
-      FROM public_editions WHERE scope=? AND updated_at>=?
+      FROM reader_editions WHERE scope=? AND updated_at>=?
+        AND EXISTS (SELECT 1 FROM json_each(content,'$.articles') member
+          WHERE json_extract(member.value,'$.published_at')>=?)
       ORDER BY ${rankingSql},id LIMIT ?`,
-        ).bind(scope, since, now, limit)
+        ).bind(scope, since, since, now, limit)
       : c.env.DB.prepare(
           `WITH members AS (
       SELECT c.rowid AS cluster_rowid,c.id,c.votes_count,c.first_seen_at,c.updated_at,
-        a.source_id,s.name,a.title,
+        a.source_id,s.name,a.title,a.published_at,
         row_number() OVER (PARTITION BY c.id ORDER BY a.published_at DESC,a.id) AS position
       FROM clusters c JOIN cluster_articles ca ON ca.cluster_id=c.id
       JOIN articles a ON a.id=ca.article_id JOIN sources s ON s.id=a.source_id
@@ -76,8 +78,9 @@ app.get("/api/stories", async (c) => {
       count(DISTINCT source_id) AS source_count,NULL AS summary,
       json_group_array(DISTINCT name) AS sources
     FROM members GROUP BY id HAVING count(DISTINCT source_id) BETWEEN 1 AND 2
+      AND max(published_at)>=?
     ORDER BY updated_at DESC,votes_count DESC,source_count ASC,cluster_rowid ASC LIMIT ?`,
-        ).bind(since, ...filter.params, limit);
+        ).bind(since, ...filter.params, since, limit);
   const { results } = await stmt.all<{ sources: string }>();
   return c.json({
     stories: results.map((row) => ({
@@ -92,7 +95,7 @@ app.get("/api/stories/:id", async (c) => {
   const filter = articleFilter(scope);
   const row = await c.env.DB.prepare(
     `SELECT id,votes_count,first_seen_at,updated_at,source_count,
-    version AS prompt_version,content FROM public_editions WHERE id=? AND scope=?`,
+    version AS prompt_version,content FROM reader_editions WHERE id=? AND scope=?`,
   )
     .bind(id, scope)
     .first<{ content: string }>();

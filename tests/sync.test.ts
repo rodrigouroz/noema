@@ -10,6 +10,7 @@ import { pipelineLease } from "../src/pipeline/lease";
 import { clusterer, embeddingInput } from "../src/pipeline/cluster";
 import { feedReason } from "../src/pipeline/rss";
 import { SOURCES } from "../src/sources/catalog";
+import { upgradeSchema } from "./migrations";
 
 let DB: D1Database, dispose: () => Promise<void>;
 const sql = (s: string, ...args: (string | number)[]) =>
@@ -55,38 +56,7 @@ beforeAll(async () => {
   ).run();
   await article(0).run();
   await sql("INSERT INTO cluster_articles VALUES('old','0','critico',1)").run();
-  for (const statement of readFileSync(
-    "migrations/0002_pipeline_sync.sql",
-    "utf8",
-  )
-    .split(/;\s*/)
-    .filter(Boolean))
-    await DB.prepare(statement).run();
-  for (const statement of readFileSync(
-    "migrations/0003_embedding_version.sql",
-    "utf8",
-  )
-    .split(/;\s*/)
-    .filter(Boolean))
-    await DB.prepare(statement).run();
-  for (const statement of readFileSync(
-    "migrations/0004_article_embedding.sql",
-    "utf8",
-  )
-    .split(/;\s*/)
-    .filter(Boolean))
-    await DB.prepare(statement).run();
-  for (const statement of readFileSync(
-    "migrations/0005_cluster_decisions.sql",
-    "utf8",
-  )
-    .split(/;\s*/)
-    .filter(Boolean))
-    await DB.prepare(statement).run();
-  for (const statement of readFileSync("migrations/0006_editorial.sql", "utf8")
-    .split(/;\s*/)
-    .filter(Boolean))
-    await DB.prepare(statement).run();
+  await upgradeSchema(DB);
   legacyLink = await sql("SELECT * FROM cluster_articles").first();
   legacy = (await sql("SELECT * FROM clusters ORDER BY id").all()).results;
 }, 30000);
@@ -122,6 +92,7 @@ beforeEach(async () => {
   vi.stubGlobal("fetch", empty);
   await DB.batch(
     [
+      "edition_holds",
       "edition_jobs",
       "story_editions",
       "votes",
@@ -561,6 +532,61 @@ it("hides both routes until publication and freezes all members across a failed 
   expect((await getStory("/" + id)).status).toBe(404);
 });
 
+it("does not present yesterday's articles as today's news after a delayed first synthesis", async () => {
+  await seed();
+  const old = Date.now() - 25 * 60 * minute;
+  await sql("UPDATE articles SET published_at=?", old).run();
+  await runPipeline(bindings(valid(3)));
+  const list = async (q: string) =>
+    (await (await getStory(q)).json<{ stories: { id: string }[] }>()).stories;
+  expect(await list("")).toHaveLength(1);
+  expect(await list("?edition=24h")).toHaveLength(0);
+  const id = (await list(""))[0].id;
+  expect((await getStory("/" + id)).status).toBe(200);
+  await DB.batch([
+    article(3, 3, "Otra cobertura"),
+    sql("UPDATE articles SET published_at=? WHERE id='3'", old),
+    sql(
+      "INSERT INTO clusters(id,canonical_headline,first_seen_at,updated_at,source_count) VALUES('few','Otra cobertura',?,?,1)",
+      Date.now(),
+      Date.now(),
+    ),
+    sql(
+      "INSERT INTO cluster_articles(cluster_id,article_id) VALUES('few','3')",
+    ),
+  ]);
+  expect(await list("?view=few")).toHaveLength(1);
+  expect(await list("?view=few&edition=24h")).toHaveLength(0);
+});
+it("holds only the reviewed revision, preserving its record and permitting a new validated edition", async () => {
+  await seed();
+  await runPipeline(bindings(valid(3)));
+  const published = await sql("SELECT * FROM story_editions").first();
+  const id = String(published!.cluster_id);
+  const detail = () => getStory("/" + id);
+  expect((await detail()).status).toBe(200);
+  await sql(
+    "INSERT INTO edition_holds(cluster_id,scope,revision,reason,held_at) SELECT cluster_id,scope,revision,'Revisar el alcance',? FROM story_editions",
+    Date.now(),
+  ).run();
+  expect((await detail()).status).toBe(404);
+  expect(await (await getStory()).json()).toEqual({ stories: [] });
+  expect(await sql("SELECT * FROM story_editions").first()).toEqual(published);
+  await sql("UPDATE edition_holds SET released_at=?", Date.now()).run();
+  expect((await detail()).status).toBe(200);
+  await sql("UPDATE edition_holds SET released_at=NULL").run();
+  await article(3, 3, title + " 3").run();
+  await runPipeline({ DB });
+  expect((await detail()).status).toBe(404);
+  vi.spyOn(Date, "now").mockReturnValue(Date.now() + 181 * minute);
+  await runPipeline(bindings(valid(4, "Actualizado")));
+  expect(await (await detail()).json()).toMatchObject({
+    canonical_headline: "Actualizado",
+  });
+  expect(
+    await sql("SELECT revision FROM edition_holds").first("revision"),
+  ).toBe(published!.revision);
+}, 30000);
 it("never serves incomplete citations, missing outlet evidence or a lone discrepancy", async () => {
   await seed();
   await runPipeline(bindings(valid(3)));
@@ -705,12 +731,22 @@ it("serves the oldest due editions first and makes progress after a full batch",
     ]);
   }
   await sql("UPDATE articles SET is_hard_news=1").run();
+  // The oldest cluster is eligible for the archive but has aged out of today's edition.
+  await sql(
+    "UPDATE articles SET published_at=? WHERE id IN ('0','1','2')",
+    start - 25 * 60 * minute,
+  ).run();
   await runPipeline(bindings(valid(3)));
   expect(
     await sql(
       "SELECT cluster_id FROM edition_jobs WHERE attempted_at IS NULL",
     ).first("cluster_id"),
-  ).toBe("10");
+  ).toBe("0");
+  const recent = await (
+    await getStory("?edition=24h")
+  ).json<{ stories: { id: string }[] }>();
+  expect(recent.stories).toHaveLength(10);
+  expect(recent.stories.some((s) => s.id === "0")).toBe(false);
   expect(await sql("SELECT count(*) n FROM story_editions").first("n")).toBe(
     10,
   );
@@ -718,6 +754,11 @@ it("serves the oldest due editions first and makes progress after a full batch",
   expect(await sql("SELECT count(*) n FROM story_editions").first("n")).toBe(
     11,
   );
+  expect((await getStory("/0")).status).toBe(200);
+  expect(
+    (await (await getStory("?edition=24h")).json<{ stories: unknown[] }>())
+      .stories,
+  ).toHaveLength(10);
 }, 30000);
 
 it("rejects invalid scope before polling", async () => {

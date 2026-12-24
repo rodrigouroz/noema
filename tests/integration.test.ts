@@ -1,3 +1,4 @@
+import { upgradeSchema } from "./migrations";
 import { generateEdition } from "./editorial-mock";
 import {
   EDITORIAL,
@@ -30,34 +31,7 @@ beforeAll(async () => {
   const schema = readFileSync("migrations/0001_init.sql", "utf8");
   for (const statement of schema.trim().split(/;\n(?=CREATE)/))
     await DB.prepare(statement).run();
-  for (const statement of readFileSync(
-    "migrations/0002_pipeline_sync.sql",
-    "utf8",
-  )
-    .trim()
-    .split(/;\s*/)
-    .filter(Boolean))
-    await DB.prepare(statement).run();
-  for (const statement of readFileSync(
-    "migrations/0003_embedding_version.sql",
-    "utf8",
-  )
-    .split(/;\s*/)
-    .filter(Boolean))
-    await DB.prepare(statement).run();
-  for (const statement of readFileSync(
-    "migrations/0004_article_embedding.sql",
-    "utf8",
-  )
-    .split(/;\s*/)
-    .filter(Boolean))
-    await DB.prepare(statement).run();
-  for (const file of ["0005_cluster_decisions", "0006_editorial"]) {
-    for (const statement of readFileSync("migrations/" + file + ".sql", "utf8")
-      .split(/;\s*/)
-      .filter(Boolean))
-      await DB.prepare(statement).run();
-  }
+  await upgradeSchema(DB);
 });
 afterAll(() => dispose());
 function api(path: string, body?: unknown) {

@@ -223,13 +223,20 @@ export async function processEditions(
   const active = `FROM edition_jobs j JOIN clusters c ON c.id=j.cluster_id AND j.revision=c.revision
     WHERE c.first_seen_at>=? AND c.source_count>=3 AND j.scope=? AND j.version=?`;
   const args = [now - WINDOW, scope, version];
+  const f = articleFilter(scope);
+  // A backfill can have dozens of expired front-page items due at the same
+  // time. Give current reporting the first slots, then use spare capacity
+  // for the archive. Preserve the oldest due job within each group.
   const ready = await sql(
     `SELECT j.* ${active} AND j.state='waiting' AND j.due_at<=?
-    ORDER BY j.due_at,j.queued_at,j.cluster_id LIMIT 10`,
+    ORDER BY EXISTS (SELECT 1 FROM cluster_articles ca JOIN articles a ON a.id=ca.article_id
+      WHERE ca.cluster_id=j.cluster_id AND a.published_at>=? AND (${f.sql})) DESC,
+      j.due_at,j.queued_at,j.cluster_id LIMIT 10`,
     ...args,
     now,
+    now - 86_400_000,
+    ...f.params,
   ).all<Job>();
-  const f = articleFilter(scope);
   const generate = inference(ai, deadline);
   for (const j of ready.results) {
     if (!admit()) break;
