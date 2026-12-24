@@ -25,6 +25,7 @@ type FullStory = Story & {
     evidence: {
       url: string;
       field: string;
+      quote?: string;
       titleContext?: { passage: number; phrase: string };
     }[];
   }[];
@@ -33,7 +34,7 @@ type FullStory = Story & {
     claim: string;
     sourceUrl: string;
     kind: keyof typeof attribution;
-    evidence: { field: string };
+    evidence: { field: string; quote?: string };
   }[];
   articles: {
     source_id?: string;
@@ -42,7 +43,7 @@ type FullStory = Story & {
     title: string;
     headline_tone: string | null;
     focus?: string;
-    focusEvidence?: { phrase: string };
+    focusEvidence?: { phrase: string; field?: string };
     origin?: number;
     wording?: { kind: string; text: string } | null;
     published_at: number;
@@ -169,7 +170,11 @@ function HeadlineTone({ tone: key }: { tone: string | null }) {
   );
 }
 function Original({ article }: { article: FullStory["articles"][number] }) {
-  const phrase = article.focusEvidence?.phrase;
+  const evidence = article.focusEvidence;
+  const phrase =
+    evidence?.field && evidence.field !== "título"
+      ? undefined
+      : evidence?.phrase;
   const at = phrase ? article.title.indexOf(phrase) : -1;
   if (!phrase || at < 0) return <>{article.title}</>;
   return (
@@ -178,6 +183,28 @@ function Original({ article }: { article: FullStory["articles"][number] }) {
       <mark>{phrase}</mark>
       {article.title.slice(at + phrase.length)}
     </>
+  );
+}
+function Excerpts({
+  references,
+  outlet,
+}: {
+  references: { url: string; quote?: string }[];
+  outlet: (url: string) => string;
+}) {
+  const quoted = references.filter((ref) => ref.quote);
+  if (!quoted.length) return null;
+  return (
+    <details className="excerpts">
+      <summary>
+        {quoted.length > 1 ? "Ver citas originales" : "Ver cita original"}
+      </summary>
+      {quoted.map(({ url, quote }) => (
+        <blockquote cite={url} key={url}>
+          <strong>{outlet(url)}</strong> · «{quote}»
+        </blockquote>
+      ))}
+    </details>
   );
 }
 function Comparison({ articles }: { articles: FullStory["articles"] }) {
@@ -202,7 +229,7 @@ function Comparison({ articles }: { articles: FullStory["articles"] }) {
       <h2>Cómo lo cubrió cada medio</h2>
       <p className="block-note">
         {articles.some((a) => a.focusEvidence?.phrase)
-          ? "El subrayado indica qué palabras del titular sustentan cada enfoque. "
+          ? "El subrayado señala las palabras que sustentan cada enfoque. "
           : ""}
         Las horas corresponden a la Argentina.
       </p>
@@ -211,7 +238,7 @@ function Comparison({ articles }: { articles: FullStory["articles"] }) {
           <tr>
             {[
               "Medio",
-              "Titular y enfoque",
+              "Enfoque y titular",
               "Fecha y hora",
               "Forma",
               "Nota original",
@@ -241,10 +268,19 @@ function Comparison({ articles }: { articles: FullStory["articles"] }) {
                   </th>
                 )}
                 <td className="orig-cell">
+                  {a.focus && <p className="focus">{a.focus}</p>}
+                  {a.focusEvidence?.field &&
+                    a.focusEvidence.field !== "título" && (
+                      <p className="focus-quote">
+                        {a.focusEvidence.field === "bajada"
+                          ? "Bajada"
+                          : "Extracto"}{" "}
+                        · «<mark>{a.focusEvidence.phrase}</mark>»
+                      </p>
+                    )}
                   <span className="orig">
                     <Original article={a} />
                   </span>
-                  {a.focus && <p className="focus">{a.focus}</p>}
                   {a.wording && (
                     <p className="same-origin">
                       {a.wording.kind === "comillas"
@@ -384,6 +420,7 @@ export function Detail({ id }: { id: string }) {
                     </Fragment>
                   ))}
                 </div>
+                <Excerpts references={evidence} outlet={outlet} />
               </div>
             ))}
           </div>
@@ -416,6 +453,10 @@ export function Detail({ id }: { id: string }) {
                   />
                 </figcaption>
                 <p>{c.claim}</p>
+                <Excerpts
+                  references={[{ url: c.sourceUrl, quote: c.evidence.quote }]}
+                  outlet={outlet}
+                />
               </figure>
             ))}
           </div>

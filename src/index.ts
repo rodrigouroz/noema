@@ -101,12 +101,17 @@ app.get("/api/stories/:id", async (c) => {
     .first<{ content: string }>();
   if (row) {
     const { content, ...meta } = row;
-    const { headline, ...edition } = JSON.parse(content) as Edition;
+    // Never spread evaluation metadata into the reader response.
+    const { headline, sharedFacts, attributedClaims, articles } = JSON.parse(
+      content,
+    ) as Edition;
     return c.json({
       ...meta,
       status: "ready",
       canonical_headline: headline,
-      ...edition,
+      sharedFacts,
+      attributedClaims,
+      articles,
     });
   }
   // Limited coverage is a separate directory of source links. Never serve

@@ -515,6 +515,9 @@ main {
   font-size: 13px;
   margin-bottom: 10px;
 }
+.agree > div + div {
+  margin-top: 14px;
+}
 .agree p {
   margin: 0;
   max-width: 65ch;
@@ -543,6 +546,26 @@ main {
   text-decoration-color: currentColor;
 }
 
+.excerpts {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+.excerpts summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.excerpts summary:hover {
+  color: var(--primary);
+}
+.excerpts blockquote {
+  margin: 6px 0;
+  border-left: 2px solid var(--border-strong);
+  padding-left: 12px;
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
 .versions {
   display: grid;
   gap: 18px;
@@ -622,14 +645,21 @@ main {
   padding-right: 0;
   text-align: right;
 }
-.cmp .focus,
+.cmp .focus {
+  margin: 0 0 5px;
+  font-weight: 550;
+  line-height: 1.45;
+}
+.cmp .focus-quote {
+  margin: 0 0 8px;
+  color: var(--muted-foreground);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
 .cmp .same-origin {
   margin: 5px 0 0;
   line-height: 1.45;
   color: var(--muted-foreground);
-  font-size: 14px;
-}
-.cmp .same-origin {
   font-size: 13px;
 }
 .cmp .orig {
@@ -637,7 +667,7 @@ main {
   font-size: 17.5px;
   line-height: 1.3;
 }
-.cmp .orig mark {
+.cmp mark {
   color: inherit;
   background: none;
   text-decoration: underline;

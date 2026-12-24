@@ -15,6 +15,7 @@ import {
   ProviderError,
   type Inference,
   type Edition,
+  type EvidenceLedger,
 } from "../src/prompts/neutral-synthesis";
 import { ProviderTimeout, TimeBudgetExhausted } from "../src/pipeline/deadline";
 import { EvidenceError } from "../src/prompts/evidence";
@@ -25,6 +26,7 @@ import { verifyEdition } from "../src/prompts/neutral-synthesis";
 type Case = {
   id: string;
   articles: SourceArticle[];
+  undatedFragments?: boolean;
   control?: ReturnType<typeof controls>[number]["control"];
 };
 const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
@@ -88,7 +90,8 @@ if (live) {
     [
       "src/prompts/evidence.ts",
       "src/prompts/contrast.ts",
-      "src/prompts/recovery.ts",
+      "src/prompts/account.ts",
+      "src/prompts/claims.ts",
       "src/prompts/neutral-synthesis.ts",
       "src/pipeline/deadline.ts",
       "scripts/evaluate.ts",
@@ -128,6 +131,7 @@ for (const c of selected) {
         .map((s) => JSON.parse(s));
   const start = Date.now();
   let edition: Edition | undefined, reason: string | undefined;
+  let ledger: EvidenceLedger | undefined;
   const retries: string[] = [];
   const run = async (req: Inference) => {
     const key = hash(JSON.stringify(req));
@@ -216,8 +220,14 @@ for (const c of selected) {
   try {
     if (c.control) await verifyEdition(c.control.draft, c.control.input, run);
     else
-      edition = await synthesizeCluster(c.articles, run, (why) =>
-        retries.push(why),
+      edition = await synthesizeCluster(
+        c.articles,
+        run,
+        (why) => retries.push(why),
+        (value) => {
+          ledger = value;
+        },
+        c.undatedFragments ? "undated-fragments" : "required",
       );
     accepted++;
   } catch (e) {
@@ -230,6 +240,8 @@ for (const c of selected) {
     id: c.id,
     version: SYNTHESIS_PROMPT_VERSION,
     retries,
+    dates: c.undatedFragments ? "undated-fragments" : "required",
+    ledger,
     reason,
     edition,
     deterministic: c.control?.failure,

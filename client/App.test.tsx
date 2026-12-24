@@ -180,6 +180,47 @@ it("shows facts, attributed versions, original headlines and origin tab", async 
     "/?vista=pocos",
   );
 });
+it("opens exact quotes on demand alongside their own original URLs", async () => {
+  history.replaceState(null, "", "/hecho/a");
+  const fact = detail.sharedFacts[0];
+  const attributed = detail.attributedClaims[0];
+  api.mockResolvedValueOnce(
+    json({
+      ...detail,
+      sharedFacts: [
+        {
+          ...fact,
+          evidence: fact.evidence.map((ref, i) => ({
+            ...ref,
+            quote: i === 0 ? "Aumentó el boleto" : "El boleto cuesta más",
+          })),
+        },
+      ],
+      attributedClaims: [
+        {
+          ...attributed,
+          evidence: {
+            ...attributed.evidence,
+            quote: "Se mantiene la bonificación",
+          },
+        },
+      ],
+    }),
+  );
+  render(<App />);
+  const button = await screen.findByText("Ver citas originales");
+  const disclosure = button.closest("details")!;
+  expect(disclosure.open).toBe(false);
+  fireEvent.click(button);
+  expect(disclosure.open).toBe(true);
+  const blocks = [...disclosure.querySelectorAll("blockquote")];
+  expect(blocks.map((b) => b.getAttribute("cite"))).toEqual(fact.urls);
+  expect(blocks[0].textContent).toContain("«Aumentó el boleto»");
+  expect(blocks[1].textContent).toContain("«El boleto cuesta más»");
+  expect(document.querySelector(".version blockquote")?.textContent).toContain(
+    "«Se mantiene la bonificación»",
+  );
+});
 it("shows both the extract and its supporting title as a single citation", async () => {
   history.replaceState(null, "", "/hecho/a");
   api.mockResolvedValueOnce(
@@ -239,7 +280,61 @@ it("explains syndication while preserving each outlet link", async () => {
   ).toBe(other);
   expect(screen.getByText("Otro (bajada)").getAttribute("href")).toBe(other);
 });
+it.each([
+  ["bajada", "Bajada"],
+  ["extracto", "Extracto"],
+])(
+  "keeps %s evidence below the facts and separate from the original headline",
+  async (field, label) => {
+    history.replaceState(null, "", "/hecho/a");
+    const phrase = "El precio especial se mantiene para los estudiantes.";
+    api.mockResolvedValueOnce(
+      json({
+        ...detail,
+        articles: [
+          { ...detail.articles[0], focusEvidence: { field, phrase, url } },
+        ],
+      }),
+    );
+    render(<App />);
+    await screen.findByText("Cómo lo cubrió cada medio");
+    const mark = document.querySelector(".focus-quote mark");
+    expect(mark?.textContent).toBe(phrase);
+    expect(mark?.parentElement?.textContent).toBe(
+      label + " · «" + phrase + "»",
+    );
+    expect(document.querySelector(".orig mark")).toBeNull();
+    expect(document.querySelector(".orig")?.textContent).toBe(
+      detail.articles[0].title,
+    );
+    const body = document.body.textContent!;
+    expect(body.indexOf("Nuevo precio")).toBeLessThan(
+      body.indexOf("Se mantiene el descuento"),
+    );
+    expect(body.indexOf("Se mantiene el descuento")).toBeLessThan(
+      body.indexOf("Cómo lo cubrió"),
+    );
+    expect(body.indexOf("Destaca el costo del viaje.")).toBeLessThan(
+      body.indexOf(phrase),
+    );
+  },
+);
 it("suppresses an inverted headline only when the verb moved and nothing else changed", () => {
+  expect(
+    repeatsHeadline("Reabrió la estación", "La estación reabrió sus puertas."),
+  ).toBe(true);
+  expect(
+    repeatsHeadline(
+      "La estación reabrió sus puertas",
+      "La estación reabrió sus puertas.",
+    ),
+  ).toBe(true);
+  expect(
+    repeatsHeadline(
+      "Reabrió la estación",
+      "La estación reabrió sus puertas en agosto.",
+    ),
+  ).toBe(false);
   expect(
     repeatsHeadline(
       "Reabrió la biblioteca del barrio",

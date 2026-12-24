@@ -8,7 +8,7 @@ export type SourceArticle = {
   title: string;
   description?: string | null;
   excerpt: string;
-  published_at: number;
+  published_at: number | null; // Undated fragments exist only in offline evaluations.
 };
 
 export type Passage = {
@@ -72,9 +72,18 @@ function closeHeadlines(a: string, b: string) {
 // Similar headlines can lead to otherwise different reporting. Count the two
 // bodies separately, but don't establish a fact using the same lead twice.
 export function repeatedLead(a: Passage, b: Passage, claim?: string) {
-  if (a.field !== "título" || b.field !== "título") return false;
   const left = words(a.text),
     right = words(b.text);
+  if (a.field !== "título" || b.field !== "título") {
+    // Distinct stories can still reproduce a single dispatch or communiqué.
+    // The same sentence is one witness even with different surrounding text.
+    const shorter = left.length <= right.length ? left : right;
+    const longer = shorter === left ? right : left;
+    return (
+      shorter.length >= 9 &&
+      (" " + longer.join(" ") + " ").includes(" " + shorter.join(" ") + " ")
+    );
+  }
   let length = 0;
   while (length < left.length && left[length] === right[length]) length++;
   const prefix = left.slice(0, length);
@@ -152,7 +161,10 @@ export function prepareEvidence(articles: SourceArticle[]) {
       note,
       source: article.source_id,
       origin: origin[i],
-      date: new Date(article.published_at).toISOString(),
+      date:
+        article.published_at !== null && Number.isFinite(article.published_at)
+          ? new Date(article.published_at).toISOString()
+          : null,
       passages: passages
         .filter((p) => p.note === note)
         .map((p) => [p.id, p.field, p.text]),
@@ -222,6 +234,25 @@ export function quantityLimit(prefix: string) {
     ?.trim()
     .replace(/\s+/g, " ");
 }
+// Preserve exact source spelling, including chained qualifiers. Values
+// outside a relation's literal spans never migrate from one action to another.
+export function figureSpans(text: string, spans: string[]) {
+  const ranges = spans.flatMap((span) => {
+    if (!span) return [];
+    const start = text.indexOf(span);
+    if (start < 0 || start !== text.lastIndexOf(span)) return [];
+    return [{ start, end: start + span.length }];
+  });
+  return [...text.matchAll(numberPattern)].flatMap((m) => {
+    const end = m.index + m[0].length;
+    const begin = end - m[0].trimStart().length;
+    if (!ranges.some((r) => r.start <= begin && end <= r.end)) return [];
+    const prefix = text.slice(0, m.index);
+    const limit = quantityLimit(prefix);
+    const start = limit ? normalize(prefix).lastIndexOf(limit) : m.index;
+    return [text.slice(Math.max(0, start), m.index + m[0].length).trim()];
+  });
+}
 function quantities(s: string) {
   return [...s.matchAll(numberPattern)].map((m) => {
     const raw = m[0];
@@ -264,7 +295,7 @@ function relativeTime(text: string) {
 export function pendingSchedule(raw: string) {
   return (
     relativeTime(normalize(raw)) &&
-    !/(?:\b(?:fue|hubo|hizo|tuvo|dijo|dio|vio|puso|fueron|hicieron|tuvieron|dieron)|\b\p{L}+(?:ó|aron|ieron))(?!\p{L})/iu.test(
+    !/(?:\b(?:fue|hubo|hizo|tuvo|dijo|dio|vio|puso|dispuso|sostuvo|resolvió|fueron|hicieron|tuvieron|dieron|dispusieron)|\b\p{L}+(?:ó|aron|ieron))(?!\p{L})/iu.test(
       raw,
     )
   );
@@ -295,10 +326,13 @@ const futureVerb = (s: string) =>
   );
 const conditional = (s: string) =>
   /\b(?:\p{L}{2,}(?:ar|er|ir)|\p{L}*(?:tendr|pondr|vendr|saldr|har|dir)|habr|podr|querr|sabr|valdr|cabr|ser|ir)ían?(?!\p{L})/iu.test(
-    s.replace(
-      /\b(?:secretaría|subsecretaría|maría|mayoría|minoría|ingeniería|minería|policía|cancillería|librería)\b/giu,
-      "",
-    ),
+    s
+      .replace(/\b(?:la|una|su|de|del|en|a)\s+\p{L}+(?:er|ar)ía\b/giu, "")
+
+      .replace(
+        /\b(?:secretaría|subsecretaría|maría|mayoría|minoría|ingeniería|minería|policía|cancillería|gendarmería|librería|tesorería|fiscalía|lotería|batería|panadería|asesoría|auditoría)\b/giu,
+        "",
+      ),
   );
 const speculative = (s: string) =>
   conditional(s) ||
@@ -423,6 +457,18 @@ function checkDetails(written: string, source: string, p: Passage) {
   }
 }
 
+const decision =
+  /\b(?:orden\w*|dispus\w*|dispon\w*|dispone|dispong\w*|decret\w*|estableci\w*|resolvi\w*|otorg\w*|declar\w*|defini\w*|autoriz\w*|aprobo|confirmo|decidio|impuso)\b/;
+const invitation =
+  /\b(?:invit\w*|insto|sugirio|exhort\w*|recomend\w*|pidio (?:la )?adhesion)\b/;
+const staff =
+  /\b(?:para|a|al|entre|de) (?:su|sus|el|los|las)?\s*(?:propi[oa]s? )?(personal|emplead[oa]s?|trabajador(?:es|as)?|agentes?|integrantes?|miembros?)\b/;
+const own =
+  /\b(?:su|sus|propi[oa]s?) (?:propi[oa]s? )?(?:personal|emplead[oa]s?|trabajador(?:es|as)?|agentes?|integrantes?|miembros?)\b/;
+export function limitedDecision(raw: string) {
+  const s = normalize(raw);
+  return decision.test(s) && invitation.test(s) && own.test(s) && staff.test(s);
+}
 function checkScope(written: string, source: string, id: number) {
   // An annual or monthly high must not be reported as an all-time high.
   const record =
@@ -446,14 +492,6 @@ function checkScope(written: string, source: string, id: number) {
   }
   // An institution can decide for its own staff and only invite outsiders.
   // A third party's voluntary adoption is a separate action by another actor.
-  const decision =
-    /\b(?:orden\w*|dispus\w*|dispon\w*|dispone|dispong\w*|decret\w*|estableci\w*|resolvi\w*|otorg\w*|declar\w*|defini\w*|autoriz\w*|aprobo|confirmo|decidio|impuso)\b/;
-  const invitation =
-    /\b(?:invit\w*|insto|sugirio|exhort\w*|recomend\w*|pidio (?:la )?adhesion)\b/;
-  const staff =
-    /\b(?:para|a|al|entre|de) (?:su|sus|el|los|las)?\s*(?:propi[oa]s? )?(personal|emplead[oa]s?|trabajador(?:es|as)?|agentes?|integrantes?|miembros?)\b/;
-  const own =
-    /\b(?:su|sus|propi[oa]s?) (?:propi[oa]s? )?(?:personal|emplead[oa]s?|trabajador(?:es|as)?|agentes?|integrantes?|miembros?)\b/;
   const measure =
     decision.test(written) ||
     (invitation.test(source) &&
@@ -497,7 +535,7 @@ function checkScope(written: string, source: string, id: number) {
   // An accusation about an agency does not substantiate a specific piece
   // of evidence ("por los audios de ...") mentioned in a different note.
   for (const [, object] of written.matchAll(
-    /\b(?:por|sobre|tras|ante) (?:el|la|los|las) ([a-z]{4,}) (?:de|del) /g,
+    /\b(?:por|sobre|tras|ante) (?:(?:el|la|los|las) )?([a-z]{4,}) (?:de|del) /g,
   )) {
     if (!words(source).some((word) => word.slice(0, 5) === object.slice(0, 5)))
       throw new EvidenceError("Unsupported object #" + id);
@@ -642,6 +680,7 @@ export function checkText(
   text: string,
   p: Passage,
   field: "fact" | "version" | "focus" | "headline",
+  hasSpeaker = false,
 ) {
   const raw = p.text;
   const source = normalize(raw),
@@ -671,6 +710,7 @@ export function checkText(
   }
   if (field === "focus") {
     titleIdentifier(text, p);
+    namedDetails(text, p);
     if (
       /\b(el medio|el titular|el titulo|el diario|la nota|el periodista|la cobertura|el portal|el autor)\b.{0,30}\b(pretende|quiere|busca|intenta|oculta|manipula|defiende|ataca)\b|^(pretende|busca|quiere|intenta|oculta|manipula|defiende|ataca)\b|\b(propaganda|intencion (?:editorial|del medio|del autor)|sesgo)\b/.test(
         written,
@@ -680,6 +720,24 @@ export function checkText(
     return;
   }
   if (field === "fact" || field === "version") namedDetails(text, p);
+  // Calendar order must be explicit. Merely naming a holiday, hearing, or
+  // deadline does not place another action before or after it.
+  for (const [, direction, event] of written.matchAll(
+    /\b(antes|despues|luego) (?:de |del )(?:(?:el|la|los|las) )?([a-z0-9]{2,})\b/g,
+  )) {
+    const markers =
+      direction === "antes"
+        ? /\b(?:antes de[l]?|previo a[l]?|(?:en la )?vispera de[l]?|en la antesala de[l]?)\b/g
+        : /\b(?:despues de[l]?|luego de[l]?|tras)\b/g;
+    if (
+      ![...source.matchAll(markers)].some((m) =>
+        words(source.slice(m.index + m[0].length))
+          .slice(0, 3)
+          .includes(event),
+      )
+    )
+      throw new EvidenceError("Unsupported sequence #" + p.id);
+  }
   // Even a verbatim conjecture about motivation is an interpretation.
   if (
     !speech.test(written) &&
@@ -759,7 +817,7 @@ export function checkText(
   if (
     (/^[“«"]/.test(raw) || report.test(source)) &&
     !speech.test(written) &&
-    field === "fact"
+    (field === "fact" || (field === "version" && !hasSpeaker))
   )
     throw new EvidenceError("Unattributed statement #" + p.id);
   if (
@@ -788,7 +846,12 @@ export function checkText(
         "ad[oa]s?)(?!\\p{L})",
       "iu",
     );
-    if (!happened.test(raw))
+    const nominal =
+      normalize(root) === "present" &&
+      /\b(?:formalizo|formalizaron|realizo|realizaron|efectuo|efectuaron) (?:la|una) presentacion\b/.test(
+        source,
+      );
+    if (!happened.test(raw) && !nominal)
       throw new EvidenceError("Unsupported action #" + p.id);
   }
   // Keep the accent: "público" is not proof that someone "publicó".

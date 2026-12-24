@@ -292,7 +292,7 @@ export function App() {
             <p>
               Agrupa las notas de 14 medios argentinos sobre un mismo hecho y
               muestra los hechos corroborados, las versiones atribuidas y el
-              enfoque de cada titular.
+              enfoque de cada medio.
             </p>
           </div>
           <nav className="footer-links">

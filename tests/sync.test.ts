@@ -21,7 +21,7 @@ const cluster = () => sql("SELECT * FROM clusters").first();
 const minute = 60000;
 const title = "Congreso aprueba presupuesto";
 const description =
-  "Reforma tributaria nacional debate legislativo trabajo salarios empresas";
+  "El debate legislativo sobre la reforma tributaria incluyó los salarios de los trabajadores";
 const url = (i: number) => "https://example.org/" + i;
 function article(i: number, source = i, headline = title) {
   return sql(
@@ -33,7 +33,7 @@ function article(i: number, source = i, headline = title) {
     url(i),
     String(i),
     headline,
-    description,
+    headline === title ? description : description + " " + i,
     Date.now() - i,
     Date.now(),
   );
@@ -272,7 +272,9 @@ it("backs off a failing feed independently, reports safe HTTP details and recove
 }, 30000);
 
 const independentTitles = () =>
-  sql("UPDATE articles SET title=title||' '||id").run();
+  sql(
+    "UPDATE articles SET title=title||' '||id,description=description||' '||id",
+  ).run();
 async function seed() {
   await runPipeline({ DB });
   await DB.batch([article(0), article(1), article(2)]);
@@ -325,12 +327,12 @@ it.each([false, true])(
       await article(3).run();
       await runPipeline({ DB });
       await runPipeline(bindings(success));
-      expect(success).toHaveBeenCalledTimes(7);
+      expect(success).toHaveBeenCalledTimes(9);
       await sql("UPDATE story_editions SET published_at=?", now).run();
       await article(4).run();
       await runPipeline({ DB });
       await runPipeline(bindings(success));
-      expect(success).toHaveBeenCalledTimes(7);
+      expect(success).toHaveBeenCalledTimes(9);
       expect(await cluster()).toMatchObject({
         status: "ready",
         canonical_headline: "Publicado",
@@ -607,6 +609,31 @@ it.each(["missing", "paused", "other version"])(
         "SELECT max(json_extract(trace,'$.editions.evaluated')) AS n FROM pipeline_diagnostics",
       ).first("n"),
     ).toBe(1);
+    const evaluation = await sql(
+      "SELECT content FROM edition_evaluations",
+    ).first<string>("content");
+    const ledger = JSON.parse(evaluation!).ledger;
+    expect(ledger.plan.coinciden).toEqual([[1, 3]]);
+    expect(ledger.claims[1]).toMatchObject({
+      note: 1,
+      field: "bajada",
+      passage: 2,
+      action: "incluyó",
+      object: "los salarios de los trabajadores",
+      mode: "hecho",
+    });
+    const diagnostics = await sql(
+      "SELECT trace FROM pipeline_diagnostics ORDER BY rowid DESC LIMIT 1",
+    ).first<string>("trace");
+    expect(JSON.parse(diagnostics!).editions.jobs[0].selection).toEqual({
+      articles: 3,
+      multiple: 1,
+      claims: 4,
+      passages: 4,
+      pairs: 1,
+      differences: 0,
+    });
+    expect(diagnostics).not.toContain("salarios");
     expect(await (await getStory()).json()).toEqual({ stories: [] });
     expect((await getStory("/" + initial!.id)).status).toBe(404);
     const calls = generate.mock.calls.length;
@@ -733,6 +760,49 @@ it("counts five articles as four outlets and refuses two references to the same 
   expect((await detail()).status).toBe(404);
   expect(await (await getStory()).json()).toEqual({ stories: [] });
 });
+it.each([
+  ["bajada", "description"],
+  ["extracto", "excerpt"],
+])(
+  "verifies %s evidence in its actual article for both list and detail",
+  async (field, column) => {
+    await seed();
+    await runPipeline(bindings(valid(3)));
+    const { cluster_id, content } = (await sql(
+      "SELECT cluster_id,content FROM story_editions",
+    ).first<{ cluster_id: string; content: string }>())!;
+    const out = JSON.parse(content);
+    expect(out).not.toHaveProperty("ledger");
+    const phrase = "La comisión debatió el costo de los cambios.";
+    const article = out.articles[0];
+    article.focusEvidence = { field, url: article.url, passage: 2, phrase };
+    await sql("UPDATE story_editions SET content=?", JSON.stringify(out)).run();
+    const detail = () => getStory("/" + cluster_id);
+    await sql(
+      "UPDATE articles SET " + column + "=? WHERE url<>?",
+      phrase,
+      article.url,
+    ).run();
+    expect((await detail()).status).toBe(404);
+    expect(await (await getStory()).json()).toEqual({ stories: [] });
+    await sql(
+      "UPDATE articles SET " + column + "=? WHERE url=?",
+      phrase,
+      article.url,
+    ).run();
+    expect((await detail()).status).toBe(200);
+    expect(
+      ((await (await getStory()).json()) as { stories: unknown[] }).stories,
+    ).toHaveLength(1);
+    await sql(
+      "UPDATE articles SET " + column + "=? WHERE url=?",
+      phrase.slice(0, -2),
+      article.url,
+    ).run();
+    expect((await detail()).status).toBe(404);
+    expect(await (await getStory()).json()).toEqual({ stories: [] });
+  },
+);
 it("never serves incomplete citations, missing outlet evidence or a lone discrepancy", async () => {
   await seed();
   await runPipeline(bindings(valid(3)));
@@ -744,6 +814,7 @@ it("never serves incomplete citations, missing outlet evidence or a lone discrep
   const original = JSON.parse(content),
     ref = original.sharedFacts[0].evidence[0];
   for (const changed of [
+    { ...original, ledger: { claims: [{ text: "private evaluation" }] } },
     {
       ...original,
       attributedClaims: [

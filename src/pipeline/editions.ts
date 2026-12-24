@@ -11,6 +11,7 @@ import {
   synthesizeCluster,
   synthesisReason,
   type Edition,
+  type EvidenceLedger,
   type Inference,
 } from "../prompts/neutral-synthesis";
 import { WINDOW } from "./cluster";
@@ -37,7 +38,14 @@ type Attempt = {
   retry: boolean;
   calls: { stage: Inference["stage"]; ms: number }[];
   repair?: string;
-  selection?: { articles: number; multiple: number; passages: number };
+  selection?: {
+    articles: number;
+    multiple: number;
+    passages: number;
+    claims: number;
+    pairs: number;
+    differences: number;
+  };
   outcome: string;
   accepted?: {
     articles: number;
@@ -176,6 +184,7 @@ async function saveEvaluation(
   scope: string,
   j: Job,
   out: Edition,
+  ledger: EvidenceLedger,
 ) {
   const { sql, write, run } = lease;
   const now = Date.now();
@@ -188,7 +197,10 @@ async function saveEvaluation(
       version,
       now,
       j.source_count,
-      JSON.stringify(out),
+      JSON.stringify({
+        ...out,
+        ledger: { claims: ledger.claims, plan: ledger.plan },
+      }),
       j.cluster_id,
       j.revision,
     ),
@@ -364,6 +376,7 @@ export async function processEditions(
       );
     };
     let out: Edition;
+    let ledger: EvidenceLedger = { claims: [] };
     try {
       out = await synthesizeCluster(
         results,
@@ -387,8 +400,20 @@ export async function processEditions(
             }),
           );
         },
-        (passages, multiple) => {
-          trace.selection = { articles: results.length, multiple, passages };
+        (value) => {
+          ledger = value;
+          const { claims, plan } = value;
+          const counts = new Map<number, number>();
+          for (const c of claims)
+            counts.set(c.note, (counts.get(c.note) ?? 0) + 1);
+          trace.selection = {
+            articles: results.length,
+            multiple: [...counts.values()].filter((n) => n > 1).length,
+            passages: new Set(claims.map((c) => c.passage)).size,
+            claims: claims.length,
+            pairs: plan?.coinciden.length ?? 0,
+            differences: plan?.diferencias.length ?? 0,
+          };
         },
       );
     } catch (error) {
@@ -417,7 +442,7 @@ export async function processEditions(
     }
     const saved = publish
       ? await publishEdition(lease, scope, j, results, out)
-      : await saveEvaluation(lease, scope, j, out);
+      : await saveEvaluation(lease, scope, j, out, ledger);
     if (!saved) {
       stale();
       continue;

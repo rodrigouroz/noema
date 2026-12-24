@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { it, expect, vi } from "vitest";
 import { controls } from "../scripts/controls";
+import { readClaims, CLAIM_LIMIT } from "../src/prompts/claims";
 import { recoveryPair } from "../src/prompts/recovery";
 import {
   contrasts,
@@ -58,21 +59,53 @@ const draft = {
   hechos: facts,
   versiones: [],
 };
-const proposal = {
+const context =
+  "El debate sobre el proyecto duró cinco días y terminó el martes.";
+const reports = articles.map((a, i) =>
+  i === 2 ? { ...a, description: context } : a,
+);
+const lead = {
   titular: draft.titular,
-  hecho: facts[0],
-  primera: null,
-  segunda: null,
+  texto: facts[0].texto,
+  nucleo: facts[0].texto,
 };
+const proposal = {
+  hechos: [],
+  versiones: [{ id: 4, tipo: "dato", texto: context, vocero: "" }],
+};
+const comparison = { coinciden: [[1, 2]], contexto: [4], diferencias: [] };
 const reading = {
-  lecturas: articles.map((_, i) => [i + 1, i + 1, "hecho"]),
+  lecturas: [
+    [1, 1, "El Congreso", "aprobó", "la reforma tributaria", "", "hecho", ""],
+    [
+      2,
+      2,
+      "El Congreso",
+      "aprobó",
+      "la reforma de los impuestos",
+      "",
+      "hecho",
+      "",
+    ],
+    [3, 3, "Reforma tributaria", "aprobada", "", "", "hecho", ""],
+    [
+      3,
+      4,
+      "El debate sobre el proyecto",
+      "duró",
+      "cinco días",
+      "",
+      "hecho",
+      "",
+    ],
+  ],
 };
 const fichas = articles.map((a, i) => ({
   nota: i + 1,
   enfoque: "Destaca la reforma tributaria.",
   apoyo: a.title.split(" ").slice(0, 3).join(" "),
 }));
-const selections = { fichas: fichas.map((f) => ({ ...f, apoyo: 1 })) };
+const selections = { fichas: fichas.map((f, i) => ({ ...f, pasaje: i + 1 })) };
 const valid: Draft = { ...draft, enfoques: fichas };
 const review = {
   titular: true,
@@ -85,45 +118,69 @@ const review = {
   conflictoOmitido: false,
 };
 const verified = { cita: "El Congreso aprobó", faltan: [] };
+const contextReview = { ...review, versiones: ["El debate sobre el proyecto"] };
+const contextProof = { cita: "El debate sobre el proyecto", faltan: [] };
+function accepted(...drafts: unknown[]) {
+  const generate = vi
+    .fn()
+    .mockResolvedValueOnce(reading)
+    .mockResolvedValueOnce(comparison);
+  for (const draft of drafts) generate.mockResolvedValueOnce(draft);
+  return generate
+    .mockResolvedValueOnce(selections)
+    .mockResolvedValueOnce(contextReview)
+    .mockResolvedValueOnce(verified)
+    .mockResolvedValueOnce(verified)
+    .mockResolvedValueOnce(contextProof);
+}
 const check = (
   text: string,
   raw: string,
   kind: "version" | "fact" | "focus" = "fact",
 ) => checkText(text, { field: "extracto", text: raw, id: 1, note: 1 }, kind);
 it("cross-checks secondary claims on their own passages and verifies each citation in isolation", async () => {
+  const votes = "El proyecto obtuvo 80 votos en la Cámara de Diputados.";
   const notes = articles.map((a, i) => ({
     ...a,
     description: [
-      "El proyecto obtuvo 80 votos.",
-      "En la Cámara el proyecto obtuvo 80 votos.",
+      votes,
+      "En la Cámara de Diputados el proyecto obtuvo 80 votos.",
       "",
     ][i],
   }));
-  const extra = { texto: "El proyecto obtuvo 80 votos.", pasajes: [2, 4] };
-  const primary = { ...facts[0], pasajes: [1, 3] };
-  const lecturas = prepareEvidence(notes).passages.map((p) => [
-    p.note,
-    p.id,
-    "hecho",
-  ]);
+  const lecturas = [
+    reading.lecturas[0],
+    [1, 2, "El proyecto", "obtuvo", "80 votos", "", "hecho", ""],
+    [2, 3, ...reading.lecturas[1].slice(2)],
+    [2, 4, "el proyecto", "obtuvo", "80 votos", "", "hecho", ""],
+    [3, 5, ...reading.lecturas[2].slice(2)],
+  ];
   const generate = vi.fn(async ({ stage, input }: Inference) => {
     const prompt = (input.messages as { content: string }[])[0].content;
     if (stage === "extract") return { lecturas };
-    if (stage === "draft") {
-      for (const r of prepareEvidence(notes).passages)
-        expect(prompt).toContain(
-          JSON.stringify({
-            nota: r.note,
-            medio: notes[r.note - 1].source_id,
-            origen: r.note,
-            tipo: "hecho",
-            pasaje: r.id,
-            texto: r.text,
-          }),
-        );
-      return { ...proposal, hecho: primary, complemento: extra };
+    if (stage === "compare") {
+      for (const p of prepareEvidence(notes).passages)
+        expect(prompt).toContain(JSON.stringify(p.text));
+      return {
+        coinciden: [
+          [1, 3],
+          [2, 4],
+        ],
+        contexto: [],
+        diferencias: [],
+      };
     }
-    if (stage === "coverage") return selections;
+    if (stage === "lead") return lead;
+    if (stage === "draft")
+      return {
+        ...proposal,
+        hechos: [{ par: 2, texto: votes }],
+        versiones: [],
+      };
+    if (stage === "coverage")
+      return {
+        fichas: selections.fichas.map((f, i) => ({ ...f, pasaje: 1 + 2 * i })),
+      };
     if (stage === "review")
       return {
         ...review,
@@ -141,6 +198,14 @@ it("cross-checks secondary claims on their own passages and verifies each citati
   });
   const result = await synthesizeCluster(notes, generate);
   expect(
+    result.sharedFacts.flatMap((h) => h.evidence.map((r) => r.quote)),
+  ).toEqual([
+    articles[0].title,
+    articles[1].title,
+    votes,
+    notes[1].description,
+  ]);
+  expect(
     result.sharedFacts.map((f) => f.evidence.map((p) => p.passage)),
   ).toEqual([
     [1, 3],
@@ -151,13 +216,13 @@ it("cross-checks secondary claims on their own passages and verifies each citati
   ).toHaveLength(4);
 });
 it.each([
-  ["missing", reading.lecturas.slice(1), "Missing coverage"],
-  ["foreign", [...reading.lecturas, [1, 2, "hecho"]], "Incorrect note"],
+  ["missing", reading.lecturas.slice(1), "Missing grounded reading"],
   [
-    "repeat",
-    [...reading.lecturas, reading.lecturas[1]],
-    "Duplicate or excess readings",
+    "foreign",
+    [...reading.lecturas, [1, 2, ...reading.lecturas[1].slice(2)]],
+    "Incorrect note",
   ],
+  ["repeat", [...reading.lecturas, reading.lecturas[1]], "Duplicate reading"],
 ] as const)(
   "rejects %s extraction before drafting",
   async (_, lecturas, reason) => {
@@ -165,11 +230,11 @@ it.each([
       expect(stage).toBe("extract");
       return { lecturas };
     });
-    await expect(synthesizeCluster(articles, generate)).rejects.toThrow(reason);
+    await expect(synthesizeCluster(reports, generate)).rejects.toThrow(reason);
     expect(generate).toHaveBeenCalledTimes(2);
   },
 );
-it("rejects excessive selections and never infers corroboration from same-note citations", async () => {
+it("caps selections without treating excess same-note claims as corroboration", async () => {
   const notes = articles.map((a, i) =>
     i === 0
       ? {
@@ -179,14 +244,25 @@ it("rejects excessive selections and never infers corroboration from same-note c
         }
       : a,
   );
-  const lecturas = prepareEvidence(notes).passages.map((p) => [
+  const input = prepareEvidence(notes);
+  const lecturas = input.passages.map((p) => [
     p.note,
     p.id,
+    p.text,
+    "",
+    "",
+    "",
     "hecho",
+    "",
   ]);
+  const claims = readClaims({ lecturas }, input, input.notes);
+  expect(claims.filter((c) => c.note === 1)).toHaveLength(CLAIM_LIMIT);
+  expect(claims.filter((c) => c.note !== 1)).toHaveLength(2);
   await expect(
-    synthesizeCluster(notes, async () => ({ lecturas })),
-  ).rejects.toThrow("Duplicate or excess readings");
+    synthesizeCluster(notes, async ({ stage }) =>
+      stage === "extract" ? { lecturas } : comparison,
+    ),
+  ).rejects.toThrow("No independent relation");
 });
 it("retains successful batches and retries only the incomplete extraction with global passage IDs", async () => {
   const notes = Array.from({ length: 6 }, (_, i) => ({
@@ -212,7 +288,12 @@ it("retains successful batches and retries only the incomplete extraction with g
               (n: { note: number; passages: [number, string, string][] }) => [
                 n.note,
                 n.passages[0][0],
+                n.passages[0][2],
+                "",
+                "",
+                "",
                 "hecho",
+                "",
               ],
             ),
     };
@@ -220,7 +301,11 @@ it("retains successful batches and retries only the incomplete extraction with g
   await expect(synthesizeCluster(notes, generate)).rejects.toThrow(
     "draft reached",
   );
-  expect(batches).toEqual([[1, 2, 3, 4, 5], [6], [6]]);
+  expect(batches).toEqual([
+    [1, 2, 3],
+    [4, 5, 6],
+    [4, 5, 6],
+  ]);
 });
 it("binds compound precision to the relevant number and preserves dates and units", () => {
   const raw =
@@ -376,62 +461,47 @@ it("prefers an action with matching inflections over an incidental list of offic
   expect(pair?.map((p) => p.id)).toEqual([1, 3]);
 });
 it("retitles only from the first fact, preserving all references and verification", async () => {
-  const generate = vi
-    .fn()
-    .mockResolvedValueOnce(reading)
-    .mockResolvedValueOnce({
-      ...proposal,
+  const generate = accepted(
+    {
+      ...lead,
       titular: "El Congreso aprobó la reforma con 99 votos",
-    })
-    .mockResolvedValueOnce(selections)
-    .mockResolvedValueOnce(review)
-    .mockResolvedValueOnce(verified)
-    .mockResolvedValueOnce(verified);
-  const retry = vi.fn();
-  const result = await synthesizeCluster(articles, generate, retry);
+    },
+    proposal,
+  );
+  const result = await synthesizeCluster(reports, generate);
   expect(result.headline).toBe(facts[0].texto);
   expect(result.sharedFacts[0].evidence.map((p) => p.passage)).toEqual([1, 2]);
   expect(generate.mock.calls.map(([r]) => r.stage)).toEqual([
     "extract",
+    "compare",
+    "lead",
     "draft",
     "coverage",
     "review",
     "proof",
     "proof",
+    "proof",
   ]);
-  expect(retry).toHaveBeenCalledOnce();
 });
 it("uses a literal headline on the last attempt without losing an attributed claim", async () => {
-  const generate = vi
-    .fn()
-    .mockResolvedValueOnce(reading)
-    .mockResolvedValueOnce("invalid json")
-    .mockResolvedValueOnce({
-      ...proposal,
+  const generate = accepted(
+    "invalid json",
+    {
+      ...lead,
       titular: "El Congreso aprobó una reforma sugestiva",
-      primera: {
-        tipo: "dato",
-        texto: "El Congreso aprobó la reforma de los impuestos.",
-        pasaje: 2,
-        vocero: "",
-      },
-    })
-    .mockResolvedValueOnce(selections)
-    .mockResolvedValueOnce({
-      ...review,
-      versiones: ["El Congreso aprobó la reforma"],
-    })
-    .mockResolvedValueOnce(verified)
-    .mockResolvedValueOnce(verified)
-    .mockResolvedValueOnce(verified);
+    },
+    proposal,
+  );
   const retry = vi.fn();
-  const result = await synthesizeCluster(articles, generate, retry);
+  const result = await synthesizeCluster(reports, generate, retry);
   expect(result.headline).toBe(facts[0].texto);
-  expect(result.attributedClaims[0].evidence.passage).toBe(2);
+  expect(result.attributedClaims[0].evidence.passage).toBe(4);
   expect(retry).toHaveBeenCalledOnce();
-  expect(generate.mock.calls.map(([request]) => request.stage)).toEqual([
+  expect(generate.mock.calls.map(([r]) => r.stage)).toEqual([
     "extract",
-    "draft",
+    "compare",
+    "lead",
+    "lead",
     "repair",
     "coverage",
     "review",
@@ -444,20 +514,26 @@ it("uses the exact first fact after a reviewer flags the title and submits it fo
   const generate = vi
     .fn()
     .mockResolvedValueOnce(reading)
+    .mockResolvedValueOnce(comparison)
+    .mockResolvedValueOnce(lead)
     .mockResolvedValueOnce(proposal)
     .mockResolvedValueOnce(selections)
-    .mockResolvedValueOnce({ ...review, titular: false })
-    .mockResolvedValueOnce(review)
+    .mockResolvedValueOnce({ ...contextReview, titular: false })
+    .mockResolvedValueOnce(contextReview)
     .mockResolvedValueOnce(verified)
-    .mockResolvedValueOnce(verified);
-  const result = await synthesizeCluster(articles, generate);
+    .mockResolvedValueOnce(verified)
+    .mockResolvedValueOnce(contextProof);
+  const result = await synthesizeCluster(reports, generate);
   expect(result.headline).toBe(facts[0].texto);
-  expect(generate.mock.calls.map(([request]) => request.stage)).toEqual([
+  expect(generate.mock.calls.map(([r]) => r.stage)).toEqual([
     "extract",
+    "compare",
+    "lead",
     "draft",
     "coverage",
     "review",
     "review",
+    "proof",
     "proof",
     "proof",
   ]);
@@ -466,37 +542,33 @@ it.each([
   "El Congreso aprobó la sugestiva reforma tributaria.",
   "El Congreso ya aprobó la reforma tributaria con 50 votos.",
 ])("never selects an invalid first fact as a title %#", async (texto) => {
-  const generate = vi
-    .fn()
-    .mockResolvedValueOnce(reading)
-    .mockResolvedValueOnce("invalid json")
-    .mockResolvedValueOnce({
-      ...proposal,
-      titular: "El Congreso aprobó la reforma con 99 votos",
-      hecho: { texto, pasajes: [1, 2] },
-    });
-  await expect(synthesizeCluster(articles, generate)).rejects.toThrow(
+  const generate = accepted("invalid json", {
+    ...lead,
+    titular: "El Congreso aprobó la reforma con 99 votos",
+    texto,
+    nucleo: texto,
+  });
+  await expect(synthesizeCluster(reports, generate)).rejects.toThrow(
     /Subjective wording|Unsupported quantity/,
   );
-  expect(generate).toHaveBeenCalledTimes(3);
+  expect(generate).toHaveBeenCalledTimes(4);
 });
 it("keeps a bad secondary claim from slipping through a repaired headline", async () => {
-  const generate = vi
-    .fn()
-    .mockResolvedValueOnce(reading)
-    .mockResolvedValueOnce({
-      ...proposal,
-      titular: "El Congreso aprobó la reforma con 99 votos",
-      primera: {
-        tipo: "dato",
-        texto: "El Congreso obtuvo 57 votos.",
-        pasaje: 1,
-        vocero: "",
-      },
-    });
-  await expect(synthesizeCluster(articles, generate)).rejects.toThrow(
-    "Unsupported quantity in version",
+  const bad = {
+    ...proposal,
+    versiones: [
+      { ...proposal.versiones[0], texto: "El proyecto obtuvo 57 votos." },
+    ],
+  };
+  const generate = accepted(
+    { ...lead, titular: "El Congreso aprobó la reforma con 99 votos" },
+    bad,
+    bad,
   );
+  await expect(synthesizeCluster(reports, generate)).rejects.toThrow(
+    "Insufficient context",
+  );
+  expect(generate.mock.calls.map(([r]) => r.stage)).not.toContain("coverage");
 });
 it("blocks details taken only from contextual headlines or another outlet", () => {
   const sources = prepareEvidence([
@@ -612,38 +684,33 @@ it("labels an indirect question without implying the headline answers it", () =>
   );
   expect(result.articles[2].headline_tone).toBe("pregunta");
 });
-it("rejects a reference outside the available title spans", async () => {
+it("rejects a focus phrase outside the cited passage", async () => {
   const generate = vi
     .fn()
     .mockResolvedValueOnce(reading)
+    .mockResolvedValueOnce(comparison)
+    .mockResolvedValueOnce(lead)
     .mockResolvedValueOnce(proposal)
     .mockResolvedValue({
       fichas: selections.fichas.map((f, i) =>
-        i === 1 ? { ...f, apoyo: 2 } : f,
+        i === 1 ? { ...f, apoyo: "otro texto" } : f,
       ),
     });
-  await expect(synthesizeCluster(articles, generate)).rejects.toThrow(
+  await expect(synthesizeCluster(reports, generate)).rejects.toThrow(
     "Unsupported focus #2",
   );
 });
 it("derives URLs, sources and framing from the frozen notes, in order", async () => {
-  const generate = vi.fn(async ({ stage }: Inference) =>
-    stage === "proof"
-      ? verified
-      : stage === "extract"
-        ? reading
-        : stage === "review"
-          ? review
-          : stage === "coverage"
-            ? selections
-            : proposal,
-  );
-  const result = await synthesizeCluster(articles, generate);
+  const generate = accepted(lead, proposal);
+  const result = await synthesizeCluster(reports, generate);
   expect(generate.mock.calls.map(([req]) => req.stage)).toEqual([
     "extract",
+    "compare",
+    "lead",
     "draft",
     "coverage",
     "review",
+    "proof",
     "proof",
     "proof",
   ]);
@@ -1454,105 +1521,56 @@ it("does not let a collective review override an isolated missing detail", async
     pasaje: articles[1].title,
   });
 });
-it("repairs a failed account using just two independent passages and rejects a borrowed reference", async () => {
+it("repairs only from previously crossed pairs and rejects a borrowed reference", async () => {
   const rejected = {
-    ...proposal,
-    hecho: {
-      texto: "El Congreso aprobó la reforma en Córdoba.",
-      pasajes: [1, 2],
-    },
+    ...lead,
+    texto: "El Congreso aprobó la reforma en Córdoba.",
+    nucleo: "El Congreso aprobó la reforma en Córdoba.",
   };
-  const sources = articles.map((a, i) =>
-    i === 2 ? { ...a, title: "Reforma tributaria en debate" } : a,
+  const generate = accepted(rejected, lead, proposal);
+  const result = await synthesizeCluster(reports, generate);
+  expect(result.sharedFacts[0].evidence.map((p) => p.passage)).toEqual([1, 2]);
+  const retry = generate.mock.calls[3][0].input.messages[0].content;
+  const sources = JSON.parse(
+    retry.split("\n").find((s: string) => s.startsWith('{"A"')),
   );
-  const evidence = prepareEvidence(sources);
-  const pair = recoveryPair(evidence, rejected.hecho.texto)!;
-  expect(new Set(pair.map((p) => p.origin)).size).toBe(2);
-  expect(new Set(pair.map((p) => p.source)).size).toBe(2);
-  const chosen = pair.map((p) => p.id);
-  const excluded = evidence.passages.find((p) => !chosen.includes(p.id))!;
-  const fixed = { ...proposal, hecho: { ...facts[0], pasajes: chosen } };
-  const generate = vi
-    .fn()
-    .mockResolvedValueOnce(reading)
-    .mockResolvedValueOnce(rejected)
-    .mockResolvedValueOnce(fixed)
-    .mockResolvedValueOnce(selections)
-    .mockResolvedValueOnce({ ...review, hechos: pair.map((p) => p.text) })
-    .mockResolvedValueOnce({ cita: pair[0].text, faltan: [] })
-    .mockResolvedValueOnce({ cita: pair[1].text, faltan: [] });
-  const result = await synthesizeCluster(sources, generate);
-  expect(result.sharedFacts[0].evidence.map((p) => p.passage)).toEqual(chosen);
-  const retry = generate.mock.calls[2][0].input.messages[0].content;
-  expect(retry).not.toContain("Córdoba");
-  expect(JSON.parse(retry.split("\n").at(-1))).toEqual(pair);
-  const unsafe = vi
-    .fn()
-    .mockResolvedValueOnce(reading)
-    .mockResolvedValueOnce(rejected)
-    .mockResolvedValueOnce({
-      ...fixed,
-      hecho: { ...fixed.hecho, pasajes: [chosen[0], excluded.id] },
-    });
-  await expect(synthesizeCluster(sources, unsafe)).rejects.toThrow(
-    "Unknown recovery passage",
+  expect(sources.A.pasaje).toBe(reports[0].title);
+  expect(sources.B.pasaje).toBe(reports[1].title);
+  expect(JSON.stringify(sources)).not.toContain("Córdoba");
+  const unsafe = accepted(rejected, lead, {
+    ...proposal,
+    hechos: [{ par: 2, texto: facts[0].texto }],
+  });
+  await expect(synthesizeCluster(reports, unsafe)).rejects.toThrow(
+    "Unknown pair",
   );
 });
 it("writes context from one passage only, attributes it and verifies it independently", async () => {
-  const first =
-    "El Congreso aprobó la reforma tributaria después de cinco días de debate por las exenciones al sector rural.";
-  const reports = [
-    { ...articles[0], title: first },
-    articles[1],
-    { ...articles[2], title: "Reforma tributaria en debate" },
-  ];
-  const context = "El debate duró cinco días.";
-  const rejected = {
-    ...proposal,
-    hecho: {
-      ...facts[0],
-      texto: "El Congreso aprobó la reforma tributaria en Córdoba.",
-    },
-  };
-  const detail = "cinco días de debate";
-  const generate = (extra: string) =>
-    vi
-      .fn()
-      .mockResolvedValueOnce(reading)
-      .mockResolvedValueOnce(rejected)
-      .mockResolvedValueOnce(proposal)
-      .mockResolvedValueOnce({ detalle: extra })
-      .mockResolvedValueOnce(selections)
-      .mockResolvedValueOnce({ ...review, versiones: [detail] })
-      .mockResolvedValueOnce(verified)
-      .mockResolvedValueOnce(verified)
-      .mockResolvedValueOnce({ cita: detail, faltan: [] });
-  const run = generate(context);
+  const run = accepted(lead, proposal);
   const result = await synthesizeCluster(reports, run);
   expect(result.sharedFacts[0].text).toBe(facts[0].texto);
   expect(result.attributedClaims).toMatchObject([
     {
-      source: articles[0].name,
-      sourceUrl: articles[0].url,
+      source: articles[2].name,
+      sourceUrl: articles[2].url,
       claim: context,
       kind: "dato",
-      evidence: { passage: 1 },
+      evidence: { passage: 4 },
     },
   ]);
-  expect(run.mock.calls[3][0].stage).toBe("context");
-  const payload = JSON.parse(
-    run.mock.calls[3][0].input.messages[0].content.split("\n").at(-1),
-  );
-  expect(payload).toEqual({ hecho: facts[0].texto, pasaje: first });
   const proofBody = JSON.parse(
     run.mock.calls.at(-1)![0].input.messages[0].content.split("\n").at(-1),
   );
-  expect(proofBody).toEqual({ texto: context, vocero: "", pasaje: first });
+  expect(proofBody).toEqual({ texto: context, vocero: "", pasaje: context });
+  const bad = {
+    ...proposal,
+    versiones: [{ ...proposal.versiones[0], texto: "El debate duró 85 días." }],
+  };
   await expect(
-    synthesizeCluster(reports, generate("El debate duró 85 días.")),
-  ).rejects.toThrow("Unsupported quantity");
+    synthesizeCluster(reports, accepted(lead, bad, bad)),
+  ).rejects.toThrow("Insufficient context");
 });
-it("reviews the last outlet of a long list against its own heading", async () => {
+it("reviews each last outlet against its own visible excerpt with all titles available for conflicts", async () => {
   const notes = Array.from({ length: 7 }, (_, i) => ({
     ...articles[0],
     source_id: String(i),
@@ -1565,7 +1583,7 @@ it("reviews the last outlet of a long list against its own heading", async () =>
     enfoques: notes.map((a, i) => ({
       ...fichas[0],
       nota: i + 1,
-      apoyo: a.title,
+      apoyo: a.title.slice(3),
     })),
   };
   const generate = vi
@@ -1578,26 +1596,19 @@ it("reviews the last outlet of a long list against its own heading", async () =>
   const batch = JSON.parse(
     generate.mock.calls[1][0].input.messages[0].content.split("\n").at(-2),
   );
-  expect(batch.enfoques.map((x: { titulo: string }) => x.titulo)).toEqual(
-    notes.slice(5).map((a) => a.title),
+  expect(batch.enfoques.map((x: { evidencia: string }) => x.evidencia)).toEqual(
+    notes.slice(5).map((a) => a.title.slice(3)),
   );
-  expect(batch.otrosTitulos).toEqual(notes.slice(0, 5).map((a) => a.title));
+  expect(batch.otrosTitulos).toEqual(notes.map((a) => a.title));
 });
 it("allows one editorial repair and rechecks the whole draft", async () => {
-  const generate = vi
-    .fn()
-    .mockResolvedValueOnce(reading)
-    .mockResolvedValueOnce("invalid")
-    .mockResolvedValueOnce(proposal)
-    .mockResolvedValueOnce(selections)
-    .mockResolvedValueOnce(review)
-    .mockResolvedValue(verified);
+  const generate = accepted(lead, "invalid", proposal);
   const retry = vi.fn();
   await expect(
-    synthesizeCluster(articles, generate, retry),
+    synthesizeCluster(reports, generate, retry),
   ).resolves.toMatchObject({ headline: draft.titular });
   expect(retry).toHaveBeenCalledWith("Invalid JSON");
-  expect(generate).toHaveBeenCalledTimes(7);
+  expect(generate).toHaveBeenCalledTimes(10);
   const fail = vi.fn().mockResolvedValue({});
   await expect(synthesizeCluster(articles, fail)).rejects.toThrow();
   expect(fail).toHaveBeenCalledTimes(2);

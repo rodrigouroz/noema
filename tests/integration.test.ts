@@ -19,7 +19,9 @@ const articles = urls.map(
   (url, i) =>
     "<item><title>El Senado aprueba la reforma tributaria " +
     (i + 1) +
-    "</title><link>" +
+    "</title><description>La reforma tributaria modifica el sistema de impuestos a las empresas del sector " +
+    (i + 1) +
+    "</description><link>" +
     url +
     "</link></item>",
 );
@@ -65,7 +67,7 @@ const run = vi.fn(
           input,
           3,
           "Reforma tributaria aprobada",
-          "El Senado aprobó la reforma tributaria.",
+          "El Senado aprueba la reforma tributaria.",
           1,
         ),
 );
@@ -94,7 +96,7 @@ it("runs cron, deduplicates, groups distinct outlets, synthesizes and respects p
   });
   await runPipeline(aiEnv, Date.now() + 60000);
   expect(fetcher).toHaveBeenCalledTimes(23);
-  expect(run).toHaveBeenCalledTimes(11);
+  expect(run).toHaveBeenCalledTimes(13);
   expect(run).toHaveBeenCalledWith(
     EDITORIAL.reviewer,
     expect.objectContaining({
@@ -118,7 +120,7 @@ it("separates feeds and returns attributed detail", async () => {
     {
       source_count: 3,
       canonical_headline: "Reforma tributaria aprobada",
-      summary: "El Senado aprobó la reforma tributaria.",
+      summary: "El Senado aprueba la reforma tributaria.",
       sources: expect.arrayContaining(["Clarín", "La Nación", "Infobae AR"]),
     },
   ]);
@@ -130,13 +132,14 @@ it("separates feeds and returns attributed detail", async () => {
   const story = await (await api("stories/" + stories[0].id)).json<any>();
   expect(stories[0]).not.toHaveProperty("revision");
   expect(story).not.toHaveProperty("revision");
-  expect(story.sharedFacts[0].urls.sort()).toEqual([...urls].sort());
+  expect(story.sharedFacts[0].urls).toHaveLength(2);
+  expect(urls).toEqual(expect.arrayContaining(story.sharedFacts[0].urls));
   expect(story.articles).toHaveLength(3);
   expect(story.articles[0]).toMatchObject({
     headline_tone: "cifras",
     focus: "Destaca la aprobación.",
   });
-  expect(story.sharedFacts[0].evidence).toHaveLength(3);
+  expect(story.sharedFacts[0].evidence).toHaveLength(2);
 });
 it("counts one vote per voter and enforces Turnstile", async () => {
   const id = await env.DB.prepare("SELECT id FROM clusters LIMIT 1").first(
