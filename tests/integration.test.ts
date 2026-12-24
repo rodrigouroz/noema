@@ -1,3 +1,4 @@
+import { fakeVectorize } from "./vectorize";
 import { getPlatformProxy } from "wrangler";
 import { readFileSync } from "node:fs";
 import { beforeAll, afterAll, it, expect, vi } from "vitest";
@@ -27,6 +28,20 @@ beforeAll(async () => {
     "utf8",
   )
     .trim()
+    .split(/;\s*/)
+    .filter(Boolean))
+    await DB.prepare(statement).run();
+  for (const statement of readFileSync(
+    "migrations/0003_embedding_version.sql",
+    "utf8",
+  )
+    .split(/;\s*/)
+    .filter(Boolean))
+    await DB.prepare(statement).run();
+  for (const statement of readFileSync(
+    "migrations/0004_article_embedding.sql",
+    "utf8",
+  )
     .split(/;\s*/)
     .filter(Boolean))
     await DB.prepare(statement).run();
@@ -254,11 +269,17 @@ it("hides unexpected database errors", async () => {
 });
 it("retries only unindexed articles without reassigning them", async () => {
   vi.stubGlobal("fetch", fetcher);
-  const upsert = vi.fn().mockRejectedValueOnce(Error("offline"));
+  const { upsert, VECTORIZE, query } = fakeVectorize();
+  query.mockResolvedValue({ matches: [] });
+  upsert.mockRejectedValueOnce(Error("offline"));
   const bindings = {
     ...env,
-    AI: { run: async () => ({ data: [[1, 2]] }) } as unknown as Ai,
-    VECTORIZE: { upsert } as unknown as VectorizeIndex,
+    AI: {
+      run: async (_: string, { text }: { text: string[] }) => ({
+        data: text.map((t) => (t.includes("diplomática") ? [0, 1] : [1, 0])),
+      }),
+    } as unknown as Ai,
+    VECTORIZE,
   };
   const pending = () =>
     env.DB.prepare(
@@ -269,7 +290,8 @@ it("retries only unindexed articles without reassigning them", async () => {
   expect(await pending()).toBe(1);
   await runPipeline(bindings);
   expect(await pending()).toBe(0);
-  expect(upsert).toHaveBeenCalledTimes(5);
+  // Four initial attempts, one retry, then three replay refreshes.
+  expect(upsert).toHaveBeenCalledTimes(8);
   expect(upsert.mock.calls[4][0][0].id).toBe(upsert.mock.calls[0][0][0].id);
 });
 it("discards stale synthesis and tones after a concurrent membership change", async () => {
