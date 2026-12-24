@@ -92,6 +92,7 @@ if (live) {
       "src/prompts/contrast.ts",
       "src/prompts/account.ts",
       "src/prompts/claims.ts",
+      "src/prompts/measurements.ts",
       "src/prompts/neutral-synthesis.ts",
       "src/pipeline/deadline.ts",
       "scripts/evaluate.ts",

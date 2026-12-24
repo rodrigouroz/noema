@@ -221,6 +221,55 @@ it("opens exact quotes on demand alongside their own original URLs", async () =>
     "«Se mantiene la bonificación»",
   );
 });
+it("keeps the sources when a title omits just the article and shows the precise name and period links", async () => {
+  history.replaceState(null, "", "/hecho/a");
+  const fact = detail.sharedFacts[0],
+    v = detail.attributedClaims[0];
+  api.mockResolvedValueOnce(
+    json({
+      ...detail,
+      canonical_headline: "Depósitos superaron el piso previsto",
+      sharedFacts: [
+        {
+          ...fact,
+          text: "Los depósitos superaron el piso previsto.",
+          evidence: [
+            {
+              ...fact.evidence[0],
+              aliasContext: {
+                field: "extracto",
+                value: "BCR",
+                passage: 4,
+                phrase: "Banco de Crédito Regional (BCR)",
+              },
+            },
+            fact.evidence[1],
+          ],
+        },
+      ],
+      attributedClaims: [
+        {
+          ...v,
+          evidence: {
+            ...v.evidence,
+            context: { role: "period", phrase: "2026" },
+            quote: "La actualización se mantuvo",
+          },
+        },
+      ],
+    }),
+  );
+  render(<App />);
+  expect(await screen.findByText("Fuentes del hecho")).toBeTruthy();
+  expect(
+    screen.queryByText("Los depósitos superaron el piso previsto."),
+  ).toBeNull();
+  expect(screen.getByText(/con equivalencia «BCR»/)).toBeTruthy();
+  expect(
+    screen.getByText(/Período en la frase anterior de la misma nota · «2026»/),
+  ).toBeTruthy();
+  expect(document.querySelectorAll(".citations a")).toHaveLength(2);
+});
 it("shows both the extract and its supporting title as a single citation", async () => {
   history.replaceState(null, "", "/hecho/a");
   api.mockResolvedValueOnce(

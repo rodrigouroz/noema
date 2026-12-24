@@ -5,9 +5,19 @@ import {
   readClaims,
   readPlan,
   type Claim,
+  type SelectionAudit,
+  documentedNames,
 } from "../src/prompts/claims";
 import {
+  coordinates,
+  incompatible,
+  verifyMeasurement,
+  periodReference,
+} from "../src/prompts/measurements";
+import {
   readAccount,
+  accountPrompt,
+  focusChoices,
   readLead,
   visibleSupport,
   restatesHeadline,
@@ -17,10 +27,13 @@ import {
   figureSpans,
   forecast,
   prepareEvidence,
+  passage,
   repeatedLead,
   type Passage,
 } from "../src/prompts/evidence";
 import {
+  verifyEdition,
+  originalQuote,
   validateNarrative,
   validateSynthesisOutput,
 } from "../src/prompts/neutral-synthesis";
@@ -580,4 +593,719 @@ it("keeps dates unknown on private fragments and mandatory for the live pipeline
   );
   const candidate = validateSynthesisOutput(draft, input, "undated-fragments");
   expect(candidate.articles.every((a) => a.published_at === null)).toBe(true);
+});
+
+it("rejects a monthly flow against an annual one, retaining the full year and the reason", () => {
+  const input = prepareEvidence(
+    articles(
+      "El Banco compró US$ 613 millones en lo que va de diciembre.",
+      "En todo 2026 el Banco acumuló más de US$ 17.000 millones en el mercado.",
+    ),
+  );
+  const logs: SelectionAudit[] = [];
+  const claims = readClaims(
+    {
+      lecturas: [
+        [
+          1,
+          1,
+          "El Banco",
+          "compró",
+          "US$ 613 millones",
+          "en lo que va de diciembre",
+          "hecho",
+          "",
+        ],
+        [
+          2,
+          2,
+          "el Banco",
+          "acumuló",
+          "más de US$ 17.000 millones",
+          "En todo 2026",
+          "hecho",
+          "en el mercado",
+        ],
+      ],
+    },
+    input,
+    input.notes,
+    0,
+    logs,
+  );
+  expect(claims[0].measure).toMatchObject({
+    kind: "flujo",
+    span: "mes",
+    month: "diciembre",
+  });
+  expect(claims[1].measure).toMatchObject({
+    kind: "flujo",
+    span: "ano",
+    year: "2026",
+  });
+  expect(() =>
+    readPlan(
+      { coinciden: [[1, 2]], contexto: [], diferencias: [] },
+      input,
+      claims,
+      logs,
+    ),
+  ).toThrow("No independent relation");
+  expect(logs).toContainEqual(
+    expect.objectContaining({
+      step: "pair",
+      status: "excluded",
+      reason: "Different period",
+      passage: 1,
+      other: 2,
+    }),
+  );
+  expect(() =>
+    verifyMeasurement(
+      "El Banco acumuló más de US$ 17.000 millones.",
+      claims[1],
+    ),
+  ).toThrow("Lost measurement year");
+  expect(() =>
+    verifyMeasurement(
+      "El Banco acumuló más de US$ 17.000 millones en todo 2026.",
+      claims[1],
+    ),
+  ).not.toThrow();
+  expect(() =>
+    verifyMeasurement(
+      "El Banco compró US$ 613 millones en lo que va de noviembre.",
+      claims[0],
+    ),
+  ).toThrow("Lost measurement month");
+  expect(() =>
+    verifyMeasurement(
+      "El Banco compró US$ 613 millones en diciembre.",
+      claims[0],
+    ),
+  ).toThrow("Lost partial period");
+});
+it("separates units, roles, stock, target, change, basis, bounds and reporting cutoffs", () => {
+  const x = row({
+    actor: "Ministerio de Salud",
+    action: "compró",
+    object: "US$ 44 millones",
+    time: "el 12 de marzo de 2026",
+    figures: ["US$ 44 millones"],
+  });
+  expect(incompatible(x, { ...x, time: "el 13 de marzo de 2026" })).toBe(
+    "Different cutoff",
+  );
+  expect(incompatible(x, { ...x, time: "el 12 de marzo de 2025" })).toBe(
+    "Different year",
+  );
+  expect(incompatible(x, { ...x, actor: "Ministerio de Cultura" })).toBe(
+    "Different actor",
+  );
+  expect(incompatible(x, { ...x, scope: "por proyecto" })).toBe(
+    "Different unit scope",
+  );
+  expect(incompatible(x, { ...x, figures: ["más de US$ 44 millones"] })).toBe(
+    "Different amount or limit",
+  );
+  expect(incompatible(x, { ...x, time: "" })).toBe("Missing period");
+  const stock = {
+    ...x,
+    actor: "Las reservas",
+    action: "cerraron",
+    object: "en US$ 44 millones",
+  };
+  expect(incompatible(x, stock)).toBe("Different magnitude");
+  expect(incompatible(stock, { ...stock, action: "superaron" })).toBe(
+    "Different comparator",
+  );
+  expect(() =>
+    verifyMeasurement("Las reservas cerraron en US$ 44 millones.", {
+      ...stock,
+      action: "superaron",
+    }),
+  ).toThrow("Lost threshold");
+  expect(() =>
+    verifyMeasurement(
+      "El Ministerio compró US$ 44 millones por proyecto el 12 de marzo de 2026.",
+      x,
+    ),
+  ).toThrow("unit scope");
+  const goal = {
+    ...x,
+    action: "definió",
+    object: "una meta de compras de US$ 44 millones para 2026",
+    time: "a fines de 2025",
+  };
+  expect(coordinates(goal)).toMatchObject({
+    year: "2026",
+    cutoff: "a fines de 2025",
+    kind: "meta",
+  });
+  expect(() =>
+    verifyMeasurement(
+      "El Ministerio de Salud compró US$ 44 millones en 2026.",
+      goal,
+    ),
+  ).toThrow("Lost target");
+  const change = {
+    ...x,
+    action: "aumentó",
+    object: "un 4% interanual",
+    figures: ["4%"],
+  };
+  expect(
+    incompatible(change, { ...change, object: "un 4% intermensual" }),
+  ).toBe("Different comparison");
+  expect(
+    coordinates({ ...x, time: "", object: "USD 2025" }).year,
+  ).toBeUndefined();
+});
+it("preserves each side of a tally and orders corrections as updates, never as two unresolved results", () => {
+  const notes = articles(
+    "El Congreso aprobó el proyecto y lo convirtió en ley por 134 votos a favor, 96 en contra y 5 abstenciones.",
+    "La Cámara convirtió en ley el proyecto con 133 votos a favor, 97 en contra y 5 abstenciones.",
+  );
+  notes[1].excerpt = "La diputada rectificó su voto.";
+  const input = prepareEvidence(notes);
+  const claims = readClaims(
+    {
+      lecturas: [
+        [
+          1,
+          1,
+          "El Congreso",
+          "convirtió en ley",
+          "el proyecto",
+          "",
+          "hecho",
+          "",
+        ],
+        [2, 2, "La Cámara", "convirtió en ley", "el proyecto", "", "hecho", ""],
+        [
+          1,
+          1,
+          "El Congreso",
+          "aprobó",
+          "el proyecto",
+          "",
+          "hecho",
+          "134 votos a favor, 96 en contra y 5 abstenciones",
+        ],
+        [
+          2,
+          2,
+          "La Cámara",
+          "convirtió en ley",
+          "el proyecto",
+          "",
+          "hecho",
+          "133 votos a favor, 97 en contra y 5 abstenciones",
+        ],
+        [2, 3, "La diputada", "rectificó", "su voto", "", "hecho", ""],
+      ],
+    },
+    input,
+    input.notes,
+  );
+  const plan = readPlan(
+    {
+      coinciden: [
+        [1, 2],
+        [3, 4],
+      ],
+      contexto: [],
+      diferencias: [[3, 4, "incompatible"]],
+    },
+    input,
+    claims,
+  );
+  expect(plan.coinciden).toEqual([[1, 2]]);
+  expect(plan.diferencias).toEqual([[3, 4, "actualizacion"]]);
+  expect(plan.required?.map((c) => c.kind)).toEqual([
+    "recuento",
+    "recuento",
+    "rectificacion",
+    "resultado",
+  ]);
+  expect(() =>
+    verifyMeasurement(
+      "Hubo 97 votos a favor, 133 en contra y 5 abstenciones.",
+      claims[3],
+    ),
+  ).toThrow("Tally position");
+});
+it("uses only a documented name from the same article and leaves unnamed actors absent", () => {
+  const a = articles(
+    "La Cámara convirtió en ley el Régimen de Desarrollo Regional.",
+    "La Cámara aprobó el RDR.",
+  );
+  a[0].excerpt =
+    "El Congreso sancionó el Régimen de Desarrollo Regional (“RDR”). Se aprobó definitivamente el proyecto.";
+  const input = prepareEvidence(a);
+  const links = documentedNames(input, input.passages[0]);
+  expect(links).toEqual([
+    {
+      passage: 2,
+      field: "extracto",
+      role: "alias",
+      phrase: "Régimen de Desarrollo Regional (“RDR”)",
+      value: "RDR",
+    },
+  ]);
+  const audit: SelectionAudit[] = [];
+  const claims = readClaims(
+    {
+      lecturas: [
+        [
+          1,
+          1,
+          "La Cámara",
+          "convirtió en ley",
+          "el Régimen de Desarrollo Regional",
+          "",
+          "hecho",
+          "",
+        ],
+        [1, 3, "", "Se aprobó definitivamente", "el proyecto", "", "hecho", ""],
+        [2, 4, "La Cámara", "aprobó", "el RDR", "", "hecho", ""],
+      ],
+    },
+    input,
+    input.notes,
+    0,
+    audit,
+  );
+  expect(claims[1].actor).toBe("");
+  expect(audit).toContainEqual(
+    expect.objectContaining({
+      status: "missing",
+      passage: 3,
+      reason: "No explicit actor",
+    }),
+  );
+  expect(audit).toContainEqual(
+    expect.objectContaining({
+      status: "missing",
+      passage: 2,
+      reason: "Passage not extracted",
+    }),
+  );
+  expect(documentedNames(input, { ...input.passages[0], note: 2 })).toEqual([]);
+  const lead = {
+    titular: "La Cámara aprobó el RDR",
+    hechos: [{ texto: "La Cámara aprobó el RDR.", pasajes: [1, 4] }],
+    versiones: [],
+    enfoques: [],
+  };
+  const verified = validateNarrative(lead, input);
+  expect(verified.sharedFacts[0].evidence[0].aliasContext).toEqual(links[0]);
+  a[0].excerpt = "";
+  expect(() =>
+    validateNarrative(
+      { ...lead, hechos: [{ ...lead.hechos[0], pasajes: [1, 2] }] },
+      prepareEvidence(a),
+    ),
+  ).toThrow("Unsupported name");
+});
+it("logs exact links and omissions and blocks importing a figure from the previous sentence", async () => {
+  const a = articles("El informe se difundió", "La agencia publicó su informe");
+  a[0].excerpt =
+    "Las reservas de la entidad superaron los US$ 50 millones. Según el informe, cerraron en US$ 51 millones. El organismo terminó 2026 con compras de divisas. La entidad acumuló más de US$ 18 millones en el mercado.";
+  const input = prepareEvidence(a);
+  const audit: SelectionAudit[] = [];
+  const claims = readClaims(
+    {
+      lecturas: [
+        [
+          1,
+          3,
+          "Las reservas de la entidad",
+          "cerraron",
+          "en US$ 51 millones",
+          "",
+          "hecho",
+          "",
+        ],
+        [
+          1,
+          5,
+          "La entidad",
+          "acumuló",
+          "más de US$ 18 millones",
+          "",
+          "hecho",
+          "en el mercado",
+        ],
+        [1, 3, "El banco", "cerraron", "en US$ 51 millones", "", "hecho", ""],
+      ],
+    },
+    input,
+    input.notes.slice(0, 1),
+    0,
+    audit,
+  );
+  expect(audit).toContainEqual(
+    expect.objectContaining({
+      status: "linked",
+      reason: "actor",
+      passage: 3,
+      other: 2,
+    }),
+  );
+  expect(audit).toContainEqual(
+    expect.objectContaining({
+      status: "excluded",
+      reason: "Nonliteral actor",
+      passage: 3,
+    }),
+  );
+  expect(claims[1].measure?.year).toBe("2026");
+  expect(
+    periodReference(
+      input.passages[4],
+      { ...input.passages[3], note: 2 },
+      "acumuló",
+      "",
+    ),
+  ).toBeUndefined();
+  const v = {
+    tipo: "dato" as const,
+    texto: "La entidad acumuló más de US$ 18 millones en 2026.",
+    pasaje: 5,
+    vocero: "",
+    antecedente: { pasaje: 4, funcion: "period" as const, dato: "2026" },
+  };
+  const draft = {
+    titular: "El informe se difundió",
+    hechos: [{ texto: "El informe se difundió.", pasajes: [1, 6] }],
+    versiones: [v],
+    enfoques: [],
+  };
+  const make = (change: Partial<typeof v>) => ({
+    ...draft,
+    versiones: [{ ...v, ...change }],
+  });
+  const output = validateNarrative(draft, input);
+  expect(output.attributedClaims[0].evidence).toMatchObject({
+    context: { passage: 4, role: "period", phrase: "2026" },
+  });
+  expect(() =>
+    validateNarrative(make({ antecedente: undefined }), input),
+  ).toThrow("Unsupported quantity");
+  expect(() =>
+    validateNarrative(
+      make({ antecedente: { ...v.antecedente, pasaje: 2 } }),
+      input,
+    ),
+  ).toThrow("Unsupported antecedent");
+  expect(() =>
+    validateNarrative(
+      make({ texto: "La entidad acumuló más de US$ 50 millones en 2026." }),
+      input,
+    ),
+  ).toThrow("Unsupported quantity");
+  const checks = [
+    {
+      titular: true,
+      hechos: [a[0].title, a[1].title],
+      versiones: ["La entidad acumuló"],
+      enfoques: [],
+      conflictoOmitido: false,
+    },
+    { cita: a[0].title, faltan: [] },
+    { cita: a[1].title, faltan: [] },
+    { cita: "La entidad acumuló", faltan: [] },
+  ];
+  await expect(
+    verifyEdition(draft, input, async () => checks.shift()),
+  ).rejects.toThrow("Incomplete proof #5");
+});
+it("never uses a prior obligation or a lower bound to prove a payment, nor keeps a stale alternative", () => {
+  const input = prepareEvidence(
+    articles(
+      "El Gobierno debe pagarle más de US$330 millones al FMI.",
+      "El Gobierno pagó US$ 332 millones al FMI",
+      "El Gobierno le pagó U$S 332 millones al FMI antes del feriado",
+      "El Gobierno debe pagarle más de US$330 millones al BID.",
+    ),
+  );
+  const claims = readClaims(
+    {
+      lecturas: [
+        [
+          1,
+          1,
+          "El Gobierno",
+          "debe pagarle",
+          "más de US$330 millones",
+          "",
+          "obligacion",
+          "al FMI",
+        ],
+        [
+          2,
+          2,
+          "El Gobierno",
+          "pagó",
+          "US$ 332 millones",
+          "",
+          "hecho",
+          "al FMI",
+        ],
+        [
+          3,
+          3,
+          "El Gobierno",
+          "le pagó",
+          "U$S 332 millones",
+          "",
+          "hecho",
+          "al FMI",
+        ],
+        [
+          4,
+          4,
+          "El Gobierno",
+          "debe pagarle",
+          "más de US$330 millones",
+          "",
+          "obligacion",
+          "al BID",
+        ],
+      ],
+    },
+    input,
+    input.notes,
+  );
+  claims[3].published = claims[0].published;
+  const audit: SelectionAudit[] = [];
+  const plan = readPlan(
+    {
+      coinciden: [
+        [1, 2],
+        [2, 3],
+      ],
+      contexto: [4],
+      diferencias: [[1, 2, "incierta"]],
+    },
+    input,
+    claims,
+    audit,
+  );
+  expect(plan.coinciden).toEqual([[2, 3]]);
+  expect(plan.diferencias).toEqual([]);
+  expect(plan.contexto).toEqual([4]);
+  expect(audit).toContainEqual(
+    expect.objectContaining({ reason: "Superseded by completion", passage: 1 }),
+  );
+});
+it("offers the writer only contiguous excerpts from each original", () => {
+  const notes = articles("El Concejo aprobó una excepción");
+  notes[0].excerpt =
+    "La decisión rige para su personal. La entidad invitó a las empresas a adoptar una medida similar, pero mantuvo sus servicios esenciales durante el receso de invierno en todo el territorio de la provincia.";
+  const input = prepareEvidence(notes);
+  const choices = focusChoices(input, []);
+  expect(choices[0].opciones.length).toBeGreaterThan(1);
+  for (const option of choices[0].opciones) {
+    expect(option).toHaveProperty("apoyo");
+    if ("apoyo" in option)
+      expect(input.passages[option.pasaje - 1].text).toContain(option.apoyo);
+  }
+});
+
+it("distinguishes a definitive decision before the colon from its expected effect", () => {
+  const text = "Es ley la reforma escolar: prevé beneficios para los alumnos";
+  expect(() =>
+    checkText("Es ley la reforma escolar.", sample(text), "fact"),
+  ).not.toThrow();
+  expect(() =>
+    checkText("Los alumnos recibieron beneficios.", sample(text), "fact"),
+  ).toThrow();
+});
+it("retains a long exact citation including its qualifications and the original spaces", () => {
+  const a = articles("El Concejo votó el plan");
+  const text =
+    "La Cámara aceptó los cambios introducidos en el Senado y convirtió en ley el régimen de desarrollo regional para las pequeñas empresas del sur.";
+  a[0].excerpt = text.replace("Senado y", "Senado  y");
+  const p = passage(prepareEvidence(a), 2);
+  expect(originalQuote(p, text)).toBe(a[0].excerpt.slice(0, -1));
+  expect(originalQuote(p, text.replace("sur", "norte"))).toBeUndefined();
+});
+it("prioritizes the enacted result over intermediate steps and keeps other pairs available beside mandatory context", () => {
+  const notes = articles(
+    "La Cámara convirtió en ley el Régimen de Desarrollo Regional.",
+    "Es ley el RDR: prevé beneficios para las pymes.",
+    "La Cámara dio curso al trámite de la norma.",
+  );
+  notes[0].excerpt =
+    "El Congreso sancionó el Régimen de Desarrollo Regional (“RDR”). La reforma garantiza estabilidad por 20 años.";
+  notes[1].excerpt = "Contempla estabilidad fiscal por 20 años.";
+  const input = prepareEvidence(notes);
+  const claims = readClaims(
+    {
+      lecturas: [
+        [
+          1,
+          1,
+          "La Cámara",
+          "convirtió en ley",
+          "el Régimen de Desarrollo Regional",
+          "",
+          "hecho",
+          "",
+        ],
+        [
+          1,
+          3,
+          "La reforma",
+          "garantiza",
+          "estabilidad por 20 años",
+          "",
+          "hecho",
+          "",
+        ],
+        [2, 4, "", "Es ley", "el RDR", "", "hecho", ""],
+        [
+          2,
+          5,
+          "",
+          "Contempla",
+          "estabilidad fiscal",
+          "por 20 años",
+          "hecho",
+          "",
+        ],
+        [
+          3,
+          6,
+          "La Cámara",
+          "dio curso",
+          "al trámite de la norma",
+          "",
+          "hecho",
+          "",
+        ],
+      ],
+    },
+    input,
+    input.notes,
+  );
+  const selected = readPlan(
+    { coinciden: [[2, 4]], contexto: [], diferencias: [] },
+    input,
+    claims,
+  );
+  expect(selected.coinciden).toEqual([
+    [1, 3],
+    [2, 4],
+  ]);
+  const lead = {
+    titular: "Es ley el RDR",
+    hecho: { texto: "Es ley el RDR.", pasajes: [1, 4] },
+  };
+  const prompt = accountPrompt(
+    input,
+    claims,
+    {
+      ...selected,
+      required: [1, 2, 3, 4].map((id) => ({ id, kind: "alcance" as const })),
+    },
+    lead,
+  );
+  expect(prompt).toContain('"par":2,"A":');
+  expect(() =>
+    checkText(
+      "Se contempla estabilidad fiscal por 20 años.",
+      input.passages[2],
+      "fact",
+    ),
+  ).toThrow("Unsupported measure qualifier");
+  const news = readAccount(
+    {
+      hechos: [
+        {
+          par: 2,
+          texto:
+            "El régimen establece la estabilidad por 20 años en el marco de la ley.",
+        },
+      ],
+      versiones: [],
+    },
+    claims,
+    selected,
+    lead,
+    () => {},
+  );
+  expect(news.hechos).toHaveLength(2);
+});
+it("finds an explicit past event named after the verb without counting its scheduled version", () => {
+  const notes = articles(
+    "La estación Norte del tren reabrió sus puertas.",
+    "Este lunes reabre Norte después de las obras.",
+    "Ciudad: reabrió la estación Norte del tren y aún hay obras.",
+  );
+  const input = prepareEvidence(notes);
+  const claims = readClaims(
+    {
+      lecturas: [
+        [
+          1,
+          1,
+          "La estación Norte del tren",
+          "reabrió",
+          "sus puertas",
+          "",
+          "hecho",
+          "",
+        ],
+        [2, 2, "", "reabre", "Norte", "Este lunes", "hecho", ""],
+        [3, 3, "", "reabrió", "la estación Norte del tren", "", "hecho", ""],
+      ],
+    },
+    input,
+    input.notes,
+  );
+  expect(
+    readPlan(
+      { coinciden: [[1, 2]], contexto: [], diferencias: [] },
+      input,
+      claims,
+    ).coinciden,
+  ).toEqual([[1, 3]]);
+  expect(claims[2].actor).toBe("");
+});
+it("keeps the past subjunctive in an explicit sequence distinct from a scheduled or conditional act", () => {
+  const statement = "El Concejo convalidó los cambios el 22 de agosto.";
+  expect(() =>
+    checkText(
+      statement,
+      sample(
+        "La medida es ley luego de que el Concejo convalidara los cambios el 22 de agosto.",
+      ),
+      "version",
+    ),
+  ).not.toThrow();
+  for (const s of [
+    "El Concejo convalidará los cambios el 22 de agosto.",
+    "El gobierno podría avanzar después de que el Concejo convalidara los cambios el 22 de agosto.",
+    "Se espera que el Concejo convalidara los cambios el 22 de agosto.",
+  ])
+    expect(() => checkText(statement, sample(s), "version")).toThrow();
+});
+it("links the monthly figure and its contiguous annual total only when both fit the displayed evidence", () => {
+  const quote = "La entidad compró US$ 613 millones en lo que va de diciembre";
+  const source =
+    quote + ", y acumula en todo 2026 un total de US$ 17.095 millones.";
+  const p = sample("Según el informe de la entidad, " + source);
+  expect(
+    visibleSupport(
+      p,
+      quote,
+      "Cuantifica las compras de diciembre y el acumulado del año.",
+    ),
+  ).toBe(source);
+  expect(visibleSupport(p, quote, "Cuantifica las compras de diciembre.")).toBe(
+    quote,
+  );
 });

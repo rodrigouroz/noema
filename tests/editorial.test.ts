@@ -239,8 +239,10 @@ it("caps selections without treating excess same-note claims as corroboration", 
     i === 0
       ? {
           ...a,
-          excerpt:
-            "Uno completo. Dos completos. Tres completos. Cuatro completos. Cinco completos. Seis completos.",
+          excerpt: Array.from(
+            { length: CLAIM_LIMIT + 2 },
+            (_, i) => "Dato número " + i + ".",
+          ).join(" "),
         }
       : a,
   );
@@ -259,9 +261,19 @@ it("caps selections without treating excess same-note claims as corroboration", 
   expect(claims.filter((c) => c.note === 1)).toHaveLength(CLAIM_LIMIT);
   expect(claims.filter((c) => c.note !== 1)).toHaveLength(2);
   await expect(
-    synthesizeCluster(notes, async ({ stage }) =>
-      stage === "extract" ? { lecturas } : comparison,
-    ),
+    synthesizeCluster(notes, async ({ stage, input }) => {
+      if (stage !== "extract") return comparison;
+      const selected = JSON.parse(
+        (input.messages as { content: string }[])[0].content
+          .split("\n")
+          .find((line) => line.startsWith("[{"))!,
+      ) as { note: number }[];
+      return {
+        lecturas: lecturas.filter((row) =>
+          selected.some((n) => n.note === row[0]),
+        ),
+      };
+    }),
   ).rejects.toThrow("No independent relation");
 });
 it("retains successful batches and retries only the incomplete extraction with global passage IDs", async () => {
@@ -1524,6 +1536,7 @@ it("does not let a collective review override an isolated missing detail", async
 it("repairs only from previously crossed pairs and rejects a borrowed reference", async () => {
   const rejected = {
     ...lead,
+    titular: "El Congreso aprobó la reforma en Córdoba",
     texto: "El Congreso aprobó la reforma en Córdoba.",
     nucleo: "El Congreso aprobó la reforma en Córdoba.",
   };

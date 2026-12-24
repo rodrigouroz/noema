@@ -115,6 +115,20 @@ La evaluación guarda el registro de relaciones y el cruce en `edition_evaluatio
 
 Para fragmentos de prueba sin fecha, una entrada local con `undatedFragments: true` admite `published_at: null`. La ausencia se conserva en los pasajes y el resultado. La ejecución normal exige fechas y no se debe usar la fecha de evaluación como fecha del artículo.
 
+### Candidata privada v3.1.0
+
+La extracción acepta hasta 16 relaciones por nota con el mismo presupuesto de 2200 tokens por llamada. Es un máximo, no una garantía. Las notas con al menos cinco pasajes van solas. Las más breves se agrupan de a tres como máximo. Si no hay una lectura fundamentada de cada nota, el grupo se retiene. La fecha de una nota ausente sigue siendo nula.
+
+Cada lectura conserva su pasaje original. Una definición entre paréntesis en la propia nota puede aportar una sigla o nombre alternativo. Para una versión individual puede usarse el sujeto o el período explícito de la oración anterior del mismo campo si el revisor devuelve las dos citas. La acción y las cantidades deben constar en el pasaje principal. Estos enlaces nunca crean una segunda fuente.
+
+El cruce distingue el tipo de magnitud, el período, la fecha de corte, los límites, la base de comparación y las cantidades por unidad. Un recuento rectificado requiere explicar el cambio y sus dos resultados. Cuando dos reglas tienen distinto alcance, se conserva cada condición con su fuente. El editor prioriza resultados definitivos con el mismo nombre comprobado, sin usar una aprobación como prueba posterior de ejecución.
+
+La redacción complementaria dispone de 1450 tokens y conserva los pares candidatos aunque haya varias versiones necesarias. El relato admite hasta tres hechos y ocho versiones. Las cifras de una sola fuente permanecen atribuidas. Cada medio aporta una ficha por enlace con respaldo literal. El detalle agrupa por medio y conserva las citas del titular aunque se suprima una repetición en el cuerpo.
+
+En `edition_evaluations.content.ledger`, `audit` permite seguir pérdidas en extracción, cruce, contexto, borrador y edición. El número de relación es local a una corrida. Al comparar dos versiones usá el identificador de nota, el campo y el pasaje. Los rechazos registran contadores por motivo en `pipeline_diagnostics`. Se conservan por separado los descartes del primer intento y la decisión final. La presencia de una lectura o un par en el plan no significa que haya llegado al lector. Usá `sharedFacts` y `attributedClaims` para medir el relato y `articles` para medir los enfoques.
+
+Los controles de texto y similitud no bastan para comprobar la independencia real de dos investigaciones o resolver una ambigüedad semántica. La revisión automatizada usa el mismo modelo que la redacción, con peticiones separadas. La revisión editorial de una muestra distinta sigue siendo necesaria para valorar la utilidad.
+
 ### Reproducción
 
 `npm test` incluye los negativos históricos y casos sintéticos de cable repetido, vocero, pronóstico, cifras, discrepancias, horario, pérdida de permiso de escritura, revisión obsoleta y recuperación tras fallas. No consume inferencias remotas.

@@ -15,7 +15,9 @@ export function repeatsHeadline(headline: string, text: string) {
     s.trim().replace(/\.$/u, "").replace(/\s+/gu, " ").toLowerCase();
   const title = key(headline),
     body = key(text).replace(/\b(reabrió|abrió|cerró) sus puertas$/u, "$1");
-  if (title === key(text) || title === body) return true;
+  const withoutArticle = (s: string) => s.replace(/^(?:la|las|el|los)\s+/u, "");
+  if (title === key(text) || withoutArticle(title) === withoutArticle(body))
+    return true;
   // A common short headline puts just the verb first. Keep the order
   // of every other word, including negations, roles and qualifiers.
   const [verb, ...rest] = title.split(" ");

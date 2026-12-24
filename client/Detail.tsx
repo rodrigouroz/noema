@@ -27,6 +27,12 @@ type FullStory = Story & {
       field: string;
       quote?: string;
       titleContext?: { passage: number; phrase: string };
+      aliasContext?: {
+        passage: number;
+        field: string;
+        phrase: string;
+        value: string;
+      };
     }[];
   }[];
   attributedClaims: {
@@ -34,7 +40,11 @@ type FullStory = Story & {
     claim: string;
     sourceUrl: string;
     kind: keyof typeof attribution;
-    evidence: { field: string; quote?: string };
+    evidence: {
+      field: string;
+      quote?: string;
+      context?: { role: "actor" | "time" | "period"; phrase: string };
+    };
   }[];
   articles: {
     source_id?: string;
@@ -401,24 +411,32 @@ export function Detail({ id }: { id: string }) {
                   <span className="block-note">Fuentes del titular</span>
                 ) : null}
                 <div className="citations">
-                  {evidence.map(({ url, field, titleContext }, i) => (
-                    <Fragment key={url}>
-                      {i > 0 && <span className="separator"> · </span>}
-                      <External
-                        className="src"
-                        url={url}
-                        label={
-                          outlet(url) +
-                          " (" +
-                          field +
-                          (titleContext
-                            ? " y título «" + titleContext.phrase + "»"
-                            : "") +
-                          ")"
-                        }
-                      />
-                    </Fragment>
-                  ))}
+                  {evidence.map(
+                    ({ url, field, titleContext, aliasContext }, i) => (
+                      <Fragment key={url}>
+                        {i > 0 && <span className="separator"> · </span>}
+                        <External
+                          className="src"
+                          url={url}
+                          label={
+                            outlet(url) +
+                            " (" +
+                            field +
+                            (titleContext
+                              ? " y título «" + titleContext.phrase + "»"
+                              : aliasContext
+                                ? " y " +
+                                  aliasContext.field +
+                                  " con equivalencia «" +
+                                  aliasContext.value +
+                                  "»"
+                                : "") +
+                            ")"
+                          }
+                        />
+                      </Fragment>
+                    ),
+                  )}
                 </div>
                 <Excerpts references={evidence} outlet={outlet} />
               </div>
@@ -453,6 +471,13 @@ export function Detail({ id }: { id: string }) {
                   />
                 </figcaption>
                 <p>{c.claim}</p>
+                {c.evidence.context && (
+                  <small>
+                    {c.evidence.context.role === "actor" ? "Sujeto" : "Período"}{" "}
+                    en la frase anterior de la misma nota · «
+                    {c.evidence.context.phrase}»
+                  </small>
+                )}
                 <Excerpts
                   references={[{ url: c.sourceUrl, quote: c.evidence.quote }]}
                   outlet={outlet}

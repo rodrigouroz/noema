@@ -229,7 +229,7 @@ const numberPattern =
 export function quantityLimit(prefix: string) {
   return (normalize(prefix).trimEnd() + " ")
     .match(
-      /\b((?:(?:al menos|como minimo|como maximo|a lo sumo|hasta|mas de|menos de|cerca de|alrededor de|aproximadamente|casi|en torno a|por encima de|por debajo de)\s+)+)(?:los |las |un |una |unos |unas )?$/,
+      /\b((?:(?:al menos|como minimo|como maximo|a lo sumo|hasta|mas de|menos de|cerca de|cercan[oa] a|aproximad[oa] de|alrededor de|aproximadamente|casi|en torno a|por encima de|por debajo de)\s+)+)(?:los |las |un |una |unos |unas )?$/,
     )?.[1]
     ?.trim()
     .replace(/\s+/g, " ");
@@ -253,7 +253,7 @@ export function figureSpans(text: string, spans: string[]) {
     return [text.slice(Math.max(0, start), m.index + m[0].length).trim()];
   });
 }
-function quantities(s: string) {
+export function quantities(s: string) {
   return [...s.matchAll(numberPattern)].map((m) => {
     const raw = m[0];
     const limit = quantityLimit(s.slice(0, m.index));
@@ -280,7 +280,7 @@ function quantities(s: string) {
 const uncertainty =
   /\b(previst[oa]s?|programad[oa]s?|agendad[oa]s?|podria\w*|podran|preve\w*|pronosti\w*|estima\w*|proyectan|proyecta|proyeccion\w*|permitiria\w*|habria\w*|posib\w*|eventual\w*|anticip\w*|advier\w*|espera\w*|debera\w*|seria\w*|sujeto a cambios)\b/;
 const speech =
-  /\b(dijo|dice|dicen|aclaro|aclara|afirma|afirmo|asegura|aseguro|anuncia|anuncio|advierte|advirtio|adelanto|declaro|segun|prometio|propuso|manifesto|informo|informa|sostuvo|sostiene|preve|estimo|explico|comunico|atribuyo|denuncio|indico|indica|confirmo|confirma|argumento|senalo|senala|expreso|celebro|detallo|admitio|sugirio|preciso)\b/;
+  /\b(dijo|dice|dicen|recordo|aclaro|aclara|afirma|afirmo|asegura|aseguro|anuncia|anuncio|advierte|advirtio|adelanto|declaro|segun|prometio|propuso|manifesto|informo|informa|sostuvo|sostiene|preve|estimo|explico|comunico|atribuyo|denuncio|indico|indica|confirmo|confirma|argumento|senalo|senala|expreso|celebro|detallo|admitio|sugirio|preciso)\b/;
 const negative =
   /\b(no|nunca|jamas|nego|niegan?|rechaz(?:a|an|o|aron)|desmintio|desmiente|descarto|descarta|impidio|impide|impedir|prohibio)\b/;
 function relativeTime(text: string) {
@@ -308,6 +308,20 @@ function impliesCompletion(text: string, raw: string) {
     .toLowerCase()
     .matchAll(/\b(\p{L}{4,}?)(?:ió|ó|aron|ieron)(?!\p{L})/gu)) {
     const stem = normalize(root);
+    // "después de que aprobara" is a past subjunctive. The accent in
+    // "aprobará" is decisive. A future or conditional main clause is
+    // never enough to prove completion of a subordinate action.
+    const prior = raw
+      .split(/\b(?:luego|después) de que\s+/iu)[1]
+      ?.split(/[,;:.!?]/)[0];
+    if (
+      prior &&
+      !forecast(raw) &&
+      new RegExp("\\b" + root + "(?:ara|aran|iera|ieran)(?!\\p{L})", "iu").test(
+        prior,
+      )
+    )
+      continue;
     if (
       !words(source).includes(normalize(verb)) &&
       new RegExp(
@@ -476,17 +490,16 @@ function checkScope(written: string, source: string, id: number) {
   if (record.test(written) && record.test(source)) {
     const window =
       /\b(?:en lo que va (?:del? )?|del? |durante (?:el )?|en (?:el )?)(ano|mes|semana|semestre|trimestre|temporada|20\d{2})\b/;
-    const period = window.exec(source)?.[1];
+    const baseline = source.match(
+      /\bdesde ((?:(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de |el ano )?(?:19|20)\d\d)\b/,
+    )?.[1];
+    if (baseline && !written.includes("desde " + baseline))
+      throw new EvidenceError("Lost comparison period #" + id);
+    const period = baseline ? undefined : window.exec(source)?.[1];
     if (
       period &&
       (!new RegExp("\\b" + period + "\\b").test(written) ||
         (!source.includes("historic") && written.includes("historic")))
-    )
-      throw new EvidenceError("Lost comparison period #" + id);
-    const since = source.match(/\bdesde (?:el ano )?(20\d{2}|19\d{2})\b/)?.[1];
-    if (
-      since &&
-      !new RegExp("\\bdesde (?:el ano )?" + since + "\\b").test(written)
     )
       throw new EvidenceError("Lost comparison period #" + id);
   }
@@ -616,7 +629,7 @@ export function checkHeadlineDetails(
 
 // A proper name, place or acronym in the neutral account has to occur
 // in EACH cited passage. Never assemble a name from adjacent articles.
-function namedDetails(text: string, p: Passage) {
+function namedDetails(text: string, p: Passage, identities: string[] = []) {
   const source = words(p.text);
   const title =
     "article" in p
@@ -627,7 +640,7 @@ function namedDetails(text: string, p: Passage) {
   const company = /\b(empresa|compania|firma|sociedad)\b/.test(
     normalize(p.text),
   );
-  const identity = new Set<string>();
+  const identity = new Set(identities.flatMap(words));
   if (company)
     for (const [, name] of text.matchAll(/\(([\p{L}]{3,10})\)/gu)) {
       const initials = normalize(name);
@@ -681,6 +694,8 @@ export function checkText(
   p: Passage,
   field: "fact" | "version" | "focus" | "headline",
   hasSpeaker = false,
+  identities: string[] = [],
+  linkedDate?: string,
 ) {
   const raw = p.text;
   const source = normalize(raw),
@@ -696,6 +711,7 @@ export function checkText(
   )
     throw new EvidenceError("Subjective wording #" + p.id);
   const values = quantities(raw);
+  if (linkedDate) values.push(...quantities(linkedDate));
   for (const q of quantities(text)) {
     if (!values.some((v) => sameAmount(q, v)))
       throw new EvidenceError("Unsupported quantity in " + field + " #" + p.id);
@@ -719,7 +735,15 @@ export function checkText(
       throw new EvidenceError("Speculative focus");
     return;
   }
-  if (field === "fact" || field === "version") namedDetails(text, p);
+  if (field === "fact" || field === "version") {
+    namedDetails(text, p, identities);
+    for (const [, basis] of written.matchAll(
+      /\b(interanual\w*|intermensual\w*|fiscal(?:es)?|desestacionalizad\w*|nominal\w*|brut[oa]s?|net[oa]s?|masiv[oa]s?)\b/g,
+    )) {
+      if (!words(source).some((w) => w.slice(0, 5) === basis.slice(0, 5)))
+        throw new EvidenceError("Unsupported measure qualifier #" + p.id);
+    }
+  }
   // Calendar order must be explicit. Merely naming a holiday, hearing, or
   // deadline does not place another action before or after it.
   for (const [, direction, event] of written.matchAll(
@@ -766,7 +790,7 @@ export function checkText(
       throw new EvidenceError("Unsupported date #" + p.id);
   if (
     /\b(ordeno|dispuso|aprobo|autorizo)\b/.test(written) &&
-    !/\b(orden\w*|disp\w*|aprob\w*|aprueb\w*|autoriz\w*|confirm\w*|resolv\w*|decret\w*)\b/.test(
+    !/\b(orden\w*|disp\w*|aprob\w*|aprueb\w*|autoriz\w*|confirm\w*|resolv\w*|decret\w*|convirtio en ley|sancion definitiva)\b/.test(
       source,
     )
   )
@@ -781,7 +805,7 @@ export function checkText(
   // Only use a complete leading clause if it contains all the written
   // content words. The rest cannot be used to borrow numbers or conditions.
   const leading = raw.split(
-    /,\s+(?:con|mientras|aunque|pero|según)\b|\s+y\s+(?=\p{L}+(?:ará|erá|irá|arán|erán|irán)(?!\p{L}))/iu,
+    /[:;]\s+|,\s+(?:con|mientras|aunque|pero|según)\b|\s+y\s+(?=\p{L}+(?:ará|erá|irá|arán|erán|irán)(?!\p{L}))/iu,
   )[0];
   const allInLead =
     leading !== raw &&

@@ -46,6 +46,7 @@ type Attempt = {
     pairs: number;
     differences: number;
   };
+  audit?: { step: string; status: string; reason: string; count: number }[];
   outcome: string;
   accepted?: {
     articles: number;
@@ -199,7 +200,11 @@ async function saveEvaluation(
       j.source_count,
       JSON.stringify({
         ...out,
-        ledger: { claims: ledger.claims, plan: ledger.plan },
+        ledger: {
+          claims: ledger.claims,
+          plan: ledger.plan,
+          audit: ledger.audit,
+        },
       }),
       j.cluster_id,
       j.revision,
@@ -403,6 +408,16 @@ export async function processEditions(
         (value) => {
           ledger = value;
           const { claims, plan } = value;
+          const audit: NonNullable<Attempt["audit"]> = [];
+          for (const { step, status, reason } of value.audit ?? []) {
+            const same = audit.find(
+              (a) =>
+                a.step === step && a.status === status && a.reason === reason,
+            );
+            if (same) same.count++;
+            else audit.push({ step, status, reason, count: 1 });
+          }
+          trace.audit = audit;
           const counts = new Map<number, number>();
           for (const c of claims)
             counts.set(c.note, (counts.get(c.note) ?? 0) + 1);
