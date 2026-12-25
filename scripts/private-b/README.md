@@ -12,7 +12,23 @@ node --import tsx scripts/private-b/cli.ts replay "$ENTRADAS" "$CAPTURAS"
 
 La reproducción valida el manifiesto y la huella de las entradas, consume una respuesta registrada por cada solicitud exacta y compara la decisión completa. Falla si faltan respuestas, sobran capturas, cambia el pedido o no coincide el resultado. No llama a Cloudflare. Para reproducir el control histórico usá `--phase1` al final y un manifiesto que declare `"validator": "phase1"`. Ese modo reproduce el tratamiento histórico de ARS dentro de apellidos. Sólo está disponible al reproducir.
 
-Para verificar el código sin capturas privadas, ejecutá `npm run typecheck` y `npm test -- tests/private-b.test.ts tests/private-b-ingest.test.ts`. Las pruebas usan documentos de ejemplo, un transporte simulado y respuestas locales.
+Para verificar el código sin capturas privadas, ejecutá `npm run typecheck` y `npm test -- tests/private-b.test.ts tests/private-b-ingest.test.ts tests/private-b-selection.test.ts`. Las pruebas usan documentos de ejemplo, un transporte simulado y respuestas locales.
+
+## Selector experimental B
+
+El control sigue siendo el modo predeterminado. Para reproducir fuera de línea una captura de `B-selection-1` usá el mismo conjunto de entradas y el manifiesto con `"validator": "selection"`.
+
+```sh
+node --import tsx scripts/private-b/cli.ts replay "$ENTRADAS" "$CAPTURAS_SELECCION" --selection
+```
+
+En un lote nuevo autorizado, agregá `--selection` después de `--private-flash` en el comando `run` y usá un directorio distinto al del control. Cada ejecución consume su propio presupuesto. El modo histórico `--phase1` es incompatible con `--selection`.
+
+El [pedido de selección](selection-prompts.ts) usa la frase central verificada como titular. Para leerla, mostrá esa frase una vez, con sus citas, y mantené visible la atribución de cada dato. Debajo del relato van los enfoques y enlaces agrupados por medio, incluso si se descartó el enfoque. Un campo vacío no demuestra que un medio haya omitido información.
+
+La [selección](selection.ts) revisa los respaldos antes de contar los cupos. Prioriza los datos que completan el hecho, las diferencias con voces identificadas, las consecuencias, los motivos y lo pendiente. Conserva hasta ocho detalles ordinarios. Las versiones de un desacuerdo se controlan por separado, sin consumir esos lugares. Una diferencia sin contraparte invalida la propuesta. El registro `audit` identifica descartes, referencias, función y posición de los aportes evaluados. `rounds` y `retries` conservan intentos y motivos de reparación.
+
+Los pasajes cercanos sirven para detectar restricciones y antecedentes. No sustituyen una cita ni se agregan después de la revisión semántica en este modo. Los controles de solapamiento textual, cifras, modalidad y fechas son parciales. Revisá en particular la independencia de los partes citados, los verbos en presente que anuncian hechos futuros y la correspondencia de una cifra con su universo, período y unidad.
 
 ## Preparar las entradas
 

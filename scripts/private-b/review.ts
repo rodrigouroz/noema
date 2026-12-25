@@ -62,13 +62,17 @@ export function verifyAttribution(
       return "Se atribuye un contacto directo sin respaldo con " + name;
   }
 }
-export type Mode = "current" | "phase1";
+export type Mode = "current" | "phase1" | "selection";
 export async function evaluate(
   ev: Evidence,
   generate: GenerateB,
   mode: Mode = "current",
 ) {
-  return finalize(await structured(ev, generate), ev, mode);
+  return finalize(
+    await structured(ev, generate, mode === "selection"),
+    ev,
+    mode,
+  );
 }
 export function finalize(result: Ledger, ev: Evidence, mode: Mode = "current") {
   if (!("edition" in result)) return result;
@@ -103,7 +107,8 @@ export function finalize(result: Ledger, ev: Evidence, mode: Mode = "current") {
           .split(" ")
           .filter((x) => x.length >= 4 && has(p.text, x)).length >= 2,
     );
-    if (beside && group.length < 3) {
+    // Selection must never append a citation after the semantic check.
+    if (mode !== "selection" && beside && group.length < 3) {
       const p = passage(ev, beside.id);
       keep.push([
         ...group,
@@ -130,6 +135,23 @@ export function finalize(result: Ledger, ev: Evidence, mode: Mode = "current") {
       .join(" ");
     const issue = verifyAttribution(f.text, sources, excerpt);
     if (issue) return reject(issue);
+  }
+  if (mode === "selection") {
+    for (const m of edition.media) {
+      if (!m.focus) continue;
+      const error = verifyAttribution(
+        m.focus,
+        sources,
+        m.evidence.map((e) => e.quote).join(" "),
+      );
+      if (error) {
+        checks.push({ type: "enfoque omitido", source: m.name, reason: error });
+        m.focus = null;
+        m.evidence = [];
+      }
+    }
+    if (edition.media.filter((m) => m.focus).length < 2)
+      return reject("Faltan enfoques con atribución verificada");
   }
   return { ...result, edition, checks };
 }

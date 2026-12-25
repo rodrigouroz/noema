@@ -15,7 +15,7 @@ import { replay, session, provider, cost, type Capture } from "./provider";
 import { hash } from "./transport";
 
 const usage =
-  "tsx scripts/private-b/cli.ts discover NEW_DIR SOURCE... | collect INPUT NEW_DIR | run INPUT NEW_DIR --private-flash | replay INPUT RUN_DIR [--phase1]";
+  "tsx scripts/private-b/cli.ts discover NEW_DIR SOURCE... | collect INPUT NEW_DIR | run INPUT NEW_DIR --private-flash [--selection] | replay INPUT RUN_DIR [--phase1|--selection]";
 const [command, src, dest, ...rest] = process.argv.slice(2);
 const root = fs.realpathSync(fileURLToPath(new URL("../../", import.meta.url)));
 const parse = (file: string) => {
@@ -58,18 +58,19 @@ async function experiment() {
   const live = command === "run";
   // Historical validation is exclusively for offline reproductions. A capture
   // directory must explicitly agree on the validator, even on identical data.
-  const legacy = !live && rest.length === 1 && rest[0] === "--phase1";
-  if (
-    live
-      ? rest.length !== 1 || rest[0] !== "--private-flash"
-      : rest.length && !legacy
-  )
+  if (live && rest[0] !== "--private-flash") throw Error(usage);
+  const flags = live ? rest.slice(1) : rest;
+  const legacy = !live && flags[0] === "--phase1";
+  const selection = flags[0] === "--selection";
+  if (flags.length > 1 || (flags.length && !legacy && !selection))
     throw Error(usage);
+  const mode = selection ? "selection" : legacy ? "phase1" : "current";
   const groups = load(src);
   const write = live ? output(dest) : undefined;
   const config = {
     ...trialConfig,
     ...(legacy ? { validator: "phase1" } : {}),
+    ...(selection ? { version: "B-selection-1", validator: mode } : {}),
     digest: hash(JSON.stringify(groups)),
   };
   if (write) write("manifest.json", config);
@@ -98,7 +99,7 @@ async function experiment() {
           spent += cost(row);
         }, Date.now() + trialConfig.timeLimit);
         try {
-          const { result, ms } = await trial(group, arm, run);
+          const { result, ms } = await trial(group, arm, run, mode);
           write(name, { inputHash, result, ms, captures });
         } catch (error) {
           write(name + ".incomplete", { inputHash, captures });
@@ -112,12 +113,7 @@ async function experiment() {
         const stored = parse(path.join(dest, name));
         assert.equal(stored.inputHash, inputHash);
         const r = replay(stored.captures);
-        const { result } = await trial(
-          group,
-          arm,
-          r.generate,
-          legacy ? "phase1" : "current",
-        );
+        const { result } = await trial(group, arm, r.generate, mode);
         r.finish();
         assert.deepEqual(JSON.parse(JSON.stringify(result)), stored.result);
       }

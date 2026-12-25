@@ -94,70 +94,81 @@ const mock =
   };
 
 describe("private B trial", () => {
-  it("replays a sealed historical rejection offline only when the validator matches", async () => {
-    const path = mkdtempSync(join(tmpdir(), "noema-offline-"));
-    try {
-      const file = (name: string, data: unknown) =>
-        writeFileSync(join(path, name), JSON.stringify(data), {
-          flag: "wx",
-          mode: 0o600,
-        });
-      const groups = [input],
-        inputHash = fingerprint(input, "rss"),
-        captures: unknown[] = [];
-      file("inputs.json", groups);
-      file("manifest.json", {
-        ...trialConfig,
-        validator: "phase1",
-        digest: hash(JSON.stringify(groups)),
-      });
-      const run = mock();
-      const { result } = await trial(
-        input,
-        "rss",
-        async (request) => {
-          const output = await run(request);
-          captures.push({
-            stage: request.stage,
-            key: hash(JSON.stringify(request)),
-            output,
+  it.each(["phase1", "selection"] as const)(
+    "replays a sealed %s capture offline only when the validator matches",
+    async (mode) => {
+      const path = mkdtempSync(join(tmpdir(), "noema-offline-"));
+      try {
+        const file = (name: string, data: unknown) =>
+          writeFileSync(join(path, name), JSON.stringify(data), {
+            flag: "wx",
+            mode: 0o600,
           });
-          return output;
-        },
-        "phase1",
-      );
-      file("grupo-rss.json", { inputHash, captures, result });
-      for (const arm of ["expanded", "media"])
-        file("grupo-" + arm + ".json", { inputHash, source: "rss" });
-      const cli = (...extra: string[]) =>
-        spawnSync(
-          process.execPath,
-          [
-            "--import",
-            "tsx",
-            "scripts/private-b/cli.ts",
-            "replay",
-            join(path, "inputs.json"),
-            path,
-            ...extra,
-          ],
-          { encoding: "utf8", timeout: 8000, env: { PATH: process.env.PATH } },
+        const groups = [input],
+          inputHash = fingerprint(input, "rss"),
+          captures: unknown[] = [];
+        file("inputs.json", groups);
+        file("manifest.json", {
+          ...trialConfig,
+          ...(mode === "selection" ? { version: "B-selection-1" } : {}),
+          validator: mode,
+          digest: hash(JSON.stringify(groups)),
+        });
+        const run = mock();
+        const { result } = await trial(
+          input,
+          "rss",
+          async (request) => {
+            const output = await run(request);
+            captures.push({
+              stage: request.stage,
+              key: hash(JSON.stringify(request)),
+              output,
+            });
+            return output;
+          },
+          mode,
         );
-      const good = cli("--phase1");
-      expect(good.status).toBe(0);
-      expect(JSON.parse(good.stdout)).toMatchObject({
-        groups: 1,
-        calls: 0,
-        neurons: 0,
-        mode: "replay",
-      });
-      const failed = cli();
-      expect(failed.status).toBe(1);
-      expect(failed.stderr).not.toContain("Varsavsky");
-    } finally {
-      rmSync(path, { recursive: true, force: true });
-    }
-  }, 20000);
+        expect("edition" in result).toBe(mode === "selection");
+        file("grupo-rss.json", { inputHash, captures, result });
+        for (const arm of ["expanded", "media"])
+          file("grupo-" + arm + ".json", { inputHash, source: "rss" });
+        const cli = (...extra: string[]) =>
+          spawnSync(
+            process.execPath,
+            [
+              "--import",
+              "tsx",
+              "scripts/private-b/cli.ts",
+              "replay",
+              join(path, "inputs.json"),
+              path,
+              ...extra,
+            ],
+            {
+              encoding: "utf8",
+              timeout: 8000,
+              env: { PATH: process.env.PATH },
+            },
+          );
+        const good = cli("--" + mode);
+        expect(good.status).toBe(0);
+        expect(JSON.parse(good.stdout)).toMatchObject({
+          groups: 1,
+          calls: 0,
+          neurons: 0,
+          mode: "replay",
+        });
+        const failed = cli();
+        expect(failed.status).toBe(1);
+        expect(failed.stderr).not.toContain("Varsavsky");
+        expect(cli("--phase1", "--selection").status).toBe(1);
+      } finally {
+        rmSync(path, { recursive: true, force: true });
+      }
+    },
+    20000,
+  );
   it("anchors statements to their own outlet and preserves both source links", async () => {
     const { result } = await trial(input, "rss", mock());
     if (!("edition" in result)) throw Error(result.reason);

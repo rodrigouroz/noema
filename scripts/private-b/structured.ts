@@ -12,6 +12,16 @@ import {
   isTransient,
 } from "../../src/prompts/neutral-synthesis";
 import * as prompts from "./prompts";
+import * as selectionPrompts from "./selection-prompts";
+import {
+  contextFor,
+  precisionIssue,
+  prioritize,
+  roleOf,
+  sharedText,
+  warnings,
+  type Candidate,
+} from "./selection";
 import { suspicious } from "./article";
 
 const { extractor: model } = EDITORIAL;
@@ -33,7 +43,7 @@ export type RequestB = {
 };
 export type GenerateB = (request: RequestB) => Promise<unknown>;
 type JsonObject = Record<string, unknown>;
-type Fact = { kind: string; text: string; refs: number[][] };
+type Fact = Candidate;
 type Focus = { m: number; text: string; refs: number[] };
 type Proposal = { headline: string; facts: Fact[]; focuses: Focus[] };
 type Audit = JsonObject[];
@@ -208,9 +218,10 @@ const invoke = async (
   stage: Stage,
   data: unknown,
   hint?: unknown,
+  selection = false,
 ) => {
   const prompt =
-    prompts[stage] +
+    (selection ? selectionPrompts : prompts)[stage] +
     "\nDATOS\n" +
     JSON.stringify(data) +
     (hint
@@ -286,10 +297,18 @@ function checkParts(
   raw: JsonObject,
   frames: JsonObject | undefined,
   audit: Audit,
+  selection = false,
 ): Proposal {
   const { ev, outlets } = data;
   if (raw?.insuficiente)
     fail("Material insuficiente: " + String(raw.insuficiente).slice(0, 180));
+  // One validated sentence serves as headline and core in the private selector.
+  if (
+    selection &&
+    Array.isArray(raw.nucleo) &&
+    typeof raw.nucleo[1] === "string"
+  )
+    raw.titulo = raw.nucleo[1].trim().replace(/\.$/, "");
   if (
     !str(raw?.titulo, 155) ||
     !Array.isArray(raw?.nucleo) ||
@@ -297,30 +316,36 @@ function checkParts(
     !raw.datos.length ||
     raw.datos.length > 18
   )
-    fail("Se requiere titulo, nucleo y de 1 a 5 datos");
+    fail(
+      selection
+        ? "Se requiere núcleo breve y datos con referencias y función"
+        : "Se requiere titulo, nucleo y de 1 a 5 datos",
+    );
   const facts: Fact[] = [];
   const rows: unknown[][] = raw.datos.map((row) =>
     Array.isArray(row) ? row : [],
   );
   const conflicts = rows.filter((r) => r?.[0] === "diferencia");
-  const extra = rows
-    .filter(
-      ([kind, text, refs]) =>
-        kind !== "diferencia" &&
-        !conflicts.some(
-          ([, version, other]) =>
-            Array.isArray(other) &&
-            Array.isArray(refs) &&
-            other.some((id: number) => refs.includes(id)) &&
-            str(text) &&
-            str(version) &&
-            quantities(text).some((q) =>
-              quantities(version).some((cq) => cq.number === q.number),
+  const extra = selection
+    ? []
+    : rows
+        .filter(
+          ([kind, text, refs]) =>
+            kind !== "diferencia" &&
+            !conflicts.some(
+              ([, version, other]) =>
+                Array.isArray(other) &&
+                Array.isArray(refs) &&
+                other.some((id: number) => refs.includes(id)) &&
+                str(text) &&
+                str(version) &&
+                quantities(text).some((q) =>
+                  quantities(version).some((cq) => cq.number === q.number),
+                ),
             ),
-        ),
-    )
-    .slice(0, Math.max(2, 5 - conflicts.length));
-  const chosen = [...extra, ...conflicts];
+        )
+        .slice(0, Math.max(2, 5 - conflicts.length));
+  const chosen = selection ? rows : [...extra, ...conflicts];
   for (const row of rows)
     if (!chosen.includes(row))
       audit.push({
@@ -362,24 +387,60 @@ function checkParts(
     }
     if (
       !Array.isArray(row) ||
-      row.length !== 3 ||
+      (row.length !== 3 && !(selection && idx > 0 && row.length === 4)) ||
       !kinds.has(row[0]) ||
       !str(row[1]) ||
       !Array.isArray(row[2])
     ) {
       if (idx === 0) fail("Núcleo mal formado");
-      audit.push({ type: "dato", idx, reason: "formato" });
+      if (selection && row?.[0] === "diferencia")
+        fail("Formato de una versión en disputa");
+      audit.push({
+        type: "dato",
+        idx,
+        ...(selection ? { row } : {}),
+        reason: "formato",
+      });
       continue;
     }
     const [kind, text, refs] = row as [string, string, unknown[]];
+    if (
+      selection &&
+      (!refs.length || refs.some((id) => !num(id) || !ev.passages[id - 1]))
+    ) {
+      if (!idx || kind === "diferencia")
+        fail("Referencia ausente o inválida en el núcleo o en una disputa");
+      audit.push({
+        type: "dato",
+        idx,
+        text,
+        refs,
+        reason: "pasaje inexistente o inválido",
+      });
+      continue;
+    }
     const kept: number[][] = [];
     for (const ids of grouped(ev, refs, text)) {
-      const reason = validateWitness(ev, ids, text);
+      const reason =
+        validateWitness(ev, ids, text) ??
+        (selection ? precisionIssue(ev, ids, text, idx === 0) : null);
       if (reason) {
-        audit.push({ type: "respaldo", idx, ids, reason });
+        audit.push({
+          type: "respaldo",
+          idx,
+          ids,
+          reason,
+          ...(selection ? { text } : {}),
+        });
         continue;
       }
-      if (kept.some((s) => !independent(ev, s, ids, text))) {
+      if (
+        kept.some(
+          (s) =>
+            !independent(ev, s, ids, text) ||
+            (selection && sharedText(ev, s, ids)),
+        )
+      ) {
         audit.push({
           type: "respaldo",
           idx,
@@ -394,13 +455,20 @@ function checkParts(
       fail("Falta el pasaje de una versión del desacuerdo");
     if (!idx && kept.length < 2)
       fail(
-        "Reducí el núcleo a lo mínimo común. Citá pasajes reales de tres medios distintos que prueben la misma frase, sin otras cifras, fechas o detalles. " +
+        (selection
+          ? "El núcleo necesita dos respaldos independientes completos. Quitá nombres, cifras, fechas o calificativos sin doble respaldo y trasladalos a datos atribuidos. "
+          : "Reducí el núcleo a lo mínimo común. Citá pasajes reales de tres medios distintos que prueben la misma frase, sin otras cifras, fechas o detalles. ") +
           JSON.stringify(audit.slice(-3)),
       );
     if (!idx && !["hecho", "version"].includes(kind))
       fail("Núcleo sin clase válida");
     if (!kept.length) {
-      audit.push({ type: "dato", idx, reason: "sin respaldo válido" });
+      audit.push({
+        type: "dato",
+        idx,
+        reason: "sin respaldo válido",
+        ...(selection ? { text, refs } : {}),
+      });
       continue;
     }
     const as = kind === "hecho" && kept.length === 1 ? "contexto" : kind;
@@ -409,9 +477,12 @@ function checkParts(
     facts.push({
       kind: as,
       text: text.trim(),
-      refs: ["diferencia", "contexto"].includes(as)
-        ? kept.slice(0, 1)
-        : kept.slice(0, 4),
+      ...(selection ? { block: idx + 1 } : {}),
+      ...(selection && idx ? { role: roleOf(row[3], as) } : {}),
+      refs:
+        !selection && ["diferencia", "contexto"].includes(as)
+          ? kept.slice(0, 1)
+          : kept.slice(0, 4),
     });
   }
   if (facts.length < 2) fail("El núcleo queda sin contexto");
@@ -423,14 +494,29 @@ function checkParts(
     const row = frames.medios.find(
       (r: unknown) => Array.isArray(r) && r[0] === outlet.m,
     );
+    const validRefs =
+      !selection ||
+      (Array.isArray(row?.[2]) &&
+        row[2].every(
+          (id: unknown) =>
+            num(id) &&
+            ev.passages[id - 1] &&
+            passage(ev, id).article.source_id === outlet.id,
+        ) &&
+        unique(row[2].map((id: number) => passage(ev, id).note)).length === 1);
     const ids =
-      row && str(row[1]) ? grouped(ev, row[2], row[1], outlet.id)[0] : null;
+      row && validRefs && str(row[1])
+        ? grouped(ev, row[2], row[1], outlet.id)[0]
+        : null;
     const issue =
       !row || row.length !== 3 || !str(row[1], 285)
         ? "enfoque ausente"
         : intent.test(plain(row[1]))
           ? "inferencia editorial"
-          : validateWitness(ev, ids, row[1], outlet.id);
+          : !validRefs
+            ? "mezcla de notas o medio incorrecto"
+            : (validateWitness(ev, ids, row[1], outlet.id) ??
+              (selection && ids ? precisionIssue(ev, ids, row[1]) : null));
     if (issue || !ids) {
       audit.push({ type: "enfoque", m: outlet.m, reason: issue });
       continue;
@@ -440,20 +526,28 @@ function checkParts(
   if (focuses.length < 2) fail("Menos de dos medios con encuadre sustentado");
   return { headline: raw.titulo.trim(), facts, focuses };
 }
-function proofs(ev: Evidence, proposal: Proposal) {
-  const test = (kind: string, text: string, ids: number[]) => ({
+function proofs(ev: Evidence, proposal: Proposal, selection = false) {
+  const test = (kind: string, text: string, ids: number[], block?: number) => ({
     medio: shown(ev, ids[0]).source,
     clase: kind,
     frase: text,
     prueba: ids.map((i) => ev.passages[i - 1].text),
+    ...(selection
+      ? {
+          bloque: block,
+          nota: passage(ev, ids[0]).note,
+          entorno: contextFor(ev, ids),
+        }
+      : {}),
   });
   return {
     titulo: proposal.headline,
     nucleo: proposal.facts[0].text,
+    ...(selection ? { advertencias: warnings(ev) } : {}),
     pruebas: Object.fromEntries(
       [
         ...proposal.facts.flatMap((f) =>
-          f.refs.map((ids: number[]) => test(f.kind, f.text, ids)),
+          f.refs.map((ids: number[]) => test(f.kind, f.text, ids, f.block)),
         ),
         ...proposal.focuses.map((f) => test("enfoque", f.text, f.refs)),
       ].map((test, i) => ["v" + (i + 1), test]),
@@ -559,7 +653,11 @@ function sharedEdition(data: ReturnType<typeof dataFor>, v: Proposal) {
   });
   return { headline: v.headline, facts, media };
 }
-export async function structured(ev: Evidence, generate: GenerateB) {
+export async function structured(
+  ev: Evidence,
+  generate: GenerateB,
+  selection = false,
+) {
   const retries: string[] = [],
     audit: Audit = [],
     rounds: Audit = [];
@@ -578,7 +676,7 @@ export async function structured(ev: Evidence, generate: GenerateB) {
     let proposal: Proposal | undefined, verdict: JsonObject | undefined;
     try {
       const requests = await Promise.allSettled([
-        invoke(generate, "selection", data.notes, hint),
+        invoke(generate, "selection", data.notes, hint, selection),
         frames
           ? Promise.resolve(frames)
           : invoke(
@@ -586,15 +684,57 @@ export async function structured(ev: Evidence, generate: GenerateB) {
               "coverage",
               data.notes,
               hint?.error ? { error: hint.error } : undefined,
+              selection,
             ),
       ]);
       if (requests[1].status === "fulfilled") frames = requests[1].value;
       if (requests[0].status === "rejected") throw requests[0].reason;
       raw = requests[0].value;
       if (requests[1].status === "rejected") throw requests[1].reason;
-      proposal = checkParts(data, raw, frames, audit);
-      verdict = await invoke(generate, "scrutiny", proofs(data.ev, proposal));
+      proposal = checkParts(data, raw, frames, audit, selection);
+      verdict = await invoke(
+        generate,
+        "scrutiny",
+        proofs(data.ev, proposal, selection),
+        undefined,
+        selection,
+      );
       const verified = verifyParts(proposal, verdict, audit);
+      if (selection) {
+        for (const [i, fact] of verified.facts.entries()) {
+          // Single-source details keep one complete, independently verified
+          // witness. Discard alternatives only after reviewing each of them.
+          if (i && fact.kind !== "hecho" && fact.refs.length > 1) {
+            audit.push({
+              type: "alternativas",
+              block: fact.block,
+              retained: fact.refs[0],
+              skipped: fact.refs.slice(1),
+            });
+            fact.refs = fact.refs.slice(0, 1);
+          }
+        }
+        verified.facts = prioritize(verified.facts, audit, verdict.repetidos);
+        if (verified.facts.length < 2)
+          fail("Sin datos nuevos verificados además del núcleo");
+        const disputes = verified.facts.filter((t) => t.kind === "diferencia");
+        if (disputes.length === 1)
+          fail("Una sola versión no es una discrepancia");
+        if (disputes.length > 1) {
+          if (
+            disputes.some((a, i) =>
+              disputes
+                .slice(i + 1)
+                .some(
+                  (b) =>
+                    !independent(ev, a.refs[0], b.refs[0], a.text) ||
+                    sharedText(ev, a.refs[0], b.refs[0]),
+                ),
+            )
+          )
+            fail("Disputa sin medios y orígenes diferentes");
+        }
+      }
       const edition = sharedEdition(data, verified);
       rounds.push({ proposal, verdict });
       return { edition, retries, audit, rounds };
@@ -605,8 +745,11 @@ export async function structured(ev: Evidence, generate: GenerateB) {
       retries.push(reason);
       hint = {
         error: reason,
-        regla:
-          "Proponé una frase principal más breve y estrictamente ajustada a cada pasaje. Rehacé la selección sin reciclar errores.",
+        regla: selection
+          ? /conflicto|discrepancia|disputa|desacuerdo|versión/.test(reason)
+            ? "Conservá el núcleo si está probado. Separá CADA versión en su fila. Una sola nota por fila, sin mencionar a ningún otro medio. Solo son diferencias las afirmaciones excluyentes sobre la misma magnitud y corte."
+            : "Cambiá el núcleo. Usá solo el suceso común comprobable, no su explicación ni el dato discutido. Si hay un resultado pendiente, describí la actuación o la situación comprobada y explicitá lo provisional. Pasá cifras, nombres o matices de una sola nota a detalles atribuidos."
+          : "Proponé una frase principal más breve y estrictamente ajustada a cada pasaje. Rehacé la selección sin reciclar errores.",
       };
       if (/nfoque|encuadre/.test(reason) || !frames?.medios) frames = undefined;
     }
