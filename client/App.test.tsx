@@ -102,6 +102,33 @@ it("does not manufacture an epoch or request a public edition for undated review
   expect(document.querySelector("time")).toBeNull();
   expect(api).not.toHaveBeenCalled();
 });
+it("dates each attribution by article URL in Argentina, preserving undated sources", () => {
+  const timestamp = Date.UTC(2026, 11, 22, 1, 10);
+  const second = "https://ejemplo.com/otra";
+  const articles = [
+    { ...detail.articles[0], url: second, published_at: null },
+    { ...detail.articles[0], published_at: timestamp },
+  ];
+  const claims = [url, second].map((sourceUrl) => ({
+    ...detail.attributedClaims[0],
+    sourceUrl,
+    kind: "dato" as const,
+  }));
+  render(
+    <EditionContent
+      story={{ ...detail, articles, attributedClaims: claims }}
+    />,
+  );
+  const labels = document.querySelectorAll(".version figcaption");
+  expect(labels[0].textContent).toContain("Nota del 21/12/2026");
+  expect(labels[0].textContent).toContain("22:10 ART");
+  expect(labels[0].querySelector("time")?.dateTime).toBe(
+    new Date(timestamp).toISOString(),
+  );
+  expect(labels[1].textContent).toContain("Nota sin fecha informada");
+  expect(labels[1].querySelector("time")).toBeNull();
+  expect(api).not.toHaveBeenCalled();
+});
 it("syncs keyboard tabs, links and URL", async () => {
   render(<App />);
   await screen.findByText("Lluvias");

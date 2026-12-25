@@ -593,6 +593,16 @@ main {
 .version figcaption a {
   color: var(--muted-foreground);
 }
+.version .source-date {
+  display: inline-block;
+  margin-left: 0.5em;
+}
+@media (max-width: 639px) {
+  .version .source-date {
+    display: block;
+    margin: -4px 0 5px;
+  }
+}
 .version .who {
   color: var(--foreground);
   font-weight: 500;

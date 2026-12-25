@@ -217,6 +217,29 @@ function Excerpts({
     </details>
   );
 }
+// A source's publication date is not the date of the event or the cutoff
+// of a statistic. Display it as provenance right beside its own claim.
+const publicationDate = new Intl.DateTimeFormat("es-AR", {
+  timeZone: zone,
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+function SourceDate({ time }: { time: number | null | undefined }) {
+  if (time == null || !Number.isFinite(time))
+    return <span className="source-date">Nota sin fecha informada</span>;
+  return (
+    <span className="source-date">
+      Nota del{" "}
+      <time dateTime={new Date(time).toISOString()}>
+        {publicationDate.format(time)} ART
+      </time>
+    </span>
+  );
+}
 function Comparison({ articles }: { articles: FullStory["articles"] }) {
   const byOutlet = new Map<string, FullStory["articles"]>();
   for (const a of articles) {
@@ -434,6 +457,12 @@ export function EditionContent({
                   <External
                     url={c.sourceUrl}
                     label={outlet(c.sourceUrl) + " (" + c.evidence.field + ")"}
+                  />{" "}
+                  <SourceDate
+                    time={
+                      s.articles.find((a) => a.url === c.sourceUrl)
+                        ?.published_at
+                    }
                   />
                 </figcaption>
                 <p>{c.claim}</p>
