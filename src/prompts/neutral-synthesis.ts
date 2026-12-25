@@ -16,6 +16,7 @@ import {
   readAccount,
   requireContext,
   visibleSupport,
+  retainContribution,
   focusChoices,
   restatesHeadline,
   COVERAGE,
@@ -48,7 +49,7 @@ import {
   type SourceArticle,
 } from "./evidence";
 
-export const SYNTHESIS_PROMPT_VERSION = "v3.1.1";
+export const SYNTHESIS_PROMPT_VERSION = "v3.1.2";
 export const EDITORIAL = {
   extractor: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   writer: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
@@ -862,16 +863,26 @@ export type EvidenceLedger = {
   draft?: Draft;
 };
 
-function focusCards(raw: unknown, input: Evidence) {
+function focusCards(raw: unknown, input: Evidence, audit: SelectionAudit[]) {
   const rows = cards.parse(parse(raw)).fichas;
   if (rows.length !== input.articles.length)
     throw new EvidenceError("Missing coverage");
-  return rows.map(({ nota, pasaje, apoyo, enfoque }, i) => {
+  return rows.map(({ nota, pasaje, apoyo, enfoque: proposed }, i) => {
     const p = passage(input, pasaje);
     const selected = literal(p.text, apoyo);
-    const phrase = visibleSupport(p, selected, enfoque);
+    const phrase = visibleSupport(p, selected, proposed);
+    const enfoque = retainContribution(proposed, phrase);
     if (nota !== i + 1 || p.note !== nota || !phrase)
       throw new EvidenceError("Unsupported focus #" + (i + 1));
+    if (enfoque !== proposed) {
+      audit.push({
+        step: "draft",
+        status: "derived",
+        note: nota,
+        passage: pasaje,
+        reason: "Restored contribution verb from focus evidence",
+      });
+    }
     checkSentence(enfoque);
     if (
       (forecast(phrase) || pendingSchedule(phrase)) &&
@@ -1110,7 +1121,7 @@ export async function synthesizeCluster(
                   hint,
           ),
         );
-        coverage = focusCards(previous, input);
+        coverage = focusCards(previous, input, audit);
         if (
           locked &&
           coverage.some(

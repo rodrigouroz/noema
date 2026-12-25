@@ -20,6 +20,7 @@ import {
   focusChoices,
   readLead,
   visibleSupport,
+  retainContribution,
   restatesHeadline,
 } from "../src/prompts/account";
 import {
@@ -1333,6 +1334,29 @@ it("does not equate a contribution in a subperiod with the total that reached a 
       "fact",
     ),
   ).not.toThrow();
+});
+
+it("restores a dropped governing verb only for a matching subject, result and number", () => {
+  const support =
+    "Las ventas realizadas durante julio permitieron superar el objetivo anual.";
+  const proposal =
+    "Señala que las ventas de julio superaron el objetivo anual.";
+  const corrected = retainContribution(proposal, support);
+  expect(corrected).toBe(
+    "Señala que las ventas de julio permitieron superar el objetivo anual.",
+  );
+  expect(() => checkText(corrected, sample(support), "focus")).not.toThrow();
+  for (const unsafe of [
+    proposal.replace("julio", "junio"),
+    proposal.replace("superaron", "alcanzaron"),
+    proposal.replace("superaron", "superó"),
+    proposal.replace("superaron", "no superaron"),
+    proposal.replace("las ventas", "solo las ventas"),
+    proposal.replace("objetivo anual", "límite máximo"),
+  ]) {
+    expect(retainContribution(unsafe, support)).toBe(unsafe);
+    expect(() => checkText(unsafe, sample(support), "focus")).toThrow();
+  }
 });
 
 it("distinguishes continuing an existing operation from authorizing the whole operation", () => {

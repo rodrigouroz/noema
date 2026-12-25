@@ -409,6 +409,40 @@ export function visibleSupport(p: Passage, selected: string, focus: string) {
     : selected;
 }
 
+// A compressed description can drop the governing verb and imply that
+// a single contribution exceeded the full target. Restore only a literal
+// verb phrase from the visible evidence, never a newly inferred subject,
+// period or result. Ambiguous cases go through the normal rejection path.
+export function retainContribution(focus: string, support: string) {
+  const source =
+    /^([\p{L}\d ]+) ((?:permitió|permitieron|posibilitó|posibilitaron) (super|alcanz|rebas|exced|cumpl)(?:ar|er|ir)) ([\p{L}\d ]+)\.?$/u.exec(
+      support,
+    );
+  const draft =
+    /^(\p{L}+ que )([\p{L}\d ]+) ((super|alcanz|rebas|exced|cumpl)(aron|ieron|ó|ió)) ([\p{L}\d ]+)\.?$/u.exec(
+      focus,
+    );
+  if (!source || !draft || source[3] !== draft[4]) return focus;
+  if (source[2].includes("ron ") !== draft[5].endsWith("ron")) return focus;
+  if (
+    /\b(?:no|sin|nunca|solo|sol[oa]s?|exclusivamente|unicamente|apenas|ni|pero|podria\w*|habria\w*)\b/.test(
+      normalize(focus + " " + support),
+    )
+  )
+    return focus;
+  const keys = (s: string) => normalize(s).match(/[a-z]{4,}|\d+/g) ?? [];
+  const subject = keys(draft[2]),
+    before = new Set(keys(source[1]));
+  const object = new Set(keys(source[4]));
+  if (
+    subject.length < 2 ||
+    !subject.every((w) => before.has(w)) ||
+    keys(draft[6]).filter((w) => object.has(w)).length < 2
+  )
+    return focus;
+  return focus.replace(" " + draft[3] + " ", " " + source[2] + " ");
+}
+
 // Calling the original headline a "focus" does not add a comparison.
 export function restatesHeadline(focus: string, title: string) {
   const keys = (s: string) =>
