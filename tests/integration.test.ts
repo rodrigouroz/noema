@@ -112,6 +112,9 @@ it("exposes sources and stats", async () => {
   expect(data.sources).toHaveLength(14);
   expect(data.excluded).toHaveLength(3);
   expect(data.latestRun.status).toBe("ok");
+  expect(data.latestRun).not.toHaveProperty("id");
+  expect(data.latestRun).not.toHaveProperty("error_message");
+  expect(data.latestRun.synthesized_count).toBe(0);
   expect(data.promptVersion).toBe(SYNTHESIS_PROMPT_VERSION);
 });
 it("separates feeds and returns attributed detail", async () => {

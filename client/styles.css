@@ -936,6 +936,17 @@ main {
   color: var(--foreground);
   margin-bottom: 4px;
 }
+.footer-about .footer-build {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  max-width: none;
+  margin-top: 10px;
+}
+.footer-build a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .footer-links {
   display: flex;
   flex-direction: column;

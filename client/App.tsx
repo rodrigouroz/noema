@@ -35,6 +35,69 @@ async function edition() {
 }
 const normalize = (s: string) =>
   s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+function Stories({
+  rows,
+  voteButton,
+  suffix = "",
+  lead = false,
+}: {
+  rows: Row[];
+  voteButton: ReturnType<typeof useVotes>["voteButton"];
+  suffix?: string;
+  lead?: boolean;
+}) {
+  return (
+    <ol className="stories">
+      {rows.map((s, i) => (
+        <li key={s.id} className={"story" + (lead && !i ? " lead" : "")}>
+          {voteButton(s)}
+          <div className="story-body">
+            <h2>
+              <a href={"/hecho/" + encodeURIComponent(s.id) + suffix}>
+                {s.canonical_headline}
+              </a>
+            </h2>
+            {s.summary && !repeatsHeadline(s.canonical_headline, s.summary) && (
+              <p className="dek">{s.summary}</p>
+            )}
+            <Meta story={s} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const archive = () => request<{ stories: Row[] }>("stories?view=top&limit=100");
+function Archive() {
+  const { data, error, retry } = useData(archive);
+  const { voteButton, toast } = useVotes();
+  return (
+    <>
+      <section className="edition">
+        <a className="back" href="/">
+          Volver a la portada
+        </a>
+        <h1>Archivo</h1>
+      </section>
+      {error ? (
+        <Failure retry={retry} />
+      ) : !data ? (
+        <Loading />
+      ) : data.stories.length ? (
+        <Stories
+          rows={data.stories}
+          voteButton={voteButton}
+          suffix="?vista=archivo"
+        />
+      ) : (
+        <p className="state">Todavía no hay noticias publicadas.</p>
+      )}
+      {toast}
+    </>
+  );
+}
+
 function Cover() {
   const { data, error, retry } = useData(edition);
   const [few, setFew] = useState(isFew);
@@ -145,36 +208,12 @@ function Cover() {
               </section>
             ) : (
               <>
-                <ol className="stories">
-                  {rows.map((s, i) => (
-                    <li
-                      key={s.id}
-                      className={
-                        "story" + (!few && !filter && !i ? " lead" : "")
-                      }
-                    >
-                      {voteButton(s)}
-                      <div className="story-body">
-                        <h2>
-                          <a
-                            href={
-                              "/hecho/" +
-                              encodeURIComponent(s.id) +
-                              (few ? "?vista=pocos" : "")
-                            }
-                          >
-                            {s.canonical_headline}
-                          </a>
-                        </h2>
-                        {s.summary &&
-                          !repeatsHeadline(s.canonical_headline, s.summary) && (
-                            <p className="dek">{s.summary}</p>
-                          )}
-                        <Meta story={s} />
-                      </div>
-                    </li>
-                  ))}
-                </ol>
+                <Stories
+                  rows={rows}
+                  voteButton={voteButton}
+                  suffix={few ? "?vista=pocos" : ""}
+                  lead={!few && !filter}
+                />
                 {!filter && (
                   <div className="edition-close">
                     <div className="rule">
@@ -229,6 +268,32 @@ function Catalog() {
   );
 }
 const github = "https://github.com/rodrigouroz/noema";
+function BuildInfo() {
+  const version = import.meta.env.NOEMA_VERSION;
+  const commit = import.meta.env.NOEMA_COMMIT;
+  const editorial = import.meta.env.NOEMA_EDITORIAL;
+  return (
+    <p className="footer-build">
+      <span>
+        {version && commit ? (
+          <>
+            Aplicación {version} ·{" "}
+            <External
+              url={github + "/commit/" + commit}
+              label={"Ver commit " + commit.slice(0, 7) + " en GitHub"}
+              className="mono"
+            >
+              {commit.slice(0, 7)}
+            </External>
+          </>
+        ) : (
+          "Compilación local"
+        )}
+      </span>
+      {editorial && <span>Motor editorial {editorial}</span>}
+    </p>
+  );
+}
 export function App() {
   const [dark, setDark] = useState(() =>
     document.documentElement.classList.contains("dark"),
@@ -283,7 +348,13 @@ export function App() {
         </div>
       </header>
       <main id="main" tabIndex={-1} className="wrap">
-        {id ? <Detail id={id} /> : <Cover />}
+        {id ? (
+          <Detail id={id} />
+        ) : /^\/archivo\/?$/.test(location.pathname) ? (
+          <Archive />
+        ) : (
+          <Cover />
+        )}
       </main>
       <footer className="site-footer">
         <div className="wrap footer-in">
@@ -294,8 +365,10 @@ export function App() {
               muestra los hechos corroborados, las versiones atribuidas y el
               enfoque de cada medio.
             </p>
+            <BuildInfo />
           </div>
           <nav className="footer-links">
+            <a href="/archivo">Archivo</a>
             <External url={github} label="Código en GitHub · AGPL-3.0" />
             <Modal trigger="Los 14 medios">
               <Catalog />

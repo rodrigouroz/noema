@@ -23,6 +23,7 @@ const row = {
 };
 const detail = {
   status: "ready",
+  prompt_version: "v2.0.0",
   ...row,
   sharedFacts: [
     {
@@ -86,6 +87,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   api.mockClear();
+  vi.unstubAllEnvs();
 });
 it("does not manufacture an epoch or request a public edition for undated review fragments", () => {
   render(
@@ -128,6 +130,52 @@ it("dates each attribution by article URL in Argentina, preserving undated sourc
   expect(labels[1].textContent).toContain("Nota sin fecha informada");
   expect(labels[1].querySelector("time")).toBeNull();
   expect(api).not.toHaveBeenCalled();
+});
+it.each(["/", "/archivo", "/hecho/a"])(
+  "identifies the application build independently of each edition on %s",
+  async (path) => {
+    vi.stubEnv("NOEMA_VERSION", "v2026.12.25");
+    vi.stubEnv("NOEMA_COMMIT", "abc1234".padEnd(40, "0"));
+    vi.stubEnv("NOEMA_EDITORIAL", "v3.1.2");
+    history.replaceState(null, "", path);
+    render(<App />);
+    await screen.findByText(path === "/hecho/a" ? "Nuevo precio" : "Lluvias");
+    const footer = screen.getByRole("contentinfo");
+    expect(footer.textContent).toContain("Aplicación v2026.12.25 · abc1234");
+    expect(footer.textContent).toContain("Motor editorial v3.1.2");
+    expect(footer.textContent).not.toContain("v2.0.0");
+    expect(
+      footer.querySelector('a[href*="/commit/"]')?.getAttribute("href"),
+    ).toBe(
+      "https://github.com/rodrigouroz/noema/commit/" +
+        "abc1234".padEnd(40, "0"),
+    );
+  },
+);
+it("keeps local builds identifiable even when the archive is empty", async () => {
+  history.replaceState(null, "", "/archivo/");
+  api.mockResolvedValueOnce(json({ stories: [] }));
+  render(<App />);
+  await screen.findByText("Todavía no hay noticias publicadas.");
+  const footer = screen.getByRole("contentinfo");
+  expect(footer.textContent).toContain("Compilación local");
+  expect(footer.querySelector('a[href*="/commit/"]')).toBeNull();
+});
+it("only loads published editions in the archive and links back from detail", async () => {
+  history.replaceState(null, "", "/archivo");
+  const { unmount } = render(<App />);
+  expect(screen.getByRole("heading", { name: "Archivo" })).toBeTruthy();
+  const link = await screen.findByRole("link", { name: "Lluvias" });
+  expect(api.mock.calls.map(([path]) => path)).toEqual([
+    "/api/stories?view=top&limit=100",
+  ]);
+  expect(link.getAttribute("href")).toBe("/hecho/c?vista=archivo");
+  unmount();
+  history.replaceState(null, "", link.getAttribute("href")!);
+  render(<App />);
+  expect(
+    (await screen.findByText("Volver al archivo")).getAttribute("href"),
+  ).toBe("/archivo");
 });
 it("syncs keyboard tabs, links and URL", async () => {
   render(<App />);

@@ -12,6 +12,10 @@ Para probar la interfaz, ejecutá **`npm run seed:local`** antes de iniciar el s
 
 La portada pide hasta 100 hechos por pestaña actualizados en las últimas 24 horas y con al menos una nota de ese período (`edition=24h`). Sin ese parámetro se conserva la consulta histórica. Cada fila incluye `summary` (primera coincidencia o null) y `sources` (nombres únicos). La búsqueda se hace en el navegador. El tema y los votos confirmados se guardan en localStorage.
 
+El enlace `/archivo` del pie muestra hasta 100 ediciones públicas sin el filtro de 24 horas. La portada, el archivo y los detalles identifican la aplicación por la fecha del commit (`vAAAA.MM.DD`) y los primeros siete caracteres de su SHA, con enlace a GitHub. La versión del motor editorial figura por separado. Cada edición conserva su propio `prompt_version`.
+
+Vite genera el indicador y `/version.json` a partir del mismo checkout. Para desplegar, compilá desde el commit limpio que vas a servir y comprobá que `commit` en ese archivo coincida con el SHA completo de GitHub. Sin Git o con cambios pendientes se muestra «Compilación local» y los campos `version` y `commit` son nulos.
+
 Para probar el cron, iniciá el servidor con `npm run dev -- --test-scheduled` y ejecutá el siguiente comando desde otra terminal.
 
 ```sh
@@ -70,4 +74,5 @@ Ambos POST requieren JSON válido (400) de hasta 16 KiB (413). Por cada hash de 
 | GET /api/stories/:id | Hechos con referencias, versiones, titulares, enfoques y enlaces. Devuelve 404 para grupos de tres o más medios sin edición válida |
 | POST /api/stories/:id/vote | Un voto por IP y noticia. Enviá `{}` o, con Turnstile, `{"turnstileToken":"…"}` |
 | POST /api/stories/:id/report | JSON con `reason` igual a `duplicate`, `error` o `misleading` y `details` opcional de hasta 500 caracteres |
-| GET /api/sources | Catálogo, exclusiones, versión del prompt y última ejecución |
+| GET /api/sources | Catálogo, exclusiones, versión del motor y estadísticas de la última ejecución, sin identificadores ni diagnósticos internos |
+| GET /version.json | Versión de la aplicación, SHA completo del build y versión del motor editorial |

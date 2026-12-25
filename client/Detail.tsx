@@ -494,10 +494,12 @@ export function Detail({ id }: { id: string }) {
     retry,
   } = useData(useCallback(() => request<FullStory>("stories/" + id), [id]));
   const { voteButton, toast } = useVotes();
+  const archive =
+    new URLSearchParams(location.search).get("vista") === "archivo";
   const back = (
-    <a className="back" href={isFew() ? fewUrl : "/"}>
+    <a className="back" href={archive ? "/archivo" : isFew() ? fewUrl : "/"}>
       <ChevronLeft size={18} />
-      Volver a la portada
+      {archive ? "Volver al archivo" : "Volver a la portada"}
     </a>
   );
   if (

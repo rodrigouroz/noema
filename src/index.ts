@@ -34,7 +34,10 @@ app.get("/api/sources", async (c) =>
     excluded: EXCLUDED_SOURCES,
     promptVersion: SYNTHESIS_PROMPT_VERSION,
     latestRun: await c.env.DB.prepare(
-      "SELECT * FROM pipeline_runs ORDER BY started_at DESC LIMIT 1",
+      // Diagnostics may identify held or unpublished groups.
+      `SELECT started_at,finished_at,status,fetched_count,kept_count,
+        clustered_count,synthesized_count,estimated_neurons
+       FROM pipeline_runs ORDER BY started_at DESC LIMIT 1`,
     ).first(),
   }),
 );
