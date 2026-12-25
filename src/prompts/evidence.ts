@@ -689,6 +689,32 @@ function namedDetails(text: string, p: Passage, identities: string[] = []) {
     throw new EvidenceError("Unsupported name #" + p.id);
   }
 }
+// A contribution can take an accumulated total across a threshold. The
+// contribution itself need not be larger than that threshold. Keep the
+// enabling action in the account and in the description of the coverage.
+function checkExtent(written: string, source: string, id: number) {
+  const contribution =
+    /\b(?:permiti\w*|permit(?:e|en)|posibilit\w*|hicieron posible|hizo posible|(?:ayud\w*|contribuy\w*) a)\s+(?:\w+\s+){0,2}(?:superar|alcanzar|rebasar|exceder|cumplir)\b/;
+  if (
+    contribution.test(source) &&
+    /\b(?:super(?:o|aron|a|an)|alcanz(?:o|aron|a|an)|rebas(?:o|aron|a|an)|exced(?:io|ieron|e|en)|cumpl(?:io|ieron|e|en))\b/.test(
+      written,
+    ) &&
+    !contribution.test(written)
+  )
+    throw new EvidenceError("Contribution as total #" + id);
+  const permission = /\b(?:autoriz\w*|habilit\w*|permit\w*)\b/;
+  const continuation =
+    /\b(?:continuar|continuacion|continuidad|proseguir|prosecucion|seguir|reanudar|reanudacion)\b/;
+  if (
+    /\b(?:autoriz\w*|habilit\w*|permit\w*) (?:la |el )?(?:continuar|continuacion|continuidad|proseguir|prosecucion|seguir|reanudar|reanudacion)\b/.test(
+      source,
+    ) &&
+    permission.test(written) &&
+    !continuation.test(written)
+  )
+    throw new EvidenceError("Lost continuation #" + id);
+}
 export function checkText(
   text: string,
   p: Passage,
@@ -700,6 +726,7 @@ export function checkText(
   const raw = p.text;
   const source = normalize(raw),
     written = normalize(text);
+  checkExtent(written, source, p.id);
   // The reader may return long after both the feed and the scheduled run.
   // A relative date in a source is not a stable date for the edition.
   if (relativeTime(written)) throw new EvidenceError("Relative date #" + p.id);

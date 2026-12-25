@@ -1309,3 +1309,99 @@ it("links the monthly figure and its contiguous annual total only when both fit 
     quote,
   );
 });
+
+it("does not equate a contribution in a subperiod with the total that reached a target", () => {
+  const p = sample(
+    "Las ventas de julio permitieron superar el objetivo anual.",
+  );
+  for (const field of ["focus", "version", "fact"] as const) {
+    expect(() =>
+      checkText("Las ventas de julio superaron el objetivo anual.", p, field),
+    ).toThrow("Contribution as total");
+  }
+  expect(() =>
+    checkText(
+      "Explica cómo las ventas de julio permitieron superar el objetivo anual.",
+      p,
+      "focus",
+    ),
+  ).not.toThrow();
+  expect(() =>
+    checkText(
+      "Las ventas superaron el objetivo anual.",
+      sample("Las ventas superaron el objetivo anual."),
+      "fact",
+    ),
+  ).not.toThrow();
+});
+
+it("distinguishes continuing an existing operation from authorizing the whole operation", () => {
+  const p = sample("El decreto autorizó la continuación de las obras.");
+  expect(() =>
+    checkText("El decreto autorizó las obras.", p, "version"),
+  ).toThrow("Lost continuation");
+  expect(() =>
+    checkText(
+      "El decreto autorizó la continuación de las obras.",
+      p,
+      "version",
+    ),
+  ).not.toThrow();
+});
+
+it("names the source of an unattributed quotation without inventing its speaker", () => {
+  const notes = articles(
+    "El club abrió el estadio luego de las obras.",
+    "Tras los trabajos, el club abrió el estadio.",
+    "La renovación del estadio",
+  );
+  notes[2].name = "La Ciudad";
+  notes[2].excerpt = "“La obra incluyó un jardín de invierno”.";
+  const s = "El club abrió el estadio.";
+  const report = validateNarrative(
+    {
+      titular: s,
+      hechos: [{ texto: s, pasajes: [1, 2] }],
+      versiones: [
+        {
+          tipo: "dato",
+          vocero: "",
+          texto: "Según la cita, la obra incluyó un jardín de invierno.",
+          pasaje: 4,
+        },
+      ],
+      enfoques: [],
+    },
+    prepareEvidence(notes),
+  );
+  expect(report.attributedClaims[0]).toMatchObject({
+    source: "La Ciudad",
+    sourceUrl: notes[2].url,
+    claim:
+      "Según una cita publicada por La Ciudad, la obra incluyó un jardín de invierno.",
+    kind: "dato",
+  });
+});
+
+it("expands a short quote to the SAME intact sentence when another date is required", () => {
+  const a = articles("Apertura del centro de salud");
+  a[0].excerpt =
+    "El centro abrió el 14 de abril tras permanecer cerrado desde el 5 de enero. Otro centro sigue en obras.";
+  const p = passage(prepareEvidence(a), 2);
+  const fragment = "abrió el 14 de abril";
+  expect(
+    originalQuote(
+      p,
+      fragment,
+      "El centro permaneció cerrado desde el 5 de enero.",
+    ),
+  ).toBe(p.text);
+  expect(originalQuote(p, fragment, "Abrió el 14 de abril.")).toBe(fragment);
+  expect(
+    originalQuote(
+      p,
+      "Otro centro sigue en obras",
+      "El centro permaneció cerrado desde el 5 de enero.",
+    ),
+  ).toBeUndefined();
+});

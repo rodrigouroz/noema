@@ -115,7 +115,11 @@ La evaluación guarda el registro de relaciones y el cruce en `edition_evaluatio
 
 Para fragmentos de prueba sin fecha, una entrada local con `undatedFragments: true` admite `published_at: null`. La ausencia se conserva en los pasajes y el resultado. La ejecución normal exige fechas y no se debe usar la fecha de evaluación como fecha del artículo.
 
-### Candidata privada v3.1.0
+### Candidata privada v3.1.1
+
+El control de alcance distingue un aporte que permitió superar una meta del total acumulado, y una autorización para continuar de una autorización general. Una cita textual sin vocero identificado se presenta con el nombre del medio. Si la cita breve omite una fecha, cifra o salvedad relevante de la misma oración, el sistema busca el pasaje completo en el texto original. Si no puede reproducirlo de forma literal dentro del límite, solicita revisión. Esta corrección sigue en evaluación privada. Las capturas de v3.1.0 se mantienen separadas.
+
+El componente de lectura admite una previsualización local de fragmentos sin fecha y los indica como «Sin fecha informada». El detalle público mantiene sus requisitos de integridad, incluida la fecha de cada nota. Ninguna ruta acepta el contenido de una evaluación para previsualizarlo.
 
 La extracción acepta hasta 16 relaciones por nota con el mismo presupuesto de 2200 tokens por llamada. Es un máximo, no una garantía. Las notas con al menos cinco pasajes van solas. Las más breves se agrupan de a tres como máximo. Si no hay una lectura fundamentada de cada nota, el grupo se retiene. La fecha de una nota ausente sigue siendo nula.
 

@@ -48,7 +48,7 @@ import {
   type SourceArticle,
 } from "./evidence";
 
-export const SYNTHESIS_PROMPT_VERSION = "v3.1.0";
+export const SYNTHESIS_PROMPT_VERSION = "v3.1.1";
 export const EDITORIAL = {
   extractor: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   writer: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
@@ -532,9 +532,21 @@ export function validateNarrative(d: Draft, input: Evidence) {
           : forecast(v.texto)
             ? "pronostico"
             : "dato";
+    // The outlet is known from the verified article, not a speaker that
+    // the model can guess. Keep it alongside the quotation in the prose
+    // even when the reader copies a sentence without its caption.
+    const indirect = /^Según (?:la cita|el fragmento citado), /iu;
+    const attributed = indirect.test(v.texto);
+    if (attributed && (!/^[“«"]/.test(p.text) || v.vocero))
+      throw new EvidenceError("Unsupported quotation #" + p.id);
     return {
       source: v.vocero || p.article.name,
-      claim: v.texto,
+      claim: attributed
+        ? v.texto.replace(
+            indirect,
+            () => "Según una cita publicada por " + p.article.name + ", ",
+          )
+        : v.texto,
       sourceUrl: p.article.url,
       kind,
       evidence: context ? { ...cite(p), context } : cite(p),
@@ -724,7 +736,7 @@ async function isolate(
         !evidence.titulo.includes(context.phrase)))
   )
     throw new IncompleteProof(texto, id);
-  const quote = originalQuote(p, evidence.cita);
+  const quote = originalQuote(p, evidence.cita, texto);
   if (!quote) throw new IncompleteProof(texto, id);
   return quote;
 }
@@ -735,6 +747,7 @@ async function isolate(
 export function originalQuote(
   p: ReturnType<typeof passage>,
   candidate: string,
+  assertion?: string,
 ) {
   const raw =
     p.field === "título"
@@ -743,6 +756,31 @@ export function originalQuote(
         ? p.article.description
         : p.article.excerpt;
   if (!raw || !containsQuote(p.text, candidate)) return;
+  // A correct short quote for one action can omit the date, comparison
+  // or exception of a second action in this same sentence. Never borrow
+  // another sentence or trust the normalized text as a literal excerpt.
+  if (assertion && candidate !== p.text) {
+    const anchors = (s: string) =>
+      new Set(
+        normalize(s).match(/\d+(?:[.,]\d+)*|[a-z]{5,}|\b(?:no|sin)\b/g) ?? [],
+      );
+    const full = anchors(p.text),
+      excerpt = anchors(candidate);
+    const missing = [...anchors(assertion)].filter(
+      (word) => full.has(word) && !excerpt.has(word),
+    );
+    if (
+      missing.length >= 2 ||
+      missing.some((w) =>
+        /^(?:\d|no$|sin$|desde$|hasta$|fuera$|excepto$|exclu|durante$|anual$|mensual$|continu|antes$|despues$|pendiente|definitiv|aproximad)/.test(
+          w,
+        ),
+      )
+    ) {
+      if (p.text.length > 600) return;
+      return originalQuote(p, p.text);
+    }
+  }
   const quote = literal(p.text, candidate);
   if (quote && raw.includes(quote)) return quote;
   // A feed may have nonbreaking spaces, punctuation differences or a
@@ -931,16 +969,20 @@ const REWRITE_FOCUS = [
   "Para cada fila usá exclusivamente lo escrito en su propio apoyo. Mencioná el nombre literal de la institución o persona si figura en el apoyo y aporta precisión. Evitá un o una antes de cantidades y usá el artículo definido. Sin nombres propios adicionales, cifras, fechas, motivos supuestos, intenciones, valoraciones ni comparaciones entre medios. Preservá toda posibilidad, condición, negación o previsión. No conviertas una pregunta en afirmación.",
 ].join("\n");
 
+const contributionHint =
+  " Una contribución que permitió alcanzar una meta no es el total que la alcanzó. Mantené el verbo que describe la contribución y su período.";
 function correction(reason: string, previous: unknown) {
-  const detail = reason.startsWith("Relative date")
-    ? " No uses hoy, esta semana ni este jueves. Describí el aspecto temporal sin fecharlo si la fecha es relativa."
-    : reason.startsWith("Unsupported quantity")
-      ? " Evitá repetir números en el enfoque. Señalá qué se cuantifica y dejá los valores en la cita literal."
-      : reason.startsWith("Unsupported name")
-        ? " No incluyas nombres ausentes en la frase exacta. Podés indicar el tipo de autoridad sin adivinar su identidad."
-        : reason.startsWith("Unverified enfoques")
-          ? " Elegí otro aspecto que quede expresamente documentado en cada cita. Acortá la frase para mencionar solo un detalle."
-          : "";
+  const detail = reason.startsWith("Contribution as total")
+    ? contributionHint
+    : reason.startsWith("Relative date")
+      ? " No uses hoy, esta semana ni este jueves. Describí el aspecto temporal sin fecharlo si la fecha es relativa."
+      : reason.startsWith("Unsupported quantity")
+        ? " Evitá repetir números en el enfoque. Señalá qué se cuantifica y dejá los valores en la cita literal."
+        : reason.startsWith("Unsupported name")
+          ? " No incluyas nombres ausentes en la frase exacta. Podés indicar el tipo de autoridad sin adivinar su identidad."
+          : reason.startsWith("Unverified enfoques")
+            ? " Elegí otro aspecto que quede expresamente documentado en cada cita. Acortá la frase para mencionar solo un detalle."
+            : "";
   return (
     "\nLa respuesta anterior no pasó la verificación: " +
     reason +
@@ -1057,7 +1099,10 @@ export async function synthesizeCluster(
           request(
             stage,
             locked
-              ? REWRITE_FOCUS + "\n" + JSON.stringify(locked)
+              ? REWRITE_FOCUS +
+                  (hint.includes(contributionHint) ? contributionHint : "") +
+                  "\n" +
+                  JSON.stringify(locked)
               : COVERAGE +
                   "\n" +
                   JSON.stringify(focusChoices(input, claims)) +
