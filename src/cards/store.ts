@@ -43,7 +43,7 @@ export function cardStore(db: D1Database) {
     async latest(): Promise<ArticleCard[]> {
       const { results } = await db
         .prepare(
-          "SELECT id,outlet,source_url,published_at,card FROM factual_cards ORDER BY published_at DESC,id LIMIT 100",
+          "SELECT id,outlet,source_url,published_at,card FROM factual_cards WHERE COALESCE(json_extract(card, '$.content_type'), 'news') != 'evergreen' ORDER BY published_at DESC,id LIMIT 100",
         )
         .all<{
           card: string;
@@ -53,6 +53,7 @@ export function cardStore(db: D1Database) {
           published_at: number;
         }>();
       return results.map(({ card, ...origin }) => ({
+        content_type: "news" as const,
         ...JSON.parse(card),
         ...origin,
       }));

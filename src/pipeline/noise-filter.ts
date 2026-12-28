@@ -1,7 +1,32 @@
+const BLOCKED_BY_SOURCE: Record<string, Set<string>> = {
+  perfil: new Set(["entretenimiento"]),
+  tn: new Set([
+    "estilo",
+    "musica",
+    "jardineria",
+    "cocina",
+    "mascotas",
+    "running",
+    "increible",
+  ]),
+  c5n: new Set(["ratingcero", "astrologia"]),
+  eldestape: new Set(["atr", "centroatras", "motor"]),
+  lanacion: new Set([
+    "loterias",
+    "revista hola",
+    "revista jardin",
+    "revista living",
+    "revista lugares",
+    "que sale",
+  ]),
+  cronista: new Set(["clase", "brand strategy", "contenido patrocinado"]),
+};
+
 export function filterNoise({
   url,
   title,
   section = "",
+  sourceId,
 }: {
   url: string;
   title: string;
@@ -21,18 +46,22 @@ export function filterNoise({
   } catch {
     // Still check the section and headline for malformed paths.
   }
-  const sections = path.split("/");
-  const blocked = [...sections, section]
-    .map(normalize)
-    .find((s) =>
-      /^(horoscopos?|quiniela|loteria|espectaculos?|farandula|shows?|tv|gran hermano|deportes?|futbol|tenis|nba|f1|formula 1|recetas?|turismo|lifestyle|autos|juegos)$/.test(
+  const sourceBlocked = sourceId ? BLOCKED_BY_SOURCE[sourceId] : undefined;
+  const sections = [...path.split("/"), section].map(normalize);
+  const blocked = sections.find(
+    (s) =>
+      /^(horoscopos?|quiniela|loterias?|espectaculos?|farandula|shows?|tv|gran hermano|deportes?|futbol|tenis|nba|f1|formula 1|recetas?|turismo|lifestyle|autos|juegos)$/.test(
         s,
-      ),
-    );
+      ) || sourceBlocked?.has(s),
+  );
   if (blocked) return { keep: false, reason: blocked };
   const headline = normalize(title);
+  if (sourceId === "tn") {
+    const forecast = headline.match(/^(clima en|como estara el clima en)\b/);
+    if (forecast) return { keep: false, reason: forecast[0] };
+  }
   const match = headline.match(
-    /\b(horoscopos?|quiniela|loto plus|gran hermano|receta de)\b/,
+    /\b(horoscopos?|quiniela|loto plus|quini 6|telekino|gran hermano|receta de)\b/,
   );
   if (match) return { keep: false, reason: match[0] };
   const english = headline.match(

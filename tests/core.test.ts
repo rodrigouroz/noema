@@ -157,8 +157,80 @@ it("keeps Spanish news and filters clear title patterns", () => {
     "Receta de pan",
     "Loto Plus",
     "Quiniela",
+    "Resultados del Quini 6 de hoy",
+    "Sorteo del Telekino: números ganadores",
   ])
     expect(keep(title)).toBe(false);
+});
+it("applies conservative per-source noise filters without dropping hard news", () => {
+  const drop = [
+    ["perfil", "https://www.perfil.com/entretenimiento/nota", "Nota"],
+    ["tn", "https://tn.com.ar/estilo/nota", "Nota"],
+    ["tn", "https://tn.com.ar/jardineria/nota", "Nota"],
+    ["tn", "https://tn.com.ar/cocina/nota", "Nota"],
+    [
+      "tn",
+      "https://tn.com.ar/clima/nota",
+      "Clima en Tucumán: cielo claro y máxima de 30°",
+    ],
+    [
+      "tn",
+      "https://tn.com.ar/clima/nota",
+      "¿Cómo estará el clima en Córdoba este fin de semana?",
+    ],
+    ["c5n", "https://www.c5n.com/ratingcero/nota", "Nota"],
+    ["eldestape", "https://www.eldestapeweb.com/atr/nota", "Nota"],
+    ["lanacion", "https://www.lanacion.com.ar/loterias/nota", "Nota"],
+    ["lanacion", "https://www.lanacion.com.ar/revista-hola/nota", "Nota"],
+    ["lanacion", "https://www.lanacion.com.ar/revista-jardin/nota", "Nota"],
+    ["lanacion", "https://www.lanacion.com.ar/que-sale/nota", "Nota"],
+    ["cronista", "https://www.cronista.com/clase/nota", "Nota"],
+    ["cronista", "https://www.cronista.com/contenido-patrocinado/nota", "Nota"],
+    ["na", "https://noticiasargentinas.com/sociedad/nota", "Quini 6: resultados"],
+    ["na", "https://noticiasargentinas.com/sociedad/nota", "Telekino: resultados"],
+  ] as const;
+  for (const [sourceId, url, title] of drop)
+    expect(filterNoise({ sourceId, url, title }).keep, `${sourceId} ${url} ${title}`).toBe(false);
+
+  const keep = [
+    [
+      "tn",
+      "https://tn.com.ar/clima/alertas/alerta-naranja",
+      "Alerta naranja por temperaturas extremas para este martes 22 de diciembre en la ciudad de Salta",
+    ],
+    [
+      "cronista",
+      "https://www.cronista.com/informacion-gral/pami-nota",
+      "PAMI confirmó cambios en los turnos de atención",
+    ],
+    [
+      "perfil",
+      "https://www.perfil.com/comercial/ranking-intendentes",
+      "Ranking de intendentes bonaerenses",
+    ],
+    [
+      "infobae",
+      "https://www.infobae.com/politica/nota",
+      "Bullrich cuestionó el truco político de la oposición",
+    ],
+    [
+      "clarin",
+      "https://www.clarin.com/sociedad/nota",
+      "Avanza la causa judicial contra Aníbal Lotocki",
+    ],
+    [
+      "tn",
+      "https://tn.com.ar/salud/nota",
+      "Desarrollan un hígado artificial para pacientes en espera de trasplante",
+    ],
+    [
+      "lanacion",
+      "https://www.lanacion.com.ar/feriados/nota",
+      "El Gobierno publicó el calendario oficial de feriados",
+    ],
+  ] as const;
+  for (const [sourceId, url, title] of keep)
+    expect(filterNoise({ sourceId, url, title }).keep, `${sourceId} ${url} ${title}`).toBe(true);
 });
 it("resolves relative links and inherited Atom bases", async () => {
   const feed = "https://a.ar/rss/feed";
