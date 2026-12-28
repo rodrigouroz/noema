@@ -16,7 +16,6 @@ const source = facts.join(" ") + " La ministra dijo que habrá cambios.";
 const valid = {
   neutral_headline: "El Senado aprobó la reforma",
   facts,
-  evidence: facts,
   attributions: ["Según la ministra, habrá cambios."],
   entities: [" Senado ", "senado", "Argentina"],
   category: "Política",
@@ -25,40 +24,53 @@ const valid = {
   date_precision: "day",
 };
 it("normalizes entities and enforces day, month and unknown contracts", () => {
-  expect(parseCard(JSON.stringify(valid), source)?.entities).toEqual([
+  expect(parseCard(JSON.stringify(valid))?.entities).toEqual([
     "argentina",
     "senado",
   ]);
-  expect(
-    parseCard(
-      { ...valid, date_precision: "month", canonical_event_date: "2026-12-01" },
-      source,
-    ),
-  ).toBeTruthy();
-  expect(
-    parseCard(
-      { ...valid, date_precision: "unknown", canonical_event_date: null },
-      source,
-    ),
-  ).toBeTruthy();
+  for (const [date_precision, canonical_event_date] of [
+    ["month", "2026-12"],
+    ["day", "2026-12-01"],
+    ["unknown", null],
+  ]) {
+    expect(
+      parseCard({ ...valid, date_precision, canonical_event_date }),
+    ).toMatchObject({ date_precision, canonical_event_date });
+  }
   for (const patch of [
     { canonical_event_date: "2026-02-29" },
     { date_precision: "unknown" },
     { date_precision: "month" },
+    { date_precision: "month", canonical_event_date: "2026-12-01" },
+    { date_precision: "month", canonical_event_date: "2026-13" },
     { canonical_event_date: null },
     { facts: facts.slice(1) },
     { facts: [...facts, ...facts] },
-    { facts: [facts[0], facts[0], facts[2]] },
-    { facts: [facts[0], "Hubo 52 votos.", facts[2]] },
-    { evidence: [...facts.slice(1), "Este texto falta"] },
-    { attributions: ["Habrá cambios."] },
-    { attributions: ["Según Juan, habrá cambios."] },
-    { facts: ["Según la ministra, habrá cambios.", ...facts.slice(1)] },
+    { facts: [" ", ...facts.slice(1)] },
+    { attributions: [""] },
+    { entities: [" "] },
     { source_url: "https://example.org" },
-    { neutral_headline: "¡Hubo cambios!" },
+    { outlet: "Medio" },
+    { neutral_headline: "a".repeat(141) },
   ])
-    expect(parseCard({ ...valid, ...patch }, source)).toBeNull();
-  expect(parseCard("{", source)).toBeNull();
+    expect(parseCard({ ...valid, ...patch })).toBeNull();
+  expect(parseCard("{")).toBeNull();
+});
+it("accepts paraphrases, alternate attribution styles and number formats", () => {
+  const card = {
+    ...valid,
+    neutral_headline: "El Senado aprobó la reforma con 42 votos",
+    facts: [
+      facts[0],
+      "Cuarenta y dos senadores votaron a favor.",
+      "La sesión duró 4 horas.",
+    ],
+    attributions: ["La titular de la cartera anticipó cambios para 2027."],
+  };
+  expect(parseCard(card)).toMatchObject({
+    facts: card.facts,
+    attributions: card.attributions,
+  });
 });
 it("anchors relative days to Buenos Aires and omits fallback timestamps", () => {
   const published_at = Date.parse("2026-12-29T01:00:00Z");
@@ -71,7 +83,7 @@ it("anchors relative days to Buenos Aires and omits fallback timestamps", () => 
     fetched_at: published_at + 1,
   };
   expect(inputFor(article)).toEqual({
-    published: "2026-12-28",
+    published: "2026-12-28 (lunes)",
     text: "Título\n" + source,
   });
   expect(

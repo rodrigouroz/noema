@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { ArrowUpRight } from "lucide-react";
 import type { ArticleCard } from "../../src/cards/card";
 
 const timeZone = "America/Argentina/Buenos_Aires";
@@ -23,7 +22,7 @@ function Story({ card: c }: { card: ArticleCard }) {
       <div>
         <h3>{c.neutral_headline}</h3>
         <a href={c.source_url} target="_blank" rel="noreferrer">
-          Hechos según {c.outlet} <ArrowUpRight size={15} aria-hidden />
+          Hechos según {c.outlet} <span aria-hidden>↗</span>
         </a>
         <ul>
           {c.facts.map((f) => (

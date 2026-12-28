@@ -31,7 +31,7 @@ export async function refresh({ DB, AI }: Env) {
         await store.finish(article.id, "failed");
         continue;
       }
-      const card = parseCard(output, input.text);
+      const card = parseCard(output);
       await store.finish(article.id, card ?? "invalid");
     }
   } finally {
