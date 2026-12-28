@@ -23,38 +23,124 @@ const valid = {
   canonical_event_date: "2026-12-27",
   date_precision: "day",
 };
-it("normalizes entities and enforces day, month and unknown contracts", () => {
-  expect(parseCard(JSON.stringify(valid))?.entities).toEqual([
-    "argentina",
-    "senado",
-  ]);
-  for (const [date_precision, canonical_event_date] of [
-    ["month", "2026-12"],
-    ["day", "2026-12-01"],
-    ["unknown", null],
-  ]) {
+it("accepts brief reports and attribution-only cards but requires content", () => {
+  for (const count of [1, 2]) {
+    const brief = facts.slice(0, count);
     expect(
-      parseCard({ ...valid, date_precision, canonical_event_date }),
-    ).toMatchObject({ date_precision, canonical_event_date });
+      parseCard({ ...valid, facts: brief, attributions: [] })?.facts,
+    ).toEqual(brief);
   }
+  expect(parseCard({ ...valid, facts: [] })?.attributions).toEqual(
+    valid.attributions,
+  );
+  expect(parseCard({ ...valid, facts: [], attributions: [] })).toBeNull();
+  expect(
+    parseCard({ ...valid, facts: [" "], attributions: ["\n"] }),
+  ).toBeNull();
+});
+
+it("unwraps fenced JSON, strips extra keys and normalizes whitespace", () => {
+  const raw = JSON.stringify({
+    ...valid,
+    outlet: "Medio",
+    source_url: "https://example.org",
+    scope: "  ArGeNtInA ",
+    neutral_headline: "  El   Senado\nvotó ",
+    facts: ["", "  Hubo\t42 votos. "],
+    attributions: [" Según  la ministra. ", " "],
+    entities: [" ", " Río  Negro ", "RI\u0301O NEGRO", ...valid.entities],
+  });
+  expect(parseCard(`\`\`\`json\n${raw}\n\`\`\``)).toEqual({
+    ...valid,
+    neutral_headline: "El Senado votó",
+    facts: ["Hubo 42 votos."],
+    attributions: ["Según la ministra."],
+    entities: ["argentina", "río negro", "senado"],
+  });
+});
+
+it("unwraps text objects only in facts and attributions", () => {
+  expect(
+    parseCard({
+      ...valid,
+      facts: ["Se votó.", { text: " Hubo  42 votos. " }, { text: " " }],
+      attributions: [{ text: " Según  la ministra. " }],
+    }),
+  ).toMatchObject({
+    facts: ["Se votó.", "Hubo 42 votos."],
+    attributions: ["Según la ministra."],
+  });
+  expect(parseCard({ ...valid, facts: [{ text: 42 }] })).toBeNull();
+  expect(parseCard({ ...valid, entities: [{ text: "Senado" }] })).toBeNull();
+});
+
+it("limits lists after filtering and selects distinct entities before sorting", () => {
+  const items = Array.from({ length: 16 }, (_, i) => String(16 - i));
+  expect(
+    parseCard({
+      ...valid,
+      facts: ["", ...items],
+      attributions: [" ", ...items],
+      entities: ["", items[0], ...items, "a".repeat(101)],
+    }),
+  ).toMatchObject({
+    facts: items.slice(0, 5),
+    attributions: items.slice(0, 6),
+    entities: items.slice(0, 15).sort(),
+  });
+});
+
+it("enforces normalized text limits", () => {
+  const line = "a".repeat(360);
+  expect(
+    parseCard({
+      ...valid,
+      neutral_headline: "a".repeat(180),
+      facts: [line],
+      attributions: [line],
+      entities: ["a".repeat(101)],
+    })?.entities,
+  ).toEqual([]);
   for (const patch of [
-    { canonical_event_date: "2026-02-29" },
-    { date_precision: "unknown" },
-    { date_precision: "month" },
-    { date_precision: "month", canonical_event_date: "2026-12-01" },
-    { date_precision: "month", canonical_event_date: "2026-13" },
-    { canonical_event_date: null },
-    { facts: facts.slice(1) },
-    { facts: [...facts, ...facts] },
-    { facts: [" ", ...facts.slice(1)] },
-    { attributions: [""] },
-    { entities: [" "] },
-    { source_url: "https://example.org" },
-    { outlet: "Medio" },
-    { neutral_headline: "a".repeat(141) },
+    { neutral_headline: " " },
+    { neutral_headline: "a".repeat(181) },
+    { facts: [line + "a"] },
+    { attributions: [line + "a"] },
   ])
     expect(parseCard({ ...valid, ...patch })).toBeNull();
   expect(parseCard("{")).toBeNull();
+});
+
+it("normalizes date precision and rejects invalid dates", () => {
+  for (const [date_precision, canonical_event_date, precision, date] of [
+    ["month", "2026-12", "month", "2026-12"],
+    ["day", "2026-12-01", "day", "2026-12-01"],
+    ["month", "2027-01-01", "month", "2027-01"],
+    ["day", "2026-11", "month", "2026-11"],
+    ["unknown", null, "unknown", null],
+    ["unknown", "2026", "unknown", null],
+    ["day", null, "unknown", null],
+    ["month", "", "unknown", null],
+  ]) {
+    expect(
+      parseCard({ ...valid, date_precision, canonical_event_date }),
+    ).toMatchObject({ date_precision: precision, canonical_event_date: date });
+  }
+  for (const [date_precision, canonical_event_date] of [
+    ["day", "2026-02-29"],
+    ["unknown", "2026-12-01"],
+    ["unknown", "2026-12"],
+    ["day", "2026"],
+    ["month", "2026"],
+    ["month", "2026-13"],
+    ["month", "2026-02-99"],
+    ["month", "2026-02-02"],
+    ["month", "noviembre"],
+    ["day", "2026-13"],
+  ])
+    expect(
+      parseCard({ ...valid, date_precision, canonical_event_date }),
+    ).toBeNull();
 });
 it("accepts paraphrases, alternate attribution styles and number formats", () => {
   const card = {
