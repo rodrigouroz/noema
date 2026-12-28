@@ -1,3 +1,4 @@
+import { tavilyResponse } from "./tavily-mock";
 import { SYNTHESIS_PROMPT_VERSION } from "../src/prompts/neutral-synthesis";
 import { generateEdition } from "./editorial-mock";
 import { fakeVectorize } from "./vectorize";
@@ -114,7 +115,20 @@ beforeEach(async () => {
 });
 it("balances the first 80 articles by rank across all outlets on cold start", async () => {
   const now = Date.now();
-  vi.stubGlobal("fetch", async (feed: string) => {
+  vi.stubGlobal("fetch", async (feed: string, init: RequestInit) => {
+    if (feed === "https://api.tavily.com/extract")
+      return tavilyResponse(
+        init,
+        Array.from({ length: 7 }, (_, rank) => {
+          const n = 20 + rank;
+          const date = new Date(now - 1000 * n)
+            .toUTCString()
+            .replace("GMT", "+0000");
+          return `<![CDATA[${title} ${n}]]>https://www.infobae.com/${n}${date}`;
+        })
+          .reverse()
+          .join(""),
+      );
     const index = SOURCES.findIndex((s) => s.feedUrls[0] === feed);
     if (index < 0) return empty();
     return new Response(
@@ -134,7 +148,11 @@ it("balances the first 80 articles by rank across all outlets on cold start", as
       order.push(Number(prompt.match(/presupuesto (\d+)/)![1]));
     return { response: { isHardNews: true, isLoadedHeadline: false } };
   };
-  await runPipeline({ DB, AI: { run } as unknown as Ai });
+  await runPipeline({
+    DB,
+    TAVILY_API_KEY: "test",
+    AI: { run } as unknown as Ai,
+  });
   expect(order).toEqual(
     Array.from({ length: 80 }, (_, i) => 10 * (i % 14) + Math.floor(i / 14)),
   );

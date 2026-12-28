@@ -8,6 +8,7 @@ function source(
   { country, editions }: Geography,
   pollIntervalMinutes = 60,
   paywallExcerptOnly = false,
+  fetchMode: "rss" | "tavily" = "rss",
 ) {
   return {
     id,
@@ -18,6 +19,7 @@ function source(
     feedUrls: paths.map((path) => "https://" + domain + path),
     pollIntervalMinutes,
     paywallExcerptOnly,
+    fetchMode,
   };
 }
 const arc = "/arc/outboundfeeds/rss/?outputType=xml";
@@ -41,7 +43,9 @@ export const SOURCES = [
     "www.infobae.com",
     sections.map((s) => "/arc/outboundfeeds/rss/category/" + s + "/"),
     { country: "AR" },
-    30,
+    60,
+    false,
+    "tavily",
   ),
   source("tn", "TN", "tn.com.ar", [arc], { country: "AR" }),
   source("perfil", "Perfil", "www.perfil.com", ["/feed"], { country: "AR" }),
