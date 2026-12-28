@@ -472,6 +472,7 @@ it("hides evergreen cards from cardStore.latest while keeping news, opinion and 
     await DB.prepare(
       "INSERT INTO sources(id,name,domain,feed_urls_json,poll_interval_minutes,paywall_excerpt_only,enabled) VALUES('s1','S1','example.org','[]',60,0,1)",
     ).run();
+    const store = cardStore(DB);
     const rows: [string, number, object][] = [
       ["a-news", now - 1000, { ...valid, content_type: "news" }],
       ["a-opinion", now - 2000, { ...valid, content_type: "opinion" }],
@@ -484,21 +485,32 @@ it("hides evergreen cards from cardStore.latest while keeping news, opinion and 
       )
         .bind(id, `https://example.org/${id}`, `https://example.org/${id}`, id, publishedAt, now)
         .run();
-      await DB.prepare(
-        "INSERT INTO article_cards(article_id,version,status,card) VALUES(?,'phase1-cards-v4','ready',?)",
-      )
-        .bind(id, JSON.stringify(card))
-        .run();
+      if (id === "a-legacy") {
+        await DB.prepare(
+          "INSERT INTO article_cards(article_id,version,status,card) VALUES(?,'phase1-cards-v3','ready',?)",
+        )
+          .bind(id, JSON.stringify(card))
+          .run();
+      } else {
+        expect(await store.reserve(id, "phase1-cards-v4")).toBe(true);
+        const parsed = parseCard(card);
+        expect(parsed).not.toBeNull();
+        await store.finish(id, parsed!);
+      }
     }
-    const latest = await cardStore(DB).latest();
+    const latest = await store.latest();
     expect(latest.map((c) => [c.id, c.content_type])).toEqual([
       ["a-news", "news"],
       ["a-opinion", "opinion"],
       ["a-legacy", "news"],
     ]);
-    expect(
-      await DB.prepare("SELECT status FROM article_cards WHERE article_id='a-evergreen'").first("status"),
-    ).toBe("ready");
+    const evergreen = await DB.prepare(
+      "SELECT status, card FROM article_cards WHERE article_id='a-evergreen'",
+    ).first<{ status: string; card: string }>();
+    expect(evergreen?.status).toBe("ready");
+    expect(JSON.parse(evergreen!.card)).toMatchObject({
+      content_type: "evergreen",
+    });
   } finally {
     await proxy.dispose();
   }

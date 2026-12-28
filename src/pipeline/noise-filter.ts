@@ -12,7 +12,6 @@ const BLOCKED_BY_SOURCE: Record<string, Set<string>> = {
   c5n: new Set(["ratingcero", "astrologia"]),
   eldestape: new Set(["atr", "centroatras", "motor"]),
   lanacion: new Set([
-    "loterias",
     "revista hola",
     "revista jardin",
     "revista living",
@@ -56,12 +55,26 @@ export function filterNoise({
   );
   if (blocked) return { keep: false, reason: blocked };
   const headline = normalize(title);
-  if (sourceId === "tn") {
+  if (
+    sourceId === "tn" &&
+    sections.includes("clima") &&
+    !sections.includes("alertas") &&
+    !/\balerta\b/.test(headline)
+  ) {
     const forecast = headline.match(/^(clima en|como estara el clima en)\b/);
     if (forecast) return { keep: false, reason: forecast[0] };
   }
+  const lottery = headline.match(/\b(quini 6|telekino)\b/);
+  if (
+    lottery &&
+    (/^(quini 6|telekino)\b/.test(headline) ||
+      /\b(sorteo|resultados?|ganadores?|pozo|numeros|boleta|carton|tradicional|revancha|siempre sale|premio)\b/.test(
+        headline,
+      ))
+  )
+    return { keep: false, reason: lottery[0] };
   const match = headline.match(
-    /\b(horoscopos?|quiniela|loto plus|quini 6|telekino|gran hermano|receta de)\b/,
+    /\b(horoscopos?|quiniela|loto plus|gran hermano|receta de)\b/,
   );
   if (match) return { keep: false, reason: match[0] };
   const english = headline.match(

@@ -185,6 +185,7 @@ it("applies conservative per-source noise filters without dropping hard news", (
     ["lanacion", "https://www.lanacion.com.ar/revista-jardin/nota", "Nota"],
     ["lanacion", "https://www.lanacion.com.ar/que-sale/nota", "Nota"],
     ["cronista", "https://www.cronista.com/clase/nota", "Nota"],
+    ["cronista", "https://www.cronista.com/brand-strategy/nota", "Nota"],
     ["cronista", "https://www.cronista.com/contenido-patrocinado/nota", "Nota"],
     ["na", "https://noticiasargentinas.com/sociedad/nota", "Quini 6: resultados"],
     ["na", "https://noticiasargentinas.com/sociedad/nota", "Telekino: resultados"],
@@ -197,6 +198,31 @@ it("applies conservative per-source noise filters without dropping hard news", (
       "tn",
       "https://tn.com.ar/clima/alertas/alerta-naranja",
       "Alerta naranja por temperaturas extremas para este martes 22 de diciembre en la ciudad de Salta",
+    ],
+    [
+      "tn",
+      "https://tn.com.ar/clima/alertas/alerta-roja",
+      "Clima en Salta: el SMN emitió alerta roja",
+    ],
+    [
+      "tn",
+      "https://tn.com.ar/politica/nota",
+      "Clima en el Congreso tras la votación",
+    ],
+    [
+      "na",
+      "https://noticiasargentinas.com/sociedad/nota",
+      "La Justicia investiga una estafa con el Telekino",
+    ],
+    [
+      "clarin",
+      "https://www.clarin.com/entretenimiento/nota",
+      "Nota de otro medio en entretenimiento",
+    ],
+    [
+      "clarin",
+      "https://www.clarin.com/atr/nota",
+      "Nota de otro medio en atr",
     ],
     [
       "cronista",
