@@ -1,3 +1,4 @@
+import { tavilyResponse } from "./tavily-mock";
 import { upgradeSchema } from "./migrations";
 import { generateEdition } from "./editorial-mock";
 import {
@@ -29,7 +30,7 @@ beforeAll(async () => {
   const proxy = await getPlatformProxy<Env>({ persist: false });
   dispose = proxy.dispose;
   const { DB } = proxy.env;
-  env = { DB, VOTER_HASH_SALT: crypto.randomUUID() };
+  env = { DB, TAVILY_API_KEY: "test", VOTER_HASH_SALT: crypto.randomUUID() };
   const schema = readFileSync("migrations/0001_init.sql", "utf8");
   for (const statement of schema.trim().split(/;\n(?=CREATE)/))
     await DB.prepare(statement).run();
@@ -48,7 +49,12 @@ function api(path: string, body?: unknown) {
 }
 it("serves health", async () =>
   expect(await (await api("health")).json()).toEqual({ ok: true }));
-const fetcher = vi.fn(async (url: string) => {
+const fetcher = vi.fn(async (url: string, init: RequestInit) => {
+  if (url === "https://api.tavily.com/extract")
+    return tavilyResponse(
+      init,
+      `<![CDATA[El Senado aprueba la reforma tributaria 3]]>${urls[2]}${new Date().toUTCString().replace("GMT", "+0000")}La reforma tributaria modifica el sistema de impuestos a las empresas del sector 3`,
+    );
   const i = SOURCES.findIndex((s) => s.feedUrls.includes(url));
   const item =
     i === 3
@@ -85,7 +91,7 @@ beforeAll(async () => {
 it("runs cron, deduplicates, groups distinct outlets, synthesizes and respects polling", async () => {
   vi.stubGlobal("fetch", fetcher);
   const aiEnv = { ...env, AI: { run } as unknown as Ai };
-  expect(fetcher).toHaveBeenCalledTimes(23);
+  expect(fetcher).toHaveBeenCalledTimes(21);
   expect(
     await env.DB.prepare("SELECT * FROM pipeline_runs").first(),
   ).toMatchObject({
@@ -95,7 +101,7 @@ it("runs cron, deduplicates, groups distinct outlets, synthesizes and respects p
     synthesized_count: 1,
   });
   await runPipeline(aiEnv, Date.now() + 60000);
-  expect(fetcher).toHaveBeenCalledTimes(23);
+  expect(fetcher).toHaveBeenCalledTimes(21);
   expect(run).toHaveBeenCalledTimes(13);
   expect(run).toHaveBeenCalledWith(
     EDITORIAL.reviewer,

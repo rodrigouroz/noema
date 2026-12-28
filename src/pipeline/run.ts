@@ -81,6 +81,7 @@ export async function runPipeline(env: Env, now = Date.now()) {
       stats,
       errors,
       scope,
+      env.TAVILY_API_KEY,
     );
     mark("feeds");
     if (!admit()) return;
