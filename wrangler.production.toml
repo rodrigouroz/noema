@@ -1,0 +1,25 @@
+name = "noema"
+main = "src/cards/worker.ts"
+compatibility_date = "2026-01-01"
+workers_dev = false
+routes = [{ pattern = "noema.rodrigouroz.com", custom_domain = true }]
+
+[observability]
+enabled = true
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "noema-db"
+database_id = "4901e3b1-5182-48c3-a6af-3a3de4c7c78c"
+migrations_dir = "migrations"
+
+[assets]
+directory = "./dist/phase1"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]

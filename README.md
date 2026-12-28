@@ -1,12 +1,16 @@
 # Noema
 
+**Fase 1 local** · Para probar el lector por nota, ejecutá `npm ci`, `npm run seed:phase1` y `npm run dev`. Ver [resultado y límites](docs/phase1-result.md).
+
+## Comparador anterior
+
 Aplicación para comparar cómo cubren los medios argentinos un mismo hecho. Conserva los titulares y enlaces originales, separa hechos corroborados, versiones atribuidas y enfoques documentados y permite votar ▲ o reportar errores.
 
 El código se publica bajo [AGPL-3.0](LICENSE). Quien ofrezca una versión modificada por red debe ofrecer a sus usuarios el código fuente correspondiente. El [catálogo](src/sources/catalog.ts), los [filtros](src/pipeline/noise-filter.ts), el [prompt versionado](src/prompts/neutral-synthesis.ts) y el [ranking](src/ranking.ts) son públicos y auditables.
 
 ## Desarrollo
 
-Con Node.js 24, instalá las dependencias con `npm ci`. Después ejecutá **`npm run dev`**. El paso previo compila React con Vite y aplica las migraciones a D1 local. Wrangler sirve la portada en http://localhost:8787 y la API en el mismo origen. La base arranca vacía. Para recompilar cambios del cliente ejecutá `npm run build` (salida en `dist/client`).
+Con Node.js 24, instalá las dependencias con `npm ci`. Después ejecutá **`npm run dev:legacy`**. El paso previo compila React con Vite y aplica las migraciones a D1 local. Wrangler sirve la portada en http://localhost:8787 y la API en el mismo origen. La base arranca vacía. Para recompilar cambios del cliente ejecutá `npm run build:legacy` (salida en `dist/client`).
 
 Para probar la interfaz, ejecutá **`npm run seed:local`** antes de iniciar el servidor. Se generan ocho hechos ficticios en D1 local y una clave aleatoria para votos en `.dev.vars` si falta. Podés repetirlo para renovar las fechas sin duplicar noticias ni perder votos. Los enlaces de ejemplo apuntan a las portadas de los medios. Probá `/hecho/demo-suba-boleto` para comparar versiones y `/hecho/demo-cosecha-trigo` para ver el caso sin discrepancias.
 
@@ -16,7 +20,7 @@ El enlace `/archivo` del pie muestra hasta 100 ediciones públicas sin el filtro
 
 Vite genera el indicador y `/version.json` a partir del mismo checkout. Para desplegar, compilá desde el commit limpio que vas a servir y comprobá que `commit` en ese archivo coincida con el SHA completo de GitHub. Sin Git o con cambios pendientes se muestra «Compilación local» y los campos `version` y `commit` son nulos.
 
-Para probar el cron, iniciá el servidor con `npm run dev -- --test-scheduled` y ejecutá el siguiente comando desde otra terminal.
+Para probar el cron, iniciá el servidor con `npm run dev:legacy -- --test-scheduled` y ejecutá el siguiente comando desde otra terminal.
 
 ```sh
 curl "http://localhost:8787/__scheduled?cron=*/15+*+*+*+*"
