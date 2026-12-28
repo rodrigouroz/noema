@@ -32,6 +32,7 @@ header,
 }
 header {
   border-bottom: 3px solid #192322;
+  flex-wrap: wrap;
 }
 h1,
 h3 {
@@ -87,6 +88,20 @@ article {
   font-weight: 600;
   color: #096453;
 }
+.scope {
+  font-size: 12px;
+  font-weight: 450;
+  color: #51615d;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.event-date {
+  font-size: 13px;
+}
 time {
   font-variant-numeric: tabular-nums;
   color: #51615d;
@@ -133,7 +148,9 @@ aside p {
   }
   .byline {
     flex-direction: row;
-    gap: 12px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
     margin-bottom: 12px;
   }
   h1 {

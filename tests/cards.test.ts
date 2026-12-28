@@ -3,7 +3,7 @@ import { getPlatformProxy } from "wrangler";
 import { expect, it, vi } from "vitest";
 import { upgradeSchema } from "./migrations";
 import { parseCard } from "../src/cards/card";
-import { inputFor } from "../src/cards/model";
+import { generate, inputFor, model } from "../src/cards/model";
 import worker, { refresh } from "../src/cards/worker";
 import { SOURCES } from "../src/sources/catalog";
 
@@ -214,6 +214,7 @@ it("isolates articles through RSS, one attempt, D1 view and ordered feed", async
     await refresh(env);
     await refresh(env);
     expect(run).toHaveBeenCalledTimes(4);
+    expect(run.mock.calls[0][0]).toBe(model);
     expect(run.mock.calls[0][1].messages[1].content).toContain("cuatro horas");
     expect(run.mock.calls[0][1].messages[1].content).not.toContain("vieja");
     const response = await worker.fetch(
@@ -250,6 +251,66 @@ it("isolates articles through RSS, one attempt, D1 view and ordered feed", async
     expect(
       await DB.prepare("SELECT count(*) FROM clusters").first("count(*)"),
     ).toBe(0);
+  } finally {
+    await proxy.dispose();
+  }
+}, 15000);
+
+it("calls DeepSeek with reasoning off and accepts both response shapes", async () => {
+  const signal = new AbortController().signal;
+  const input = { text: "Nota", published: "2026-12-28 (lunes)" };
+  const ai = (reply: unknown) =>
+    ({ run: vi.fn(async () => reply) }) as unknown as Ai;
+  const chat = ai({ choices: [{ message: { content: "{}" } }] });
+  expect(await generate(chat, input, signal)).toBe("{}");
+  expect((chat.run as ReturnType<typeof vi.fn>).mock.calls[0]).toEqual([
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    expect.objectContaining({
+      temperature: 0,
+      max_tokens: 850,
+      response_format: { type: "json_object" },
+      reasoning_effort: "none",
+      chat_template_kwargs: { thinking: false },
+    }),
+    { signal },
+  ]);
+  expect(await generate(ai({ response: '{"ok":true}' }), input, signal)).toBe(
+    '{"ok":true}',
+  );
+  await expect(generate(ai({ choices: [] }), input, signal)).rejects.toThrow(
+    "Missing response",
+  );
+});
+
+it("guards POST /api/refresh with REFRESH_TOKEN", async () => {
+  const proxy = await getPlatformProxy<{ DB: D1Database }>({
+    persist: false,
+    configPath: "wrangler.phase1.toml",
+  });
+  const { DB } = proxy.env;
+  try {
+    for (const statement of readFileSync("migrations/0001_init.sql", "utf8")
+      .trim()
+      .split(/;\n(?=CREATE)/))
+      await DB.prepare(statement).run();
+    await upgradeSchema(DB);
+    vi.stubGlobal(
+      "fetch",
+      async () => new Response("<rss><channel></channel></rss>"),
+    );
+    const req = (auth?: string) =>
+      new Request("http://localhost/api/refresh", {
+        method: "POST",
+        headers: auth ? { Authorization: auth } : undefined,
+      });
+    expect((await worker.fetch(req("Bearer secret"), { DB })).status).toBe(404);
+    const env = { DB, REFRESH_TOKEN: "secret" };
+    expect((await worker.fetch(req(), env)).status).toBe(401);
+    expect((await worker.fetch(req("Bearer wrong"), env)).status).toBe(401);
+    expect((await worker.fetch(req("Basic secret"), env)).status).toBe(401);
+    const ok = await worker.fetch(req("Bearer secret"), env);
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toEqual({ ok: true });
   } finally {
     await proxy.dispose();
   }

@@ -8,7 +8,9 @@ it("groups by Argentine publication day, separates claims and filters locally", 
     id: "a",
     published_at: Date.parse("2026-12-29T03:00Z"),
     canonical_event_date: null,
+    date_precision: "unknown" as const,
     category: "Sociedad",
+    scope: "argentina" as const,
     neutral_headline: "Abrió el puente",
     facts: ["Uno", "Dos", "Tres"],
     attributions: ["Según el municipio, habrá mejoras."],
@@ -23,8 +25,22 @@ it("groups by Argentine publication day, separates claims and filters locally", 
         id: "b",
         published_at: card.published_at - 60000,
         category: "Economía",
+        scope: "internacional",
+        canonical_event_date: "2026-11",
+        date_precision: "month",
         neutral_headline: "Subió el índice",
         attributions: [],
+      },
+      {
+        ...card,
+        id: "c",
+        published_at: card.published_at - 120000,
+        category: "Política",
+        canonical_event_date: "2026-12-28",
+        date_precision: "day",
+        neutral_headline: "Solo declaraciones",
+        facts: [],
+        attributions: ["El ministro pidió cautela."],
       },
     ]),
   );
@@ -43,9 +59,18 @@ it("groups by Argentine publication day, separates claims and filters locally", 
       .getAllByRole("link", { name: "Hechos según El Diario" })[0]
       .getAttribute("href"),
   ).toBe(card.source_url);
-  expect(screen.getByRole("complementary").textContent).toContain(
+  expect(
+    screen
+      .getByRole("link", { name: "Declaraciones según El Diario" })
+      .getAttribute("href"),
+  ).toBe(card.source_url);
+  expect(screen.getByText("Hecho: noviembre de 2026")).toBeTruthy();
+  expect(screen.getByText("Hecho: 28 de diciembre de 2026")).toBeTruthy();
+  expect(screen.getByText("Internacional")).toBeTruthy();
+  expect(screen.getAllByRole("complementary")[0].textContent).toContain(
     "Según el municipio",
   );
+  expect(screen.getAllByRole("list")).toHaveLength(2);
   fireEvent.change(screen.getByRole("combobox"), {
     target: { value: "Economía" },
   });

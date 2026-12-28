@@ -10,4 +10,5 @@ export interface Env {
   JEV_API_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
   VOTER_HASH_SALT?: string;
+  REFRESH_TOKEN?: string;
 }

@@ -9,8 +9,28 @@ const time = new Intl.DateTimeFormat("es-AR", {
   minute: "2-digit",
   hourCycle: "h23",
 });
+const eventDay = new Intl.DateTimeFormat("es-AR", {
+  timeZone: "UTC",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+const eventMonth = new Intl.DateTimeFormat("es-AR", {
+  timeZone: "UTC",
+  month: "long",
+  year: "numeric",
+});
+
+function formatEventDate(c: ArticleCard) {
+  if (!c.canonical_event_date || c.date_precision === "unknown") return null;
+  const [y, m, d] = c.canonical_event_date.split("-").map(Number);
+  if (c.date_precision === "month")
+    return eventMonth.format(new Date(Date.UTC(y, m - 1, 15, 12)));
+  return eventDay.format(new Date(Date.UTC(y, m - 1, d, 12)));
+}
 
 function Story({ card: c }: { card: ArticleCard }) {
+  const eventDate = formatEventDate(c);
   return (
     <article>
       <div className="byline">
@@ -18,17 +38,30 @@ function Story({ card: c }: { card: ArticleCard }) {
           {time.format(c.published_at)}
         </time>
         <span>{c.category}</span>
+        {c.scope === "internacional" && c.category !== "Internacional" && (
+          <span className="scope">Internacional</span>
+        )}
       </div>
       <div>
         <h3>{c.neutral_headline}</h3>
-        <a href={c.source_url} target="_blank" rel="noreferrer">
-          Hechos según {c.outlet} <span aria-hidden>↗</span>
-        </a>
-        <ul>
-          {c.facts.map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
+        <div className="meta">
+          <a href={c.source_url} target="_blank" rel="noreferrer">
+            {c.facts.length > 0 ? "Hechos según" : "Declaraciones según"}{" "}
+            {c.outlet} <span aria-hidden>↗</span>
+          </a>
+          {eventDate && (
+            <time className="event-date" dateTime={c.canonical_event_date!}>
+              Hecho: {eventDate}
+            </time>
+          )}
+        </div>
+        {c.facts.length > 0 && (
+          <ul>
+            {c.facts.map((f, i) => (
+              <li key={i}>{f}</li>
+            ))}
+          </ul>
+        )}
         {c.attributions.length > 0 && (
           <aside>
             <strong>Declaraciones</strong>

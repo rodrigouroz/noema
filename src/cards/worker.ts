@@ -39,13 +39,34 @@ export async function refresh({ DB, AI }: Env) {
   }
 }
 
+async function authorized(request: Request, token: string) {
+  const header = request.headers.get("Authorization") ?? "";
+  const prefix = "Bearer ";
+  if (!header.startsWith(prefix)) return false;
+  const encode = new TextEncoder();
+  const digest = async (value: string) =>
+    new Uint8Array(
+      await crypto.subtle.digest("SHA-256", encode.encode(value)),
+    );
+  const a = await digest(header.slice(prefix.length));
+  const b = await digest(token);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
 export default {
   async fetch(request: Request, env: Env) {
-    if (
-      request.method === "GET" &&
-      new URL(request.url).pathname === "/api/cards"
-    )
+    const { pathname } = new URL(request.url);
+    if (request.method === "GET" && pathname === "/api/cards")
       return Response.json(await cardStore(env.DB).latest());
+    if (request.method === "POST" && pathname === "/api/refresh") {
+      if (!env.REFRESH_TOKEN) return new Response(null, { status: 404 });
+      if (!(await authorized(request, env.REFRESH_TOKEN)))
+        return new Response(null, { status: 401 });
+      await refresh(env);
+      return Response.json({ ok: true });
+    }
     return new Response(null, { status: 404 });
   },
   async scheduled(_event: ScheduledController, env: Env) {

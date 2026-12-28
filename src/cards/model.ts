@@ -38,13 +38,15 @@ export function inputFor(a: Article) {
       : null;
   return { text, published };
 }
+export const model = "@cf/deepseek-ai/deepseek-v4.1-flash-1214";
+
 export async function generate(
   ai: Ai,
   input: ReturnType<typeof inputFor>,
   signal: AbortSignal,
 ) {
   const result = await ai.run(
-    "@cf/meta/llama-3.2-3b-instruct",
+    model,
     {
       messages: [
         { role: "system", content: instruction },
@@ -53,9 +55,17 @@ export async function generate(
       temperature: 0,
       max_tokens: 850,
       response_format: { type: "json_object" },
+      reasoning_effort: "none",
+      chat_template_kwargs: { thinking: false },
     },
     { signal },
   );
-  if (!("response" in result)) throw Error("Missing response");
-  return result.response;
+  if (result && typeof result === "object") {
+    if ("response" in result && result.response != null) return result.response;
+    const content = (
+      result as { choices?: { message?: { content?: unknown } }[] }
+    ).choices?.[0]?.message?.content;
+    if (content != null) return content;
+  }
+  throw Error("Missing response");
 }
