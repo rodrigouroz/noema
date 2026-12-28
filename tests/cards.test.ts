@@ -210,9 +210,28 @@ it("isolates articles through RSS, one attempt, D1 view and ordered feed", async
       },
     );
     const env = { DB, AI: { run } as unknown as Ai };
-    await refresh({ DB });
-    await refresh(env);
-    await refresh(env);
+    expect(await refresh({ DB })).toEqual({
+      ai: "unavailable",
+      fetched: 5,
+      attempted: 0,
+      ready: 0,
+      invalid: 0,
+      failed: 0,
+    });
+    expect(await refresh(env)).toEqual({
+      fetched: 0,
+      attempted: 4,
+      ready: 2,
+      invalid: 1,
+      failed: 1,
+    });
+    expect(await refresh(env)).toEqual({
+      fetched: 0,
+      attempted: 0,
+      ready: 0,
+      invalid: 0,
+      failed: 0,
+    });
     expect(run).toHaveBeenCalledTimes(4);
     expect(run.mock.calls[0][0]).toBe(model);
     expect(run.mock.calls[0][1].messages[1].content).toContain("cuatro horas");
@@ -277,7 +296,17 @@ it("calls DeepSeek with reasoning off and accepts both response shapes", async (
   expect(await generate(ai({ response: '{"ok":true}' }), input, signal)).toBe(
     '{"ok":true}',
   );
+  expect(
+    await generate(
+      ai({ response: "", choices: [{ message: { content: "{}" } }] }),
+      input,
+      signal,
+    ),
+  ).toBe("{}");
   await expect(generate(ai({ choices: [] }), input, signal)).rejects.toThrow(
+    "Missing response",
+  );
+  await expect(generate(ai({ response: "" }), input, signal)).rejects.toThrow(
     "Missing response",
   );
 });
@@ -310,8 +339,69 @@ it("guards POST /api/refresh with REFRESH_TOKEN", async () => {
     expect((await worker.fetch(req("Basic secret"), env)).status).toBe(401);
     const ok = await worker.fetch(req("Bearer secret"), env);
     expect(ok.status).toBe(200);
-    expect(await ok.json()).toEqual({ ok: true });
+    expect(await ok.json()).toEqual({
+      ai: "unavailable",
+      fetched: 0,
+      attempted: 0,
+      ready: 0,
+      invalid: 0,
+      failed: 0,
+    });
+    await DB.prepare(
+      "INSERT INTO pipeline_leases(name,owner_id,acquired_at,expires_at) VALUES('pipeline','other',?,?)",
+    )
+      .bind(Date.now(), Date.now() + 60000)
+      .run();
+    const busy = await worker.fetch(req("Bearer secret"), env);
+    expect(busy.status).toBe(200);
+    expect(await busy.json()).toEqual({ skipped: "lease" });
   } finally {
+    await proxy.dispose();
+  }
+}, 15000);
+
+it("stops before reserving when less than 15s remain before deadline", async () => {
+  const proxy = await getPlatformProxy<{ DB: D1Database }>({
+    persist: false,
+    configPath: "wrangler.phase1.toml",
+  });
+  const { DB } = proxy.env;
+  const now = Date.now();
+  const spy = vi.spyOn(Date, "now");
+  try {
+    for (const statement of readFileSync("migrations/0001_init.sql", "utf8")
+      .trim()
+      .split(/;\n(?=CREATE)/))
+      await DB.prepare(statement).run();
+    await upgradeSchema(DB);
+    await DB.prepare(
+      "INSERT INTO sources(id,name,domain,feed_urls_json,poll_interval_minutes,paywall_excerpt_only,enabled) VALUES('s1','S1','example.org','[]',60,0,1)",
+    ).run();
+    await DB.prepare(
+      "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at) VALUES('a1','s1','https://example.org/a1','https://example.org/a1','h1','Nota',?,?)",
+    )
+      .bind(now - 60000, now - 59000)
+      .run();
+    let fetched = false;
+    vi.stubGlobal("fetch", async () => {
+      fetched = true;
+      return new Response("<rss><channel></channel></rss>");
+    });
+    const run = vi.fn();
+    spy.mockImplementation(() => (fetched ? now + 80000 : now));
+    expect(await refresh({ DB, AI: { run } as unknown as Ai })).toEqual({
+      fetched: 0,
+      attempted: 0,
+      ready: 0,
+      invalid: 0,
+      failed: 0,
+    });
+    expect(run).not.toHaveBeenCalled();
+    expect(
+      await DB.prepare("SELECT count(*) FROM article_cards").first("count(*)"),
+    ).toBe(0);
+  } finally {
+    spy.mockRestore();
     await proxy.dispose();
   }
 }, 15000);

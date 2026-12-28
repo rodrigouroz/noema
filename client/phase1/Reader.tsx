@@ -51,7 +51,7 @@ function Story({ card: c }: { card: ArticleCard }) {
           </a>
           {eventDate && (
             <time className="event-date" dateTime={c.canonical_event_date!}>
-              Hecho: {eventDate}
+              {c.facts.length > 0 ? "Hecho:" : "Fecha:"} {eventDate}
             </time>
           )}
         </div>

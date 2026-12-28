@@ -65,7 +65,7 @@ it("groups by Argentine publication day, separates claims and filters locally", 
       .getAttribute("href"),
   ).toBe(card.source_url);
   expect(screen.getByText("Hecho: noviembre de 2026")).toBeTruthy();
-  expect(screen.getByText("Hecho: 28 de diciembre de 2026")).toBeTruthy();
+  expect(screen.getByText("Fecha: 28 de diciembre de 2026")).toBeTruthy();
   expect(screen.getByText("Internacional")).toBeTruthy();
   expect(screen.getAllByRole("complementary")[0].textContent).toContain(
     "Según el municipio",

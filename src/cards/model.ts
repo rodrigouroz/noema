@@ -61,11 +61,16 @@ export async function generate(
     { signal },
   );
   if (result && typeof result === "object") {
-    if ("response" in result && result.response != null) return result.response;
+    if (
+      "response" in result &&
+      result.response != null &&
+      result.response !== ""
+    )
+      return result.response;
     const content = (
       result as { choices?: { message?: { content?: unknown } }[] }
     ).choices?.[0]?.message?.content;
-    if (content != null) return content;
+    if (content != null && content !== "") return content;
   }
   throw Error("Missing response");
 }

@@ -13,6 +13,13 @@ Ejecutar `npm ci`, `npm run seed:phase1` y `npm run dev`. Abrir http://localhost
 - Sin evaluación visual en navegador por falta de acceso. Quedan sin medir calidad editorial, interpretación de fechas, cobertura, latencia y costo real.
 - Sin despliegues, D1 remota ni cambios en la configuración de producción.
 
+## Despliegue
+
+> Las bases remotas tienen la tabla `d1_migrations` vacía. Aplicá la migración `0010` ejecutando `migrations/0010_article_cards.sql` directamente (`wrangler d1 execute DB --remote -c <config> --file migrations/0010_article_cards.sql`), nunca con `wrangler d1 migrations apply --remote`.
+
+- **Preview (`noema-preview`):** `npm run build && npx wrangler deploy -c wrangler.preview.toml`
+- **Producción (`noema`):** `npm run build && npx wrangler deploy -c wrangler.production.toml`
+
 ## Muestra RSS del 28 de diciembre de 2026
 
 `node --import tsx scripts/phase1-rss.ts` toma hasta dos notas del primer feed por medio, con filtros AR, deduplicación y ventana de 36 horas. Guarda las entradas en `.wrangler/phase1-rss.json` (local, fuera de Git). La corrida dejó 27 URL únicas de 14 medios, todas con fecha y día local. Tiempo Argentino aportó una nota dentro de la ventana.
