@@ -1,0 +1,7 @@
+# Fase 1 · Lectura por nota
+
+- Separar el Worker local y su D1 de la configuración anterior. Reutilizar el catálogo argentino, pollFeeds, filtros, extracción RSS (respetando recortes), deduplicación y exclusión de ejecuciones. Omitir clasificación, vectores, agrupación, ranking y síntesis. No descargar páginas ni activar cron.
+- Migración 0010 aditiva. Reservar una fila por articles.id antes de inferir, sin reintentos automáticos. Guardar la ficha validada como JSON consultable, con estado y versión. Una vista reúne los campos canónicos, medio, URL original y publicación para consultas independientes de fase 2.
+- Una llamada acotada a Workers AI por nota reciente, temperatura cero. Solo datos de esa nota. JSON en español con neutral_headline sobrio, facts (3–5 con respaldo textual), attributions («Según …»), category, scope, entities normalizadas, canonical_event_date y date_precision. Día ISO, primer día como convención para mes, null si se desconoce. Resolver fechas relativas solo con publicación conocida. Rechazar evidencia insuficiente o salida inválida.
+- GET /api/cards devuelve las últimas 100 fichas por publicación. React agrupa por día argentino y filtra localmente por categoría. Mostrar «Hechos según [Medio]» enlazado al original y declaraciones separadas.
+- Probar contrato y rechazos, RSS simulado → D1 efímera → IA simulada → API, idempotencia, orden, procedencia, filtro y cambio de día. Ejecutar npm test, typecheck, build y probar Wrangler local con datos ficticios. Sin recursos remotos.
