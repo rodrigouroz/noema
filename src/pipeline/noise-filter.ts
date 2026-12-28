@@ -59,7 +59,7 @@ export function filterNoise({
     sourceId === "tn" &&
     sections.includes("clima") &&
     !sections.includes("alertas") &&
-    !/\balerta\b/.test(headline)
+    !/\balertas?\b/.test(headline)
   ) {
     const forecast = headline.match(/^(clima en|como estara el clima en)\b/);
     if (forecast) return { keep: false, reason: forecast[0] };
@@ -67,10 +67,9 @@ export function filterNoise({
   const lottery = headline.match(/\b(quini 6|telekino)\b/);
   if (
     lottery &&
-    (/^(quini 6|telekino)\b/.test(headline) ||
-      /\b(sorteo|resultados?|ganadores?|pozo|numeros|boleta|carton|tradicional|revancha|siempre sale|premio)\b/.test(
-        headline,
-      ))
+    /\b(sorteo|resultados?|ganadores?|pozo|numeros|carton|tradicional|revancha|siempre sale|premio)\b/.test(
+      headline,
+    )
   )
     return { keep: false, reason: lottery[0] };
   const match = headline.match(

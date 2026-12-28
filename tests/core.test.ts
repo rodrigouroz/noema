@@ -206,6 +206,11 @@ it("applies conservative per-source noise filters without dropping hard news", (
     ],
     [
       "tn",
+      "https://tn.com.ar/clima/nota",
+      "Clima en Salta: el SMN emitió alertas por tormentas",
+    ],
+    [
+      "tn",
       "https://tn.com.ar/politica/nota",
       "Clima en el Congreso tras la votación",
     ],
@@ -213,6 +218,16 @@ it("applies conservative per-source noise filters without dropping hard news", (
       "na",
       "https://noticiasargentinas.com/sociedad/nota",
       "La Justicia investiga una estafa con el Telekino",
+    ],
+    [
+      "na",
+      "https://noticiasargentinas.com/sociedad/nota",
+      "Telekino: la Justicia investiga una estafa",
+    ],
+    [
+      "na",
+      "https://noticiasargentinas.com/sociedad/nota",
+      "Investigan una estafa con una boleta falsa del Quini 6",
     ],
     [
       "clarin",
