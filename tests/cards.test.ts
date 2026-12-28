@@ -176,6 +176,33 @@ it("anchors relative days to Buenos Aires and omits fallback timestamps", () => 
     inputFor({ ...article, fetched_at: published_at }).published,
   ).toBeNull();
 });
+it("drops only the unfinished RSS tail before deduplicating fields", () => {
+  const tail =
+    " La ofensiva encontró el respaldo de Javier Milei, quien viajará e";
+  const complete = "El Senado aprobó la reforma.".padStart(
+    1500 - tail.length,
+    "x",
+  );
+  const article = {
+    id: "a",
+    title: "Título",
+    description: complete,
+    excerpt: complete + tail,
+    published_at: 0,
+    fetched_at: 0,
+  };
+  expect(inputFor(article).text).toBe("Título\n" + complete);
+  for (const description of [
+    complete + tail.slice(0, -1),
+    complete + " Final.".padStart(tail.length, "x"),
+    complete + " “¿Cuándo?”".padStart(tail.length, "x"),
+  ]) {
+    expect(inputFor({ ...article, description, excerpt: null }).text).toBe(
+      "Título\n" + description,
+    );
+  }
+});
+
 it("isolates articles through RSS, one attempt, D1 view and ordered feed", async () => {
   const proxy = await getPlatformProxy<{ DB: D1Database }>({
     persist: false,
@@ -282,7 +309,8 @@ it("calls DeepSeek with reasoning off and accepts both response shapes", async (
     ({ run: vi.fn(async () => reply) }) as unknown as Ai;
   const chat = ai({ choices: [{ message: { content: "{}" } }] });
   expect(await generate(chat, input, signal)).toBe("{}");
-  expect((chat.run as ReturnType<typeof vi.fn>).mock.calls[0]).toEqual([
+  const call = (chat.run as ReturnType<typeof vi.fn>).mock.calls[0];
+  expect(call).toEqual([
     "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     expect.objectContaining({
       temperature: 0,
@@ -293,6 +321,16 @@ it("calls DeepSeek with reasoning off and accepts both response shapes", async (
     }),
     { signal },
   ]);
+  const prompt = call[1].messages[0].content;
+  expect(prompt).toMatch(
+    /canonical_event_date:.*Nunca uses fechas de contexto.*hecho principal.*null.*"unknown"/,
+  );
+  expect(prompt).toMatch(
+    /columna de opinión.*género en neutral_headline.*autor o a "la nota" en attributions/,
+  );
+  expect(prompt).toContain(
+    "nunca dejes hechos ni atribuciones a mitad de frase",
+  );
   expect(await generate(ai({ response: '{"ok":true}' }), input, signal)).toBe(
     '{"ok":true}',
   );
