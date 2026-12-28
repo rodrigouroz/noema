@@ -4,6 +4,7 @@ import { expect, it, vi } from "vitest";
 import { upgradeSchema } from "./migrations";
 import { parseCard } from "../src/cards/card";
 import { generate, inputFor, model } from "../src/cards/model";
+import { cardStore } from "../src/cards/store";
 import worker, { refresh } from "../src/cards/worker";
 import { SOURCES } from "../src/sources/catalog";
 
@@ -52,11 +53,22 @@ it("unwraps fenced JSON, strips extra keys and normalizes whitespace", () => {
   });
   expect(parseCard(`\`\`\`json\n${raw}\n\`\`\``)).toEqual({
     ...valid,
+    content_type: "news",
     neutral_headline: "El Senado votó",
     facts: ["Hubo 42 votos."],
     attributions: ["Según la ministra."],
     entities: ["argentina", "río negro", "senado"],
   });
+});
+
+it("parses content_type, defaults missing values to news and rejects invalid values", () => {
+  expect(parseCard(valid)?.content_type).toBe("news");
+  for (const content_type of ["news", "opinion", "evergreen"] as const) {
+    expect(parseCard({ ...valid, content_type })?.content_type).toBe(
+      content_type,
+    );
+  }
+  expect(parseCard({ ...valid, content_type: "editorial" })).toBeNull();
 });
 
 it("unwraps text objects only in facts and attributions", () => {
@@ -440,6 +452,66 @@ it("stops before reserving when less than 15s remain before deadline", async () 
     ).toBe(0);
   } finally {
     spy.mockRestore();
+    await proxy.dispose();
+  }
+}, 15000);
+
+it("hides evergreen cards from cardStore.latest while keeping news, opinion and legacy cards", async () => {
+  const proxy = await getPlatformProxy<{ DB: D1Database }>({
+    persist: false,
+    configPath: "wrangler.phase1.toml",
+  });
+  const { DB } = proxy.env;
+  const now = Date.now();
+  try {
+    for (const statement of readFileSync("migrations/0001_init.sql", "utf8")
+      .trim()
+      .split(/;\n(?=CREATE)/))
+      await DB.prepare(statement).run();
+    await upgradeSchema(DB);
+    await DB.prepare(
+      "INSERT INTO sources(id,name,domain,feed_urls_json,poll_interval_minutes,paywall_excerpt_only,enabled) VALUES('s1','S1','example.org','[]',60,0,1)",
+    ).run();
+    const store = cardStore(DB);
+    const rows: [string, number, object][] = [
+      ["a-news", now - 1000, { ...valid, content_type: "news" }],
+      ["a-opinion", now - 2000, { ...valid, content_type: "opinion" }],
+      ["a-evergreen", now - 3000, { ...valid, content_type: "evergreen" }],
+      ["a-legacy", now - 4000, valid],
+    ];
+    for (const [id, publishedAt, card] of rows) {
+      await DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at) VALUES(?,'s1',?,?,?, 'Nota', ?, ?)",
+      )
+        .bind(id, `https://example.org/${id}`, `https://example.org/${id}`, id, publishedAt, now)
+        .run();
+      if (id === "a-legacy") {
+        await DB.prepare(
+          "INSERT INTO article_cards(article_id,version,status,card) VALUES(?,'phase1-cards-v3','ready',?)",
+        )
+          .bind(id, JSON.stringify(card))
+          .run();
+      } else {
+        expect(await store.reserve(id, "phase1-cards-v4")).toBe(true);
+        const parsed = parseCard(card);
+        expect(parsed).not.toBeNull();
+        await store.finish(id, parsed!);
+      }
+    }
+    const latest = await store.latest();
+    expect(latest.map((c) => [c.id, c.content_type])).toEqual([
+      ["a-news", "news"],
+      ["a-opinion", "opinion"],
+      ["a-legacy", "news"],
+    ]);
+    const evergreen = await DB.prepare(
+      "SELECT status, card FROM article_cards WHERE article_id='a-evergreen'",
+    ).first<{ status: string; card: string }>();
+    expect(evergreen?.status).toBe("ready");
+    expect(JSON.parse(evergreen!.card)).toMatchObject({
+      content_type: "evergreen",
+    });
+  } finally {
     await proxy.dispose();
   }
 }, 15000);

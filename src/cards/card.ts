@@ -12,6 +12,7 @@ export const categories = [
   "Salud",
   "Otros",
 ] as const;
+export const contentTypes = ["news", "opinion", "evergreen"] as const;
 export const zone = "America/Argentina/Buenos_Aires";
 const line = z
   .string()
@@ -31,6 +32,7 @@ const day = z.iso.date();
 
 const shape = z
   .object({
+    content_type: z.enum(contentTypes).default("news"),
     neutral_headline: line.min(1).max(180),
     facts: statements(5),
     attributions: statements(6),
