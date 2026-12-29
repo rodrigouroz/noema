@@ -4,6 +4,8 @@ import { pollFeeds } from "../pipeline/feeds";
 import { pipelineLease } from "../pipeline/lease";
 import { parseCard } from "./card";
 import { generate, inputFor, version } from "./model";
+import { documentHtml, renderFeed } from "./render";
+import { FIRST_LIMIT, resolveCategory } from "./search";
 import { cardStore, type Cursor } from "./store";
 
 export async function refresh({ DB, AI, TAVILY_API_KEY }: Env) {
@@ -95,22 +97,43 @@ function decodeCursor(raw: string): Cursor | undefined {
   }
 }
 
-async function feed(db: D1Database, params: URLSearchParams) {
-  const size = params.get("limit") ?? "100";
+async function feed(
+  db: D1Database,
+  params: URLSearchParams,
+  request: Request,
+  home: boolean,
+) {
+  const fragment = !home && request.headers.get("X-Noema-Fragment") === "1";
+  const headers = new Headers();
+  if (!home)
+    headers.set(
+      "Vary",
+      "X-Noema-Fragment, X-Last-Day, X-Day-Count, X-Loaded-Count",
+    );
+  const size = home ? String(FIRST_LIMIT) : (params.get("limit") ?? "100");
   const limit = Number(size);
   if (!/^\d+$/.test(size) || limit < 1 || limit > 100)
-    return Response.json({ error: "Invalid limit" }, { status: 400 });
-  const raw = params.get("cursor");
+    return Response.json({ error: "Invalid limit" }, { status: 400, headers });
+  const raw = home ? null : params.get("cursor");
   const cursor = raw === null ? undefined : decodeCursor(raw);
   if (raw !== null && !cursor)
-    return Response.json({ error: "Invalid cursor" }, { status: 400 });
+    return Response.json({ error: "Invalid cursor" }, { status: 400, headers });
 
-  const category = params.get("category") ?? "";
-  const q = params.get("q") ?? "";
+  const input = params.get("q") ?? "";
+  const q = input.trim();
   const store = cardStore(db);
+  const requested = params.get(home ? "categoria" : "category") ?? "";
+  const countsPromise = store.categoryCounts();
+  const category =
+    home && requested
+      ? resolveCategory(
+          requested,
+          (await countsPromise).map((row) => row.category ?? ""),
+        )
+      : requested;
   const [{ cards, next, total }, counts] = await Promise.all([
     store.page({ limit, cursor, category, q }),
-    store.categoryCounts(),
+    countsPromise,
   ]);
   const categories = counts
     .map((row) => row.category)
@@ -121,25 +144,69 @@ async function feed(db: D1Database, params: URLSearchParams) {
       : category
         ? (counts.find((row) => row.category === category)?.count ?? 0)
         : counts.reduce((sum, row) => sum + row.count, 0);
-  // Keep header bytes ASCII even for accented category names.
-  const headers = new Headers();
-  headers.set(
-    "X-Categories",
-    JSON.stringify(categories).replace(
-      /[^ -~]/g,
-      (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
-    ),
+  const nextCursor = next ? encodeCursor(next) : "";
+  if (!home) {
+    // Keep header bytes ASCII even for accented category names.
+    headers.set(
+      "X-Categories",
+      JSON.stringify(categories).replace(
+        /[^ -~]/g,
+        (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
+      ),
+    );
+    headers.set("X-Total-Count", String(resolvedTotal));
+    if (next) headers.set("X-Next-Cursor", nextCursor);
+    if (!fragment) return Response.json(cards, { headers });
+  }
+  const result = renderFeed(
+    { cards, q, category, total: resolvedTotal, next: nextCursor },
+    cursor ? request.headers : undefined,
   );
-  headers.set("X-Total-Count", String(resolvedTotal));
-  if (next) headers.set("X-Next-Cursor", encodeCursor(next));
-  return Response.json(cards, { headers });
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  if (home) {
+    headers.set(
+      "Cache-Control",
+      "public, max-age=0, s-maxage=60, stale-while-revalidate=120",
+    );
+    return new Response(
+      documentHtml(
+        result.html,
+        input,
+        category,
+        categories,
+        nextCursor,
+        result.lastDay,
+      ),
+      { headers },
+    );
+  }
+  headers.set("X-Last-Day", result.lastDay);
+  headers.set("X-Card-Count", String(cards.length));
+  return new Response(result.html, { headers });
 }
 
 export default {
   async fetch(request: Request, env: Env) {
     const { pathname, searchParams } = new URL(request.url);
-    if (request.method === "GET" && pathname === "/api/cards")
-      return feed(env.DB, searchParams);
+    if (
+      (request.method === "GET" ||
+        (request.method === "HEAD" && pathname === "/")) &&
+      (pathname === "/" || pathname === "/api/cards")
+    ) {
+      const response = await feed(
+        env.DB,
+        searchParams,
+        request,
+        pathname === "/",
+      );
+      return request.method === "HEAD"
+        ? new Response(null, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: response.headers,
+          })
+        : response;
+    }
     if (request.method === "POST" && pathname === "/api/refresh") {
       if (!env.REFRESH_TOKEN) return new Response(null, { status: 404 });
       if (!(await authorized(request, env.REFRESH_TOKEN)))

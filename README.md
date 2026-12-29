@@ -10,17 +10,11 @@ El código se publica bajo [AGPL-3.0](LICENSE). Quien ofrezca una versión modif
 
 ## Desarrollo
 
-Con Node.js 24, instalá las dependencias con `npm ci`. Después ejecutá **`npm run dev:legacy`**. El paso previo compila React con Vite y aplica las migraciones a D1 local. Wrangler sirve la portada en http://localhost:8787 y la API en el mismo origen. La base arranca vacía. Para recompilar cambios del cliente ejecutá `npm run build:legacy` (salida en `dist/client`).
+Con Node.js 24, instalá las dependencias con `npm ci` y ejecutá `npm run dev`. El paso previo compila `app.js`, copia las fuentes a `dist/phase1` y aplica las migraciones a D1 local. Para cargar noticias de prueba, ejecutá `npm run seed:phase1` antes de iniciar el servidor.
 
-Para probar la interfaz, ejecutá **`npm run seed:local`** antes de iniciar el servidor. Se generan ocho hechos ficticios en D1 local y una clave aleatoria para votos en `.dev.vars` si falta. Podés repetirlo para renovar las fechas sin duplicar noticias ni perder votos. Los enlaces de ejemplo apuntan a las portadas de los medios. Probá `/hecho/demo-suba-boleto` para comparar versiones y `/hecho/demo-cosecha-trigo` para ver el caso sin discrepancias.
+El Worker sirve la portada en http://localhost:8787 con las primeras 12 notas y los estilos incluidos en el HTML. El formulario permite buscar y filtrar por categoría sin JavaScript. Con JavaScript, el lector pide fragmentos HTML a `/api/cards` con la cabecera `X-Noema-Fragment: 1`. Sin esa cabecera, la API devuelve JSON. Para recompilar el cliente, ejecutá `npm run build`.
 
-La portada pide hasta 100 hechos por pestaña actualizados en las últimas 24 horas y con al menos una nota de ese período (`edition=24h`). Sin ese parámetro se conserva la consulta histórica. Cada fila incluye `summary` (primera coincidencia o null) y `sources` (nombres únicos). La búsqueda se hace en el navegador. El tema y los votos confirmados se guardan en localStorage.
-
-El enlace `/archivo` del pie muestra hasta 100 ediciones públicas sin el filtro de 24 horas. La portada, el archivo y los detalles identifican la aplicación por la fecha del commit (`vAAAA.MM.DD`) y los primeros siete caracteres de su SHA, con enlace a GitHub. La versión del motor editorial figura por separado. Cada edición conserva su propio `prompt_version`.
-
-Vite genera el indicador y `/version.json` a partir del mismo checkout. Para desplegar, compilá desde el commit limpio que vas a servir y comprobá que `commit` en ese archivo coincida con el SHA completo de GitHub. Sin Git o con cambios pendientes se muestra «Compilación local» y los campos `version` y `commit` son nulos.
-
-Para probar el cron, iniciá el servidor con `npm run dev:legacy -- --test-scheduled` y ejecutá el siguiente comando desde otra terminal.
+Para probar el cron, iniciá el servidor con `npm run dev -- --test-scheduled` y ejecutá el siguiente comando desde otra terminal.
 
 ```sh
 curl "http://localhost:8787/__scheduled?cron=*/15+*+*+*+*"
