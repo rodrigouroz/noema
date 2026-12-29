@@ -515,3 +515,84 @@ it("hides evergreen cards from cardStore.latest while keeping news, opinion and 
     await proxy.dispose();
   }
 }, 15000);
+
+it("hides cards with empty or missing facts while keeping opinion cards with facts and preserving D1 rows", async () => {
+  const proxy = await getPlatformProxy<{ DB: D1Database }>({
+    persist: false,
+    configPath: "wrangler.phase1.toml",
+  });
+  const { DB } = proxy.env;
+  const now = Date.now();
+  try {
+    for (const statement of readFileSync("migrations/0001_init.sql", "utf8")
+      .trim()
+      .split(/;\n(?=CREATE)/))
+      await DB.prepare(statement).run();
+    await upgradeSchema(DB);
+    await DB.prepare(
+      "INSERT INTO sources(id,name,domain,feed_urls_json,poll_interval_minutes,paywall_excerpt_only,enabled) VALUES('s1','S1','example.org','[]',60,0,1)",
+    ).run();
+    const store = cardStore(DB);
+    const { facts: _omitted, ...missingFacts } = {
+      ...valid,
+      content_type: "opinion",
+      attributions: ["El autor afirma algo."],
+    };
+    const rows: [string, number, object][] = [
+      [
+        "op-with-fact",
+        now - 1000,
+        {
+          ...valid,
+          content_type: "opinion",
+          facts: ["Un hecho verificable."],
+          attributions: ["Una opinión."],
+          category: "Política",
+        },
+      ],
+      [
+        "op-empty-facts",
+        now - 2000,
+        {
+          ...valid,
+          content_type: "opinion",
+          facts: [],
+          attributions: ["El autor de la nota afirma…"],
+          category: "Otros",
+        },
+      ],
+      ["op-missing-facts", now - 3000, { ...missingFacts, category: "Cultura" }],
+    ];
+    for (const [id, publishedAt, card] of rows) {
+      await DB.batch([
+        DB.prepare(
+          "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at) VALUES(?,'s1',?,?,?,'Nota',?,?)",
+        ).bind(
+          id,
+          `https://example.org/${id}`,
+          `https://example.org/${id}`,
+          id,
+          publishedAt,
+          now,
+        ),
+        DB.prepare(
+          "INSERT INTO article_cards(article_id,version,status,card) VALUES(?,'phase1-cards-v4','ready',?)",
+        ).bind(id, JSON.stringify(card)),
+      ]);
+    }
+    const latest = await store.latest();
+    expect(latest.map((c) => [c.id, c.content_type])).toEqual([
+      ["op-with-fact", "opinion"],
+    ]);
+    expect(await store.categories()).toEqual(["Política"]);
+    expect(await store.categoryCounts()).toEqual([
+      { category: "Política", count: 1 },
+    ]);
+    const storedCount = await DB.prepare(
+      "SELECT count(*) AS count FROM article_cards",
+    ).first<{ count: number }>();
+    expect(storedCount?.count).toBe(3);
+  } finally {
+    await proxy.dispose();
+  }
+}, 15000);

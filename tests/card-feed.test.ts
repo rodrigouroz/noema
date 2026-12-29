@@ -59,6 +59,30 @@ beforeAll(async () => {
     content_type: "evergreen",
     entities: ["secreto"],
   });
+  await insert("zero-facts", 45, "Cultura", {
+    content_type: "opinion",
+    facts: [],
+    attributions: ["El autor afirma que sinhechos no hay noticia"],
+  });
+  await DB.batch([
+    DB.prepare(
+      "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at) VALUES('missing-facts','s','https://example.org/missing-facts','https://example.org/missing-facts','missing-facts','Nota',44,44)",
+    ),
+    DB.prepare(
+      "INSERT INTO article_cards(article_id,version,status,card) VALUES('missing-facts','v1','ready',?)",
+    ).bind(
+      JSON.stringify({
+        content_type: "opinion",
+        neutral_headline: "Columna sin clave facts",
+        attributions: ["Solo declaraciones"],
+        entities: ["sinclavehechos"],
+        category: "Cultura",
+        scope: "argentina",
+        canonical_event_date: null,
+        date_precision: "unknown",
+      }),
+    ),
+  ]);
   await insert("z", 40, "Política");
   await insert("c", 30);
   await insert("b", 30, "Política", { content_type: "opinion" });
@@ -149,14 +173,22 @@ it.each([
   expect(result.ids).toEqual(["a"]);
   expect(result.cards).toEqual((await page()).cards.slice(1, 2));
 });
-it("requires every token, excludes evergreen and respects category", async () => {
+it("requires every token, excludes evergreen and zero-facts cards, and respects category", async () => {
   const misses: Params[] = [
     { q: "secreto" },
+    { q: "sinhechos" },
+    { q: "sinclavehechos" },
     { q: "precios ausente" },
     { q: "milei", category: "Política" },
+    { category: "Cultura" },
   ];
   for (const params of misses)
-    expect(await page(params)).toMatchObject({ cards: [], next: null, total: 0 });
+    expect(await page(params)).toMatchObject({
+      cards: [],
+      next: null,
+      total: 0,
+      categories: ["Economía", "Política"],
+    });
   expect(await walk({ q: "precios informe" })).toEqual(ordered);
   expect(await walk({ q: "precios", category: "Economía" })).toEqual([
     "a",

@@ -7,6 +7,15 @@ test.describe("Without JavaScript", () => {
   }) => {
     await page.goto("/");
     await expect(page.getByRole("article")).toHaveCount(12);
+    await expect(page.getByText("XYZZF1")).toHaveCount(0);
+    await page.getByRole("searchbox").fill("XYZZF1");
+    await page.getByRole("button", { name: "Buscar", exact: true }).click();
+    await expect(
+      page.getByRole("heading", {
+        level: 2,
+        name: "No encontramos noticias para “XYZZF1”",
+      }),
+    ).toBeVisible();
     await page.getByRole("searchbox").fill("cordoba");
     await page.getByRole("combobox").selectOption("Economía");
     await page.getByRole("button", { name: "Buscar", exact: true }).click();

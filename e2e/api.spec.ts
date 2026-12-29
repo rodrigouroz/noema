@@ -64,6 +64,11 @@ test.describe("Noema API E2E", () => {
 
     const cards = (await res.json()) as { id: string }[];
     expect(cards).toHaveLength(12);
+
+    const zeroFactsRes = await request.get("/api/cards?q=XYZZF1");
+    expect(zeroFactsRes.status()).toBe(200);
+    expect(zeroFactsRes.headers()["x-total-count"]).toBe("0");
+    expect(await zeroFactsRes.json()).toEqual([]);
   });
 
   test("returns 400 for invalid limit and invalid cursor values", async ({
