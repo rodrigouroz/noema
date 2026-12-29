@@ -336,3 +336,157 @@ it("highlights terms with accents while preserving original characters", () => {
   ]);
   expect(container.textContent).toBe("El Índice porteño subió en Córdoba");
 });
+
+it("highlights decomposed accents, ZWJ emoji, and surrogate pairs without splitting graphemes", () => {
+  // Decomposed accent: combining acute accent must stay inside <mark>
+  const decomposed = render(<p>{highlightText("Un cafe\u0301 rico", "cafe")}</p>);
+  expect(Array.from(decomposed.container.querySelectorAll("mark")).map((m) => m.textContent)).toEqual([
+    "cafe\u0301",
+  ]);
+  expect(decomposed.container.textContent).toBe("Un cafe\u0301 rico");
+  decomposed.unmount();
+
+  // ZWJ emoji sequence must not be split
+  const emoji = render(<p>{highlightText("👩‍💻 programa", "👩")}</p>);
+  expect(Array.from(emoji.container.querySelectorAll("mark")).map((m) => m.textContent)).toEqual([
+    "👩‍💻",
+  ]);
+  expect(emoji.container.textContent).toBe("👩‍💻 programa");
+  emoji.unmount();
+
+  // Surrogate pair case folding (Deseret uppercase 𐐀 matches lowercase 𐐨)
+  const deseret = render(<p>{highlightText("Letra 𐐨 acá", "𐐀")}</p>);
+  expect(Array.from(deseret.container.querySelectorAll("mark")).map((m) => m.textContent)).toEqual([
+    "𐐨",
+  ]);
+  expect(deseret.container.textContent).toBe("Letra 𐐨 acá");
+});
+
+it("does not overwrite a newer category in the URL when a debounced search commits", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const get = vi.fn(async (url: string) =>
+    Response.json([card], {
+      headers: {
+        "X-Categories": JSON.stringify(["Sociedad", "Salud"]),
+        "X-Total-Count": "1",
+      },
+    }),
+  );
+  vi.stubGlobal("fetch", get);
+  render(<Reader />);
+  await screen.findByText("Abrió el puente");
+
+  // Type "abc" and select "Salud" before the 250ms debounce fires
+  const search = screen.getByRole("searchbox", { name: "Buscar en las noticias" });
+  const select = screen.getByRole("combobox", { name: "Categoría" });
+  fireEvent.change(search, { target: { value: "abc" } });
+  fireEvent.change(select, { target: { value: "Salud" } });
+  expect(window.location.search).toBe("?categoria=Salud");
+
+  await act(async () => {
+    vi.advanceTimersByTime(300);
+  });
+  const paramsAfterAdd = new URLSearchParams(window.location.search);
+  expect(paramsAfterAdd.get("q")).toBe("abc");
+  expect(paramsAfterAdd.get("categoria")).toBe("Salud");
+  expect((select as HTMLSelectElement).value).toBe("Salud");
+
+  // Now type "xyz" and remove category before the debounce fires
+  fireEvent.change(search, { target: { value: "xyz" } });
+  fireEvent.change(select, { target: { value: "" } });
+  await act(async () => {
+    vi.advanceTimersByTime(300);
+  });
+  expect(window.location.search).toBe("?q=xyz");
+  expect((select as HTMLSelectElement).value).toBe("");
+});
+
+it("resolves unaccented category and drops unknown category on initial load and popstate", async () => {
+  const econCard = { ...card, id: "e1", category: "Economía", neutral_headline: "Nota de economía" };
+  const get = vi.fn(async (url: string) => {
+    const params = new URL(url, "http://localhost").searchParams;
+    const cat = params.get("category");
+    const rows = cat === "Economía" || !cat ? [econCard] : [];
+    return Response.json(rows, {
+      headers: {
+        "X-Categories": JSON.stringify(["Economía", "Política"]),
+        "X-Total-Count": String(rows.length),
+      },
+    });
+  });
+  vi.stubGlobal("fetch", get);
+
+  // Initial load with unaccented ?categoria=Economia
+  window.history.replaceState(null, "", "/?categoria=Economia");
+  render(<Reader />);
+  expect(await screen.findByText("Nota de economía")).toBeTruthy();
+  expect(window.location.search).toBe("?categoria=Econom%C3%ADa");
+  expect((screen.getByRole("combobox", { name: "Categoría" }) as HTMLSelectElement).value).toBe("Economía");
+
+  // popstate to unknown category drops it and replaces URL
+  await act(async () => {
+    window.history.replaceState(null, "", "/?categoria=Inexistente");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  });
+  expect(window.location.search).toBe("");
+  expect((screen.getByRole("combobox", { name: "Categoría" }) as HTMLSelectElement).value).toBe("");
+
+  // popstate to unaccented category resolves it immediately
+  await act(async () => {
+    window.history.replaceState(null, "", "/?categoria=Economia");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  });
+  expect(window.location.search).toBe("?categoria=Econom%C3%ADa");
+  expect((screen.getByRole("combobox", { name: "Categoría" }) as HTMLSelectElement).value).toBe("Economía");
+});
+
+it("updates back-to-top visibility on resize and focuses tools after scrollend", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue(
+      Response.json([card], {
+        headers: { "X-Categories": JSON.stringify(["Sociedad"]), "X-Total-Count": "1" },
+      }),
+    ),
+  );
+  const scrollToMock = vi.fn();
+  vi.stubGlobal("scrollTo", scrollToMock);
+  Object.defineProperty(window, "innerHeight", { value: 844, configurable: true, writable: true });
+  Object.defineProperty(window, "scrollY", { value: 1267, configurable: true, writable: true });
+
+  render(<Reader />);
+  await screen.findByText("Abrió el puente");
+
+  // 1267 > 844 * 1.5 (1266) -> visible
+  const totop = screen.getByRole("button", { name: "Volver arriba, a la búsqueda y los filtros" });
+  expect(totop.hidden).toBe(false);
+
+  // Resize taller -> 1267 <= 900 * 1.5 (1350) -> hides after fade timeout
+  Object.defineProperty(window, "innerHeight", { value: 900, configurable: true, writable: true });
+  act(() => {
+    window.dispatchEvent(new Event("resize"));
+    vi.advanceTimersByTime(250);
+  });
+  expect(totop.hidden).toBe(true);
+
+  // Make visible again and click: focus waits for scrollend at top
+  Object.defineProperty(window, "scrollY", { value: 2000, configurable: true, writable: true });
+  act(() => {
+    window.dispatchEvent(new Event("scroll"));
+    vi.advanceTimersByTime(50);
+  });
+  expect(totop.hidden).toBe(false);
+
+  const tools = document.getElementById("tools")!;
+  fireEvent.click(totop);
+  expect(scrollToMock).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+  expect(document.activeElement).not.toBe(tools);
+
+  // Simulate scroll reaching top and firing scrollend
+  Object.defineProperty(window, "scrollY", { value: 0, configurable: true, writable: true });
+  act(() => {
+    window.dispatchEvent(new Event("scrollend"));
+  });
+  expect(document.activeElement).toBe(tools);
+});

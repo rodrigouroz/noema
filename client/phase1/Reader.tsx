@@ -36,21 +36,48 @@ const eventMonth = new Intl.DateTimeFormat("es-AR", {
   year: "numeric",
 });
 
+const graphemeSegmenter =
+  typeof Intl !== "undefined" && typeof Intl.Segmenter === "function"
+    ? new Intl.Segmenter("es", { granularity: "grapheme" })
+    : null;
+
 function fold(value: string) {
   return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }
 
 function foldedWithMap(value: string) {
   let out = "";
-  const map: number[] = [];
-  for (let i = 0; i < value.length; i++) {
-    const f = fold(value[i]);
-    for (const ch of f) {
-      out += ch;
-      map.push(i);
+  const map: [number, number][] = [];
+  if (graphemeSegmenter) {
+    for (const { segment, index } of graphemeSegmenter.segment(value)) {
+      const f = fold(segment);
+      const end = index + segment.length;
+      for (let i = 0; i < f.length; i++) {
+        out += f[i];
+        map.push([index, end]);
+      }
+    }
+  } else {
+    let i = 0;
+    for (const ch of value) {
+      const f = fold(ch);
+      const end = i + ch.length;
+      for (let j = 0; j < f.length; j++) {
+        out += f[j];
+        map.push([i, end]);
+      }
+      i = end;
     }
   }
   return { out, map };
+}
+
+function resolveCategory(raw: string, available: string[]): string {
+  if (!raw) return "";
+  if (available.includes(raw)) return raw;
+  const target = fold(raw);
+  const matches = available.filter((c) => fold(c) === target);
+  return matches.length === 1 ? matches[0] : "";
 }
 
 function searchTerms(q: string) {
@@ -65,7 +92,7 @@ export function highlightText(text: string, query: string): ReactNode {
   for (const t of ts) {
     let i = 0;
     while ((i = out.indexOf(t, i)) !== -1) {
-      ranges.push([map[i], map[i + t.length - 1] + 1]);
+      ranges.push([map[i][0], map[i + t.length - 1][1]]);
       i += t.length;
     }
   }
@@ -120,8 +147,11 @@ function syncUrlState(q: string, category: string) {
   if (category) params.set("categoria", category);
   else params.delete("categoria");
   const qs = params.toString();
-  const nextUrl = window.location.pathname + (qs ? `?${qs}` : "") + window.location.hash;
-  window.history.replaceState(null, "", nextUrl);
+  const nextUrl =
+    window.location.pathname + (qs ? `?${qs}` : "") + window.location.hash;
+  const currentUrl =
+    window.location.pathname + window.location.search + window.location.hash;
+  if (nextUrl !== currentUrl) window.history.replaceState(null, "", nextUrl);
 }
 
 function endText(cards: ArticleCard[], query: string, category: string) {
@@ -239,7 +269,7 @@ function Feed({
   category: string;
   query: string;
   searchPending: boolean;
-  onCategories: React.Dispatch<React.SetStateAction<string[]>>;
+  onCategories: (categories: string[], authoritative: boolean) => void;
   onDropCategory: () => void;
   onResetAll: () => void;
   onBackToTop: () => void;
@@ -255,6 +285,7 @@ function Feed({
   const [retryToken, setRetryToken] = useState(0);
   const sentinel = useRef<HTMLDivElement>(null);
   const loadingRef = useRef(false);
+  const cardsRef = useRef<ArticleCard[]>([]);
   const searching = searchTerms(query).length > 0;
 
   useEffect(() => {
@@ -285,11 +316,12 @@ function Feed({
       if (controller.signal.aborted) return;
 
       const categories = response.headers.get("X-Categories");
-      if (categories) onCategories(JSON.parse(categories));
+      if (categories) onCategories(JSON.parse(categories), true);
       else
-        onCategories((previous) => [
-          ...new Set([...previous, ...page.map((c) => c.category)]),
-        ]);
+        onCategories(
+          page.map((c) => c.category),
+          false,
+        );
 
       const nextCursor = response.headers.get("X-Next-Cursor");
       const totalHeader = response.headers.get("X-Total-Count");
@@ -298,35 +330,34 @@ function Feed({
           ? Number(totalHeader)
           : undefined;
 
-      setCards((previous) => {
-        const prev = isFirstPage ? [] : (previous ?? []);
-        const merged = [
-          ...new Map([...prev, ...page].map((c) => [c.id, c])).values(),
-        ];
-        const added = merged.length - prev.length;
-        if (isFirstPage) {
-          const count = parsedTotal ?? merged.length;
-          setTotalCount(count);
-          if (searching) {
-            onAnnounce(
-              count === 0
-                ? `Sin resultados para ${query}`
-                : `${count} ${count === 1 ? "resultado" : "resultados"} para ${query}`,
-            );
-          }
-        } else {
-          if (parsedTotal !== undefined) setTotalCount(parsedTotal);
-          onAnnounce(
-            nextCursor === null
-              ? `Se cargaron ${added} noticias más. Llegaste al final de la lista`
-              : `Se cargaron ${added} noticias más`,
-          );
-        }
-        return merged;
-      });
+      const prev = isFirstPage ? [] : cardsRef.current;
+      const merged = [
+        ...new Map([...prev, ...page].map((c) => [c.id, c])).values(),
+      ];
+      const added = merged.length - prev.length;
+      cardsRef.current = merged;
+      setCards(merged);
       setNext(nextCursor);
       setLoadingMore(false);
       loadingRef.current = false;
+      if (isFirstPage) {
+        const count = parsedTotal ?? merged.length;
+        setTotalCount(count);
+        if (searching) {
+          onAnnounce(
+            count === 0
+              ? `Sin resultados para ${query}`
+              : `${count} ${count === 1 ? "resultado" : "resultados"} para ${query}`,
+          );
+        }
+      } else {
+        if (parsedTotal !== undefined) setTotalCount(parsedTotal);
+        onAnnounce(
+          nextCursor === null
+            ? `Se cargaron ${added} noticias más. Llegaste al final de la lista`
+            : `Se cargaron ${added} noticias más`,
+        );
+      }
     }
 
     load().catch(() => {
@@ -535,8 +566,10 @@ function BackToTop({ onClick }: { onClick: () => void }) {
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (hideTimer.current) clearTimeout(hideTimer.current);
     };
   }, []);
@@ -568,26 +601,53 @@ export function Reader() {
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toolsRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const focusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelBackToTopRef = useRef<(() => void) | null>(null);
+  const authoritativeRef = useRef<string[] | null>(null);
 
   const announce = useCallback((message: string) => {
     setLiveMessage(message);
   }, []);
 
+  const handleCategories = useCallback(
+    (list: string[], authoritative: boolean) => {
+      if (authoritative) {
+        authoritativeRef.current = list;
+        setCategories(list);
+      } else {
+        setCategories((previous) => [...new Set([...previous, ...list])]);
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    syncUrlState(query, category);
+  }, [query, category]);
+
+  useEffect(() => {
+    const available = authoritativeRef.current;
+    if (!category || !available) return;
+    const resolved = resolveCategory(category, available);
+    if (resolved !== category) setCategory(resolved);
+  }, [category, categories]);
+
   useEffect(() => {
     const onPopState = () => {
       const next = readUrlState();
       if (debounceRef.current) clearTimeout(debounceRef.current);
+      const available = authoritativeRef.current;
       setInput(next.q);
       setQuery(next.q.trim());
-      setCategory(next.category);
+      setCategory(
+        available ? resolveCategory(next.category, available) : next.category,
+      );
       setSearchPending(false);
     };
     window.addEventListener("popstate", onPopState);
     return () => {
       window.removeEventListener("popstate", onPopState);
       if (debounceRef.current) clearTimeout(debounceRef.current);
-      if (focusTimerRef.current) clearTimeout(focusTimerRef.current);
+      cancelBackToTopRef.current?.();
     };
   }, []);
 
@@ -597,45 +657,74 @@ export function Reader() {
     const trimmed = value.trim();
     if (trimmed && trimmed !== query) {
       setSearchPending(true);
-    } else if (!trimmed) {
+    } else {
       setSearchPending(false);
     }
     debounceRef.current = setTimeout(() => {
       setQuery(trimmed);
       setSearchPending(false);
-      syncUrlState(trimmed, category);
     }, DEBOUNCE_MS);
   };
 
   const clearSearch = (focusInput: boolean, clearCategory = false) => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    const nextCategory = clearCategory ? "" : category;
     setInput("");
     setQuery("");
     setSearchPending(false);
     if (clearCategory) setCategory("");
-    syncUrlState("", nextCategory);
     announce("Búsqueda borrada");
     if (focusInput) inputRef.current?.focus({ preventScroll: true });
   };
 
   const handleCategoryChange = (nextCategory: string) => {
     setCategory(nextCategory);
-    syncUrlState(query, nextCategory);
   };
 
   const handleDropCategory = () => {
     setCategory("");
-    syncUrlState(query, "");
   };
 
   const handleBackToTop = useCallback(() => {
+    cancelBackToTopRef.current?.();
     const reduce = prefersReducedMotion();
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     const focusTools = () => toolsRef.current?.focus({ preventScroll: true });
-    if (focusTimerRef.current) clearTimeout(focusTimerRef.current);
-    if (reduce) focusTools();
-    else focusTimerRef.current = setTimeout(focusTools, 450);
+    if (reduce) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      focusTools();
+      return;
+    }
+    if (window.scrollY <= 1) {
+      focusTools();
+      return;
+    }
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const cleanup = () => {
+      window.removeEventListener("scrollend", onScrollEnd);
+      window.removeEventListener("wheel", cleanup);
+      window.removeEventListener("touchstart", cleanup);
+      window.removeEventListener("pointerdown", cleanup);
+      window.removeEventListener("keydown", cleanup);
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      if (cancelBackToTopRef.current === cleanup) {
+        cancelBackToTopRef.current = null;
+      }
+    };
+    const onScrollEnd = () => {
+      const atTop = window.scrollY <= 2;
+      cleanup();
+      if (atTop) focusTools();
+    };
+    cancelBackToTopRef.current = cleanup;
+    window.addEventListener("scrollend", onScrollEnd);
+    window.addEventListener("wheel", cleanup, { passive: true });
+    window.addEventListener("touchstart", cleanup, { passive: true });
+    window.addEventListener("pointerdown", cleanup, { passive: true });
+    window.addEventListener("keydown", cleanup);
+    timer = setTimeout(onScrollEnd, 1500);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   const sortedCategories = categories.toSorted((a, b) =>
@@ -724,7 +813,7 @@ export function Reader() {
           category={category}
           query={query}
           searchPending={searchPending}
-          onCategories={setCategories}
+          onCategories={handleCategories}
           onDropCategory={handleDropCategory}
           onResetAll={() => clearSearch(true, true)}
           onBackToTop={handleBackToTop}

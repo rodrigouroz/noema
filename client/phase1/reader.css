@@ -299,9 +299,15 @@ mark {
   padding: 0 0 2px;
   font-size: 14px;
   color: var(--muted);
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
 }
 .results-bar p {
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .results-bar strong {
   color: var(--ink);
@@ -437,6 +443,9 @@ mark {
 /* Sin resultados */
 .empty {
   padding: 36px 0 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .empty h2 {
   border: 0;
@@ -447,6 +456,7 @@ mark {
   font-weight: 570;
   letter-spacing: -0.02em;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 .empty h2::first-letter {
   text-transform: none;
@@ -455,6 +465,7 @@ mark {
   color: var(--muted);
   font-size: 15px;
   max-width: 56ch;
+  overflow-wrap: anywhere;
 }
 .empty .empty-actions {
   display: flex;
@@ -465,6 +476,9 @@ mark {
 .empty .empty-actions button {
   min-height: 44px;
   font-size: 14px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .empty .empty-actions .primary {
   border-color: var(--ink);

@@ -52,6 +52,14 @@ export function cardStore(db: D1Database) {
         .all<{ category: string }>();
       return results.map((row) => row.category);
     },
+    async categoryCounts() {
+      const { results } = await db
+        .prepare(
+          `SELECT category, COUNT(*) AS count FROM factual_cards f WHERE ${visible} GROUP BY category ORDER BY category`,
+        )
+        .all<{ category: string | null; count: number }>();
+      return results;
+    },
   };
 }
 
@@ -142,18 +150,6 @@ async function page(
     }
     cards.push(item);
   }
-  if (!search) {
-    const countValues: string[] = [];
-    let countSql = `SELECT COUNT(*) AS total FROM factual_cards f WHERE ${visible}`;
-    if (category) {
-      countSql += " AND f.category = ?";
-      countValues.push(category);
-    }
-    const row = await db
-      .prepare(countSql)
-      .bind(...countValues)
-      .first<{ total: number }>();
-    return { cards, next, total: row?.total ?? cards.length };
-  }
+  if (!search) return { cards, next, total: undefined };
   return { cards, next, total };
 }

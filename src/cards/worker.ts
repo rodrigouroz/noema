@@ -105,16 +105,22 @@ async function feed(db: D1Database, params: URLSearchParams) {
   if (raw !== null && !cursor)
     return Response.json({ error: "Invalid cursor" }, { status: 400 });
 
+  const category = params.get("category") ?? "";
+  const q = params.get("q") ?? "";
   const store = cardStore(db);
-  const [{ cards, next, total }, categories] = await Promise.all([
-    store.page({
-      limit,
-      cursor,
-      category: params.get("category") ?? "",
-      q: params.get("q") ?? "",
-    }),
-    store.categories(),
+  const [{ cards, next, total }, counts] = await Promise.all([
+    store.page({ limit, cursor, category, q }),
+    store.categoryCounts(),
   ]);
+  const categories = counts
+    .map((row) => row.category)
+    .filter((c): c is string => c !== null);
+  const resolvedTotal =
+    total !== undefined
+      ? total
+      : category
+        ? (counts.find((row) => row.category === category)?.count ?? 0)
+        : counts.reduce((sum, row) => sum + row.count, 0);
   // Keep header bytes ASCII even for accented category names.
   const headers = new Headers();
   headers.set(
@@ -124,7 +130,7 @@ async function feed(db: D1Database, params: URLSearchParams) {
       (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
     ),
   );
-  if (total !== undefined) headers.set("X-Total-Count", String(total));
+  headers.set("X-Total-Count", String(resolvedTotal));
   if (next) headers.set("X-Next-Cursor", encodeCursor(next));
   return Response.json(cards, { headers });
 }

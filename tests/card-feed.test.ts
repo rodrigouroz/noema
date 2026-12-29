@@ -81,12 +81,15 @@ function get(params: Params) {
 async function page(params: Params = {}) {
   const response = await get(params);
   expect(response.status).toBe(200);
+  const rawTotal = response.headers.get("X-Total-Count");
+  expect(rawTotal).not.toBeNull();
+  expect(rawTotal).toMatch(/^\d+$/);
   const cards = (await response.json()) as ArticleCard[];
   return {
     cards,
     ids: cards.map((c) => c.id),
     next: response.headers.get("X-Next-Cursor"),
-    total: Number(response.headers.get("X-Total-Count")),
+    total: Number(rawTotal),
     categories: JSON.parse(response.headers.get("X-Categories")!),
   };
 }
@@ -184,14 +187,59 @@ it("exposes X-Total-Count across pages and searches outlet and category", async 
   expect(bySearchNext.ids).toEqual(["b", "c"]);
   expect(bySearchNext.total).toBe(5);
 
-  // Searches outlet ("S") and category ("Economía" / "Política" folded)
+  // Searches category ("Economía" / "Política" folded)
   const byCategoryText = await page({ q: "politica" });
   expect(byCategoryText.ids).toEqual(["z", "b"]);
   expect(byCategoryText.total).toBe(2);
 
-  const byOutletAndWord = await page({ q: "s inflacion" });
-  expect(byOutletAndWord.ids).toEqual(["a"]);
-  expect(byOutletAndWord.total).toBe(1);
+  // Combined query + category total stays consistent across cursor boundary
+  const combined1 = await page({
+    q: "precios",
+    category: "Economía",
+    limit: "2",
+  });
+  expect(combined1.ids).toEqual(["a", "c"]);
+  expect(combined1.total).toBe(3);
+  const combined2 = await page({
+    q: "precios",
+    category: "Economía",
+    limit: "2",
+    cursor: combined1.next!,
+  });
+  expect(combined2.ids).toEqual(["d"]);
+  expect(combined2.total).toBe(3);
+
+  // Searches outlet using a token that exists only in the outlet name
+  await DB.prepare(
+    "INSERT INTO sources(id,name,domain,feed_urls_json,poll_interval_minutes,paywall_excerpt_only,enabled) VALUES('s2','CronicaUnica','cronica.example','[]',60,0,1)",
+  ).run();
+  await DB.batch([
+    DB.prepare(
+      "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at) VALUES('out1','s2','https://cronica.example/1','https://cronica.example/1','out1','Titulo neutro',35,35)",
+    ),
+    DB.prepare(
+      "INSERT INTO article_cards(article_id,version,status,card) VALUES('out1','v1','ready',?)",
+    ).bind(
+      JSON.stringify({
+        neutral_headline: "Nota sin el token",
+        facts: ["Hecho neutro"],
+        attributions: [],
+        entities: [],
+        category: "Economía",
+        scope: "argentina",
+        canonical_event_date: null,
+        date_precision: "unknown",
+      }),
+    ),
+  ]);
+  try {
+    const byOutlet = await page({ q: "cronicaunica" });
+    expect(byOutlet.ids).toEqual(["out1"]);
+    expect(byOutlet.total).toBe(1);
+  } finally {
+    await DB.prepare("DELETE FROM articles WHERE id = 'out1'").run();
+    await DB.prepare("DELETE FROM sources WHERE id = 's2'").run();
+  }
 });
 it("rejects malformed limits and cursors with JSON errors", async () => {
   for (const [key, values] of Object.entries({
