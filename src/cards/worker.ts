@@ -7,6 +7,7 @@ import { generate, inputFor, version } from "./model";
 import { documentHtml, renderFeed } from "./render";
 import { FIRST_LIMIT, resolveCategory } from "./search";
 import { cardStore, type Cursor } from "./store";
+import { shadowCluster } from "../shadow-cluster/runner";
 
 export async function refresh({ DB, AI, TAVILY_API_KEY }: Env) {
   const lease = pipelineLease(DB, crypto.randomUUID());
@@ -276,6 +277,12 @@ async function handle(request: Request, env: Env, production: boolean) {
       return new Response(null, { status: 401 });
     return Response.json(await refresh(env));
   }
+  if (request.method === "POST" && pathname === "/api/shadow-cluster") {
+    if (!env.REFRESH_TOKEN) return new Response(null, { status: 404 });
+    if (!(await authorized(request, env.REFRESH_TOKEN)))
+      return new Response(null, { status: 401 });
+    return Response.json(await shadowCluster(env));
+  }
   if (env.ASSETS) return env.ASSETS.fetch(request);
   return new Response(null, { status: 404 });
 }
@@ -286,7 +293,17 @@ export default {
     const response = await handle(request, env, production);
     return production ? response : withNoindex(response);
   },
-  async scheduled(_event: ScheduledController, env: Env) {
+  async scheduled(event: ScheduledController, env: Env) {
+    if (event.cron === "1-59/5 * * * *") {
+      try {
+        await shadowCluster(env);
+      } catch (error) {
+        console.error("Shadow clustering failed", {
+          error: error instanceof Error ? error.message : String(error),
+        });
+      }
+      return;
+    }
     await refresh(env);
   },
 };
