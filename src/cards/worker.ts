@@ -185,35 +185,106 @@ async function feed(
   return new Response(result.html, { headers });
 }
 
+const PRODUCTION_HOST = "noema.rodrigouroz.com";
+const PRODUCTION_ROBOTS = `User-agent: *
+Allow: /
+
+Sitemap: https://${PRODUCTION_HOST}/sitemap.xml
+`;
+const NON_PRODUCTION_ROBOTS = `User-agent: *
+Disallow: /
+`;
+const PRODUCTION_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://${PRODUCTION_HOST}/</loc>
+  </url>
+</urlset>
+`;
+
+function isProductionHost(request: Request) {
+  return new URL(request.url).hostname.toLowerCase() === PRODUCTION_HOST;
+}
+
+function textResponse(body: string, contentType: string, head: boolean) {
+  return new Response(head ? null : body, {
+    headers: { "Content-Type": contentType },
+  });
+}
+
+function withNoindex(response: Response) {
+  const headers = new Headers(response.headers);
+  headers.set("X-Robots-Tag", "noindex, nofollow");
+  const nullBody =
+    response.status === 101 ||
+    response.status === 204 ||
+    response.status === 205 ||
+    response.status === 304;
+  return new Response(nullBody ? null : response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+async function handle(request: Request, env: Env, production: boolean) {
+  const { pathname, searchParams } = new URL(request.url);
+  if (
+    (request.method === "GET" || request.method === "HEAD") &&
+    pathname === "/robots.txt"
+  ) {
+    return textResponse(
+      production ? PRODUCTION_ROBOTS : NON_PRODUCTION_ROBOTS,
+      "text/plain; charset=utf-8",
+      request.method === "HEAD",
+    );
+  }
+  if (
+    (request.method === "GET" || request.method === "HEAD") &&
+    pathname === "/sitemap.xml"
+  ) {
+    return production
+      ? textResponse(
+          PRODUCTION_SITEMAP,
+          "application/xml; charset=utf-8",
+          request.method === "HEAD",
+        )
+      : new Response(null, { status: 404 });
+  }
+  if (
+    (request.method === "GET" ||
+      (request.method === "HEAD" && pathname === "/")) &&
+    (pathname === "/" || pathname === "/api/cards")
+  ) {
+    const response = await feed(
+      env.DB,
+      searchParams,
+      request,
+      pathname === "/",
+    );
+    return request.method === "HEAD"
+      ? new Response(null, {
+          status: response.status,
+          statusText: response.statusText,
+          headers: response.headers,
+        })
+      : response;
+  }
+  if (request.method === "POST" && pathname === "/api/refresh") {
+    if (!env.REFRESH_TOKEN) return new Response(null, { status: 404 });
+    if (!(await authorized(request, env.REFRESH_TOKEN)))
+      return new Response(null, { status: 401 });
+    return Response.json(await refresh(env));
+  }
+  if (env.ASSETS) return env.ASSETS.fetch(request);
+  return new Response(null, { status: 404 });
+}
+
 export default {
   async fetch(request: Request, env: Env) {
-    const { pathname, searchParams } = new URL(request.url);
-    if (
-      (request.method === "GET" ||
-        (request.method === "HEAD" && pathname === "/")) &&
-      (pathname === "/" || pathname === "/api/cards")
-    ) {
-      const response = await feed(
-        env.DB,
-        searchParams,
-        request,
-        pathname === "/",
-      );
-      return request.method === "HEAD"
-        ? new Response(null, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: response.headers,
-          })
-        : response;
-    }
-    if (request.method === "POST" && pathname === "/api/refresh") {
-      if (!env.REFRESH_TOKEN) return new Response(null, { status: 404 });
-      if (!(await authorized(request, env.REFRESH_TOKEN)))
-        return new Response(null, { status: 401 });
-      return Response.json(await refresh(env));
-    }
-    return new Response(null, { status: 404 });
+    const production = isProductionHost(request);
+    const response = await handle(request, env, production);
+    return production ? response : withNoindex(response);
   },
   async scheduled(_event: ScheduledController, env: Env) {
     await refresh(env);

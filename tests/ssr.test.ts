@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { expect, it, vi } from "vitest";
 import type { ArticleCard } from "../src/cards/card";
 import { renderFeed } from "../src/cards/render";
@@ -191,3 +192,149 @@ it("clamps X-Day-Count and X-Loaded-Count to non-negative integers", () => {
     "Llegaste al final · 5 noticias de los últimos 2 días",
   );
 });
+
+it.each([
+  "noema-preview.rodrigouroz.workers.dev",
+  "branch-123.workers.dev",
+  "noema.rodrigouroz.com.evil.example",
+  "localhost:8787",
+])("blocks indexing on non-production host %s", async (host) => {
+  const origin = `https://${host}`;
+  const req = (path: string, method = "GET") =>
+    worker.fetch(new Request(origin + path, { method }), {
+      DB: {} as D1Database,
+    });
+
+  const robots = await req("/robots.txt");
+  expect(robots.status).toBe(200);
+  expect(robots.headers.get("Content-Type")).toContain("text/plain");
+  expect(robots.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+  expect(await robots.text()).toBe("User-agent: *\nDisallow: /\n");
+
+  const robotsHead = await req("/robots.txt", "HEAD");
+  expect(robotsHead.status).toBe(200);
+  expect(robotsHead.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+  expect(await robotsHead.text()).toBe("");
+
+  const sitemap = await req("/sitemap.xml");
+  expect(sitemap.status).toBe(404);
+  expect(sitemap.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+
+  for (const [path, method, status] of [
+    ["/", "GET", 200],
+    ["/", "HEAD", 200],
+    ["/api/cards?limit=1", "GET", 200],
+    ["/api/cards?limit=0", "GET", 400],
+    ["/missing", "GET", 404],
+  ] as const) {
+    const res = await req(path, method);
+    expect(res.status, `${method} ${path}`).toBe(status);
+    expect(res.headers.get("X-Robots-Tag"), `${method} ${path}`).toBe(
+      "noindex, nofollow",
+    );
+  }
+});
+
+it("adds X-Robots-Tag to static asset responses on non-production hosts", async () => {
+  const assetFetch = vi.fn(async (request: Request) => {
+    if (request.headers.get("If-None-Match") === '"v1"') {
+      return new Response(null, { status: 304, headers: { ETag: '"v1"' } });
+    }
+    return new Response("console.log('ok');", {
+      status: 200,
+      headers: {
+        "Content-Type": "application/javascript; charset=utf-8",
+        ETag: '"v1"',
+      },
+    });
+  });
+  const env = {
+    DB: {} as D1Database,
+    ASSETS: { fetch: assetFetch } as unknown as Fetcher,
+  };
+
+  const asset = await worker.fetch(
+    new Request("https://noema-preview.rodrigouroz.workers.dev/app.js"),
+    env,
+  );
+  expect(assetFetch).toHaveBeenCalledTimes(1);
+  expect(asset.status).toBe(200);
+  expect(asset.headers.get("Content-Type")).toContain("application/javascript");
+  expect(asset.headers.get("ETag")).toBe('"v1"');
+  expect(asset.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+  expect(await asset.text()).toBe("console.log('ok');");
+
+  const notModified = await worker.fetch(
+    new Request("https://noema-preview.rodrigouroz.workers.dev/app.js", {
+      headers: { "If-None-Match": '"v1"' },
+    }),
+    env,
+  );
+  expect(notModified.status).toBe(304);
+  expect(notModified.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+  expect(await notModified.text()).toBe("");
+});
+
+it.each(["noema.rodrigouroz.com", "NOEMA.RODRIGOUROZ.COM"])(
+  "allows crawling and serves sitemap on production host %s without X-Robots-Tag",
+  async (host) => {
+    const origin = `https://${host}`;
+    const req = (path: string, method = "GET") =>
+      worker.fetch(new Request(origin + path, { method }), {
+        DB: {} as D1Database,
+      });
+
+    const robots = await req("/robots.txt");
+    expect(robots.status).toBe(200);
+    expect(robots.headers.get("Content-Type")).toContain("text/plain");
+    expect(robots.headers.get("X-Robots-Tag")).toBeNull();
+    const robotsBody = await robots.text();
+    expect(robotsBody).toContain("User-agent: *");
+    expect(robotsBody).toContain("Allow: /");
+    expect(robotsBody).not.toContain("Disallow: /");
+    expect(robotsBody).toContain(
+      "Sitemap: https://noema.rodrigouroz.com/sitemap.xml",
+    );
+
+    const robotsHead = await req("/robots.txt", "HEAD");
+    expect(robotsHead.status).toBe(200);
+    expect(robotsHead.headers.get("X-Robots-Tag")).toBeNull();
+    expect(await robotsHead.text()).toBe("");
+
+    const sitemap = await req("/sitemap.xml");
+    expect(sitemap.status).toBe(200);
+    expect(sitemap.headers.get("Content-Type")).toContain("application/xml");
+    expect(sitemap.headers.get("X-Robots-Tag")).toBeNull();
+    const xml = await sitemap.text();
+    expect(XMLValidator.validate(xml)).toBe(true);
+    const parsed = new XMLParser({
+      ignoreAttributes: false,
+      isArray: (name) => name === "url",
+    }).parse(xml);
+    expect(parsed.urlset["@_xmlns"]).toBe(
+      "http://www.sitemaps.org/schemas/sitemap/0.9",
+    );
+    expect(parsed.urlset.url).toEqual([
+      { loc: "https://noema.rodrigouroz.com/" },
+    ]);
+
+    const sitemapHead = await req("/sitemap.xml", "HEAD");
+    expect(sitemapHead.status).toBe(200);
+    expect(sitemapHead.headers.get("Content-Type")).toContain(
+      "application/xml",
+    );
+    expect(sitemapHead.headers.get("X-Robots-Tag")).toBeNull();
+    expect(await sitemapHead.text()).toBe("");
+
+    for (const [path, method, status] of [
+      ["/", "GET", 200],
+      ["/", "HEAD", 200],
+      ["/api/cards?limit=1", "GET", 200],
+      ["/missing", "GET", 404],
+    ] as const) {
+      const res = await req(path, method);
+      expect(res.status, `${method} ${path}`).toBe(status);
+      expect(res.headers.get("X-Robots-Tag"), `${method} ${path}`).toBeNull();
+    }
+  },
+);

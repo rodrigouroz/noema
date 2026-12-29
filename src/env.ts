@@ -1,5 +1,6 @@
 export interface Env {
   DB: D1Database;
+  ASSETS?: Fetcher;
   NOEMA_SCOPE?: string;
   CLUSTER_MODE?: string;
   CLUSTER_JUDGE_MODEL?: string;
