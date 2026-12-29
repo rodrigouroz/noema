@@ -62,7 +62,8 @@ export function l2Normalize(vec: ArrayLike<number>): Float32Array {
 /**
  * Compact Int8 + float32-LE scale quantization for unit vectors.
  * Layout: 4-byte float32 scale (little-endian) + dim signed int8 values.
- * For 1024-dim bge-m3 vectors: 1028 bytes (4x smaller than float32, cosine error < 0.0005).
+ * For 1024-dim bge-m3 unit vectors: 1028 bytes (4x smaller than float32),
+ * measured accuracy ~0.0005 mean error and ~0.0021 max error.
  */
 export function quantizeInt8(
   vec: ArrayLike<number>,

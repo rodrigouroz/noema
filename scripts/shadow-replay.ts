@@ -14,8 +14,10 @@ import path from "node:path";
 import { planConsolidationMerges, type ActiveCluster } from "../src/shadow-cluster/consolidate";
 import { selectGrayBandCandidate } from "../src/shadow-cluster/judge";
 import { computeClusterMetrics } from "../src/shadow-cluster/metrics";
-import { extractFeatures, scoreCluster } from "../src/shadow-cluster/rules";
+import { extractFeatures, formatPublishedDay, scoreCluster } from "../src/shadow-cluster/rules";
 import {
+  DEFAULT_JUDGE_BUDGET,
+  DEFAULT_RULE_THRESHOLDS,
   EMBEDDING_DIM,
   EMBEDDING_MODEL,
   type ContentType,
@@ -159,6 +161,7 @@ function replayMode(
   members: MemberVectorData[],
   options: {
     useJudge: boolean;
+    judgeBudget?: number;
     useConsolidation: boolean;
     cache: Map<string, { same_event: boolean; reason: string }>;
     nowMs: number;
@@ -166,11 +169,13 @@ function replayMode(
 ) {
   const t0 = performance.now();
   const active = new Map<string, ActiveCluster>();
+  const judgeBudget = options.judgeBudget ?? DEFAULT_JUDGE_BUDGET;
   let eventMerges = 0;
   let judgeHits = 0;
   let judgeYes = 0;
   let judgeNo = 0;
   let judgeMiss = 0;
+  let judgeBudgetExhausted = 0;
 
   for (const m of members) {
     let assignedId: string | null = null;
@@ -181,7 +186,10 @@ function replayMode(
       for (const cl of active.values()) {
         const ev = scoreCluster(m, cl.id, cl.members);
         evals.push(ev);
-        if (!ev.vetoed && ev.score >= 0.735) {
+        if (
+          !ev.vetoed &&
+          ev.score >= DEFAULT_RULE_THRESHOLDS.autoMergeThreshold
+        ) {
           if (!bestAuto || ev.score > bestAuto.score) {
             bestAuto = { id: ev.cluster_id, score: ev.score };
           }
@@ -194,19 +202,23 @@ function replayMode(
       } else if (options.useJudge) {
         const gray = selectGrayBandCandidate(evals);
         if (gray) {
-          const hit =
-            options.cache.get(`${gray.best_article_id}|${m.card.article_id}`) ??
-            options.cache.get(`${m.card.article_id}|${gray.best_article_id}`);
-          if (hit) {
-            judgeHits++;
-            if (hit.same_event) {
-              judgeYes++;
-              assignedId = gray.cluster_id;
-            } else {
-              judgeNo++;
-            }
+          if (judgeHits >= judgeBudget) {
+            judgeBudgetExhausted++;
           } else {
-            judgeMiss++;
+            const hit =
+              options.cache.get(`${gray.best_article_id}|${m.card.article_id}`) ??
+              options.cache.get(`${m.card.article_id}|${gray.best_article_id}`);
+            if (hit) {
+              judgeHits++;
+              if (hit.same_event) {
+                judgeYes++;
+                assignedId = gray.cluster_id;
+              } else {
+                judgeNo++;
+              }
+            } else {
+              judgeMiss++;
+            }
           }
         }
       }
@@ -282,6 +294,7 @@ function replayMode(
     judgeYes,
     judgeNo,
     judgeMiss,
+    judgeBudgetExhausted,
     consolidatedCount,
     multiOutlet,
     syndLowered,
@@ -300,6 +313,13 @@ function main() {
   ) as { article_ids: string[] };
   if (embIndex.article_ids.length !== snap.cards.length) {
     throw new Error("Snapshot / embedding index length mismatch");
+  }
+  for (let i = 0; i < snap.cards.length; i++) {
+    if (embIndex.article_ids[i] !== snap.cards[i].article_id) {
+      throw new Error(
+        `Snapshot / embedding index order mismatch at row ${i}: ${embIndex.article_ids[i]} !== ${snap.cards[i].article_id}`,
+      );
+    }
   }
 
   const tfMat = readFloat32Matrix(
@@ -368,12 +388,13 @@ function main() {
     if (k < 60) normSample.push(l2Normalize(tfRaw));
 
     const qFacts = factVecsByArticle.get(raw.article_id) ?? [];
+    const publishedAtMs = Date.parse(raw.published_at);
     const card: ShadowCard = {
       article_id: raw.article_id,
       source_id: raw.source.id,
-      published_at: Date.parse(raw.published_at),
+      published_at: publishedAtMs,
       fetched_at: Date.parse(raw.fetched_at),
-      published_day: raw.published_at.slice(0, 10),
+      published_day: formatPublishedDay(publishedAtMs),
       content_type: raw.content_type ?? "news",
       neutral_headline: raw.title,
       original_title: raw.original_title,
@@ -456,7 +477,7 @@ function main() {
       `synd_lowered=${eventConsol.syndLowered} later_adding_new=${eventConsol.laterAddingNew}/${eventConsol.laterCards}`,
   );
   console.log(
-    `  judge cache hits=${eventJudge.judgeHits} (yes=${eventJudge.judgeYes}, no=${eventJudge.judgeNo}, uncached=${eventJudge.judgeMiss})`,
+    `  judge cache hits=${eventJudge.judgeHits}/${DEFAULT_JUDGE_BUDGET} (yes=${eventJudge.judgeYes}, no=${eventJudge.judgeNo}, uncached=${eventJudge.judgeMiss}, budget_exhausted=${eventJudge.judgeBudgetExhausted})`,
   );
   console.log("\n=== Top 5 Ranked Stories (shadow:event+consol) ===");
   for (const s of eventConsol.top5) {

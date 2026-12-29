@@ -236,10 +236,13 @@ Run `npx everystate -workers 2 formal/TwoStage.tla`. The model checks three arti
 
 Run `npx everystate -deadlock -workers 2 formal/ShadowClustering.tla -config formal/ShadowClustering.cfg`.
 
-Models concurrent shadow clustering workers competing over the independent `shadow_cluster` lease (acquire, expiry, epoch-fenced takeover, release, stale-write rejection) alongside independent card generation holding the `pipeline` lease. Checks five invariants across all reachable states:
+Bounded model scope: `N = 2` cards/clusters, `Workers = {1, 2}`, `MaxAttempts = 3` (matching `MAX_RETRY_ATTEMPTS = 3`), `shadowEpoch <= 2`. Models concurrent shadow clustering workers competing over the independent `shadow_cluster` lease (acquire, expiry without immediate takeover, epoch-fenced takeover, release, stale-write rejection) alongside independent card generation holding the `pipeline` lease. Also models vector persistence across retries, ambiguous D1 commits followed by guarded failure updates, and atomic consolidation merges that zero absorbed cluster counts.
 
-- `AtMostOneCluster`: every card belongs to at most one cluster and is assigned at most once.
-- `ConsolidationNoCardLoss`: every assigned card remains a member of an active cluster after consolidation merges.
-- `NoDoubleAssign`: concurrent runs and lease takeovers never double-assign a card.
-- `CardGenIsolated`: shadow clustering failures and retries leave card generation completely unaffected.
+Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, not a single-valued function) and historical assignments are tracked in `everAssigned \subseteq Cards`. Everystate 0.4.14 checks six invariants across all 31,081 generated / 6,492 distinct states (depth 20) with 0 errors:
+
+- `AtMostOneCluster`: `\A c \in Cards : Cardinality({cl \in Clusters : <<c, cl>> \in members}) <= 1`.
+- `ConsolidationNoCardLoss`: `\A c \in everAssigned : \E cl \in activeClusters : <<c, cl>> \in members`.
+- `NoDoubleAssign`: concurrent runs, ambiguous commits, and lease takeovers never double-assign a card.
+- `CardGenIsolated`: shadow clustering failures and retries leave card generation (`cardGenState`) completely unaffected.
 - `ActiveMembershipOnly`: no cluster member references a merged or nonexistent cluster.
+- `AggregateConsistent`: every cluster's persisted `card_count` equals the exact cardinality of its members in `members`.

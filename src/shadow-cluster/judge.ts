@@ -56,9 +56,85 @@ export function selectGrayBandCandidate(
   return best;
 }
 
+function hasDuplicateJsonKeys(json: string): boolean {
+  const stack: { kind: "object" | "array"; keys: Set<string>; expectKey: boolean }[] = [];
+  let i = 0;
+  const len = json.length;
+  while (i < len) {
+    const ch = json[i];
+    if (ch === " " || ch === "\t" || ch === "\n" || ch === "\r") {
+      i++;
+      continue;
+    }
+    if (ch === "{") {
+      stack.push({ kind: "object", keys: new Set(), expectKey: true });
+      i++;
+      continue;
+    }
+    if (ch === "[") {
+      stack.push({ kind: "array", keys: new Set(), expectKey: false });
+      i++;
+      continue;
+    }
+    if (ch === "}" || ch === "]") {
+      stack.pop();
+      i++;
+      continue;
+    }
+    if (ch === ",") {
+      const top = stack[stack.length - 1];
+      if (top && top.kind === "object") top.expectKey = true;
+      i++;
+      continue;
+    }
+    if (ch === ":") {
+      const top = stack[stack.length - 1];
+      if (top && top.kind === "object") top.expectKey = false;
+      i++;
+      continue;
+    }
+    if (ch === '"') {
+      let end = i + 1;
+      while (end < len) {
+        if (json[end] === "\\") {
+          end += 2;
+          continue;
+        }
+        if (json[end] === '"') {
+          end++;
+          break;
+        }
+        end++;
+      }
+      const top = stack[stack.length - 1];
+      if (top && top.kind === "object" && top.expectKey) {
+        const key = JSON.parse(json.slice(i, end)) as string;
+        if (top.keys.has(key)) return true;
+        top.keys.add(key);
+        top.expectKey = false;
+      }
+      i = end;
+      continue;
+    }
+    i++;
+  }
+  return false;
+}
+
 /**
- * Fail-closed JSON parser for LLM judge response.
- * Any malformed, ambiguous, or missing `same_event` boolean returns false.
+ * Strip optional surrounding markdown code fence (```json ... ``` or ``` ... ```).
+ * Does NOT extract JSON embedded in arbitrary prose.
+ */
+function stripOptionalCodeFence(text: string): string {
+  const trimmed = text.trim();
+  const fenced = /^```(?:json)?\s*\r?\n([\s\S]*?)\r?\n```$/i.exec(trimmed);
+  return fenced ? fenced[1].trim() : trimmed;
+}
+
+/**
+ * Strict, fail-closed JSON parser for LLM judge response.
+ * Accepts only a complete JSON object (optionally wrapped in a single markdown code fence).
+ * Rejects arrays, extra prose, non-object JSON, duplicate keys, and non-boolean `same_event`.
  */
 export function parseJudgeResponse(raw: unknown): {
   same_event: boolean;
@@ -66,20 +142,45 @@ export function parseJudgeResponse(raw: unknown): {
   error?: string;
 } {
   try {
-    let parsed: Record<string, unknown> | null = null;
+    let parsed: unknown = null;
     if (raw && typeof raw === "object") {
-      parsed = raw as Record<string, unknown>;
-    } else if (typeof raw === "string") {
-      const trimmed = raw.trim();
-      const match = /\{[\s\S]*\}/.exec(trimmed);
-      if (match) {
-        const obj = JSON.parse(match[0]);
-        if (obj && typeof obj === "object") {
-          parsed = obj as Record<string, unknown>;
-        }
+      if (Array.isArray(raw)) {
+        return {
+          same_event: false,
+          reason: "parse_error:array_not_object",
+          error: "invalid_json_shape",
+        };
       }
+      parsed = raw;
+    } else if (typeof raw === "string") {
+      const candidate = stripOptionalCodeFence(raw);
+      if (!candidate.startsWith("{") || !candidate.endsWith("}")) {
+        return {
+          same_event: false,
+          reason: "parse_error:not_complete_json_object",
+          error: "invalid_json_shape",
+        };
+      }
+      if (hasDuplicateJsonKeys(candidate)) {
+        return {
+          same_event: false,
+          reason: "parse_error:duplicate_keys",
+          error: "duplicate_keys",
+        };
+      }
+      parsed = JSON.parse(candidate);
     }
-    if (!parsed || typeof parsed.same_event !== "boolean") {
+
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return {
+        same_event: false,
+        reason: "parse_error:not_json_object",
+        error: "invalid_json_shape",
+      };
+    }
+
+    const obj = parsed as Record<string, unknown>;
+    if (typeof obj.same_event !== "boolean") {
       return {
         same_event: false,
         reason: "parse_error:missing_same_event_boolean",
@@ -87,9 +188,9 @@ export function parseJudgeResponse(raw: unknown): {
       };
     }
     const reason =
-      typeof parsed.reason === "string" ? parsed.reason.slice(0, 200) : "";
+      typeof obj.reason === "string" ? obj.reason.slice(0, 200) : "";
     return {
-      same_event: parsed.same_event,
+      same_event: obj.same_event,
       reason,
     };
   } catch (err) {

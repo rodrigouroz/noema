@@ -1,5 +1,5 @@
 CREATE TABLE shadow_card_vectors (
-  article_id TEXT PRIMARY KEY REFERENCES article_cards(article_id) ON DELETE CASCADE,
+  article_id TEXT PRIMARY KEY NOT NULL REFERENCES article_cards(article_id) ON DELETE CASCADE,
   embedding_model TEXT NOT NULL,
   vec_title_facts BLOB NOT NULL,
   vec_neutral_title BLOB NOT NULL,
@@ -10,7 +10,7 @@ CREATE TABLE shadow_card_vectors (
 );
 
 CREATE TABLE shadow_clusters (
-  id TEXT PRIMARY KEY,
+  id TEXT PRIMARY KEY NOT NULL,
   status TEXT NOT NULL CHECK(status IN ('active','merged')),
   merged_into TEXT REFERENCES shadow_clusters(id),
   lead_article_id TEXT NOT NULL,
@@ -28,7 +28,7 @@ CREATE INDEX shadow_clusters_status_window
   ON shadow_clusters(status, last_published_at DESC);
 
 CREATE TABLE shadow_cluster_members (
-  article_id TEXT PRIMARY KEY REFERENCES article_cards(article_id) ON DELETE CASCADE,
+  article_id TEXT PRIMARY KEY NOT NULL REFERENCES article_cards(article_id) ON DELETE CASCADE,
   cluster_id TEXT NOT NULL REFERENCES shadow_clusters(id),
   assigned_by TEXT NOT NULL CHECK(assigned_by IN ('singleton','event','llm_judge','consolidation')),
   assign_score REAL,
@@ -42,7 +42,7 @@ CREATE INDEX shadow_cluster_members_cluster_id
   ON shadow_cluster_members(cluster_id);
 
 CREATE TABLE shadow_cluster_state (
-  article_id TEXT PRIMARY KEY REFERENCES article_cards(article_id) ON DELETE CASCADE,
+  article_id TEXT PRIMARY KEY NOT NULL REFERENCES article_cards(article_id) ON DELETE CASCADE,
   status TEXT NOT NULL CHECK(status IN ('pending','embedded','assigned','failed')),
   attempts INTEGER NOT NULL DEFAULT 0,
   next_retry_at INTEGER NOT NULL DEFAULT 0,

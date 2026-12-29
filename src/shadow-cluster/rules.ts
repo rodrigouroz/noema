@@ -71,11 +71,18 @@ export function words(s: string): Set<string> {
 }
 
 /**
+ * Format an epoch-ms timestamp as YYYY-MM-DD in ART (America/Argentina/Buenos_Aires, UTC-3).
+ */
+export function formatPublishedDay(publishedAtMs: number): string {
+  return dayFormatter.format(publishedAtMs);
+}
+
+/**
  * Returns YYYY-MM-DD in ART (America/Argentina/Buenos_Aires, UTC-3).
  */
 export function publishedDay(card: ShadowCard): string {
   if (card.published_day) return card.published_day;
-  return dayFormatter.format(card.published_at);
+  return formatPublishedDay(card.published_at);
 }
 
 /**
@@ -135,19 +142,22 @@ function intersectionCount(a: Set<string>, b: Set<string>): number {
 }
 
 /**
- * Exact TypeScript port of astra/cluster.py `adjust()` plus BCRA date-strict veto.
- * Returns -1 on hard veto, otherwise the additive adjustment score.
+ * Exact TypeScript port of astra/cluster.py `adjust()` plus weather/BCRA date-strict vetoes.
+ * Returns null on hard veto, otherwise the additive adjustment score (which may be negative).
  */
 export function adjustPair(
   a: ShadowCard,
   b: ShadowCard,
   fa: CardFeatures,
   fb: CardFeatures,
-): number {
+): number | null {
   // Hard veto 1: live/rolling coverage mismatch
-  if (fa.isLive !== fb.isLive) return -1;
+  if (fa.isLive !== fb.isLive) return null;
 
-  // Hard veto 2: weather alerts
+  const dayA = publishedDay(a);
+  const dayB = publishedDay(b);
+
+  // Hard veto 2: weather alerts (date-strict on publication day + shared non-generic place)
   if (fa.isWeather || fb.isWeather) {
     let sharedPlaces = 0;
     for (const e of fa.entities) {
@@ -157,18 +167,21 @@ export function adjustPair(
     }
     const maxEnt = Math.max(fa.entities.size, fb.entities.size);
     const minEnt = Math.min(fa.entities.size, fb.entities.size);
-    if (!fa.isWeather || !fb.isWeather || sharedPlaces === 0 || maxEnt > minEnt + 4) {
-      return -1;
+    if (
+      !fa.isWeather ||
+      !fb.isWeather ||
+      dayA !== dayB ||
+      sharedPlaces === 0 ||
+      maxEnt > minEnt + 4
+    ) {
+      return null;
     }
   }
 
-  const dayA = publishedDay(a);
-  const dayB = publishedDay(b);
-
   // Hard veto 3: FX / dollar rate reports
   if (fa.isRate || fb.isRate) {
-    if (!fa.isRate || !fb.isRate || dayA !== dayB) return -1;
-    if (!setsEqual(fa.dollarSubtypes, fb.dollarSubtypes)) return -1;
+    if (!fa.isRate || !fb.isRate || dayA !== dayB) return null;
+    if (!setsEqual(fa.dollarSubtypes, fb.dollarSubtypes)) return null;
   }
 
   const clash =
@@ -177,11 +190,11 @@ export function adjustPair(
     a.canonical_event_date !== b.canonical_event_date;
 
   // Day-level canonical_event_date clash vetoes weather and FX pairs
-  if (clash && (fa.isWeather || fa.isRate)) return -1;
+  if (clash && (fa.isWeather || fa.isRate)) return null;
 
   // Hard veto 4: BCRA daily reserve/purchase/venta report date-strict rule
   if (fa.isBcra || fb.isBcra) {
-    if (clash || dayA !== dayB) return -1;
+    if (clash || dayA !== dayB) return null;
   }
 
   const support =
@@ -263,7 +276,7 @@ export function scorePair(
   }
 
   const adj = adjustPair(a.card, b.card, a.features, b.features);
-  if (adj < 0) {
+  if (adj === null) {
     return {
       score: -1,
       base,
@@ -289,7 +302,7 @@ export function scorePair(
  * clusterScore = 0.6 * max(links) + 0.4 * mean(links), vetoed if any link < 0.
  *
  * Note: matching astra/cluster.py `online()`, a veto is triggered when any member
- * in the cluster has a hard rule veto (adj < 0) OR a link below 0 (outside window/base floor).
+ * in the cluster has a hard rule veto (adj === null) OR a link below 0 (outside window/base floor).
  */
 export function scoreCluster(
   candidate: MemberVectorData,

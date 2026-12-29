@@ -294,7 +294,7 @@ export default {
     return production ? response : withNoindex(response);
   },
   async scheduled(event: ScheduledController, env: Env) {
-    if (event.cron === "1-59/5 * * * *") {
+    if (event.cron === "1-59/6 * * * *") {
       try {
         await shadowCluster(env);
       } catch (error) {

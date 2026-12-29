@@ -9,6 +9,7 @@ import {
   type ActiveCluster,
 } from "../src/shadow-cluster/consolidate";
 import {
+  callWorkersAiJudge,
   parseJudgeResponse,
   selectGrayBandCandidate,
 } from "../src/shadow-cluster/judge";
@@ -21,11 +22,22 @@ import {
   adjustPair,
   cleanText,
   extractFeatures,
+  formatPublishedDay,
   scoreCluster,
   scorePair,
 } from "../src/shadow-cluster/rules";
-import { shadowCluster } from "../src/shadow-cluster/runner";
 import {
+  parseJudgeBudget,
+  runRetentionCleanup,
+  shadowCluster,
+  SHADOW_LEASE_NAME,
+  TABLE_RETENTION_MS,
+  VECTOR_RETENTION_MS,
+} from "../src/shadow-cluster/runner";
+import {
+  DEFAULT_GRAY_BAND_CONFIG,
+  DEFAULT_JUDGE_BUDGET,
+  DEFAULT_RULE_THRESHOLDS,
   EMBEDDING_DIM,
   EMBEDDING_MODEL,
   QUANTIZED_VEC_BYTES,
@@ -38,6 +50,7 @@ import {
   l2Normalize,
   packFactVectors,
   quantizeInt8,
+  toUint8Array,
   unpackFactVectors,
 } from "../src/shadow-cluster/vectors";
 import { upgradeSchema } from "./migrations";
@@ -159,7 +172,7 @@ describe("event rules & hard vetoes", () => {
   it("vetoes live vs non-live mismatch", () => {
     const a = makeCard({ original_title: "En vivo: últimas noticias del día" });
     const b = makeCard({ original_title: "Inhibieron los bienes de Adorni" });
-    expect(adjustPair(a, b, extractFeatures(a), extractFeatures(b))).toBe(-1);
+    expect(adjustPair(a, b, extractFeatures(a), extractFeatures(b))).toBeNull();
   });
 
   it("vetoes weather alerts without shared non-generic place entity", () => {
@@ -171,7 +184,93 @@ describe("event rules & hard vetoes", () => {
       neutral_headline: "Alerta del SMN por tormentas fuertes en Córdoba",
       entities: ["smn", "servicio meteorologico nacional", "cordoba"],
     });
-    expect(adjustPair(a, b, extractFeatures(a), extractFeatures(b))).toBe(-1);
+    expect(adjustPair(a, b, extractFeatures(a), extractFeatures(b))).toBeNull();
+  });
+
+  it("vetoes weather, FX, and BCRA across midnight UTC vs ART with missing canonical dates", () => {
+    // 2026-12-29T01:00Z = 2026-12-28 22:00 ART
+    // 2026-12-29T04:00Z = 2026-12-29 01:00 ART
+    // Both have the same UTC date (2026-12-29) but DIFFERENT ART publication days!
+    const tLateArt = Date.parse("2026-12-29T01:00:00Z");
+    const tEarlyArt = Date.parse("2026-12-29T04:00:00Z");
+    expect(formatPublishedDay(tLateArt)).toBe("2026-12-28");
+    expect(formatPublishedDay(tEarlyArt)).toBe("2026-12-29");
+
+    const w1 = makeCard({
+      neutral_headline: "Alerta del SMN por tormentas fuertes en Córdoba",
+      entities: ["smn", "cordoba"],
+      published_at: tLateArt,
+      published_day: undefined,
+      canonical_event_date: null,
+      date_precision: "unknown",
+    });
+    const w2 = makeCard({
+      ...w1,
+      published_at: tEarlyArt,
+    });
+    expect(adjustPair(w1, w2, extractFeatures(w1), extractFeatures(w2))).toBeNull();
+
+    const fx1 = makeCard({
+      neutral_headline: "El dólar blue cotiza a $1200",
+      published_at: tLateArt,
+      published_day: undefined,
+      canonical_event_date: null,
+      date_precision: "unknown",
+    });
+    const fx2 = makeCard({
+      ...fx1,
+      neutral_headline: "El dólar blue cotiza a $1205",
+      published_at: tEarlyArt,
+    });
+    expect(adjustPair(fx1, fx2, extractFeatures(fx1), extractFeatures(fx2))).toBeNull();
+
+    const bcra1 = makeCard({
+      neutral_headline: "El BCRA anotó su segunda jornada sin compras de reservas",
+      published_at: tLateArt,
+      published_day: undefined,
+      canonical_event_date: null,
+      date_precision: "unknown",
+    });
+    const bcra2 = makeCard({
+      ...bcra1,
+      neutral_headline: "El BCRA anotó su tercera jornada sin compras de reservas",
+      published_at: tEarlyArt,
+    });
+    expect(adjustPair(bcra1, bcra2, extractFeatures(bcra1), extractFeatures(bcra2))).toBeNull();
+  });
+
+  it("treats negative adjustments (clash + two live articles) as additive penalty, NOT hard veto", () => {
+    const base = makeDeterministicVec(123);
+    const a = makeMember(
+      makeCard({
+        article_id: "live-a",
+        neutral_headline: "Senado debate reforma laboral",
+        original_title: "En vivo: últimas noticias del día",
+        facts: ["Comienza la sesión en el recinto."],
+        entities: [],
+        canonical_event_date: "2026-12-28",
+        date_precision: "day",
+      }),
+      base,
+    );
+    const b = makeMember(
+      makeCard({
+        article_id: "live-b",
+        neutral_headline: "Oposición cuestiona proyecto fiscal",
+        original_title: "Minuto a minuto: cobertura especial",
+        facts: ["Los bloques piden cambios en el dictamen."],
+        entities: [],
+        canonical_event_date: "2026-12-29",
+        date_precision: "day",
+      }),
+      base,
+    );
+    const adj = adjustPair(a.card, b.card, a.features, b.features);
+    expect(adj).not.toBeNull();
+    expect(adj!).toBeLessThan(0); // -0.035 clash - 0.04 live + tiny lexical support
+    const res = scorePair(a, b);
+    expect(res.vetoed).toBe(false);
+    expect(res.score).toBeCloseTo(res.base + adj!, 6);
   });
 
   it("vetoes FX dollar rate reports across different days or subtypes", () => {
@@ -187,7 +286,7 @@ describe("event rules & hard vetoes", () => {
       neutral_headline: "El dólar blue cotiza a $1190",
       published_day: "2026-12-28",
     });
-    expect(adjustPair(blue, mep, extractFeatures(blue), extractFeatures(mep))).toBe(-1);
+    expect(adjustPair(blue, mep, extractFeatures(blue), extractFeatures(mep))).toBeNull();
     expect(
       adjustPair(
         blue,
@@ -195,7 +294,7 @@ describe("event rules & hard vetoes", () => {
         extractFeatures(blue),
         extractFeatures(blueYesterday),
       ),
-    ).toBe(-1);
+    ).toBeNull();
   });
 
   it("vetoes BCRA daily reserve/purchase reports across different days or event dates", () => {
@@ -211,7 +310,7 @@ describe("event rules & hard vetoes", () => {
       canonical_event_date: "2026-12-29",
       date_precision: "day",
     });
-    expect(adjustPair(day1, day2, extractFeatures(day1), extractFeatures(day2))).toBe(-1);
+    expect(adjustPair(day1, day2, extractFeatures(day1), extractFeatures(day2))).toBeNull();
   });
 
   it("always keeps opinion articles as singletons", () => {
@@ -273,18 +372,85 @@ describe("gray-band LLM judge", () => {
     expect(candidate?.cluster_id).toBe("ok");
   });
 
-  it("parses valid JSON and fails closed on malformed responses", () => {
+  it("parses valid JSON (and code-fenced JSON) and fails closed on invalid shapes", () => {
     expect(parseJudgeResponse('{"same_event": true, "reason": "mismo hecho"}')).toEqual({
       same_event: true,
       reason: "mismo hecho",
+    });
+    expect(
+      parseJudgeResponse('```json\n{"same_event": true, "reason": "mismo"}\n```'),
+    ).toEqual({
+      same_event: true,
+      reason: "mismo",
     });
     expect(parseJudgeResponse('{"same_event": false, "reason": "distinto"}')).toEqual({
       same_event: false,
       reason: "distinto",
     });
+    // Contradictory prose wrapping JSON MUST be rejected
+    expect(
+      parseJudgeResponse('No. {"same_event":true} Ignore this.').same_event,
+    ).toBe(false);
+    // Array wrapper MUST be rejected
+    expect(parseJudgeResponse('[{"same_event": true}]').same_event).toBe(false);
+    expect(parseJudgeResponse([{ same_event: true }]).same_event).toBe(false);
+    // Duplicate keys MUST be rejected
+    expect(
+      parseJudgeResponse('{"same_event": true, "same_event": false}').same_event,
+    ).toBe(false);
     expect(parseJudgeResponse("not json at all").same_event).toBe(false);
     expect(parseJudgeResponse('{"same_event": "true"}').same_event).toBe(false);
     expect(parseJudgeResponse(null).same_event).toBe(false);
+  });
+
+  it("handles judge timeouts and strict budget parsing", async () => {
+    expect(parseJudgeBudget(undefined)).toBe(DEFAULT_JUDGE_BUDGET);
+    expect(parseJudgeBudget("")).toBe(DEFAULT_JUDGE_BUDGET);
+    expect(parseJudgeBudget("0")).toBe(0);
+    expect(parseJudgeBudget(0)).toBe(0);
+    expect(parseJudgeBudget("42")).toBe(42);
+    expect(parseJudgeBudget("-5")).toBe(DEFAULT_JUDGE_BUDGET);
+    expect(parseJudgeBudget("12.5")).toBe(DEFAULT_JUDGE_BUDGET);
+    expect(parseJudgeBudget("abc")).toBe(DEFAULT_JUDGE_BUDGET);
+
+    const timeoutAI = {
+      async run() {
+        throw new Error("AbortError: timeout");
+      },
+    } as unknown as Ai;
+    const res = await callWorkersAiJudge(timeoutAI, makeCard(), makeCard());
+    expect(res.same_event).toBe(false);
+    expect(res.error).toContain("timeout");
+  });
+
+  it("respects exact gray-band and auto-merge boundary around 0.735", () => {
+    const justBelow = selectGrayBandCandidate([
+      {
+        cluster_id: "below",
+        score: DEFAULT_GRAY_BAND_CONFIG.maxClusterScore - 0.0001,
+        vetoed: false,
+        best_article_id: "a",
+        best_pair_score: 0.7349,
+        best_neutral_sim: 0.7,
+        best_title_facts_sim: 0.75,
+        size: 1,
+      },
+    ]);
+    expect(justBelow?.cluster_id).toBe("below");
+
+    const atThreshold = selectGrayBandCandidate([
+      {
+        cluster_id: "at",
+        score: DEFAULT_RULE_THRESHOLDS.autoMergeThreshold,
+        vetoed: false,
+        best_article_id: "a",
+        best_pair_score: 0.735,
+        best_neutral_sim: 0.7,
+        best_title_facts_sim: 0.75,
+        size: 1,
+      },
+    ]);
+    expect(atThreshold).toBeNull();
   });
 });
 
@@ -306,7 +472,7 @@ describe("average-linkage consolidation", () => {
     expect(merges[0].member_ids).toEqual(["a2"]);
   });
 
-  it("refuses to chain-merge when any cross-cluster pair is vetoed", () => {
+  it("refuses to chain-merge when any cross-cluster pair is vetoed (including multi-member clusters)", () => {
     const base = makeDeterministicVec(88);
     const m1 = makeMember(
       makeCard({
@@ -328,6 +494,150 @@ describe("average-linkage consolidation", () => {
     const c2: ActiveCluster = { id: "c2", first_published_at: 2, members: [m2] };
     expect(averageLinkageScore(c1, c2)).toBe(-1);
     expect(planConsolidationMerges([c1, c2])).toHaveLength(0);
+
+    // Multi-member chaining veto: a neutral bridge card mBridge matches both,
+    // but m1 (day 28) vs m2 (day 29) vetoes merging {mBridge, m1} with {m2}.
+    const bridge = makeMember(
+      makeCard({
+        article_id: "bridge",
+        neutral_headline: "El mercado cambiario cerró con subas",
+        published_day: "2026-12-28",
+      }),
+      base,
+    );
+    const cMulti: ActiveCluster = {
+      id: "cm",
+      first_published_at: 1,
+      members: [bridge, m1],
+    };
+    expect(averageLinkageScore(cMulti, c2)).toBe(-1);
+    expect(planConsolidationMerges([cMulti, c2])).toHaveLength(0);
+  });
+
+  it("enforces deadline and maxMerges bounds during consolidation", () => {
+    const base = makeDeterministicVec(91);
+    const mk = (id: string, ts: number): ActiveCluster => ({
+      id,
+      first_published_at: ts,
+      members: [makeMember(makeCard({ article_id: id }), base)],
+    });
+    const clusters = [mk("c1", 1), mk("c2", 2), mk("c3", 3), mk("c4", 4)];
+    expect(
+      planConsolidationMerges(clusters, undefined, undefined, { maxMerges: 1 }),
+    ).toHaveLength(1);
+    expect(
+      planConsolidationMerges(clusters, undefined, undefined, {
+        deadline: Date.now() - 1,
+      }),
+    ).toHaveLength(0);
+  });
+
+  it("verifies syndication thresholds (0.87 for NA, 0.92 for others) and 0.80 novelty boundary", () => {
+    const makePairAtCosine = (targetCos: number, seed: number) => {
+      const u = makeDeterministicVec(seed);
+      const rawV = makeDeterministicVec(seed + 1000);
+      // Gram-Schmidt orthogonal component
+      const dot = cosineF32(u, rawV);
+      const orth = new Float32Array(u.length);
+      for (let i = 0; i < u.length; i++) orth[i] = rawV[i] - dot * u[i];
+      const w = l2Normalize(orth);
+      const v = new Float32Array(u.length);
+      const sin = Math.sqrt(Math.max(0, 1 - targetCos * targetCos));
+      for (let i = 0; i < u.length; i++) v[i] = targetCos * u[i] + sin * w[i];
+      return { u, v: l2Normalize(v) };
+    };
+
+    // 0.88: syndicated when one source is 'na', NOT syndicated otherwise
+    const p88 = makePairAtCosine(0.88, 10);
+    const a88 = makeMember(
+      makeCard({ article_id: "a88", source_id: "na", summary: "uno dos tres" }),
+      p88.u,
+      p88.u,
+      p88.u,
+    );
+    const b88 = makeMember(
+      makeCard({ article_id: "b88", source_id: "clarin", summary: "cuatro cinco seis" }),
+      p88.v,
+      p88.v,
+      p88.v,
+    );
+    const c88 = makeMember(
+      makeCard({ article_id: "c88", source_id: "infobae", summary: "cuatro cinco seis" }),
+      p88.v,
+      p88.v,
+      p88.v,
+    );
+    expect(isSyndicated(a88, b88)).toBe(true);
+    expect(isSyndicated(a88, c88)).toBe(true);
+    const nonNaA = makeMember(
+      makeCard({ article_id: "na1", source_id: "perfil", summary: "uno dos tres" }),
+      p88.u,
+      p88.u,
+      p88.u,
+    );
+    expect(isSyndicated(nonNaA, b88)).toBe(false);
+
+    // 0.93: syndicated even without 'na'
+    const p93 = makePairAtCosine(0.93, 20);
+    const a93 = makeMember(
+      makeCard({ article_id: "a93", source_id: "perfil", summary: "alfa beta" }),
+      p93.u,
+      p93.u,
+      p93.u,
+    );
+    const b93 = makeMember(
+      makeCard({ article_id: "b93", source_id: "clarin", summary: "gamma delta" }),
+      p93.v,
+      p93.v,
+      p93.v,
+    );
+    expect(isSyndicated(a93, b93)).toBe(true);
+
+    // Novelty boundary around 0.80: 0.78 -> novel, 0.82 -> duplicate
+    const p78 = makePairAtCosine(0.78, 30);
+    const p82 = makePairAtCosine(0.82, 40);
+    const now = Date.parse("2026-12-29T12:00:00-03:00");
+    const mNovel = computeClusterMetrics(
+      [
+        makeMember(
+          makeCard({ article_id: "n1", published_at: now - 1000, facts: ["F1"] }),
+          p78.u,
+          p78.u,
+          p78.u,
+          [p78.u],
+        ),
+        makeMember(
+          makeCard({ article_id: "n2", published_at: now, facts: ["F2"] }),
+          p78.v,
+          p78.v,
+          p78.v,
+          [p78.v],
+        ),
+      ],
+      now,
+    );
+    expect(mNovel.members[1].new_fact_count).toBe(1);
+
+    const mDup = computeClusterMetrics(
+      [
+        makeMember(
+          makeCard({ article_id: "d1", published_at: now - 1000, facts: ["F1"] }),
+          p82.u,
+          p82.u,
+          p82.u,
+          [p82.u],
+        ),
+        makeMember(
+          makeCard({ article_id: "d2", published_at: now, facts: ["F2"] }),
+          p82.v,
+          p82.v,
+          p82.v,
+          [p82.v],
+        ),
+      ],
+      now,
+    );
+    expect(mDup.members[1].new_fact_count).toBe(0);
   });
 });
 
@@ -592,5 +902,441 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
     const skip = await shadowCluster({ DB, AI: failingAI }, { nowMs: now + 10_000 });
     expect(skip.failed).toBe(0);
     expect(skip.attempted).toBe(0);
+  });
+
+  it("handles D1-shaped number[] BLOBs and multi-page active member reads", async () => {
+    const vec = quantizeInt8(makeDeterministicVec(555));
+    const asNumberArray = Array.from(vec);
+    const converted = toUint8Array(asNumberArray);
+    expect(converted).toBeInstanceOf(Uint8Array);
+    expect(dotQuantized(converted, vec)).toBe(dotQuantized(vec, vec));
+    expect(dotQuantized(converted, vec)).toBeCloseTo(1, 3);
+
+    const now = Date.now();
+    const sharedVec = Array.from(makeDeterministicVec(556));
+    const mockAI = {
+      async run(model: string, input: { text?: string[] }) {
+        if (model === EMBEDDING_MODEL) {
+          return { data: (input.text ?? []).map(() => sharedVec) };
+        }
+        return { response: '{"same_event": false, "reason": "mock"}' };
+      },
+    } as unknown as Ai;
+
+    // Insert a card with a unique vector and page size = 1 to force multi-page loading
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('art-page','clarin','https://clarin.com/page','https://clarin.com/page','hpage','Nota paginada','Resumen paginado',?,?)",
+      ).bind(now - 5_000, now - 5_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('art-page','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Nota paginada de prueba",
+          facts: ["Hecho paginado."],
+          attributions: [],
+          entities: ["entidad paginada"],
+          category: "Otros",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+    ]);
+
+    const res = await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, activePageSize: 1 },
+    );
+    expect(res.assigned).toBe(1);
+    expect(res.failed).toBe(0);
+  });
+
+  it("rejects stale-owner writes when another worker holds the shadow lease", async () => {
+    const stale = pipelineLease(DB, "stale-owner", SHADOW_LEASE_NAME);
+    const active = pipelineLease(DB, "active-owner", SHADOW_LEASE_NAME);
+    expect(await active.acquire()).toBe(true);
+    await expect(
+      stale.write([
+        stale.sql(
+          `INSERT INTO shadow_clusters(
+             id, status, merged_into, lead_article_id,
+             first_published_at, last_published_at, last_new_fact_at,
+             card_count, independent_outlet_count, rank_score,
+             created_at, updated_at
+           ) VALUES ('sc_stale', 'active', NULL, 'x', 1, 1, 1, 1, 1, 0, 1, 1)`,
+        ),
+      ]),
+    ).rejects.toThrow();
+    const row = await DB.prepare(
+      "SELECT id FROM shadow_clusters WHERE id='sc_stale'",
+    ).first();
+    expect(row).toBeNull();
+    await active.release();
+  });
+
+  it("runs a real D1 consolidation transaction and zeros absorbed cluster aggregates", async () => {
+    const now = Date.now();
+    const baseVec = quantizeInt8(makeDeterministicVec(777));
+    const factBlob = packFactVectors([baseVec], EMBEDDING_DIM);
+    const cardJson = (headline: string) =>
+      JSON.stringify({
+        content_type: "news",
+        neutral_headline: headline,
+        facts: ["Un hecho compartido."],
+        attributions: [],
+        entities: ["entidad comun"],
+        category: "Otros",
+        scope: "argentina",
+        canonical_event_date: "2026-12-29",
+        date_precision: "day",
+      });
+
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('c-a','clarin','https://clarin.com/ca','https://clarin.com/ca','hca','Nota A','Resumen A',?,?)",
+      ).bind(now - 20_000, now - 20_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('c-a','v4','ready',?)",
+      ).bind(cardJson("Anuncio económico conjunto")),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('c-b','infobae','https://infobae.com/cb','https://infobae.com/cb','hcb','Nota B','Resumen B muy diferente',?,?)",
+      ).bind(now - 10_000, now - 10_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('c-b','v4','ready',?)",
+      ).bind(cardJson("Anuncio económico conjunto")),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('c-a',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('c-b',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc_ca','active',NULL,'c-a',?,?,?,1,1,1.0,?,?)",
+      ).bind(now - 20_000, now - 20_000, now - 20_000, now, now),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc_cb','active',NULL,'c-b',?,?,?,1,1,1.0,?,?)",
+      ).bind(now - 10_000, now - 10_000, now - 10_000, now, now),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('c-a','sc_ca','singleton',NULL,0,'[]',1,?)",
+      ).bind(now),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('c-b','sc_cb','singleton',NULL,0,'[]',1,?)",
+      ).bind(now),
+    ]);
+
+    const mockAI = {
+      async run() {
+        return { data: [] };
+      },
+    } as unknown as Ai;
+
+    const res = await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, runConsolidation: true },
+    );
+    expect(res.consolidated).toBeGreaterThanOrEqual(1);
+
+    const absorbed = await DB.prepare(
+      "SELECT status, merged_into, card_count, independent_outlet_count, rank_score FROM shadow_clusters WHERE id='sc_cb'",
+    ).first<{
+      status: string;
+      merged_into: string;
+      card_count: number;
+      independent_outlet_count: number;
+      rank_score: number;
+    }>();
+    expect(absorbed?.status).toBe("merged");
+    expect(absorbed?.merged_into).toBe("sc_ca");
+    expect(absorbed?.card_count).toBe(0);
+    expect(absorbed?.independent_outlet_count).toBe(0);
+    expect(absorbed?.rank_score).toBe(0);
+
+    const survivor = await DB.prepare(
+      "SELECT status, card_count FROM shadow_clusters WHERE id='sc_ca'",
+    ).first<{ status: string; card_count: number }>();
+    expect(survivor?.status).toBe("active");
+    expect(survivor?.card_count).toBe(2);
+  });
+
+  it("never overwrites committed membership on ambiguous D1 commit throw and stops loop", async () => {
+    const now = Date.now();
+    const vec = Array.from(makeDeterministicVec(901));
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('amb-1','clarin','https://clarin.com/amb1','https://clarin.com/amb1','hamb1','Nota amb 1','Res 1',?,?)",
+      ).bind(now - 2_000, now - 2_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('amb-1','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Ambigua uno",
+          facts: ["Hecho amb 1."],
+          attributions: [],
+          entities: [],
+          category: "Otros",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('amb-2','infobae','https://infobae.com/amb2','https://infobae.com/amb2','hamb2','Nota amb 2','Res 2',?,?)",
+      ).bind(now - 1_000, now - 1_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('amb-2','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Ambigua dos",
+          facts: ["Hecho amb 2."],
+          attributions: [],
+          entities: [],
+          category: "Otros",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+    ]);
+
+    // Proxy DB that executes the assignment batch (so it genuinely commits!)
+    // and then throws a transport error on the very first assignment commit.
+    let threw = false;
+    const wrappedDB = new Proxy(DB, {
+      get(target, prop) {
+        if (prop === "batch") {
+          return async (stmts: D1PreparedStatement[]) => {
+            const res = await target.batch(stmts);
+            if (!threw) {
+              const committed = await target
+                .prepare("SELECT 1 FROM shadow_cluster_members WHERE article_id='amb-1'")
+                .first();
+              if (committed) {
+                threw = true;
+                throw new Error("Simulated D1 transport error after commit");
+              }
+            }
+            return res;
+          };
+        }
+        const value = target[prop as keyof D1Database];
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+
+    const mockAI = {
+      async run(model: string, input: { text?: string[] }) {
+        if (model === EMBEDDING_MODEL) {
+          return { data: (input.text ?? []).map(() => vec) };
+        }
+        return { response: '{"same_event": false, "reason": "mock"}' };
+      },
+    } as unknown as Ai;
+
+    const res = await shadowCluster(
+      { DB: wrappedDB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false },
+    );
+    expect(threw).toBe(true);
+    // Loop MUST stop after the ambiguous commit failure: amb-2 is NOT attempted in the same run!
+    expect(res.attempted).toBe(1);
+    expect(res.failed).toBe(1);
+
+    // Guarded recordFailure() MUST NOT overwrite committed 'assigned' state of amb-1!
+    const st = await DB.prepare(
+      "SELECT status FROM shadow_cluster_state WHERE article_id='amb-1'",
+    ).first<{ status: string }>();
+    expect(st?.status).toBe("assigned");
+
+    const mem = await DB.prepare(
+      "SELECT cluster_id FROM shadow_cluster_members WHERE article_id='amb-1'",
+    ).first<{ cluster_id: string }>();
+    expect(mem?.cluster_id).toBeTruthy();
+
+    // Clean up amb-2 so subsequent tests see a clean state
+    await DB.prepare("DELETE FROM article_cards WHERE article_id='amb-2'").run();
+    await DB.prepare("DELETE FROM articles WHERE id='amb-2'").run();
+  });
+
+  it("enforces durable daily judge budget=1 across failures and retries", async () => {
+    const now = Date.now();
+    // Construct two unit vectors with exact cosine ~0.68 (inside gray band [0.62, 0.735))
+    const u = makeDeterministicVec(601);
+    const rawV = makeDeterministicVec(602);
+    const dot = cosineF32(u, rawV);
+    const orth = l2Normalize(rawV.map((x, i) => x - dot * u[i]));
+    const target = 0.72;
+    const sin = Math.sqrt(1 - target * target);
+    const v = l2Normalize(u.map((x, i) => target * x + sin * orth[i]));
+
+    const uQ = quantizeInt8(u);
+    const factBlob = packFactVectors([uQ], EMBEDDING_DIM);
+
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('jb-base','clarin','https://clarin.com/jbb','https://clarin.com/jbb','hjbb','Base judge','Res base',?,?)",
+      ).bind(now - 5_000, now - 5_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('jb-base','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Gobierno anuncia medidas económicas",
+          facts: ["Se anunció un paquete fiscal."],
+          attributions: [],
+          entities: ["gobierno"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('jb-base',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, uQ, uQ, uQ, factBlob, now),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc_jb_base','active',NULL,'jb-base',?,?,?,1,1,1.0,?,?)",
+      ).bind(now - 5_000, now - 5_000, now - 5_000, now, now),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('jb-base','sc_jb_base','singleton',NULL,0,'[]',1,?)",
+      ).bind(now),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('jb-cand','infobae','https://infobae.com/jbc','https://infobae.com/jbc','hjbc','Cand judge','Res cand',?,?)",
+      ).bind(now - 2_000, now - 2_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('jb-cand','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Gobierno presenta paquete fiscal",
+          facts: ["Incluye medidas impositivas."],
+          attributions: [],
+          entities: ["gobierno"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+    ]);
+
+    let judgeInvocations = 0;
+    const judgeAI = {
+      async run(model: string, input: { text?: string[] }) {
+        if (model === EMBEDDING_MODEL) {
+          return { data: (input.text ?? []).map(() => Array.from(v)) };
+        }
+        judgeInvocations++;
+        return { response: '{"same_event": false, "reason": "distinct"}' };
+      },
+    } as unknown as Ai;
+
+    // Force assignment failure right after judge decision updates so card retries
+    let failCount = 0;
+    const failOnceDB = new Proxy(DB, {
+      get(target, prop) {
+        if (prop === "batch") {
+          return async (stmts: D1PreparedStatement[]) => {
+            if (failCount === 0 && stmts.length >= 4) {
+              failCount++;
+              throw new Error("Simulated failure after judge reservation");
+            }
+            return target.batch(stmts);
+          };
+        }
+        const value = target[prop as keyof D1Database];
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+
+    const first = await shadowCluster(
+      { DB: failOnceDB, AI: judgeAI },
+      { nowMs: now, judgeBudget: 1, runConsolidation: false, runRetention: false },
+    );
+    expect(first.failed).toBe(1);
+    const invocationsAfterFirst = judgeInvocations;
+    expect(invocationsAfterFirst).toBeLessThanOrEqual(1);
+
+    // Retry after backoff expires: judge MUST NOT be invoked a second time!
+    await shadowCluster(
+      { DB, AI: judgeAI },
+      {
+        nowMs: now + 120_000,
+        judgeBudget: 1,
+        runConsolidation: false,
+        runRetention: false,
+      },
+    );
+    expect(judgeInvocations).toBe(invocationsAfterFirst);
+    expect(judgeInvocations).toBeLessThanOrEqual(1);
+  });
+
+  it("deletes expired shadow rows in bounded retention cleanup and preserves active rows", async () => {
+    const now = Date.now();
+    const oldVecTs = now - VECTOR_RETENTION_MS - 10_000;
+    const oldTableTs = now - TABLE_RETENTION_MS - 10_000;
+    const vec = quantizeInt8(makeDeterministicVec(999));
+
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('ret-old','clarin','https://clarin.com/rold','https://clarin.com/rold','hrold','Old','Old',?,?)",
+      ).bind(oldTableTs, oldTableTs),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('ret-old','v4','ready','{\"content_type\":\"news\",\"facts\":[\"x\"]}')",
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('ret-old',?,?,?,?,?,0,?)",
+      ).bind(EMBEDDING_MODEL, vec, vec, vec, new Uint8Array(0), oldVecTs),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_state VALUES('ret-old','assigned',0,0,NULL,?)",
+      ).bind(oldTableTs),
+      DB.prepare(
+        "INSERT INTO shadow_judge_decisions(article_id,candidate_cluster_id,candidate_article_id,pair_score,model,same_event,reason,created_at) VALUES('ret-old','sc_ret_target','x',0.7,'m',0,'old',?)",
+      ).bind(oldTableTs),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc_ret_target','active',NULL,'ret-old',?,?,?,1,1,0,?,?)",
+      ).bind(oldTableTs, oldTableTs, oldTableTs, oldTableTs, oldTableTs),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc_ret_src','merged','sc_ret_target','ret-old',?,?,?,0,0,0,?,?)",
+      ).bind(oldTableTs, oldTableTs, oldTableTs, oldTableTs, oldTableTs),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('ret-old','sc_ret_target','singleton',NULL,0,'[]',0,?)",
+      ).bind(oldTableTs),
+    ]);
+
+    const lease = pipelineLease(DB, "ret-runner", SHADOW_LEASE_NAME);
+    expect(await lease.acquire()).toBe(true);
+    try {
+      const deleted = await runRetentionCleanup(lease, DB, now, Date.now() + 10_000);
+      expect(deleted).toBeGreaterThanOrEqual(5);
+    } finally {
+      await lease.release();
+    }
+
+    // Expired rows must be gone
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_card_vectors WHERE article_id='ret-old'").first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_cluster_state WHERE article_id='ret-old'").first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_judge_decisions WHERE article_id='ret-old'").first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_clusters WHERE id='sc_ret_target'").first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_clusters WHERE id='sc_ret_src'").first(),
+    ).toBeNull();
+
+    // Active-window rows must still be present
+    const activeCount = await DB.prepare(
+      "SELECT COUNT(*) AS count FROM shadow_clusters WHERE status='active'",
+    ).first<{ count: number }>();
+    expect(activeCount!.count).toBeGreaterThan(0);
   });
 });
