@@ -40,23 +40,116 @@ export function cardStore(db: D1Database) {
         .bind(status, card, id)
         .run();
     },
-    async latest(): Promise<ArticleCard[]> {
+    async latest() {
+      return (await page(db, { limit: 100 })).cards;
+    },
+    page: (options: PageOptions) => page(db, options),
+    async categories() {
       const { results } = await db
         .prepare(
-          "SELECT id,outlet,source_url,published_at,card FROM factual_cards WHERE COALESCE(json_extract(card, '$.content_type'), 'news') != 'evergreen' ORDER BY published_at DESC,id LIMIT 100",
+          `SELECT DISTINCT category FROM factual_cards f WHERE ${visible} AND category IS NOT NULL ORDER BY category`,
         )
-        .all<{
-          card: string;
-          id: string;
-          outlet: string;
-          source_url: string;
-          published_at: number;
-        }>();
-      return results.map(({ card, ...origin }) => ({
-        content_type: "news" as const,
-        ...JSON.parse(card),
-        ...origin,
-      }));
+        .all<{ category: string }>();
+      return results.map((row) => row.category);
+    },
+    async categoryCounts() {
+      const { results } = await db
+        .prepare(
+          `SELECT category, COUNT(*) AS count FROM factual_cards f WHERE ${visible} GROUP BY category ORDER BY category`,
+        )
+        .all<{ category: string | null; count: number }>();
+      return results;
     },
   };
+}
+
+const visible =
+  "COALESCE(json_extract(f.card, '$.content_type'), 'news') != 'evergreen'";
+export type Cursor = Pick<ArticleCard, "published_at" | "id">;
+type PageOptions = {
+  limit: number;
+  cursor?: Cursor;
+  category?: string;
+  q?: string;
+};
+
+function fold(value: string) {
+  return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
+async function page(
+  db: D1Database,
+  { limit, cursor, category, q = "" }: PageOptions,
+) {
+  const tokens = fold(q.trim().slice(0, 100)).split(/\s+/).filter(Boolean);
+  const search = tokens.length > 0;
+  const values: (string | number)[] = [];
+  let sql = `SELECT f.id,f.outlet,f.source_url,f.published_at,f.card${search ? ",a.title" : ""}
+    FROM factual_cards f ${search ? "JOIN articles a ON a.id=f.id" : ""}
+    WHERE ${visible}`;
+  if (category) {
+    sql += " AND f.category = ?";
+    values.push(category);
+  }
+  if (!search && cursor) {
+    sql += " AND (f.published_at < ? OR (f.published_at = ? AND f.id > ?))";
+    values.push(cursor.published_at, cursor.published_at, cursor.id);
+  }
+  sql += " ORDER BY f.published_at DESC,f.id ASC";
+  if (!search) {
+    sql += " LIMIT ?";
+    values.push(limit + 1);
+  }
+
+  const { results } = await db
+    .prepare(sql)
+    .bind(...values)
+    .all<
+      Cursor & {
+        outlet: string;
+        source_url: string;
+        card: string;
+        title?: string;
+      }
+    >();
+  const cards: ArticleCard[] = [];
+  let total = 0;
+  let next: ArticleCard | undefined;
+  for (const { card, title, ...origin } of results) {
+    const item: ArticleCard = {
+      content_type: "news",
+      ...JSON.parse(card),
+      ...origin,
+    };
+    // SQLite's built-in case folding doesn't cover Spanish accents.
+    if (search) {
+      const text = fold(
+        [
+          item.neutral_headline,
+          ...item.facts,
+          ...item.attributions,
+          ...item.entities,
+          item.outlet,
+          item.category,
+          title,
+        ].join(" "),
+      );
+      if (!tokens.every((token) => text.includes(token))) continue;
+      total++;
+      if (
+        cursor &&
+        (item.published_at > cursor.published_at ||
+          (item.published_at === cursor.published_at && item.id <= cursor.id))
+      )
+        continue;
+    }
+    if (cards.length === limit) {
+      next = cards[limit - 1];
+      if (!search) break;
+      continue;
+    }
+    cards.push(item);
+  }
+  if (!search) return { cards, next, total: undefined };
+  return { cards, next, total };
 }
