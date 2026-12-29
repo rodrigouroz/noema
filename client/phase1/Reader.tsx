@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { ArticleCard } from "../../src/cards/card";
 
 const timeZone = "America/Argentina/Buenos_Aires";
@@ -74,23 +74,135 @@ function Story({ card: c }: { card: ArticleCard }) {
     </article>
   );
 }
-export function Reader() {
+function Feed({
+  filters,
+  onCategories,
+}: {
+  filters: string;
+  onCategories: React.Dispatch<React.SetStateAction<string[]>>;
+}) {
   const [cards, setCards] = useState<ArticleCard[]>();
-  const [category, select] = useState("");
+  const [cursor, setCursor] = useState("");
+  const [next, setNext] = useState<string | null>();
   const [failed, fail] = useState(false);
+  const sentinel = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    fetch("/api/cards")
-      .then((r) => {
-        if (!r.ok) throw Error();
-        return r.json();
-      })
-      .then(setCards)
-      .catch(() => fail(true));
-  }, []);
-  const categories = [...new Set(cards?.map((c) => c.category))].sort((a, b) =>
-    a.localeCompare(b, "es"),
+    const controller = new AbortController();
+    const params = new URLSearchParams(filters);
+    if (cursor) params.set("cursor", cursor);
+    async function load() {
+      const response = await fetch("/api/cards?" + params, {
+        signal: controller.signal,
+      });
+      if (!response.ok) throw Error();
+      const page: ArticleCard[] = await response.json();
+      if (controller.signal.aborted) return;
+      const categories = response.headers.get("X-Categories");
+      if (categories) onCategories(JSON.parse(categories));
+      else
+        onCategories((previous) => [
+          ...new Set([...previous, ...page.map((c) => c.category)]),
+        ]);
+      setCards((previous) => [
+        ...new Map(
+          [...(previous ?? []), ...page].map((c) => [c.id, c]),
+        ).values(),
+      ]);
+      setNext(response.headers.get("X-Next-Cursor"));
+    }
+    load().catch(() => {
+      if (!controller.signal.aborted) fail(true);
+    });
+    return () => controller.abort();
+  }, [filters, cursor, onCategories]);
+
+  useEffect(() => {
+    if (!next || !sentinel.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          setNext(undefined);
+          setCursor(next);
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(sentinel.current);
+    return () => observer.disconnect();
+  }, [next]);
+
+  return (
+    <>
+      {cards &&
+        Array.from(groupByDate(cards)).map(([day, rows]) => (
+          <section key={day}>
+            <h2>{day}</h2>
+            {rows.map((c) => (
+              <Story key={c.id} card={c} />
+            ))}
+          </section>
+        ))}
+      {failed ? (
+        <p role="alert">
+          No pudimos cargar las noticias.{" "}
+          <button onClick={() => location.reload()}>Reintentar</button>
+        </p>
+      ) : !cards ? (
+        <p role="status">Cargando noticias…</p>
+      ) : !cards.length ? (
+        <p role="status">
+          {new URLSearchParams(filters).has("q")
+            ? "Sin resultados."
+            : "Todavía no hay noticias."}
+        </p>
+      ) : next ? (
+        <div className="feed-sentinel" ref={sentinel} />
+      ) : (
+        <p role="status">
+          {next === undefined ? "Cargando más…" : "No hay más noticias."}
+        </p>
+      )}
+    </>
   );
-  const shown = cards?.filter((c) => !category || c.category === category);
+}
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > 500);
+    update();
+    window.addEventListener("scroll", update);
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return (
+    visible && (
+      <button
+        className="back-to-top"
+        aria-label="Volver arriba"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      >
+        Volver arriba
+      </button>
+    )
+  );
+}
+
+export function Reader() {
+  const [category, select] = useState("");
+  const [categories, setCategories] = useState<string[]>([]);
+  const [input, setInput] = useState("");
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    const timer = setTimeout(() => setQuery(input.trim()), 300);
+    return () => clearTimeout(timer);
+  }, [input]);
+
+  const params = new URLSearchParams({ limit: "30" });
+  if (category) params.set("category", category);
+  if (query) params.set("q", query);
+  const filters = params.toString();
   return (
     <main>
       <header>
@@ -99,36 +211,29 @@ export function Reader() {
       </header>
       <div className="tools">
         <p>Una fuente por nota. Resúmenes con IA.</p>
+        <input
+          type="search"
+          aria-label="Buscar"
+          placeholder="Buscar"
+          maxLength={100}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+        />
         <select
           aria-label="Categoría"
           value={category}
           onChange={(e) => select(e.target.value)}
         >
           <option value="">Todas las categorías</option>
-          {categories.map((c) => (
-            <option key={c}>{c}</option>
-          ))}
+          {categories
+            .toSorted((a, b) => a.localeCompare(b, "es"))
+            .map((c) => (
+              <option key={c}>{c}</option>
+            ))}
         </select>
       </div>
-      {failed ? (
-        <p role="alert">
-          No pudimos cargar las noticias.{" "}
-          <button onClick={() => location.reload()}>Reintentar</button>
-        </p>
-      ) : !shown ? (
-        <p role="status">Cargando noticias…</p>
-      ) : !shown.length ? (
-        <p role="status">Todavía no hay noticias.</p>
-      ) : (
-        Array.from(groupByDate(shown)).map(([day, rows]) => (
-          <section key={day}>
-            <h2>{day}</h2>
-            {rows.map((c) => (
-              <Story key={c.id} card={c} />
-            ))}
-          </section>
-        ))
-      )}
+      <Feed key={filters} filters={filters} onCategories={setCategories} />
+      <BackToTop />
     </main>
   );
 }

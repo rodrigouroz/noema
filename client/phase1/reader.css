@@ -163,3 +163,9 @@ aside p {
     margin-bottom: 24px;
   }
 }
+.back-to-top {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background: #faf9f6;
+}

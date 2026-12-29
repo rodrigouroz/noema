@@ -4,7 +4,7 @@ import { pollFeeds } from "../pipeline/feeds";
 import { pipelineLease } from "../pipeline/lease";
 import { parseCard } from "./card";
 import { generate, inputFor, version } from "./model";
-import { cardStore } from "./store";
+import { cardStore, type Cursor } from "./store";
 
 export async function refresh({ DB, AI, TAVILY_API_KEY }: Env) {
   const lease = pipelineLease(DB, crypto.randomUUID());
@@ -63,9 +63,7 @@ async function authorized(request: Request, token: string) {
   if (!header.startsWith(prefix)) return false;
   const encode = new TextEncoder();
   const digest = async (value: string) =>
-    new Uint8Array(
-      await crypto.subtle.digest("SHA-256", encode.encode(value)),
-    );
+    new Uint8Array(await crypto.subtle.digest("SHA-256", encode.encode(value)));
   const a = await digest(header.slice(prefix.length));
   const b = await digest(token);
   let diff = 0;
@@ -73,11 +71,68 @@ async function authorized(request: Request, token: string) {
   return diff === 0;
 }
 
+function encodeCursor({ published_at, id }: Cursor) {
+  return btoa(`${published_at}:${id}`)
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replace(/=+$/, "");
+}
+
+function decodeCursor(raw: string): Cursor | undefined {
+  try {
+    const match = /^(-?\d+):([!-~]+)$/.exec(
+      atob(raw.replaceAll("-", "+").replaceAll("_", "/")),
+    );
+    if (!match) return;
+    const cursor = { published_at: Number(match[1]), id: match[2] };
+    if (
+      Number.isSafeInteger(cursor.published_at) &&
+      encodeCursor(cursor) === raw
+    )
+      return cursor;
+  } catch {
+    return;
+  }
+}
+
+async function feed(db: D1Database, params: URLSearchParams) {
+  const size = params.get("limit") ?? "100";
+  const limit = Number(size);
+  if (!/^\d+$/.test(size) || limit < 1 || limit > 100)
+    return Response.json({ error: "Invalid limit" }, { status: 400 });
+  const raw = params.get("cursor");
+  const cursor = raw === null ? undefined : decodeCursor(raw);
+  if (raw !== null && !cursor)
+    return Response.json({ error: "Invalid cursor" }, { status: 400 });
+
+  const store = cardStore(db);
+  const [{ cards, next }, categories] = await Promise.all([
+    store.page({
+      limit,
+      cursor,
+      category: params.get("category") ?? "",
+      q: params.get("q") ?? "",
+    }),
+    store.categories(),
+  ]);
+  // Keep header bytes ASCII even for accented category names.
+  const headers = new Headers();
+  headers.set(
+    "X-Categories",
+    JSON.stringify(categories).replace(
+      /[^ -~]/g,
+      (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
+    ),
+  );
+  if (next) headers.set("X-Next-Cursor", encodeCursor(next));
+  return Response.json(cards, { headers });
+}
+
 export default {
   async fetch(request: Request, env: Env) {
-    const { pathname } = new URL(request.url);
+    const { pathname, searchParams } = new URL(request.url);
     if (request.method === "GET" && pathname === "/api/cards")
-      return Response.json(await cardStore(env.DB).latest());
+      return feed(env.DB, searchParams);
     if (request.method === "POST" && pathname === "/api/refresh") {
       if (!env.REFRESH_TOKEN) return new Response(null, { status: 404 });
       if (!(await authorized(request, env.REFRESH_TOKEN)))
