@@ -1138,12 +1138,14 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
 
     const res = await shadowCluster(
       { DB: wrappedDB, AI: mockAI },
-      { nowMs: now, runConsolidation: false, runRetention: false },
+      { nowMs: now, runConsolidation: true, runRetention: false },
     );
     expect(threw).toBe(true);
-    // Loop MUST stop after the ambiguous commit failure: amb-2 is NOT attempted in the same run!
+    // Run MUST return immediately after the ambiguous commit failure: amb-2 is NOT
+    // attempted and consolidation MUST NOT run on stale in-memory state.
     expect(res.attempted).toBe(1);
     expect(res.failed).toBe(1);
+    expect(res.consolidated).toBe(0);
 
     // Guarded recordFailure() MUST NOT overwrite committed 'assigned' state of amb-1!
     const st = await DB.prepare(
@@ -1155,6 +1157,17 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       "SELECT cluster_id FROM shadow_cluster_members WHERE article_id='amb-1'",
     ).first<{ cluster_id: string }>();
     expect(mem?.cluster_id).toBeTruthy();
+
+    // Cluster aggregates must stay exact (card_count == actual member count).
+    const mismatched = await DB.prepare(
+      `SELECT c.id, c.card_count, COUNT(m.article_id) AS actual
+       FROM shadow_clusters c
+       LEFT JOIN shadow_cluster_members m ON m.cluster_id = c.id
+       WHERE c.status = 'active'
+       GROUP BY c.id
+       HAVING c.card_count != COUNT(m.article_id)`,
+    ).all();
+    expect(mismatched.results).toHaveLength(0);
 
     // Clean up amb-2 so subsequent tests see a clean state
     await DB.prepare("DELETE FROM article_cards WHERE article_id='amb-2'").run();
@@ -1258,7 +1271,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
     );
     expect(first.failed).toBe(1);
     const invocationsAfterFirst = judgeInvocations;
-    expect(invocationsAfterFirst).toBeLessThanOrEqual(1);
+    expect(invocationsAfterFirst).toBe(1);
 
     // Retry after backoff expires: judge MUST NOT be invoked a second time!
     await shadowCluster(
@@ -1270,8 +1283,202 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         runRetention: false,
       },
     );
-    expect(judgeInvocations).toBe(invocationsAfterFirst);
-    expect(judgeInvocations).toBeLessThanOrEqual(1);
+    expect(judgeInvocations).toBe(1);
+    // Clean up judge decision row so subsequent tests see a fresh 24h budget.
+    await DB.prepare(
+      "DELETE FROM shadow_judge_decisions WHERE article_id='jb-cand'",
+    ).run();
+  });
+
+  it("reuses persisted positive judge decision on retry without calling AI again", async () => {
+    const now = Date.now();
+    const u = makeDeterministicVec(701);
+    const rawV = makeDeterministicVec(702);
+    const dot = cosineF32(u, rawV);
+    const orth = l2Normalize(rawV.map((x, i) => x - dot * u[i]));
+    const target = 0.72;
+    const sin = Math.sqrt(1 - target * target);
+    const v = l2Normalize(u.map((x, i) => target * x + sin * orth[i]));
+
+    const uQ = quantizeInt8(u);
+    const factBlob = packFactVectors([uQ], EMBEDDING_DIM);
+
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('jr-base','clarin','https://clarin.com/jrb','https://clarin.com/jrb','hjrb','Base reuse','Res base',?,?)",
+      ).bind(now - 5_000, now - 5_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('jr-base','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Gobierno anuncia reforma tributaria",
+          facts: ["Se anunció un proyecto tributario."],
+          attributions: [],
+          entities: ["gobierno"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('jr-base',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, uQ, uQ, uQ, factBlob, now),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc_jr_base','active',NULL,'jr-base',?,?,?,1,1,1.0,?,?)",
+      ).bind(now - 5_000, now - 5_000, now - 5_000, now, now),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('jr-base','sc_jr_base','singleton',NULL,0,'[]',1,?)",
+      ).bind(now),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('jr-cand','infobae','https://infobae.com/jrc','https://infobae.com/jrc','hjrc','Cand reuse','Res cand',?,?)",
+      ).bind(now - 2_000, now - 2_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('jr-cand','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Gobierno envía proyecto tributario al Congreso",
+          facts: ["Modifica escalas impositivas."],
+          attributions: [],
+          entities: ["gobierno"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+    ]);
+
+    let judgeInvocations = 0;
+    const judgeAI = {
+      async run(model: string, input: { text?: string[] }) {
+        if (model === EMBEDDING_MODEL) {
+          return { data: (input.text ?? []).map(() => Array.from(v)) };
+        }
+        judgeInvocations++;
+        return { response: '{"same_event": true, "reason": "same announcement"}' };
+      },
+    } as unknown as Ai;
+
+    let failCount = 0;
+    const failOnceDB = new Proxy(DB, {
+      get(target, prop) {
+        if (prop === "batch") {
+          return async (stmts: D1PreparedStatement[]) => {
+            if (failCount === 0 && stmts.length >= 4) {
+              failCount++;
+              throw new Error("Simulated failure after positive judge decision");
+            }
+            return target.batch(stmts);
+          };
+        }
+        const value = target[prop as keyof D1Database];
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+
+    const first = await shadowCluster(
+      { DB: failOnceDB, AI: judgeAI },
+      { nowMs: now, judgeBudget: 1, runConsolidation: false, runRetention: false },
+    );
+    expect(first.failed).toBe(1);
+    expect(judgeInvocations).toBe(1);
+
+    const retry = await shadowCluster(
+      { DB, AI: judgeAI },
+      {
+        nowMs: now + 120_000,
+        judgeBudget: 1,
+        runConsolidation: false,
+        runRetention: false,
+      },
+    );
+    expect(retry.assigned).toBe(1);
+    expect(retry.merged_judge).toBe(1);
+    expect(judgeInvocations).toBe(1);
+
+    const mem = await DB.prepare(
+      "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='jr-cand'",
+    ).first<{ cluster_id: string; assigned_by: string }>();
+    expect(mem?.cluster_id).toBe("sc_jr_base");
+    expect(mem?.assigned_by).toBe("llm_judge");
+  });
+
+  it("chunks expired cluster retention below D1's 100-parameter limit (>100 clusters)", async () => {
+    const now = Date.now();
+    const oldTableTs = now - TABLE_RETENTION_MS - 10_000;
+    const totalClusters = 120;
+    const insertStmts: D1PreparedStatement[] = [];
+    for (let i = 0; i < totalClusters; i++) {
+      const cid = `sc_ret_bulk_${String(i).padStart(3, "0")}`;
+      insertStmts.push(
+        DB.prepare(
+          "INSERT INTO shadow_clusters VALUES(?,'active',NULL,'ret-bulk',?,?,?,1,1,0,?,?)",
+        ).bind(cid, oldTableTs, oldTableTs, oldTableTs, oldTableTs, oldTableTs),
+      );
+    }
+    await DB.batch(insertStmts);
+
+    const lease = pipelineLease(DB, "ret-bulk-runner", SHADOW_LEASE_NAME);
+    expect(await lease.acquire()).toBe(true);
+    try {
+      const deleted = await runRetentionCleanup(lease, DB, now, Date.now() + 10_000);
+      expect(deleted).toBeGreaterThanOrEqual(totalClusters);
+    } finally {
+      await lease.release();
+    }
+
+    const remaining = await DB.prepare(
+      "SELECT COUNT(*) AS count FROM shadow_clusters WHERE id LIKE 'sc_ret_bulk_%'",
+    ).first<{ count: number }>();
+    expect(remaining!.count).toBe(0);
+  });
+
+  it("bounds consolidation pair evaluations and prioritizes newest clusters", () => {
+    const baseVec = makeDeterministicVec(801);
+    const makeCluster = (id: string, pubAt: number): ActiveCluster => ({
+      id,
+      first_published_at: pubAt,
+      members: [
+        makeMember(
+          makeCard({
+            article_id: `art_${id}`,
+            source_id: id,
+            published_at: pubAt,
+            fetched_at: pubAt,
+          }),
+          baseVec,
+        ),
+      ],
+    });
+
+    const older = makeCluster("old", 1_000);
+    const newerA = makeCluster("new_a", 9_000);
+    const newerB = makeCluster("new_b", 8_000);
+
+    // With maxClusters=2, newest two (new_a, new_b) MUST be selected and merged.
+    const merges = planConsolidationMerges(
+      [older, newerA, newerB],
+      DEFAULT_RULE_THRESHOLDS.autoMergeThreshold,
+      DEFAULT_RULE_THRESHOLDS,
+      { maxClusters: 2, maxPairEvaluations: 10 },
+    );
+    expect(merges).toHaveLength(1);
+    const pair = new Set([merges[0].target_id, merges[0].source_id]);
+    expect(pair.has("new_a")).toBe(true);
+    expect(pair.has("new_b")).toBe(true);
+    expect(pair.has("old")).toBe(false);
+
+    // With maxPairEvaluations=0, planning stops immediately without emitting merges.
+    const stopped = planConsolidationMerges(
+      [older, newerA, newerB],
+      DEFAULT_RULE_THRESHOLDS.autoMergeThreshold,
+      DEFAULT_RULE_THRESHOLDS,
+      { maxPairEvaluations: 0 },
+    );
+    expect(stopped).toHaveLength(0);
   });
 
   it("deletes expired shadow rows in bounded retention cleanup and preserves active rows", async () => {

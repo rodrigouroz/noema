@@ -12,20 +12,36 @@ export interface ActiveCluster {
   members: MemberVectorData[];
 }
 
+export const DEFAULT_MAX_PAIR_EVALUATIONS = 50_000;
+
+interface PairBudget {
+  remaining: number;
+  exhausted: boolean;
+}
+
 /**
  * Compute exact average-linkage event score across all cross-cluster pairs (a in C1, b in C2).
  * Hard veto: if ANY pair (a, b) is vetoed (score < 0), returns -1 (resists chaining).
+ * Stops early if the optional synchronous comparison budget is exhausted.
  */
 export function averageLinkageScore(
   a: ActiveCluster,
   b: ActiveCluster,
   thresholds: RuleThresholds = DEFAULT_RULE_THRESHOLDS,
+  budget?: PairBudget,
 ): number {
   if (a.members.length === 0 || b.members.length === 0) return -1;
   let sum = 0;
   let count = 0;
   for (const ma of a.members) {
     for (const mb of b.members) {
+      if (budget) {
+        if (budget.remaining <= 0) {
+          budget.exhausted = true;
+          return -1;
+        }
+        budget.remaining--;
+      }
       const res = scorePair(ma, mb, thresholds);
       if (res.score < 0) return -1;
       sum += res.score;
@@ -59,6 +75,16 @@ export interface ConsolidationOptions {
   maxMerges?: number;
   /** Maximum number of active clusters to consider in a single run. */
   maxClusters?: number;
+  /** Deterministic synchronous pair-comparison cap (bounds CPU even when Date.now() does not advance). */
+  maxPairEvaluations?: number;
+}
+
+function clusterLastPublishedAt(c: ActiveCluster): number {
+  let maxTs = c.first_published_at;
+  for (const m of c.members) {
+    if (m.card.published_at > maxTs) maxTs = m.card.published_at;
+  }
+  return maxTs;
 }
 
 /**
@@ -72,14 +98,32 @@ export function planConsolidationMerges(
   thresholds: RuleThresholds = DEFAULT_RULE_THRESHOLDS,
   options: ConsolidationOptions = {},
 ): ConsolidationMerge[] {
-  const { deadline, maxMerges = Infinity, maxClusters = Infinity } = options;
+  const {
+    deadline,
+    maxMerges = Infinity,
+    maxClusters = Infinity,
+    maxPairEvaluations = DEFAULT_MAX_PAIR_EVALUATIONS,
+  } = options;
 
-  // Deep-clone the active working set so callers' inputs are never mutated.
-  const eligible: ActiveCluster[] = [];
+  // Filter eligible news clusters and sort newest first (last_published_at DESC)
+  // before slicing to maxClusters so newer clusters are never starved by older ones.
+  const candidates: { cluster: ActiveCluster; lastPublishedAt: number }[] = [];
   for (const c of clusters) {
     // Opinions are never merged during consolidation.
     if (c.members.length === 0) continue;
     if (c.members.some((m) => m.card.content_type !== "news")) continue;
+    candidates.push({ cluster: c, lastPublishedAt: clusterLastPublishedAt(c) });
+  }
+  candidates.sort((a, b) => {
+    if (b.lastPublishedAt !== a.lastPublishedAt) {
+      return b.lastPublishedAt - a.lastPublishedAt;
+    }
+    return a.cluster.id <= b.cluster.id ? -1 : 1;
+  });
+
+  // Deep-clone the active working set so callers' inputs are never mutated.
+  const eligible: ActiveCluster[] = [];
+  for (const { cluster: c } of candidates) {
     eligible.push({
       id: c.id,
       first_published_at: c.first_published_at,
@@ -99,12 +143,18 @@ export function planConsolidationMerges(
   const sizes = new Int32Array(n);
   for (let i = 0; i < n; i++) sizes[i] = eligible[i].members.length;
 
+  const budget: PairBudget = {
+    remaining: maxPairEvaluations,
+    exhausted: false,
+  };
+
   for (let i = 0; i < n; i++) {
     if (deadline !== undefined && Date.now() >= deadline) {
       return [];
     }
     for (let j = i + 1; j < n; j++) {
-      const s = averageLinkageScore(eligible[i], eligible[j], thresholds);
+      const s = averageLinkageScore(eligible[i], eligible[j], thresholds, budget);
+      if (budget.exhausted) return [];
       scores[i * n + j] = s;
       scores[j * n + i] = s;
     }

@@ -171,6 +171,7 @@ function replayMode(
   const active = new Map<string, ActiveCluster>();
   const judgeBudget = options.judgeBudget ?? DEFAULT_JUDGE_BUDGET;
   let eventMerges = 0;
+  let judgeAttempts = 0;
   let judgeHits = 0;
   let judgeYes = 0;
   let judgeNo = 0;
@@ -202,9 +203,11 @@ function replayMode(
       } else if (options.useJudge) {
         const gray = selectGrayBandCandidate(evals);
         if (gray) {
-          if (judgeHits >= judgeBudget) {
+          if (judgeAttempts >= judgeBudget) {
             judgeBudgetExhausted++;
           } else {
+            // Charge ALL judge attempts (both cache hits and uncached calls) against the daily budget.
+            judgeAttempts++;
             const hit =
               options.cache.get(`${gray.best_article_id}|${m.card.article_id}`) ??
               options.cache.get(`${m.card.article_id}|${gray.best_article_id}`);

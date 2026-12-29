@@ -43,6 +43,7 @@ export const MAX_CONSOLIDATION_CLUSTERS = 120;
 export const MAX_CONSOLIDATION_MERGES = 20;
 export const MAX_RANK_REFRESH_PER_RUN = 50;
 export const MAX_RETENTION_BATCH = 200;
+export const MAX_RETENTION_ID_CHUNK = 40;
 export const RUN_DEADLINE_MS = 45_000;
 const JUDGE_TIMEOUT_MS = 12_000;
 const EMPTY_BYTES = new Uint8Array(0);
@@ -546,28 +547,32 @@ export async function runRetentionCleanup(
 
   if (expiredClusters.length > 0) {
     const ids = expiredClusters.map((c) => c.id);
-    const placeholders = ids.map(() => "?").join(",");
-    const clusterRes = await lease.write([
-      // Clear any self-referencing merged_into pointers before deleting target clusters.
-      lease.sql(
-        `UPDATE shadow_clusters
-         SET merged_into = NULL
-         WHERE merged_into IN (${placeholders})`,
-        ...ids,
-      ),
-      lease.sql(
-        `DELETE FROM shadow_cluster_members
-         WHERE cluster_id IN (${placeholders})`,
-        ...ids,
-      ),
-      lease.sql(
-        `DELETE FROM shadow_clusters
-         WHERE id IN (${placeholders})`,
-        ...ids,
-      ),
-    ]);
-    // Count deleted members + deleted clusters (skip the merged_into UPDATE count at index 0).
-    deleted += (clusterRes[1]?.meta.changes ?? 0) + (clusterRes[2]?.meta.changes ?? 0);
+    for (let i = 0; i < ids.length; i += MAX_RETENTION_ID_CHUNK) {
+      if (Date.now() >= deadline - 1500) break;
+      const chunk = ids.slice(i, i + MAX_RETENTION_ID_CHUNK);
+      const placeholders = chunk.map(() => "?").join(",");
+      const clusterRes = await lease.write([
+        // Clear any self-referencing merged_into pointers before deleting target clusters.
+        lease.sql(
+          `UPDATE shadow_clusters
+           SET merged_into = NULL
+           WHERE merged_into IN (${placeholders})`,
+          ...chunk,
+        ),
+        lease.sql(
+          `DELETE FROM shadow_cluster_members
+           WHERE cluster_id IN (${placeholders})`,
+          ...chunk,
+        ),
+        lease.sql(
+          `DELETE FROM shadow_clusters
+           WHERE id IN (${placeholders})`,
+          ...chunk,
+        ),
+      ]);
+      // Count deleted members + deleted clusters (skip the merged_into UPDATE count at index 0).
+      deleted += (clusterRes[1]?.meta.changes ?? 0) + (clusterRes[2]?.meta.changes ?? 0);
+    }
   }
 
   return deleted;
@@ -816,7 +821,7 @@ export async function shadowCluster(
     const budgetRow = await env.DB.prepare(
       `SELECT COUNT(*) AS count FROM shadow_judge_decisions WHERE created_at >= ?`,
     )
-      .bind(nowMs - 24 * 3_600_000)
+      .bind(Date.now() - 24 * 3_600_000)
       .first<{ count: number }>();
     let judgeUsed24h = budgetRow?.count ?? 0;
 
@@ -859,11 +864,7 @@ export async function shadowCluster(
             assignedClusterId = bestAuto.id;
             assignedBy = "event";
             assignScore = bestAuto.score;
-          } else if (
-            summary.judge_calls < MAX_JUDGE_CALLS_PER_RUN &&
-            judgeUsed24h < judgeBudget &&
-            Date.now() < deadline - JUDGE_TIMEOUT_MS
-          ) {
+          } else {
             const gray = selectGrayBandCandidate(evals);
             if (gray) {
               const targetCluster = activeClusters.get(gray.cluster_id);
@@ -871,62 +872,102 @@ export async function shadowCluster(
                 (m) => m.card.article_id === gray.best_article_id,
               );
               if (targetMember) {
-                // Durably reserve the judge budget slot BEFORE calling Workers AI so
-                // crashes, rollbacks, or retries can never exceed CLUSTER_JUDGE_BUDGET.
-                const [reserveRes] = await lease.write([
-                  lease.sql(
-                    `INSERT INTO shadow_judge_decisions(
-                       article_id, candidate_cluster_id, candidate_article_id,
-                       pair_score, model, same_event, reason, created_at
-                     ) VALUES (?, ?, ?, ?, ?, 0, 'pending', ?)
-                     ON CONFLICT(article_id, candidate_article_id) DO NOTHING`,
-                    card.article_id,
-                    gray.cluster_id,
-                    gray.best_article_id,
-                    gray.score,
-                    judgeModel,
-                    nowMs,
-                  ),
-                ]);
+                // Check for an already-recorded reservation BEFORE checking the 24h budget
+                // so retries can reuse completed decisions even when budget is exhausted.
+                const existing = await env.DB.prepare(
+                  `SELECT same_event, reason FROM shadow_judge_decisions
+                   WHERE article_id = ? AND candidate_article_id = ?`,
+                )
+                  .bind(card.article_id, gray.best_article_id)
+                  .first<{ same_event: number; reason: string }>();
 
-                if ((reserveRes?.meta.changes ?? 0) === 1) {
-                  summary.judge_calls++;
-                  judgeUsed24h++;
-
-                  const decision = await within(
-                    deadline,
-                    JUDGE_TIMEOUT_MS,
-                    (signal) =>
-                      callWorkersAiJudge(
-                        env.AI!,
-                        targetMember.card,
-                        card,
-                        judgeModel,
-                        signal,
-                      ),
-                  ).catch((err) => ({
-                    same_event: false,
-                    reason: `timeout:${err instanceof Error ? err.message.slice(0, 80) : String(err)}`,
-                    model: judgeModel,
-                  }));
-
-                  await lease.write([
-                    lease.sql(
-                      `UPDATE shadow_judge_decisions
-                       SET model = ?, same_event = ?, reason = ?
-                       WHERE article_id = ? AND candidate_article_id = ?`,
-                      decision.model,
-                      decision.same_event ? 1 : 0,
-                      decision.reason,
-                      card.article_id,
-                      gray.best_article_id,
-                    ),
-                  ]);
-
-                  if (decision.same_event) {
+                if (existing) {
+                  if (existing.reason !== "pending" && existing.same_event === 1) {
                     assignedClusterId = gray.cluster_id;
                     assignedBy = "llm_judge";
                     assignScore = gray.score;
+                  }
+                } else if (
+                  summary.judge_calls < MAX_JUDGE_CALLS_PER_RUN &&
+                  judgeUsed24h < judgeBudget &&
+                  Date.now() < deadline - JUDGE_TIMEOUT_MS
+                ) {
+                  // Durably reserve the judge budget slot BEFORE calling Workers AI so
+                  // crashes, rollbacks, or retries can never exceed CLUSTER_JUDGE_BUDGET.
+                  const reserveNow = Date.now();
+                  const [reserveRes] = await lease.write([
+                    lease.sql(
+                      `INSERT INTO shadow_judge_decisions(
+                         article_id, candidate_cluster_id, candidate_article_id,
+                         pair_score, model, same_event, reason, created_at
+                       ) VALUES (?, ?, ?, ?, ?, 0, 'pending', ?)
+                       ON CONFLICT(article_id, candidate_article_id) DO NOTHING`,
+                      card.article_id,
+                      gray.cluster_id,
+                      gray.best_article_id,
+                      gray.score,
+                      judgeModel,
+                      reserveNow,
+                    ),
+                  ]);
+
+                  if ((reserveRes?.meta.changes ?? 0) === 1) {
+                    summary.judge_calls++;
+                    judgeUsed24h++;
+
+                    const decision = await within(
+                      deadline,
+                      JUDGE_TIMEOUT_MS,
+                      (signal) =>
+                        callWorkersAiJudge(
+                          env.AI!,
+                          targetMember.card,
+                          card,
+                          judgeModel,
+                          signal,
+                        ),
+                    ).catch((err) => ({
+                      same_event: false,
+                      reason: `timeout:${err instanceof Error ? err.message.slice(0, 80) : String(err)}`,
+                      model: judgeModel,
+                    }));
+
+                    await lease.write([
+                      lease.sql(
+                        `UPDATE shadow_judge_decisions
+                         SET model = ?, same_event = ?, reason = ?
+                         WHERE article_id = ? AND candidate_article_id = ?`,
+                        decision.model,
+                        decision.same_event ? 1 : 0,
+                        decision.reason,
+                        card.article_id,
+                        gray.best_article_id,
+                      ),
+                    ]);
+
+                    if (decision.same_event) {
+                      assignedClusterId = gray.cluster_id;
+                      assignedBy = "llm_judge";
+                      assignScore = gray.score;
+                    }
+                  } else {
+                    // Concurrent reservation row appeared: reuse completed decision without
+                    // calling AI again, or fail closed if still 'pending'.
+                    const raced = await env.DB.prepare(
+                      `SELECT same_event, reason FROM shadow_judge_decisions
+                       WHERE article_id = ? AND candidate_article_id = ?`,
+                    )
+                      .bind(card.article_id, gray.best_article_id)
+                      .first<{ same_event: number; reason: string }>();
+                    if (
+                      raced &&
+                      raced.reason !== "pending" &&
+                      raced.same_event === 1
+                    ) {
+                      assignedClusterId = gray.cluster_id;
+                      assignedBy = "llm_judge";
+                      assignScore = gray.score;
+                    }
                   }
                 }
               }
@@ -1070,10 +1111,11 @@ export async function shadowCluster(
           err,
           nowMs,
         );
-        // After an ambiguous D1 batch commit failure, stop processing further cards
-        // so stale in-memory cluster state can never corrupt subsequent aggregates.
+        // After an ambiguous D1 batch commit failure, return immediately so stale
+        // in-memory cluster state can never flow into further assignment, consolidation,
+        // or rank refresh. The finally block releases the lease.
         if (commitAttempted) {
-          break;
+          return summary;
         }
       }
     }
