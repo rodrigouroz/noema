@@ -86,6 +86,7 @@ async function page(params: Params = {}) {
     cards,
     ids: cards.map((c) => c.id),
     next: response.headers.get("X-Next-Cursor"),
+    total: Number(response.headers.get("X-Total-Count")),
     categories: JSON.parse(response.headers.get("X-Categories")!),
   };
 }
@@ -152,13 +153,45 @@ it("requires every token, excludes evergreen and respects category", async () =>
     { q: "milei", category: "Política" },
   ];
   for (const params of misses)
-    expect(await page(params)).toMatchObject({ cards: [], next: null });
+    expect(await page(params)).toMatchObject({ cards: [], next: null, total: 0 });
   expect(await walk({ q: "precios informe" })).toEqual(ordered);
   expect(await walk({ q: "precios", category: "Economía" })).toEqual([
     "a",
     "c",
     "d",
   ]);
+});
+it("exposes X-Total-Count across pages and searches outlet and category", async () => {
+  const bare = await page({ limit: "2" });
+  expect(bare.ids).toEqual(["z", "a"]);
+  expect(bare.total).toBe(5);
+  const second = await page({ limit: "2", cursor: bare.next! });
+  expect(second.ids).toEqual(["b", "c"]);
+  expect(second.total).toBe(5);
+
+  const byCat = await page({ category: "Economía", limit: "1" });
+  expect(byCat.ids).toEqual(["a"]);
+  expect(byCat.total).toBe(3);
+
+  const bySearch = await page({ q: "precios", limit: "2" });
+  expect(bySearch.ids).toEqual(["z", "a"]);
+  expect(bySearch.total).toBe(5);
+  const bySearchNext = await page({
+    q: "precios",
+    limit: "2",
+    cursor: bySearch.next!,
+  });
+  expect(bySearchNext.ids).toEqual(["b", "c"]);
+  expect(bySearchNext.total).toBe(5);
+
+  // Searches outlet ("S") and category ("Economía" / "Política" folded)
+  const byCategoryText = await page({ q: "politica" });
+  expect(byCategoryText.ids).toEqual(["z", "b"]);
+  expect(byCategoryText.total).toBe(2);
+
+  const byOutletAndWord = await page({ q: "s inflacion" });
+  expect(byOutletAndWord.ids).toEqual(["a"]);
+  expect(byOutletAndWord.total).toBe(1);
 });
 it("rejects malformed limits and cursors with JSON errors", async () => {
   for (const [key, values] of Object.entries({

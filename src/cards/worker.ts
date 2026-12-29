@@ -106,7 +106,7 @@ async function feed(db: D1Database, params: URLSearchParams) {
     return Response.json({ error: "Invalid cursor" }, { status: 400 });
 
   const store = cardStore(db);
-  const [{ cards, next }, categories] = await Promise.all([
+  const [{ cards, next, total }, categories] = await Promise.all([
     store.page({
       limit,
       cursor,
@@ -124,6 +124,7 @@ async function feed(db: D1Database, params: URLSearchParams) {
       (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
     ),
   );
+  if (total !== undefined) headers.set("X-Total-Count", String(total));
   if (next) headers.set("X-Next-Cursor", encodeCursor(next));
   return Response.json(cards, { headers });
 }

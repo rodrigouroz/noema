@@ -105,6 +105,8 @@ async function page(
       }
     >();
   const cards: ArticleCard[] = [];
+  let total = 0;
+  let next: ArticleCard | undefined;
   for (const { card, title, ...origin } of results) {
     const item: ArticleCard = {
       content_type: "news",
@@ -119,10 +121,13 @@ async function page(
           ...item.facts,
           ...item.attributions,
           ...item.entities,
+          item.outlet,
+          item.category,
           title,
         ].join(" "),
       );
       if (!tokens.every((token) => text.includes(token))) continue;
+      total++;
       if (
         cursor &&
         (item.published_at > cursor.published_at ||
@@ -130,8 +135,25 @@ async function page(
       )
         continue;
     }
-    if (cards.length === limit) return { cards, next: cards[limit - 1] };
+    if (cards.length === limit) {
+      next = cards[limit - 1];
+      if (!search) break;
+      continue;
+    }
     cards.push(item);
   }
-  return { cards, next: undefined };
+  if (!search) {
+    const countValues: string[] = [];
+    let countSql = `SELECT COUNT(*) AS total FROM factual_cards f WHERE ${visible}`;
+    if (category) {
+      countSql += " AND f.category = ?";
+      countValues.push(category);
+    }
+    const row = await db
+      .prepare(countSql)
+      .bind(...countValues)
+      .first<{ total: number }>();
+    return { cards, next, total: row?.total ?? cards.length };
+  }
+  return { cards, next, total };
 }
