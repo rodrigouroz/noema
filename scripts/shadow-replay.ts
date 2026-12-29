@@ -242,7 +242,12 @@ function replayMode(
 
   let consolidatedCount = 0;
   if (options.useConsolidation) {
-    const merges = planConsolidationMerges([...active.values()]);
+    const merges = planConsolidationMerges(
+      [...active.values()],
+      DEFAULT_RULE_THRESHOLDS.autoMergeThreshold,
+      DEFAULT_RULE_THRESHOLDS,
+      { maxPairEvaluations: Number.MAX_SAFE_INTEGER },
+    );
     for (const merge of merges) {
       const target = active.get(merge.target_id);
       const source = active.get(merge.source_id);

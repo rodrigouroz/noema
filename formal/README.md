@@ -238,7 +238,7 @@ Run `npx everystate -deadlock -workers 2 formal/ShadowClustering.tla -config for
 
 Bounded model scope: `N = 2` cards/clusters, `Workers = {1, 2}`, `MaxAttempts = 3` (matching `MAX_RETRY_ATTEMPTS = 3`), `shadowEpoch <= 2`. Models concurrent shadow clustering workers competing over the independent `shadow_cluster` lease (acquire, expiry without immediate takeover, epoch-fenced takeover, release, stale-write rejection) alongside independent card generation holding the `pipeline` lease. Also models vector persistence across retries, ambiguous D1 commits followed by guarded failure updates, and atomic consolidation merges that zero absorbed cluster counts.
 
-Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, not a single-valued function) and historical assignments are tracked in `everAssigned \subseteq Cards`. Everystate 0.4.14 checks six invariants across all 31,081 generated / 6,492 distinct states (depth 20) with 0 errors:
+Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, not a single-valued function) and historical assignments are tracked in `everAssigned \subseteq Cards`. Everystate 0.4.14 checks seven invariants across all 45,277 generated / 10,056 distinct states (depth 20) with 0 errors:
 
 - `AtMostOneCluster`: `\A c \in Cards : Cardinality({cl \in Clusters : <<c, cl>> \in members}) <= 1`.
 - `ConsolidationNoCardLoss`: `\A c \in everAssigned : \E cl \in activeClusters : <<c, cl>> \in members`.
@@ -246,3 +246,4 @@ Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, no
 - `CardGenIsolated`: shadow clustering failures and retries leave card generation (`cardGenState`) completely unaffected.
 - `ActiveMembershipOnly`: no cluster member references a merged or nonexistent cluster.
 - `AggregateConsistent`: every cluster's persisted `card_count` equals the exact cardinality of its members in `members`.
+- `CommittedMembershipAssigned`: every card with a membership row in `members` has `cardState[c] = "assigned"`.
