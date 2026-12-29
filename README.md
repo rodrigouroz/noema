@@ -27,6 +27,7 @@ curl "http://localhost:8787/__scheduled?cron=*/15+*+*+*+*"
 ```
 
 - `npm test` ejecuta Vitest con D1 efímera, feeds de prueba y respuestas simuladas de IA.
+- `npm run test:e2e` ejecuta la suite de Playwright (Chromium) contra el Worker local y una base D1 determinística en `.wrangler/e2e-state`. Ver [guía de pruebas](docs/testing.md).
 - `npm run typecheck` verifica TypeScript en modo estricto.
 - `npm run smoke:feeds` consulta las 23 URL reales de los 14 medios. Muestra los descartes por reglas y URL duplicada, sin aplicar el límite temporal ni llamar a IA. Devuelve un código distinto de cero si falla una consulta.
 
