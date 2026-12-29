@@ -9,6 +9,15 @@
     U+00FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+20AC;
 }
 @font-face {
+  font-family: Newsreader;
+  src: url(/fonts/Newsreader-latin1-ext.woff2) format("woff2");
+  font-display: swap;
+  unicode-range:
+    U+00A2, U+00A4, U+00A6, U+00A8, U+00AC, U+00AF, U+00B2-00B3, U+00B5-00B6,
+    U+00B8-00B9, U+00BC-00BE, U+00C5-00C6, U+00D0, U+00D7-00D8, U+00DD-00DE,
+    U+00E5-00E6, U+00F0, U+00F7-00F8, U+00FD-00FE;
+}
+@font-face {
   font-family: Inter;
   src: url(/fonts/Inter.woff2) format("woff2");
   font-display: swap;
@@ -17,6 +26,15 @@
     U+00B0-00B1, U+00B4, U+00B7, U+00BA-00BB, U+00BF, U+00C0-00C4, U+00C7-00CF,
     U+00D1-00D6, U+00D9-00DC, U+00DF-00E4, U+00E7-00EF, U+00F1-00F6, U+00F9-00FC,
     U+00FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+20AC, U+2197;
+}
+@font-face {
+  font-family: Inter;
+  src: url(/fonts/Inter-latin1-ext.woff2) format("woff2");
+  font-display: swap;
+  unicode-range:
+    U+00A2, U+00A4, U+00A6, U+00A8, U+00AC, U+00AF, U+00B2-00B3, U+00B5-00B6,
+    U+00B8-00B9, U+00BC-00BE, U+00C5-00C6, U+00D0, U+00D7-00D8, U+00DD-00DE,
+    U+00E5-00E6, U+00F0, U+00F7-00F8, U+00FD-00FE;
 }
 
 :root {
