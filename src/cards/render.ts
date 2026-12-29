@@ -134,6 +134,13 @@ type Page = {
   next: string;
 };
 
+function nonNegativeInt(value: string | null | undefined, fallback: number) {
+  if (value === null || value === undefined || value.trim() === "")
+    return fallback;
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : fallback;
+}
+
 export function renderFeed(
   { cards, q, category, total, next }: Page,
   previous?: Headers,
@@ -141,8 +148,9 @@ export function renderFeed(
   const terms = searchTerms(q);
   const searching = terms.length > 0;
   let lastDay = previous?.get("X-Last-Day") ?? "";
-  let days = Number(previous?.get("X-Day-Count") ?? (lastDay ? 1 : 0));
-  const count = Number(previous?.get("X-Loaded-Count") ?? 0) + cards.length;
+  let days = nonNegativeInt(previous?.get("X-Day-Count"), lastDay ? 1 : 0);
+  const count =
+    nonNegativeInt(previous?.get("X-Loaded-Count"), 0) + cards.length;
   let html = "";
   let opened = false;
   for (const card of cards) {

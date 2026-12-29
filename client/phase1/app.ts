@@ -101,7 +101,11 @@ async function load(after = "") {
     }
     const total = Number(response.headers.get("X-Total-Count"));
     if (after) {
-      live.textContent = `Se cargaron ${response.headers.get("X-Card-Count")} noticias más${cursor ? "" : ". Llegaste al final de la lista"}`;
+      const cardCount = Number(response.headers.get("X-Card-Count"));
+      live.textContent =
+        cardCount === 1
+          ? `Se cargó 1 noticia más${cursor ? "" : ". Llegaste al final de la lista"}`
+          : `Se cargaron ${response.headers.get("X-Card-Count")} noticias más${cursor ? "" : ". Llegaste al final de la lista"}`;
       const count = results.querySelector(".results-bar strong");
       if (count) count.textContent = String(total);
     } else if (query) {
@@ -218,7 +222,7 @@ function backToTop() {
   }
   const controller = new AbortController();
   const finish = () => {
-    if (scrollY > 0) return;
+    if (scrollY > 1) return;
     controller.abort();
     focus();
   };

@@ -189,10 +189,24 @@ export default {
   async fetch(request: Request, env: Env) {
     const { pathname, searchParams } = new URL(request.url);
     if (
-      request.method === "GET" &&
+      (request.method === "GET" ||
+        (request.method === "HEAD" && pathname === "/")) &&
       (pathname === "/" || pathname === "/api/cards")
-    )
-      return feed(env.DB, searchParams, request, pathname === "/");
+    ) {
+      const response = await feed(
+        env.DB,
+        searchParams,
+        request,
+        pathname === "/",
+      );
+      return request.method === "HEAD"
+        ? new Response(null, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: response.headers,
+          })
+        : response;
+    }
     if (request.method === "POST" && pathname === "/api/refresh") {
       if (!env.REFRESH_TOKEN) return new Response(null, { status: 404 });
       if (!(await authorized(request, env.REFRESH_TOKEN)))

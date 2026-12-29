@@ -148,3 +148,44 @@ it("uses Buenos Aires publication days, category and search singulars in the foo
     "No hay más resultados · 2 noticias",
   );
 });
+
+it("serves HEAD / with the same headers as GET / and no body, including query strings", async () => {
+  const path = "/?categoria=economia&q=economia";
+  const getRes = await get(path);
+  const headRes = await worker.fetch(
+    new Request("https://example.org" + path, { method: "HEAD" }),
+    { DB: {} as D1Database },
+  );
+  expect(headRes.status).toBe(getRes.status);
+  expect(headRes.headers.get("Content-Type")).toBe(
+    getRes.headers.get("Content-Type"),
+  );
+  expect(headRes.headers.get("Cache-Control")).toBe(
+    getRes.headers.get("Cache-Control"),
+  );
+  expect([...headRes.headers.entries()]).toEqual([
+    ...getRes.headers.entries(),
+  ]);
+  expect(await headRes.text()).toBe("");
+});
+
+it("clamps X-Day-Count and X-Loaded-Count to non-negative integers", () => {
+  const renderWith = (dayCount: string, loadedCount: string) =>
+    renderFeed(
+      { cards: [card], q: "", category: "", total: 1, next: "" },
+      new Headers({
+        "X-Last-Day": "2026-02-01",
+        "X-Day-Count": dayCount,
+        "X-Loaded-Count": loadedCount,
+      }),
+    ).html;
+
+  for (const bad of ["-3", "NaN", "Infinity", "-Infinity", "", "   ", "abc"]) {
+    expect(renderWith(bad, bad)).toContain(
+      "Llegaste al final · 1 noticia del 1 de febrero",
+    );
+  }
+  expect(renderWith("2.9", "4.8")).toContain(
+    "Llegaste al final · 5 noticias de los últimos 2 días",
+  );
+});
