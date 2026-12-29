@@ -490,6 +490,7 @@ test.describe("Noema reader E2E", () => {
 
     await expect(page.getByText("XYZEV1")).toHaveCount(0);
     await expect(page.getByText("XYZEV2")).toHaveCount(0);
+    await expect(page.getByText("XYZZF1")).toHaveCount(0);
 
     const searchInput = page.getByRole("searchbox", {
       name: "Buscar en las noticias",
@@ -507,6 +508,14 @@ test.describe("Noema reader E2E", () => {
       page.getByRole("heading", {
         level: 2,
         name: "No encontramos noticias para “XYZEV2”",
+      }),
+    ).toBeVisible();
+
+    await searchInput.fill("XYZZF1");
+    await expect(
+      page.getByRole("heading", {
+        level: 2,
+        name: "No encontramos noticias para “XYZZF1”",
       }),
     ).toBeVisible();
   });

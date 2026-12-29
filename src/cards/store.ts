@@ -65,7 +65,7 @@ export function cardStore(db: D1Database) {
 }
 
 const visible =
-  "COALESCE(json_extract(f.card, '$.content_type'), 'news') != 'evergreen'";
+  "COALESCE(json_extract(f.card, '$.content_type'), 'news') != 'evergreen' AND COALESCE(json_array_length(f.card, '$.facts'), 0) > 0";
 export type Cursor = Pick<ArticleCard, "published_at" | "id">;
 type PageOptions = {
   limit: number;
