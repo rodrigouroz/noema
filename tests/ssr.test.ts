@@ -149,25 +149,27 @@ it("uses Buenos Aires publication days, category and search singulars in the foo
   );
 });
 
-it("serves HEAD / with the same headers as GET / and no body, including query strings", async () => {
-  const path = "/?categoria=economia&q=economia";
-  const getRes = await get(path);
-  const headRes = await worker.fetch(
-    new Request("https://example.org" + path, { method: "HEAD" }),
-    { DB: {} as D1Database },
-  );
-  expect(headRes.status).toBe(getRes.status);
-  expect(headRes.headers.get("Content-Type")).toBe(
-    getRes.headers.get("Content-Type"),
-  );
-  expect(headRes.headers.get("Cache-Control")).toBe(
-    getRes.headers.get("Cache-Control"),
-  );
-  expect([...headRes.headers.entries()]).toEqual([
-    ...getRes.headers.entries(),
-  ]);
-  expect(await headRes.text()).toBe("");
-});
+it.each(["/", "/?categoria=economia&q=economia"])(
+  "serves HEAD %s with the same headers as GET and no body",
+  async (path) => {
+    const getRes = await get(path);
+    const headRes = await worker.fetch(
+      new Request("https://example.org" + path, { method: "HEAD" }),
+      { DB: {} as D1Database },
+    );
+    expect(headRes.status).toBe(getRes.status);
+    expect(headRes.headers.get("Content-Type")).toBe(
+      getRes.headers.get("Content-Type"),
+    );
+    expect(headRes.headers.get("Cache-Control")).toBe(
+      getRes.headers.get("Cache-Control"),
+    );
+    expect([...headRes.headers.entries()]).toEqual([
+      ...getRes.headers.entries(),
+    ]);
+    expect(await headRes.text()).toBe("");
+  },
+);
 
 it("clamps X-Day-Count and X-Loaded-Count to non-negative integers", () => {
   const renderWith = (dayCount: string, loadedCount: string) =>

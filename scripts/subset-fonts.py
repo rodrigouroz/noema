@@ -10,22 +10,20 @@ import tempfile
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
-# Basic Latin, Spanish + common PT/FR/IT/DE loanword accents, core Latin-1 punct/symbols,
-# and general punctuation. Loaded on normal pages.
+# Basic Latin, all Latin-1 letters (keeping cross-letter kerning intact), core Latin-1
+# punct/symbols, and general punctuation. Loaded on normal pages.
 COMMON = (
     "U+0020-007E,"
-    "U+00A0-00A1,U+00A3,U+00A5,U+00A7,U+00A9-00AB,U+00AD-00AE,U+00B0-00B1,U+00B4,U+00B7,U+00BA-00BB,U+00BF,"
-    "U+00C0-00C4,U+00C7-00CF,U+00D1-00D6,U+00D9-00DC,"
-    "U+00DF-00E4,U+00E7-00EF,U+00F1-00F6,U+00F9-00FC,U+00FF,"
+    "U+00A0-00A1,U+00A3,U+00A5,U+00A7,U+00A9-00AB,U+00AD-00AE,U+00B0-00B4,U+00B7,U+00BA-00BB,U+00BF,"
+    "U+00C0-00D6,U+00D8-00F6,U+00F8-00FF,"
     "U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+20AC"
 )
-# Remaining Latin-1 Supplement codepoints (disjoint from COMMON). Served as separate
+# Remaining Latin-1 Supplement symbols (disjoint from COMMON). Served as separate
 # @font-face subsets so normal pages do not download them unless used.
 LATIN1_EXT = (
     "U+00A2,U+00A4,U+00A6,U+00A8,U+00AC,U+00AF,"
-    "U+00B2-00B3,U+00B5-00B6,U+00B8-00B9,U+00BC-00BE,"
-    "U+00C5-00C6,U+00D0,U+00D7-00D8,U+00DD-00DE,"
-    "U+00E5-00E6,U+00F0,U+00F7-00F8,U+00FD-00FE"
+    "U+00B5-00B6,U+00B8-00B9,U+00BC-00BE,"
+    "U+00D7,U+00F7"
 )
 # Preserve copyright (0), license description (13), and license URL (14) alongside
 # required naming records (1, 2, 4, 6) for SIL OFL compliance.
