@@ -181,6 +181,18 @@ it("uses limit 12 then 10, retries only the failed page, and pauses auto-loading
   expect(screen.getByText(/Llegaste al final · 2 noticias/)).toBeTruthy();
 });
 
+it("shows outlet search results without highlighting the outlet link", async () => {
+  stubObserver();
+  window.history.replaceState(null, "", "/?q=perfil");
+  const get = vi.fn().mockResolvedValue(Response.json([{ ...card, outlet: "Perfil" }]));
+  vi.stubGlobal("fetch", get);
+  render(<Reader />);
+
+  const link = await screen.findByRole("link", { name: "Hechos según Perfil" });
+  expect(get.mock.calls[0][0]).toBe("/api/cards?limit=12&q=perfil");
+  expect(link.querySelector("mark")).toBeNull();
+});
+
 it("restores URL state, highlights accented terms, and handles empty search states", async () => {
   stubObserver();
   window.history.replaceState(null, "", "/?q=dolar&categoria=Econom%C3%ADa");
@@ -232,11 +244,10 @@ it("restores URL state, highlights accented terms, and handles empty search stat
   );
   expect(resultsBar).toBeTruthy();
 
-  // Highlighting works accent- and case-insensitively across headline, facts, attributions, outlet
+  // Highlighting works accent- and case-insensitively across headline, facts and attributions
   const marks = document.querySelectorAll("mark");
   expect(Array.from(marks).map((m) => m.textContent)).toEqual([
     "dólar",
-    "Dólar",
     "DÓLAR",
     "dólar",
   ]);

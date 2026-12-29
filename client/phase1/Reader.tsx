@@ -228,7 +228,7 @@ function Story({ card: c, query }: { card: ArticleCard; query: string }) {
         <div className="meta">
           <a href={c.source_url} target="_blank" rel="noreferrer">
             {c.facts.length > 0 ? "Hechos según" : "Declaraciones según"}{" "}
-            {highlightText(c.outlet, query)} <span aria-hidden>↗</span>
+            {c.outlet} <span aria-hidden>↗</span>
           </a>
           {eventDate && (
             <time className="event-date" dateTime={c.canonical_event_date!}>
