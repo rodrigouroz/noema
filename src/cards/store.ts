@@ -1,3 +1,4 @@
+import { fold, searchTerms } from "./search";
 import type { ArticleCard, Card } from "./card";
 import type { Article } from "./model";
 import { WINDOW } from "../pipeline/cluster";
@@ -73,15 +74,11 @@ type PageOptions = {
   q?: string;
 };
 
-function fold(value: string) {
-  return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-}
-
 async function page(
   db: D1Database,
   { limit, cursor, category, q = "" }: PageOptions,
 ) {
-  const tokens = fold(q.trim().slice(0, 100)).split(/\s+/).filter(Boolean);
+  const tokens = searchTerms(q);
   const search = tokens.length > 0;
   const values: (string | number)[] = [];
   let sql = `SELECT f.id,f.outlet,f.source_url,f.published_at,f.card${search ? ",a.title" : ""}

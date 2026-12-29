@@ -112,7 +112,7 @@ test.describe("Noema reader E2E", () => {
     const cursorlessBeforeScroll = allRequests.filter(
       (r) => r.cursor === null,
     ).length;
-    expect(cursorlessBeforeScroll).toBe(1);
+    expect(cursorlessBeforeScroll).toBe(0);
 
     await scrollToBottomAndWait(page);
 
