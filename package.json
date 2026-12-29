@@ -7,7 +7,8 @@
     "predev": "npm run build && wrangler d1 migrations apply DB --local -c wrangler.phase1.toml",
     "dev": "wrangler dev --local -c wrangler.phase1.toml",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.app.json",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.app.json && tsc -p tsconfig.e2e.json",
     "smoke:feeds": "tsx scripts/smoke-feeds.ts",
     "build": "vite build --config vite.phase1.ts",
     "seed:local": "wrangler d1 migrations apply DB --local && tsx scripts/seed-local.ts",
@@ -29,6 +30,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^24",
