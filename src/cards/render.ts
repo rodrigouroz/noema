@@ -95,7 +95,7 @@ function story(c: ArticleCard, terms: string[]) {
 <div class="byline"><time datetime="${new Date(c.published_at).toISOString()}">${time.format(c.published_at)}</time>
 <span>${escape(c.category)}</span>${c.scope === "internacional" && c.category !== "Internacional" ? '<span class="scope">Internacional</span>' : ""}</div>
 <div><h3>${highlight(c.neutral_headline, terms)}</h3>
-<div class="meta"><a href="${href}" target="_blank" rel="noopener noreferrer">${facts ? "Hechos" : "Declaraciones"} según<!----> <!---->${escape(c.outlet)}<!----> <span aria-hidden="true">↗</span></a>
+<div class="meta"><a href="${href}" target="_blank" rel="noopener noreferrer" data-outlet="${escape(c.outlet)}" data-category="${escape(c.category)}">${facts ? "Hechos" : "Declaraciones"} según<!----> <!---->${escape(c.outlet)}<!----> <span aria-hidden="true">↗</span></a>
 ${event ? `<time class="event-date" datetime="${escape(c.canonical_event_date!)}">${facts ? "Hecho" : "Fecha"}: ${event}</time>` : ""}</div>
 ${facts ? `<ul>${c.facts.map((f) => `<li>${highlight(f, terms)}</li>`).join("")}</ul>` : ""}
 ${c.attributions.length ? `<aside><strong>Declaraciones</strong>${c.attributions.map((a) => `<p>${highlight(a, terms)}</p>`).join("")}</aside>` : ""}
@@ -104,11 +104,11 @@ ${c.attributions.length ? `<aside><strong>Declaraciones</strong>${c.attributions
 
 function grouped(s: Story, terms: string[]) {
   const h = (text: string) => highlight(text, terms);
-  const link = (url: string, name: string) =>
-    `<a href="${/^https?:\/\//i.test(url) ? escape(url) : "#"}" target="_blank" rel="noopener noreferrer">${h(name)} <span aria-hidden="true">↗</span></a>`;
   const c = s.primary,
     id = escape(s.id),
     count = s.outlets.length;
+  const link = (url: string, name: string, outlet: string) =>
+    `<a href="${/^https?:\/\//i.test(url) ? escape(url) : "#"}" target="_blank" rel="noopener noreferrer" data-outlet="${escape(outlet)}" data-category="${escape(c.category)}">${h(name)} <span aria-hidden="true">↗</span></a>`;
   const names =
     s.outlets
       .slice(0, 3)
@@ -140,7 +140,7 @@ function grouped(s: Story, terms: string[]) {
           .join("")}</ul>`
       : "";
   }
-  const primary = `<div class="meta src-line">${link(c.source_url, "Hechos según " + c.outlet)}</div><ul>${c.facts.map((text) => `<li data-at="${s.single.find((f) => f.primary && f.text === text)?.first_seen_at ?? s.published_at}">${h(text)}</li>`).join("")}</ul>`;
+  const primary = `<div class="meta src-line">${link(c.source_url, "Hechos según " + c.outlet, c.outlet)}</div><ul>${c.facts.map((text) => `<li data-at="${s.single.find((f) => f.primary && f.text === text)?.first_seen_at ?? s.published_at}">${h(text)}</li>`).join("")}</ul>`;
   return `<article class="story" data-story="${id}">
  <div class="byline"><time datetime="${new Date(s.published_at).toISOString()}">${time.format(s.published_at)}</time><span>${escape(c.category)}</span></div>
  <div><h3>${h(c.neutral_headline)}</h3>
@@ -155,7 +155,7 @@ function grouped(s: Story, terms: string[]) {
  ${list(singles)}</div>`
      : ""
  }
- <div class="medios"><p class="subh">Medios <span class="c">· ${count}</span></p><ol>${s.outlets.map((o, i) => `<li data-at="${o.first_seen_at}"><time>${time.format(o.first_seen_at)}</time><span>${link(o.url, o.name)}<span class="rep">${i ? "" : " · primero"}${o.copies.map((name) => " · " + h(name) + " publicó la misma nota").join("")}</span></span></li>`).join("")}</ol></div>
+ <div class="medios"><p class="subh">Medios <span class="c">· ${count}</span></p><ol>${s.outlets.map((o, i) => `<li data-at="${o.first_seen_at}"><time>${time.format(o.first_seen_at)}</time><span>${link(o.url, o.name, o.name)}<span class="rep">${i ? "" : " · primero"}${o.copies.map((name) => " · " + h(name) + " publicó la misma nota").join("")}</span></span></li>`).join("")}</ol></div>
  ${s.statements.length ? `<aside class="decl"><strong>Declaraciones</strong>${s.statements.map((a) => `<p>${h(a.text)}<span class="src"> · ${h(a.outlet)}</span></p>`).join("")}</aside>` : ""}
  </div>
  <div class="story-actions"><button type="button" class="tbtn" aria-expanded="false" aria-controls="d-${id}"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg><span class="lbl">${label}</span><span class="less">Mostrar menos</span></button></div>
@@ -344,6 +344,12 @@ const initialFilters = `<script>
 })();
 </script>`;
 
+export type HtmlAnalyticsConfig = {
+  key: string;
+  host: string;
+  environment: "staging" | "production";
+};
+
 export function documentHtml(
   html: string,
   input: string,
@@ -352,6 +358,7 @@ export function documentHtml(
   categories: string[],
   next: string,
   lastDay: string,
+  analytics?: HtmlAnalyticsConfig,
 ) {
   const {
     full: active,
@@ -359,8 +366,12 @@ export function documentHtml(
     toggle,
     short,
   } = filterLabels(selected, periodo);
+  const phAttrs =
+    analytics?.key && analytics.host && /^https:\/\//i.test(analytics.host)
+      ? ` data-ph-key="${escape(analytics.key)}" data-ph-host="${escape(analytics.host)}" data-ph-env="${escape(analytics.environment)}"`
+      : "";
   return `<!doctype html>
-<html lang="es-AR"><head><meta charset="utf-8">
+<html lang="es-AR"${phAttrs}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Noema · Noticias de Argentina</title>
 <link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>

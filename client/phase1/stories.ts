@@ -61,7 +61,10 @@ function updates(article: HTMLElement) {
   }
 }
 
-export function initStories(container: HTMLElement) {
+export function initStories(
+  container: HTMLElement,
+  onStoryOpen?: (storyId: string, category: string) => void,
+) {
   for (const article of container.querySelectorAll<HTMLElement>(
     "[data-story]:not([data-ready])",
   )) {
@@ -79,6 +82,10 @@ export function initStories(container: HTMLElement) {
         } catch {
           /* storage disabled */
         }
+        onStoryOpen?.(
+          article.dataset.story ?? "",
+          article.querySelector(".byline span")?.textContent ?? "",
+        );
       } else if (article.getBoundingClientRect().top < 0)
         article.scrollIntoView({ block: "start" });
     };

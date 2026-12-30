@@ -2,7 +2,7 @@ import { pipelineMetrics, logStage } from "../pipeline/metrics";
 import type { Env } from "../env";
 import { pollFeeds } from "../pipeline/feeds";
 import { pipelineLease } from "../pipeline/lease";
-import { documentHtml, renderFeed } from "./render";
+import { documentHtml, renderFeed, type HtmlAnalyticsConfig } from "./render";
 import { FIRST_LIMIT, period, selectedCategories, searchTerms } from "./search";
 import { cardStore, type Cursor } from "./store";
 import { dispatchStages } from "../pipeline/dispatcher";
@@ -105,6 +105,7 @@ async function feed(
   params: URLSearchParams,
   request: Request,
   home: boolean,
+  analytics?: HtmlAnalyticsConfig,
 ) {
   const fragment = !home && request.headers.get("X-Noema-Fragment") === "1";
   const headers = new Headers();
@@ -201,6 +202,7 @@ async function feed(
         categories,
         nextCursor,
         result.lastDay,
+        analytics,
       ),
       { headers },
     );
@@ -281,11 +283,20 @@ async function handle(request: Request, env: Env, production: boolean) {
       (request.method === "HEAD" && pathname === "/")) &&
     (pathname === "/" || pathname === "/api/cards")
   ) {
+    const analytics: HtmlAnalyticsConfig | undefined =
+      env.POSTHOG_KEY && env.POSTHOG_HOST
+        ? {
+            key: env.POSTHOG_KEY,
+            host: env.POSTHOG_HOST,
+            environment: production ? "production" : "staging",
+          }
+        : undefined;
     const response = await feed(
       env.DB,
       searchParams,
       request,
       pathname === "/",
+      analytics,
     );
     return request.method === "HEAD"
       ? new Response(null, {

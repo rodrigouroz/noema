@@ -7,6 +7,10 @@ routes = [{ pattern = "noema.rodrigouroz.com", custom_domain = true }]
 [observability]
 enabled = true
 
+[vars]
+POSTHOG_KEY = "phc_nA2PsKrJnnZrmFiPzgk8RdS6h6VgKXtrpvHXAizgxeKb"
+POSTHOG_HOST = "https://us.i.posthog.com"
+
 [triggers]
 crons = ["*/3 * * * *", "1-59/3 * * * *", "2-59/3 * * * *"]
 

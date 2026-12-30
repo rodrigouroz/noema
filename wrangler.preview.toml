@@ -6,6 +6,10 @@ workers_dev = true
 [observability]
 enabled = true
 
+[vars]
+POSTHOG_KEY = "phc_nA2PsKrJnnZrmFiPzgk8RdS6h6VgKXtrpvHXAizgxeKb"
+POSTHOG_HOST = "https://us.i.posthog.com"
+
 [triggers]
 crons = []
 

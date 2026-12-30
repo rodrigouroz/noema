@@ -1,3 +1,4 @@
+import { createAnalytics, readAnalyticsConfig } from "./analytics";
 import { initStories } from "./stories";
 import {
   FIRST_LIMIT,
@@ -13,6 +14,10 @@ const PAGE_LIMIT = 10;
 const find = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 const results = find("#results");
+const analytics = createAnalytics(readAnalyticsConfig(document));
+const onStoryOpen = (story_id: string, category: string) => {
+  analytics.track("story_opened", { story_id, category });
+};
 const input = find<HTMLInputElement>("#q");
 const chips = [...document.querySelectorAll<HTMLButtonElement>(".chip")];
 const available = chips.map((b) => b.textContent!);
@@ -67,7 +72,7 @@ function append(html: string) {
   feed.append(template.content);
 }
 
-async function load(after = "") {
+async function load(after = "", trackSearch = false) {
   observer.disconnect();
   cursor = "";
   const controller = new AbortController();
@@ -106,10 +111,16 @@ async function load(after = "") {
     if (controller.signal.aborted) return;
     if (after) append(html);
     else results.innerHTML = html;
-    initStories(results);
+    initStories(results, onStoryOpen);
     lastDay = response.headers.get("X-Last-Day")!;
     cursor = response.headers.get("X-Next-Cursor") ?? "";
     const total = Number(response.headers.get("X-Total-Count"));
+    if (trackSearch && !after) {
+      analytics.track("search_completed", {
+        has_query: query.length > 0,
+        result_count: total,
+      });
+    }
     if (after) {
       const cardCount = Number(response.headers.get("X-Card-Count"));
       live.textContent =
@@ -153,7 +164,7 @@ async function load(after = "") {
   }
 }
 
-function refresh(delay = 0) {
+function refresh(delay = 0, trackSearch = false) {
   clearTimeout(debounce);
   observer.disconnect();
   cursor = "";
@@ -168,7 +179,7 @@ function refresh(delay = 0) {
   debounce = window.setTimeout(() => {
     query = input.value.trim();
     syncUrl();
-    load();
+    load("", trackSearch);
   }, delay);
 }
 
@@ -208,15 +219,21 @@ chips.forEach((button, i) => {
   button.onclick = () => {
     const selected = new Set(cats);
     const category = available[i];
-    if (selected.has(category)) selected.delete(category);
-    else selected.add(category);
+    const enabled = !selected.has(category);
+    if (enabled) selected.add(category);
+    else selected.delete(category);
     cats = available.filter((c) => selected.has(c));
+    analytics.track("filter_category_toggled", { category, enabled });
     apply();
   };
 });
 radios.forEach((button, i) => {
   button.onclick = () => {
-    periodo = period(button.value);
+    const nextPeriod = period(button.value);
+    if (nextPeriod !== periodo) {
+      analytics.track("filter_period_changed", { period: nextPeriod });
+    }
+    periodo = nextPeriod;
     apply();
   };
   button.onkeydown = (e) => {
@@ -235,16 +252,17 @@ radios.forEach((button, i) => {
     radios[index].click();
   };
 });
-find(".filter-summary button").onclick = find(
-  ".filters-active button",
-).onclick = () => {
+function clearFilters(source: "summary" | "active_bar") {
   cats = [];
   periodo = "todo";
+  analytics.track("filters_cleared", { source });
   apply();
   (panel.inert ? toggle : (chips[0] ?? radios[3])).focus({
     preventScroll: true,
   });
-};
+}
+find(".filter-summary button").onclick = () => clearFilters("summary");
+find(".filters-active button").onclick = () => clearFilters("active_bar");
 
 function setPanel(open: boolean) {
   toggle.focus({ preventScroll: true });
@@ -252,6 +270,7 @@ function setPanel(open: boolean) {
   panel.inert = !open;
   panel.ariaHidden = String(!open);
   collapsed.hidden = open || (!cats.length && periodo === "todo");
+  if (open) analytics.track("filter_panel_opened", {});
 }
 toggle.onclick = () => setPanel(panel.inert);
 toggle.onkeydown = panel.onkeydown = (e) => {
@@ -269,7 +288,7 @@ function reset() {
 }
 
 input.oninput = () => {
-  refresh(250);
+  refresh(250, true);
 };
 input.onkeydown = (e) => {
   if (e.key === "Escape" && input.value) {
@@ -300,6 +319,9 @@ results.onsubmit = (e) => {
     params.set(k, String(v)),
   );
   readFilters(params);
+  if (!input.value.trim() && !cats.length && periodo === "todo") {
+    analytics.track("filters_cleared", { source: "empty_state" });
+  }
   apply();
   input.focus({ preventScroll: true });
 };
@@ -352,14 +374,38 @@ function backToTop() {
   });
   scrollTo({ top: 0, behavior: "smooth" });
 }
+function trackOutbound(e: MouseEvent, click_type: "primary" | "aux") {
+  if (click_type === "aux" && e.button !== 1) return;
+  const link = (e.target as Element).closest<HTMLAnchorElement>(
+    "a[data-outlet]",
+  );
+  if (!link) return;
+  const storyId = link.closest<HTMLElement>("[data-story]")?.dataset.story;
+  analytics.track(
+    "outbound_click",
+    {
+      outlet: link.dataset.outlet!,
+      category: link.dataset.category ?? "",
+      ...(storyId ? { story_id: storyId } : {}),
+      click_type,
+    },
+    { transport: "sendBeacon" },
+  );
+}
 results.onclick = (e) => {
-  if ((e.target as Element).closest(".link-btn")) backToTop();
+  if ((e.target as Element).closest(".link-btn")) {
+    backToTop();
+    return;
+  }
+  trackOutbound(e, "primary");
 };
+results.onauxclick = (e) => trackOutbound(e, "aux");
 topButton.onclick = backToTop;
 window.addEventListener("scroll", visibility, { passive: true });
 window.addEventListener("resize", visibility);
 visibility();
 clear.hidden = !input.value;
+analytics.track("$pageview", {});
 if (results.classList.contains("restoring")) {
   // Discard the hidden SSR cards before revealing the fragment target.
   results.replaceChildren();
@@ -368,5 +414,5 @@ if (results.classList.contains("restoring")) {
 } else {
   syncUrl();
   if (cursor) observer.observe(sentinel);
-  initStories(results);
+  initStories(results, onStoryOpen);
 }

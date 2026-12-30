@@ -97,7 +97,7 @@ it("escapes input, story text and URLs and marks only editorial text", async () 
   expect(story).toContain("<p>&quot;<mark>Economía</mark>&quot;");
   expect(story.match(/<mark>/g)).toHaveLength(3);
   expect(story).toContain(
-    'href="https://example.org/?a=&quot;&amp;b=2" target="_blank" rel="noopener noreferrer"',
+    'href="https://example.org/?a=&quot;&amp;b=2" target="_blank" rel="noopener noreferrer" data-outlet="Economía" data-category="Economía"',
   );
   expect(story).toContain("Hecho: febrero de 2026");
   expect(
@@ -352,3 +352,38 @@ it.each(["noema.rodrigouroz.com", "NOEMA.RODRIGOUROZ.COM"])(
     }
   },
 );
+
+it("renders PostHog config attributes only when env vars are set", async () => {
+  const unset = await (
+    await worker.fetch(new Request("https://noema.rodrigouroz.com/"), {
+      DB: {} as D1Database,
+    })
+  ).text();
+  expect(unset).toContain('<html lang="es-AR"><head>');
+  expect(unset).not.toContain("data-ph-key");
+
+  const staging = await (
+    await worker.fetch(
+      new Request("https://noema-preview.rodrigouroz.workers.dev/"),
+      {
+        DB: {} as D1Database,
+        POSTHOG_KEY: "phc_test",
+        POSTHOG_HOST: "https://us.i.posthog.com",
+      },
+    )
+  ).text();
+  expect(staging).toContain(
+    'data-ph-key="phc_test" data-ph-host="https://us.i.posthog.com" data-ph-env="staging"',
+  );
+
+  const prod = await (
+    await worker.fetch(new Request("https://noema.rodrigouroz.com/"), {
+      DB: {} as D1Database,
+      POSTHOG_KEY: "phc_test",
+      POSTHOG_HOST: "https://us.i.posthog.com",
+    })
+  ).text();
+  expect(prod).toContain(
+    'data-ph-key="phc_test" data-ph-host="https://us.i.posthog.com" data-ph-env="production"',
+  );
+});
