@@ -4,10 +4,35 @@
 // - Adorni cluster 574 travel-ban grouping
 // - Story-level duplicate estimate across 111 multi-outlet clusters
 // Run: npx tsx experimentos/story-facts/bench.mts
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { clusters, facts } from "./data.mjs";
 import { groupFacts } from "../../src/cards/facts.ts";
 import { fold } from "../../src/cards/search.ts";
+
+const BASE_REV = "7f3b5df";
+async function loadBaseGroupFacts(): Promise<typeof groupFacts> {
+  const src = execFileSync("git", ["show", `${BASE_REV}:src/cards/facts.ts`], {
+    encoding: "utf8",
+  })
+    .replace(
+      "../shadow-cluster/vectors",
+      resolve("src/shadow-cluster/vectors.ts"),
+    )
+    .replace("./search", resolve("src/cards/search.ts"));
+  const dir = mkdtempSync(join(tmpdir(), "noema-base-facts-"));
+  const file = join(dir, "facts-base.ts");
+  writeFileSync(file, src, "utf8");
+  try {
+    const mod = await import(pathToFileURL(file).href);
+    return mod.groupFacts;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
 
 const sample240 = JSON.parse(
   readFileSync("experimentos/story-facts/sample-240.json", "utf8"),
@@ -204,4 +229,6 @@ function evalGrouper(
   }
 }
 
-evalGrouper("BASELINE (current src/cards/facts.ts)", groupFacts, true);
+const baseGroupFacts = await loadBaseGroupFacts();
+evalGrouper(`BASE (${BASE_REV})`, baseGroupFacts, false);
+evalGrouper("HEAD (current src/cards/facts.ts)", groupFacts, true);

@@ -1,11 +1,37 @@
 // Sweep candidate fact-grouping options.
 // Options are designed from dev-split errors only; heldout and sample-84 are reported for evaluation.
 // Run: npx tsx experimentos/story-facts/sweep.mts
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { clusters, facts } from "./data.mjs";
-import { groupFacts as baselineGroupFacts, coverageNoise, type Evidence } from "../../src/cards/facts.ts";
+import { coverageNoise, type Evidence } from "../../src/cards/facts.ts";
 import { fold } from "../../src/cards/search.ts";
 import { dotQuantized } from "../../src/shadow-cluster/vectors.ts";
+
+const BASE_REV = "7f3b5df";
+async function loadBaseGroupFacts() {
+  const src = execFileSync("git", ["show", `${BASE_REV}:src/cards/facts.ts`], {
+    encoding: "utf8",
+  })
+    .replace(
+      "../shadow-cluster/vectors",
+      resolve("src/shadow-cluster/vectors.ts"),
+    )
+    .replace("./search", resolve("src/cards/search.ts"));
+  const dir = mkdtempSync(join(tmpdir(), "noema-base-facts-"));
+  const file = join(dir, "facts-base.ts");
+  writeFileSync(file, src, "utf8");
+  try {
+    const mod = await import(pathToFileURL(file).href);
+    return mod.groupFacts;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+const baselineGroupFacts = await loadBaseGroupFacts();
 
 const sample240 = JSON.parse(
   readFileSync("experimentos/story-facts/sample-240.json", "utf8"),

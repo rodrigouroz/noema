@@ -103,6 +103,177 @@ it("groups scheduled events across tense and minor age mismatches, but vetoes in
   ]);
   expect(stages).toHaveLength(2);
 });
+it("vetoes opposite claims while keeping compatible negation paraphrases", () => {
+  const contradiction = groupFacts([
+    {
+      id: "A",
+      text: "El mínimo de cinco años no se aplica a los regímenes de retiro voluntario, que el decreto trata aparte: en esos casos el tiempo de espera depende de lo que establezca cada régimen.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "El Gobierno estableció un plazo mínimo de cinco años para volver al Estado a quienes acepten un retiro voluntario.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(contradiction).toHaveLength(2);
+
+  const compatible = groupFacts([
+    {
+      id: "A",
+      text: "El choque no fue intencional según la pericia preliminar.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "El choque fue accidental según la pericia preliminar.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(compatible).toHaveLength(1);
+});
+it("vetoes conflicting central counts, event days, and normalizes singular millón/billón", () => {
+  const deaths = groupFacts([
+    {
+      id: "A",
+      text: "Hubo 3 muertos en el choque.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "Hubo 5 muertos en el choque.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(deaths).toHaveLength(2);
+
+  const passengers = groupFacts([
+    {
+      id: "A",
+      text: "En el micro viajaban 42 pasajeros.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "En el micro viajaban 40 pasajeros.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(passengers).toHaveLength(2);
+
+  const votes = groupFacts([
+    {
+      id: "A",
+      text: "El proyecto obtuvo 129 votos afirmativos.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "El proyecto obtuvo 130 votos afirmativos.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(votes).toHaveLength(2);
+
+  const scores = groupFacts([
+    {
+      id: "A",
+      text: "River ganó 2 a 1 el clásico.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "River ganó 3 a 0 el clásico.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(scores).toHaveLength(2);
+
+  const days = groupFacts([
+    {
+      id: "A",
+      text: "El miércoles 30 las alertas rigen de 6 a 12 hs en Córdoba y La Rioja.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "Durante la noche del martes 29 de diciembre se prevén condiciones de inestabilidad en Catamarca y La Rioja.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(days).toHaveLength(2);
+
+  const singularMillion = groupFacts([
+    {
+      id: "A",
+      text: "La obra costó $1 millón en fondos públicos.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "La obra costó $1.000.000 en fondos públicos.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(singularMillion).toHaveLength(1);
+
+  const conflictBillion = groupFacts([
+    {
+      id: "A",
+      text: "El presupuesto suma $1 billón para el año próximo.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "El presupuesto suma $2 billones para el año próximo.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(conflictBillion).toHaveLength(2);
+});
+it("handles plural/passive decision stages without letting subordinate modality split enacted votes", () => {
+  const plural = groupFacts([
+    {
+      id: "A",
+      text: "Los diputados votarán la reforma.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "Los diputados aprobaron la reforma.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(plural).toHaveLength(2);
+
+  const passive = groupFacts([
+    {
+      id: "A",
+      text: "La reforma será votada esta semana en el Senado.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "La reforma fue aprobada esta semana en el Senado.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(passive).toHaveLength(2);
+
+  const subordinate = groupFacts([
+    {
+      id: "A",
+      text: "El consejo aprobó la reforma.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "El consejo aprobó la reforma, que podría regir en abril.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(subordinate).toHaveLength(1);
+});
 it("counts each court order separately even when one bullet covers both", () => {
   const groups = groupFacts([
     {
