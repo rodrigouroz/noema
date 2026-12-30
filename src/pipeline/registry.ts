@@ -1,3 +1,9 @@
+import {
+  materializeStory,
+  STORY_ALGO_VERSION,
+  STORY_MATERIALIZE_STAGE,
+} from "./story-writer";
+import { skipJob } from "./ledger";
 import type { Env } from "../env";
 import type { AiLane } from "./ai-limiter";
 import type { JobKey, NewJob, StageJobRow } from "./ledger";
@@ -6,11 +12,13 @@ export interface StageContext {
   env: Env;
   db: D1Database;
   namespace: string;
-  nowMs: number;
+  // Omit in production so ledger fences use the database clock at commit.
+  nowMs?: number;
   deadlineMs: number;
 }
 
 export type StageOutcome =
+  | { status: "handled" }
   | {
       status: "done";
       outputRef?: string;
@@ -57,3 +65,35 @@ export function jobKeyFromRow(row: StageJobRow): JobKey {
     algoVersion: row.algo_version,
   };
 }
+
+export const storyStage: StageDefinition = {
+  stage: STORY_MATERIALIZE_STAGE,
+  algoVersion: STORY_ALGO_VERSION,
+  leaseTtlMs: 60_000,
+  maxRetries: 3,
+  baseBackoffMs: 60_000,
+  batchSize: 40,
+  async run(row, { db, namespace, nowMs }) {
+    const job = { key: jobKeyFromRow(row), claimToken: row.claim_token! };
+    const result = await materializeStory(db, {
+      namespace,
+      clusterId: row.subject_id,
+      job,
+      nowMs,
+    });
+    if (!result.ok) {
+      if (result.reason === "missing") {
+        await skipJob(db, { ...job, nowMs, outputRef: "missing" });
+      } else if (result.reason === "mismatch") {
+        return {
+          status: "fail",
+          error: "Story job revision or algorithm mismatch",
+        };
+      }
+    }
+    // Phase B owns completion, including supersession. A stale token cannot write.
+    return { status: "handled" };
+  },
+};
+
+export const stageRegistry = createStageRegistry([storyStage]);

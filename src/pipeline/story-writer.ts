@@ -1,3 +1,4 @@
+import { visible } from "../cards/visibility";
 import { assemble, type Member, type Story } from "../cards/story";
 import type { ArticleCard } from "../cards/card";
 import { toUint8Array } from "../shadow-cluster/vectors";
@@ -62,6 +63,7 @@ export interface StorySnapshot {
   clusterVer: number;
   status: "live" | "deleted";
   payloadJson: string;
+  visibleIds: string[];
   confirmedCount: number;
   independentOutlets: number;
   rankScore: number;
@@ -112,6 +114,7 @@ export async function readStorySnapshot(
       clusterVer: cluster.cluster_ver,
       status: "deleted",
       payloadJson: "{}",
+      visibleIds: [],
       confirmedCount: 0,
       independentOutlets: 0,
       rankScore: 0,
@@ -130,7 +133,7 @@ export async function readStorySnapshot(
            JOIN factual_cards f ON f.id = m.article_id
            JOIN articles a ON a.id = f.id
            LEFT JOIN shadow_card_vectors v ON v.article_id = f.id
-           WHERE m.namespace = ? AND m.cluster_id = ?
+           WHERE m.namespace = ? AND m.cluster_id = ? AND ${visible}
            ORDER BY f.published_at, m.new_fact_count DESC, f.id`
         : `SELECT f.id, f.published_at, f.outlet, f.source_url, f.card,
                   m.is_syndicated_copy, m.new_fact_count,
@@ -140,7 +143,7 @@ export async function readStorySnapshot(
            JOIN factual_cards f ON f.id = m.article_id
            JOIN articles a ON a.id = f.id
            LEFT JOIN shadow_card_vectors v ON v.article_id = f.id
-           WHERE m.cluster_id = ?
+           WHERE m.cluster_id = ? AND ${visible}
            ORDER BY f.published_at, m.new_fact_count DESC, f.id`,
     )
     .bind(...(tables.scoped ? [namespace, clusterId] : [clusterId]))
@@ -153,6 +156,7 @@ export async function readStorySnapshot(
       clusterVer: cluster.cluster_ver,
       status: "deleted",
       payloadJson: "{}",
+      visibleIds: [],
       confirmedCount: 0,
       independentOutlets: 0,
       rankScore: 0,
@@ -191,6 +195,7 @@ export async function readStorySnapshot(
     clusterVer: cluster.cluster_ver,
     status: "live",
     payloadJson: JSON.stringify(payload),
+    visibleIds: rows.map((row) => row.id),
     confirmedCount: isStory ? payload.confirmed.length : 0,
     independentOutlets: isStory ? payload.outlets.length : 1,
     rankScore: cluster.rank_score,
@@ -302,12 +307,13 @@ export async function commitStorySnapshot(
       .prepare(
         `INSERT INTO stories(
            namespace, cluster_id, cluster_ver, status, payload_json,
-           confirmed_count, independent_outlets, rank_score, updated_at
-         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+           confirmed_count, independent_outlets, rank_score, updated_at, visible_ids
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(namespace, cluster_id) DO UPDATE SET
            cluster_ver = excluded.cluster_ver,
            status = excluded.status,
            payload_json = excluded.payload_json,
+           visible_ids = excluded.visible_ids,
            confirmed_count = excluded.confirmed_count,
            independent_outlets = excluded.independent_outlets,
            rank_score = excluded.rank_score,
@@ -324,6 +330,7 @@ export async function commitStorySnapshot(
         snapshot.independentOutlets,
         snapshot.rankScore,
         snapshot.updatedAt,
+        JSON.stringify(snapshot.visibleIds),
       ),
     db
       .prepare(

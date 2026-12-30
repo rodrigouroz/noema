@@ -1,3 +1,4 @@
+import { STORY_MATERIALIZE_STAGE } from "./story-writer";
 import {
   cardDue,
   retryParams,
@@ -104,11 +105,23 @@ function shadowMetrics(db: D1Database, now: number) {
 }
 
 export async function pipelineMetrics(db: D1Database, now = Date.now()) {
-  const [card, shadow] = await Promise.all([
+  const [card, shadow, stories] = await Promise.all([
     cardMetrics(db, now),
     shadowMetrics(db, now),
+    db
+      .prepare(
+        `
+      SELECT count(*) FILTER (WHERE status='pending') AS pending_jobs,
+        count(*) FILTER (WHERE status='dlq') AS dlq_jobs,
+        (SELECT count(*) FROM shadow_clusters WHERE story_dirty=1) AS dirty_clusters,
+        (SELECT count(*) FROM stories WHERE namespace='live' AND status='live') AS materialized_live
+      FROM stage_jobs WHERE namespace='live' AND stage=?
+    `,
+      )
+      .bind(STORY_MATERIALIZE_STAGE)
+      .first(),
   ]);
-  return { card, shadow };
+  return { card, shadow, stories };
 }
 
 export async function logStage(
