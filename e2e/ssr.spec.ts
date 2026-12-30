@@ -2,6 +2,21 @@ import { expect, test } from "@playwright/test";
 
 test.describe("Without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
+  test("the 320px search placeholder and feed fit before any scripts", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto("/");
+    await expect(
+      page.getByRole("searchbox", { name: "Buscar en las noticias" }),
+    ).toHaveAttribute("placeholder", "Buscar…");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - innerWidth,
+      ),
+    ).toBe(0);
+  });
+
   test("the first page and combined GET filters work without JavaScript", async ({
     page,
   }) => {
@@ -17,9 +32,9 @@ test.describe("Without JavaScript", () => {
       }),
     ).toBeVisible();
     await page.getByRole("searchbox").fill("cordoba");
-    await page.getByRole("combobox").selectOption("Economía");
+    await page.getByRole("checkbox", { name: "Economía" }).check();
     await page.getByRole("button", { name: "Buscar", exact: true }).click();
-    await expect(page).toHaveURL(/q=cordoba&categoria=Econom%C3%ADa/);
+    await expect(page).toHaveURL(/q=cordoba&cat=economia/);
     await expect(page.getByRole("article")).toHaveCount(1);
     await expect(
       page.getByText("1 resultado para “cordoba” en Economía"),

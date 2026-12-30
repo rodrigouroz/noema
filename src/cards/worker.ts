@@ -11,7 +11,7 @@ import { pipelineLease } from "../pipeline/lease";
 import { parseCard } from "./card";
 import { generate, inputFor, model as cardModel, version } from "./model";
 import { documentHtml, renderFeed } from "./render";
-import { FIRST_LIMIT, resolveCategory } from "./search";
+import { FIRST_LIMIT, period, selectedCategories, searchTerms } from "./search";
 import { cardStore, type Cursor } from "./store";
 import { shadowCluster } from "../shadow-cluster/runner";
 
@@ -94,7 +94,11 @@ async function authorized(request: Request, token: string) {
 }
 
 function encodeCursor({ published_at, id }: Cursor) {
-  return btoa(`${published_at}:${id}`)
+  return base64url(`${published_at}:${id}`);
+}
+
+function base64url(value: string) {
+  return btoa(value)
     .replaceAll("+", "-")
     .replaceAll("/", "_")
     .replace(/=+$/, "");
@@ -126,45 +130,60 @@ async function feed(
   const fragment = !home && request.headers.get("X-Noema-Fragment") === "1";
   const headers = new Headers();
   if (!home)
-    headers.set(
-      "Vary",
-      "X-Noema-Fragment, X-Last-Day, X-Day-Count, X-Loaded-Count",
-    );
+    headers.set("Vary", "X-Noema-Fragment, X-Last-Day, X-Loaded-Count");
   const size = home ? String(FIRST_LIMIT) : (params.get("limit") ?? "100");
   const limit = Number(size);
   if (!/^\d+$/.test(size) || limit < 1 || limit > 100)
     return Response.json({ error: "Invalid limit" }, { status: 400, headers });
-  const raw = home ? null : params.get("cursor");
-  const cursor = raw === null ? undefined : decodeCursor(raw);
-  if (raw !== null && !cursor)
-    return Response.json({ error: "Invalid cursor" }, { status: 400, headers });
-
   const input = params.get("q") ?? "";
   const q = input.trim();
   const store = cardStore(db);
-  const requested = params.get(home ? "categoria" : "category") ?? "";
-  const countsPromise = store.categoryCounts();
-  const category =
-    home && requested
-      ? resolveCategory(
-          requested,
-          (await countsPromise).map((row) => row.category ?? ""),
+  const available = store
+    .categories()
+    .then((cats) => cats.sort((a, b) => a.localeCompare(b, "es")));
+  const requested = home
+    ? params.has("cat")
+      ? params.getAll("cat").join(",")
+      : params.get("categoria")
+    : params.get("categories");
+  const legacy = !home && requested === null && params.get("category");
+  const selected = legacy
+    ? [legacy]
+    : requested
+      ? selectedCategories(requested, await available)
+      : [];
+  const periodo = period(params.get("periodo"));
+  // Preserve bare cursors. A valid cursor from another selection starts at page one.
+  const terms = searchTerms(q);
+  const scope =
+    selected.length || terms.length || periodo !== "todo"
+      ? "." +
+        base64url(
+          encodeURIComponent(JSON.stringify([selected, periodo, terms])),
         )
-      : requested;
-  const [{ cards, next, total }, counts] = await Promise.all([
-    store.page({ limit, cursor, category, q }),
-    countsPromise,
+      : "";
+  const raw = home ? null : params.get("cursor");
+  let cursor: Cursor | undefined;
+  if (raw !== null) {
+    const [position, filter, ...extra] = raw.split(".");
+    const decoded = decodeCursor(position);
+    if (
+      !decoded ||
+      extra.length ||
+      (filter !== undefined && !/^[a-zA-Z0-9_-]+$/.test(filter))
+    )
+      return Response.json(
+        { error: "Invalid cursor" },
+        { status: 400, headers },
+      );
+    if (raw === position + scope) cursor = decoded;
+  }
+  const [page, categories] = await Promise.all([
+    store.page({ limit, cursor, categories: selected, periodo, q }),
+    available,
   ]);
-  const categories = counts
-    .map((row) => row.category)
-    .filter((c): c is string => c !== null);
-  const resolvedTotal =
-    total !== undefined
-      ? total
-      : category
-        ? (counts.find((row) => row.category === category)?.count ?? 0)
-        : counts.reduce((sum, row) => sum + row.count, 0);
-  const nextCursor = next ? encodeCursor(next) : "";
+  const { cards, next, total } = page;
+  const nextCursor = next ? encodeCursor(next) + scope : "";
   if (!home) {
     // Keep header bytes ASCII even for accented category names.
     headers.set(
@@ -174,12 +193,18 @@ async function feed(
         (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
       ),
     );
-    headers.set("X-Total-Count", String(resolvedTotal));
+    headers.set("X-Total-Count", String(total));
     if (next) headers.set("X-Next-Cursor", nextCursor);
     if (!fragment) return Response.json(cards, { headers });
   }
   const result = renderFeed(
-    { cards, q, category, total: resolvedTotal, next: nextCursor },
+    {
+      ...page,
+      q,
+      selected,
+      periodo,
+      next: nextCursor,
+    },
     cursor ? request.headers : undefined,
   );
   headers.set("Content-Type", "text/html; charset=utf-8");
@@ -192,7 +217,8 @@ async function feed(
       documentHtml(
         result.html,
         input,
-        category,
+        selected,
+        periodo,
         categories,
         nextCursor,
         result.lastDay,

@@ -659,7 +659,7 @@ it("shows the primary card and explains the absence of shared facts", () => {
   );
   const { html } = renderFeed({
     cards: [item],
-    category: "",
+    selected: [],
     q: "",
     total: 1,
     next: "",

@@ -1,7 +1,8 @@
 import { visible } from "./visibility";
 import { assemble, type Member, type Story } from "./story";
 import { toUint8Array } from "../shadow-cluster/vectors";
-import { fold, searchTerms } from "./search";
+import { periodRange } from "./period";
+import { fold, searchTerms, type Period } from "./search";
 import type { ArticleCard, Card } from "./card";
 import type { Article } from "./model";
 import { WINDOW } from "../pipeline/cluster";
@@ -147,7 +148,8 @@ export type Cursor = Pick<ArticleCard, "published_at" | "id">;
 type PageOptions = {
   limit: number;
   cursor?: Cursor;
-  category?: string;
+  categories?: string[];
+  periodo?: Period;
   q?: string;
 };
 
@@ -171,17 +173,13 @@ function note({
 
 // Keep the Spanish accent folding of the original search. Only IDs go back
 // into SQL so an old match can select the entire story before pagination.
-async function matchingIds(
-  db: D1Database,
-  tokens: string[],
-  category?: string,
-) {
+async function matchingIds(db: D1Database, tokens: string[]) {
   const rows = await db
     .prepare(
       `SELECT f.id,f.published_at,f.outlet,f.source_url,f.card,a.title FROM factual_cards f
- JOIN articles a ON a.id=f.id WHERE ${visible} ${category ? "AND f.category=?" : ""}`,
+ JOIN articles a ON a.id=f.id WHERE ${visible}`,
     )
-    .bind(...(category ? [category] : []))
+
     .all<Row & { title: string }>();
   return rows.results.flatMap((row) => {
     const c = note(row);
@@ -202,20 +200,40 @@ async function matchingIds(
 
 async function page(
   db: D1Database,
-  { limit, cursor, category, q = "" }: PageOptions,
+  { limit, cursor, categories = [], periodo = "todo", q = "" }: PageOptions,
 ) {
   const tokens = searchTerms(q);
   const args: (string | number)[] = [];
   let match = "1";
   if (tokens.length) {
-    const ids = await matchingIds(db, tokens, category);
-    if (!ids.length) return { cards: [], next: undefined, total: 0 };
+    const ids = await matchingIds(db, tokens);
+    if (!ids.length)
+      return {
+        cards: [],
+        next: undefined,
+        total: 0,
+        archive: 0,
+        allCats: 0,
+        today: 0,
+      };
     match = "f.id IN (SELECT value FROM json_each(?))";
     args.push(JSON.stringify(ids));
-  } else if (category) {
-    match = "f.category=?";
-    args.push(category);
   }
+  // Pick the category during grouping, without rescanning eligible per story.
+  // Mirror updated: newest novelty, then last_fact, then earliest publication.
+  // At that timestamp assemble takes the first member by added DESC, id.
+  const byCategory = categories.length
+    ? `(json_group_array(category ORDER BY
+         CASE WHEN added>0 THEN 0 WHEN published_at=last_fact THEN 1 ELSE 2 END,
+         CASE WHEN added>0 THEN published_at END DESC, published_at, added DESC, id
+       ) ->> 0) IN (SELECT value FROM json_each(?))`
+    : "1";
+  if (categories.length) args.push(JSON.stringify(categories));
+  const now = Date.now();
+  const range = periodRange(periodo, now);
+  if (range) args.push(...range);
+  const offerToday = periodo === "6h" && !categories.length && !tokens.length;
+  if (offerToday) args.push(...periodRange("hoy", now)!);
   if (cursor) args.push(cursor.published_at, cursor.published_at, cursor.id);
   args.push(limit + 1);
   // Page logical keys first. Novelty is the same publication timeline
@@ -223,16 +241,24 @@ async function page(
   // Match the writer's ordered visible IDs even if a hidden member didn't
   // affect the timestamp. Return one row per hit, all members per miss.
   const sql = `WITH eligible AS MATERIALIZED (
- SELECT s.id AS cluster_id,f.id,f.published_at,coalesce('story:'||s.id,f.id) AS key,
+ SELECT s.id AS cluster_id,f.id,f.category,f.published_at,coalesce('story:'||s.id,f.id) AS key,
  m.is_syndicated_copy AS copy,m.new_fact_count AS added,s.last_new_fact_at AS last_fact,(${match}) AS hit
  FROM factual_cards f
  LEFT JOIN shadow_cluster_members m ON m.article_id=f.id
  LEFT JOIN shadow_clusters s ON s.id=m.cluster_id AND s.status='active' AND s.independent_outlet_count>=2
  WHERE ${visible}
- ), entries AS MATERIALIZED (
- SELECT key,cluster_id,min(id) AS first_id,coalesce(max(published_at) FILTER (WHERE added>0),
+ ), grouped AS (
+ SELECT key,cluster_id,min(id) AS first_id,${byCategory} AS in_cat,coalesce(max(published_at) FILTER (WHERE added>0),
    max(published_at) FILTER (WHERE published_at=last_fact),min(published_at)) AS updated,count(*) AS size
  FROM eligible GROUP BY key HAVING max(hit)
+ ), matches AS MATERIALIZED (
+ SELECT g.*, ${range ? "updated>=? AND updated<?" : "1"} AS in_period FROM grouped g
+ ), totals AS (
+ SELECT count(*) FILTER (WHERE in_cat AND in_period) AS total,
+ count(*) FILTER (WHERE in_cat) AS archive, count(*) FILTER (WHERE in_period) AS allCats,
+ ${offerToday ? "count(*) FILTER (WHERE updated>=? AND updated<?)" : "0"} AS today FROM matches
+ ), entries AS (
+ SELECT * FROM matches WHERE in_cat AND in_period
  ), batch AS (
  SELECT * FROM entries ${cursor ? "WHERE updated < ? OR (updated=? AND key>?)" : ""}
  ORDER BY updated DESC,key LIMIT ?
@@ -244,15 +270,16 @@ async function page(
    AND st.cluster_ver=cl.cluster_ver AND st.updated_at=b.updated
    AND st.visible_ids=(SELECT json_group_array(x.id ORDER BY x.published_at,x.added DESC,x.id)
                        FROM eligible x WHERE x.key=b.key)
- )
+ ), hits AS (
  SELECT b.key,b.updated,e.copy,b.payload_json,f.id,f.published_at,f.outlet,f.source_url,f.card,
- a.source_id,CASE WHEN b.size>1 THEN coalesce(a.description,a.excerpt,'') ELSE '' END AS summary,v.fact_vectors,v.vec_orig_title_summary,
- (SELECT count(*) FROM entries) AS total
+ a.source_id,CASE WHEN b.size>1 THEN coalesce(a.description,a.excerpt,'') ELSE '' END AS summary,v.fact_vectors,v.vec_orig_title_summary,e.added
  FROM page_rows b JOIN eligible e ON e.key=b.key AND (b.payload_json IS NULL OR e.id=b.first_id)
  JOIN factual_cards f ON f.id=e.id
  JOIN articles a ON a.id=f.id
  LEFT JOIN shadow_card_vectors v ON b.payload_json IS NULL AND b.size>1 AND v.article_id=f.id
- ORDER BY b.updated DESC,b.key,e.published_at,e.added DESC,e.id`;
+ )
+ SELECT * FROM totals LEFT JOIN hits ON true
+ ORDER BY updated DESC,key,published_at,added DESC,id`;
   const rows = await db
     .prepare(sql)
     .bind(...args)
@@ -267,6 +294,9 @@ async function page(
         fact_vectors: unknown;
         vec_orig_title_summary: unknown;
         total: number;
+        archive: number;
+        allCats: number;
+        today: number;
       }
     >();
   const entries = new Map<
@@ -274,6 +304,7 @@ async function page(
     { updated: number; members: Member[]; cached?: ArticleCard | Story }
   >();
   for (const row of rows.results) {
+    if (row.key === null) continue; // totals without a page
     if (row.payload_json !== null) {
       entries.set(row.key, {
         updated: row.updated,
@@ -308,6 +339,9 @@ async function page(
   return {
     cards,
     next: entries.size > limit ? last : undefined,
-    total: rows.results[0]?.total ?? 0,
+    total: rows.results[0].total,
+    archive: rows.results[0].archive,
+    allCats: rows.results[0].allCats,
+    today: rows.results[0].today,
   };
 }

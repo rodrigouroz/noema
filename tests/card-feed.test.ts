@@ -293,14 +293,19 @@ it("rejects malformed limits and cursors with JSON errors", async () => {
 });
 it("continues past newer inserts without skips or duplicates", async () => {
   const first = await page({ limit: "2" });
+  const searched = await page({ limit: "2", q: "informe" });
   try {
     await insert("new1", 60);
     await insert("new2", 70);
     expect((await page({ limit: "2" })).ids).toEqual(["new2", "new1"]);
-    for (const q of ["", "informe"])
-      expect([...first.ids, ...(await walk({ q }, first.next!))]).toEqual(
-        ordered,
-      );
+    expect([...first.ids, ...(await walk({}, first.next!))]).toEqual(ordered);
+    expect([
+      ...searched.ids,
+      ...(await walk({ q: "informe" }, searched.next!)),
+    ]).toEqual(ordered);
+    expect(
+      (await page({ q: "informe", limit: "2", cursor: first.next! })).ids,
+    ).toEqual(["new2", "new1"]);
   } finally {
     await DB.prepare("DELETE FROM articles WHERE id IN ('new1','new2')").run();
   }
