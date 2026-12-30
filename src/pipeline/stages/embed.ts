@@ -408,7 +408,7 @@ export async function drainEmbedJobs(
     return result;
   }
 
-  const dataNowMs = ctx.nowMs ?? Date.now();
+  const currentNowMs = () => ctx.nowMs ?? Date.now();
   const limit = Math.min(Math.floor(options.limit ?? EMBED_BATCH_SIZE), EMBED_BATCH_SIZE);
   const maxChunks = options.maxChunks ?? Infinity;
   const maxEmbedRequests = options.maxEmbedRequests ?? MAX_EMBED_REQUESTS_PER_RUN;
@@ -416,7 +416,7 @@ export async function drainEmbedJobs(
   const aiLimitMode = resolveAiLimitMode(ctx.env.AI_LIMIT_MODE);
 
   if (!options.skipSeed) {
-    result.seeded = await seedEmbedJobs(ctx.db, ctx.namespace, dataNowMs, limit);
+    result.seeded = await seedEmbedJobs(ctx.db, ctx.namespace, currentNowMs(), limit);
   }
 
   if (limit <= 0 || Date.now() >= ctx.deadlineMs) {
@@ -448,7 +448,7 @@ export async function drainEmbedJobs(
   let chunksCompleted = 0;
   let embedUsed = options.embedRequestsUsed ?? 0;
   let totalAiUsed = options.totalAiRequestsUsed ?? 0;
-  const currentWindowCutoff = () => (ctx.nowMs ?? Date.now()) - SHADOW_WINDOW_MS;
+  const currentWindowCutoff = () => currentNowMs() - SHADOW_WINDOW_MS;
 
   while (idx < claimedJobs.length) {
     // Handle any already-embedded, missing, superseded, expired, or ineligible jobs first.
@@ -615,13 +615,51 @@ export async function drainEmbedJobs(
       break;
     }
 
+    // Recheck the 36h cutoff after async AI slot reservation and immediately
+    // before calling AI so expired cards are skipped and never hit bge-m3.
+    let activeItems = chunkItems;
+    while (activeItems.length > 0) {
+      const preAiCutoff = currentWindowCutoff();
+      const survivors: EmbedJobCard[] = [];
+      let skippedAny = false;
+      for (const item of activeItems) {
+        if (item.card.published_at < preAiCutoff) {
+          await skipJob(ctx.db, {
+            key: item.key,
+            claimToken: item.job.claim_token!,
+            nowMs: ctx.nowMs,
+            outputRef: "expired",
+          });
+          skippedAny = true;
+          continue;
+        }
+        survivors.push(item);
+      }
+      activeItems = survivors;
+      if (!skippedAny) break;
+    }
+    if (activeItems.length === 0) {
+      continue;
+    }
+
+    if (Date.now() >= ctx.deadlineMs - EMBED_MIN_REMAINING_MS) {
+      result.skipped = "deadline";
+      result.stopped = true;
+      result.deferred += await deferRemaining(
+        ctx.db,
+        [...activeItems.map((c) => c.job), ...claimedJobs.slice(idx)],
+        ctx.nowMs,
+      );
+      break;
+    }
+
     const texts: string[] = [];
     const offsets: Array<{
       item: EmbedJobCard;
       start: number;
       factCount: number;
     }> = [];
-    for (const item of chunkItems) {
+    for (const item of activeItems) {
       offsets.push({
         item,
         start: texts.length,
@@ -637,6 +675,7 @@ export async function drainEmbedJobs(
       result.totalAiRequests++;
 
       const embeddings = await embedTexts(ctx.env.AI, texts, ctx.deadlineMs);
+      const writeNowMs = currentNowMs();
       const chunkVectors = offsets.map((off) => {
         const id = off.item.card.article_id;
         const vecTf = quantizeInt8(embeddings[off.start]);
@@ -685,7 +724,7 @@ export async function drainEmbedJobs(
               vector.vec_orig_title_summary,
               vector.fact_vectors,
               vector.fact_count,
-              dataNowMs,
+              writeNowMs,
             ),
         ];
         if (ctx.namespace === "live") {
@@ -699,7 +738,7 @@ export async function drainEmbedJobs(
                    status='embedded', next_retry_at=0, last_error=NULL, updated_at=excluded.updated_at
                    WHERE shadow_cluster_state.status != 'assigned'`,
               )
-              .bind(vector.article_id, dataNowMs),
+              .bind(vector.article_id, writeNowMs),
           );
         }
         stmts.push(
@@ -763,13 +802,14 @@ export async function drainEmbedJobs(
         result.stopped = true;
         result.deferred += await deferRemaining(
           ctx.db,
-          [...chunkItems.map((c) => c.job), ...claimedJobs.slice(idx)],
+          [...activeItems.map((c) => c.job), ...claimedJobs.slice(idx)],
           ctx.nowMs,
         );
         break;
       }
+      const failNowMs = currentNowMs();
       const message = err instanceof Error ? err.message : String(err);
-      for (const item of chunkItems) {
+      for (const item of activeItems) {
         result.failed++;
         await failJob(ctx.db, {
           key: item.key,
@@ -785,7 +825,7 @@ export async function drainEmbedJobs(
             item.card.article_id,
             item.shadowAttempts,
             err,
-            dataNowMs,
+            failNowMs,
             options.lease,
           );
         }
@@ -822,8 +862,8 @@ async function runSingleEmbedJob(
     });
     return { status: "handled" };
   }
-  const dataNowMs = ctx.nowMs ?? Date.now();
-  if (row.published_at < dataNowMs - SHADOW_WINDOW_MS) {
+  const currentNowMs = () => ctx.nowMs ?? Date.now();
+  if (row.published_at < currentNowMs() - SHADOW_WINDOW_MS) {
     await skipJob(ctx.db, {
       key,
       claimToken: job.claim_token!,
@@ -864,6 +904,15 @@ async function runSingleEmbedJob(
   if (Date.now() >= ctx.deadlineMs - EMBED_MIN_REMAINING_MS) {
     return { status: "defer", retryAfterMs: EMBED_DEFER_RETRY_MS };
   }
+  if (row.published_at < currentNowMs() - SHADOW_WINDOW_MS) {
+    await skipJob(ctx.db, {
+      key,
+      claimToken: job.claim_token!,
+      nowMs: ctx.nowMs,
+      outputRef: "expired",
+    });
+    return { status: "handled" };
+  }
   const texts = [
     buildTitleFactsText(card.neutral_headline, card.facts),
     buildNeutralTitleText(card.neutral_headline),
@@ -872,6 +921,7 @@ async function runSingleEmbedJob(
   ];
   try {
     const embeddings = await embedTexts(ctx.env.AI, texts, ctx.deadlineMs);
+    const writeNowMs = currentNowMs();
     const vecTf = quantizeInt8(embeddings[0]);
     const vecNt = quantizeInt8(embeddings[1]);
     const vecOts = quantizeInt8(embeddings[2]);
@@ -894,7 +944,7 @@ async function runSingleEmbedJob(
           vecOts,
           packedFacts,
           card.facts.length,
-          dataNowMs,
+          writeNowMs,
         ),
     ];
     if (ctx.namespace === "live") {
@@ -908,7 +958,7 @@ async function runSingleEmbedJob(
                status='embedded', next_retry_at=0, last_error=NULL, updated_at=excluded.updated_at
                WHERE shadow_cluster_state.status != 'assigned'`,
           )
-          .bind(card.article_id, dataNowMs),
+          .bind(card.article_id, writeNowMs),
       );
     }
     return {
@@ -930,7 +980,7 @@ async function runSingleEmbedJob(
         card.article_id,
         row.shadow_attempts ?? 0,
         err,
-        dataNowMs,
+        currentNowMs(),
       );
     }
     return {

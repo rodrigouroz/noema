@@ -369,6 +369,7 @@ function isAfterCardOrder(
 function blockingCardJoinsAndWhere(
   namespace: string,
   includeBeforeClause: boolean,
+  cutoffExpr = "?",
 ): { fromAndWhere: string; params: (string | number)[] } {
   const { members, scoped } = clusterTablesFor(namespace);
   const beforeClause = includeBeforeClause
@@ -394,7 +395,7 @@ function blockingCardJoinsAndWhere(
        WHERE c.status = 'ready'
          AND COALESCE(json_extract(c.card, '$.content_type'), 'news') != 'evergreen'
          AND COALESCE(json_array_length(c.card, '$.facts'), 0) > 0
-         AND a.published_at >= ?
+         AND a.published_at >= ${cutoffExpr}
          AND m.article_id IS NULL
          ${beforeClause}
          AND (
@@ -493,14 +494,36 @@ export async function findEarliestBlockingCard(
   return null;
 }
 
+function cardInWindowGuardStatement(
+  db: D1Database,
+  articleId: string,
+  nowMs: number | undefined,
+): D1PreparedStatement {
+  const nowExpr = nowMs === undefined ? `(${sqliteNow})` : "?";
+  return guardrailStatement(
+    db,
+    `SELECT 1 FROM articles
+     WHERE id = ?
+       AND published_at >= ${nowExpr} - ?`,
+    articleId,
+    ...(nowMs === undefined ? [] : [nowMs]),
+    SHADOW_WINDOW_MS,
+  );
+}
+
 function noBlockingCardBeforeStatement(
   db: D1Database,
   namespace: string,
-  nowMs: number,
+  nowMs: number | undefined,
   publishedAt: number,
   articleId: string,
 ): D1PreparedStatement {
-  const { fromAndWhere, params } = blockingCardJoinsAndWhere(namespace, true);
+  const cutoffExpr = nowMs === undefined ? `(${sqliteNow}) - ?` : "?";
+  const { fromAndWhere, params } = blockingCardJoinsAndWhere(
+    namespace,
+    true,
+    cutoffExpr,
+  );
   return db
     .prepare(
       `INSERT INTO guardrail(id, v)
@@ -513,7 +536,7 @@ function noBlockingCardBeforeStatement(
     )
     .bind(
       ...params,
-      nowMs - SHADOW_WINDOW_MS,
+      nowMs === undefined ? SHADOW_WINDOW_MS : nowMs - SHADOW_WINDOW_MS,
       publishedAt,
       publishedAt,
       articleId,
@@ -1229,7 +1252,7 @@ export async function drainClusterJobs(
     return result;
   }
 
-  const dataNowMs = ctx.nowMs ?? Date.now();
+  const currentNowMs = () => ctx.nowMs ?? Date.now();
   const limit = Math.min(
     Math.floor(options.limit ?? CLUSTER_BATCH_SIZE),
     CLUSTER_BATCH_SIZE,
@@ -1243,6 +1266,12 @@ export async function drainClusterJobs(
   const activePageSize = options.activePageSize ?? ACTIVE_MEMBER_PAGE_SIZE;
   const state = options.state ?? createClusterRunState();
 
+  const resetAssignmentContext = () => {
+    state.activeClusters = null;
+    state.memberMetaById = null;
+    state.clusterVersions = null;
+  };
+
   const ensureAssignmentContext = async () => {
     if (
       state.activeClusters !== null &&
@@ -1255,9 +1284,10 @@ export async function drainClusterJobs(
         clusterVersions: state.clusterVersions,
       };
     }
+    const ctxNowMs = currentNowMs();
     const loaded = await loadActiveClustersPaged(
       ctx.db,
-      dataNowMs - ACTIVE_WINDOW_MS,
+      ctxNowMs - ACTIVE_WINDOW_MS,
       activePageSize,
     );
     state.activeClusters = loaded.activeClusters;
@@ -1267,7 +1297,7 @@ export async function drainClusterJobs(
       .prepare(
         `SELECT COUNT(*) AS count FROM shadow_judge_decisions WHERE created_at >= ?`,
       )
-      .bind(dataNowMs - 24 * 3_600_000)
+      .bind(ctxNowMs - 24 * 3_600_000)
       .first<{ count: number }>();
     state.judgeUsed24h = budgetRow?.count ?? 0;
     return {
@@ -1295,7 +1325,7 @@ export async function drainClusterJobs(
       result.seeded = await seedClusterJobs(
         ctx.db,
         ctx.namespace,
-        dataNowMs,
+        currentNowMs(),
         limit,
       );
     }
@@ -1322,23 +1352,24 @@ export async function drainClusterJobs(
       options.runConsolidation !== true &&
       !options.skipMaintenance
     ) {
+      const maintNowMs = currentNowMs();
       result.out_of_window_cleaned = await cleanupOutOfWindowSingletons(
         lease,
         ctx.db,
-        dataNowMs,
+        maintNowMs,
         ctx.deadlineMs,
       );
       result.ranks_refreshed = await refreshStaleClusterRanks(
         lease,
         ctx.db,
-        dataNowMs,
+        maintNowMs,
         ctx.deadlineMs,
       );
       if (options.runRetention !== false) {
         result.retention_deleted = await runRetentionCleanup(
           lease,
           ctx.db,
-          dataNowMs,
+          maintNowMs,
           ctx.deadlineMs,
         );
       }
@@ -1377,23 +1408,78 @@ export async function drainClusterJobs(
             : 0;
       });
 
-      let pendingAssignStmts: D1PreparedStatement[] = [];
-      let pendingAssignCards: Array<{
+      type PendingAssignCard = {
         job: StageJobRow;
         key: JobKey;
         article_id: string;
         published_at: number;
         attempts: number;
         assignedBy: AssignedBy;
-      }> = [];
+      };
+      type FlushBatchResult =
+        | { status: "ok" }
+        | { status: "expired"; survivors: PendingAssignCard[] }
+        | { status: "failed" };
+
+      const findExpiredArticleIds = async (
+        cards: readonly PendingAssignCard[],
+      ): Promise<Set<string>> => {
+        const expired = new Set<string>();
+        if (cards.length === 0) return expired;
+        const jsCutoff = currentNowMs() - SHADOW_WINDOW_MS;
+        for (const c of cards) {
+          if (c.published_at < jsCutoff) {
+            expired.add(c.article_id);
+          }
+        }
+        if (ctx.nowMs === undefined) {
+          const ids = cards.map((c) => c.article_id);
+          const placeholders = ids.map(() => "?").join(",");
+          const { results } = await ctx.db
+            .prepare(
+              `SELECT id FROM articles
+               WHERE id IN (${placeholders})
+                 AND published_at < (${sqliteNow}) - ?`,
+            )
+            .bind(...ids, SHADOW_WINDOW_MS)
+            .all<{ id: string }>();
+          for (const r of results) expired.add(r.id);
+        }
+        return expired;
+      };
+
+      let pendingAssignStmts: D1PreparedStatement[] = [];
+      let pendingAssignCards: PendingAssignCard[] = [];
       const pendingAssignIds = new Set<string>();
       let pendingMemberMeta: Array<{
         article_id: string;
         meta: MemberPersistedMeta;
       }> = [];
 
-      const flushAssignBatch = async (): Promise<boolean> => {
-        if (pendingAssignStmts.length === 0) return true;
+      const handleExpiredBatch = async (
+        cards: readonly PendingAssignCard[],
+        expiredIds: ReadonlySet<string>,
+      ): Promise<FlushBatchResult> => {
+        // Discard rolled-back in-memory cluster state so survivors recompute from committed D1 rows.
+        resetAssignmentContext();
+        const survivors: PendingAssignCard[] = [];
+        for (const c of cards) {
+          if (expiredIds.has(c.article_id)) {
+            await skipJob(ctx.db, {
+              key: c.key,
+              claimToken: c.job.claim_token!,
+              nowMs: ctx.nowMs,
+              outputRef: "expired",
+            });
+            continue;
+          }
+          survivors.push(c);
+        }
+        return { status: "expired", survivors };
+      };
+
+      const flushAssignBatch = async (): Promise<FlushBatchResult> => {
+        if (pendingAssignStmts.length === 0) return { status: "ok" };
         const stmts = pendingAssignStmts;
         const cards = pendingAssignCards;
         const metaUpdates = pendingMemberMeta;
@@ -1401,6 +1487,18 @@ export async function drainClusterJobs(
         pendingAssignCards = [];
         pendingAssignIds.clear();
         pendingMemberMeta = [];
+
+        const preFlushCutoff = currentNowMs() - SHADOW_WINDOW_MS;
+        const preFlushExpired = new Set<string>();
+        for (const c of cards) {
+          if (c.published_at < preFlushCutoff) {
+            preFlushExpired.add(c.article_id);
+          }
+        }
+        if (preFlushExpired.size > 0) {
+          return handleExpiredBatch(cards, preFlushExpired);
+        }
+
         try {
           await lease.write(stmts);
           if (state.memberMetaById) {
@@ -1415,15 +1513,19 @@ export async function drainClusterJobs(
             else if (c.assignedBy === "llm_judge") result.merged_judge++;
             else result.singletons++;
           }
-          return true;
+          return { status: "ok" };
         } catch (err) {
           if (isGuardrailError(err)) {
+            const expiredIds = await findExpiredArticleIds(cards);
+            if (expiredIds.size > 0) {
+              return handleExpiredBatch(cards, expiredIds);
+            }
             const latestCard = cards[cards.length - 1];
             const cardIdSet = new Set(cards.map((c) => c.article_id));
             const raceBlocker = await findEarliestBlockingCard(
               ctx.db,
               ctx.namespace,
-              dataNowMs,
+              currentNowMs(),
               cardIdSet,
             );
             if (
@@ -1440,9 +1542,10 @@ export async function drainClusterJobs(
                 ctx.nowMs,
               );
               result.aborted = true;
-              return false;
+              return { status: "failed" };
             }
           }
+          const failNowMs = currentNowMs();
           for (const c of cards) {
             result.failed++;
             await failJob(ctx.db, {
@@ -1458,33 +1561,51 @@ export async function drainClusterJobs(
               c.article_id,
               c.attempts,
               err,
-              dataNowMs,
+              failNowMs,
               lease,
             );
           }
           // Ambiguous D1 batch commit failure: abort immediately so stale in-memory
           // cluster state can never flow into further assignment, consolidation, or rank refresh.
           result.aborted = true;
-          return false;
+          return { status: "failed" };
         }
       };
 
-      for (let i = 0; i < claimedJobs.length; i++) {
-        const job = claimedJobs[i];
+      const workQueue: StageJobRow[] = [...claimedJobs];
+      let i = 0;
+      while (i < workQueue.length || pendingAssignCards.length > 0) {
+        if (i >= workQueue.length) {
+          const flush = await flushAssignBatch();
+          if (flush.status === "failed") {
+            return result;
+          }
+          if (flush.status === "expired") {
+            workQueue.splice(i, 0, ...flush.survivors.map((s) => s.job));
+          }
+          continue;
+        }
+
+        const job = workQueue[i];
         const jobKey = keyFromRow(job);
 
         if (Date.now() > ctx.deadlineMs - 5000) {
-          if (!(await flushAssignBatch())) {
+          const flush = await flushAssignBatch();
+          if (flush.status === "failed") {
             result.deferred += await deferRemainingJobs(
               ctx.db,
-              claimedJobs.slice(i),
+              workQueue.slice(i),
               ctx.nowMs,
             );
             return result;
           }
+          const remainingToDefer =
+            flush.status === "expired"
+              ? [...flush.survivors.map((s) => s.job), ...workQueue.slice(i)]
+              : workQueue.slice(i);
           result.deferred += await deferRemainingJobs(
             ctx.db,
-            claimedJobs.slice(i),
+            remainingToDefer,
             ctx.nowMs,
           );
           result.skipped = "deadline";
@@ -1499,15 +1620,18 @@ export async function drainClusterJobs(
             nowMs: ctx.nowMs,
             outputRef: !row ? "missing" : "superseded",
           });
+          i++;
           continue;
         }
-        if (row.published_at < dataNowMs - SHADOW_WINDOW_MS) {
+        const cardNowMs = currentNowMs();
+        if (row.published_at < cardNowMs - SHADOW_WINDOW_MS) {
           await skipJob(ctx.db, {
             key: jobKey,
             claimToken: job.claim_token!,
             nowMs: ctx.nowMs,
             outputRef: "expired",
           });
+          i++;
           continue;
         }
         const card = parseShadowCard(row);
@@ -1518,6 +1642,7 @@ export async function drainClusterJobs(
             nowMs: ctx.nowMs,
             outputRef: "ineligible",
           });
+          i++;
           continue;
         }
 
@@ -1529,6 +1654,7 @@ export async function drainClusterJobs(
             nowMs: ctx.nowMs,
             outputRef: `already_assigned:${row.existing_cluster_id}`,
           });
+          i++;
           continue;
         }
 
@@ -1540,24 +1666,29 @@ export async function drainClusterJobs(
         const barrier = await findEarliestBlockingCard(
           ctx.db,
           ctx.namespace,
-          dataNowMs,
+          currentNowMs(),
           pendingAssignIds,
         );
         const blockedByBarrier =
           barrier !== null &&
           isAfterCardOrder(row.published_at, row.article_id, barrier);
         if (blockedByBarrier) {
-          if (!(await flushAssignBatch())) {
+          const flush = await flushAssignBatch();
+          if (flush.status === "failed") {
             result.deferred += await deferRemainingJobs(
               ctx.db,
-              claimedJobs.slice(i),
+              workQueue.slice(i),
               ctx.nowMs,
             );
             return result;
           }
+          if (flush.status === "expired") {
+            workQueue.splice(i, 0, ...flush.survivors.map((s) => s.job));
+            continue;
+          }
           result.deferred += await deferRemainingJobs(
             ctx.db,
-            claimedJobs.slice(i),
+            workQueue.slice(i),
             ctx.nowMs,
           );
           break;
@@ -1568,17 +1699,22 @@ export async function drainClusterJobs(
           // Only skip as no_vectors if this card's own embed job is terminal;
           // if its embed is still unseeded/pending/leased, defer the suffix.
           if (barrier !== null && barrier.article_id === row.article_id) {
-            if (!(await flushAssignBatch())) {
+            const flush = await flushAssignBatch();
+            if (flush.status === "failed") {
               result.deferred += await deferRemainingJobs(
                 ctx.db,
-                claimedJobs.slice(i),
+                workQueue.slice(i),
                 ctx.nowMs,
               );
               return result;
             }
+            if (flush.status === "expired") {
+              workQueue.splice(i, 0, ...flush.survivors.map((s) => s.job));
+              continue;
+            }
             result.deferred += await deferRemainingJobs(
               ctx.db,
-              claimedJobs.slice(i),
+              workQueue.slice(i),
               ctx.nowMs,
             );
             break;
@@ -1589,6 +1725,7 @@ export async function drainClusterJobs(
             nowMs: ctx.nowMs,
             outputRef: "no_vectors",
           });
+          i++;
           continue;
         }
 
@@ -1608,6 +1745,7 @@ export async function drainClusterJobs(
           let assignedClusterId: string | null = null;
           let assignedBy: AssignedBy = "singleton";
           let assignScore: number | null = null;
+          let expiredBeforeWrite = false;
 
           if (card.content_type === "news" && clusters.size > 0) {
             const evals = [];
@@ -1637,6 +1775,18 @@ export async function drainClusterJobs(
                   (m) => m.card.article_id === gray.best_article_id,
                 );
                 if (targetMember) {
+                  const judgeNowMs = currentNowMs();
+                  if (row.published_at < judgeNowMs - SHADOW_WINDOW_MS) {
+                    await skipJob(ctx.db, {
+                      key: jobKey,
+                      claimToken: job.claim_token!,
+                      nowMs: ctx.nowMs,
+                      outputRef: "expired",
+                    });
+                    i++;
+                    continue;
+                  }
+
                   // Check for an already-recorded reservation BEFORE checking the 24h budget
                   // so retries can reuse completed decisions even when budget is exhausted.
                   const existing = await ctx.db
@@ -1650,7 +1800,7 @@ export async function drainClusterJobs(
                   // Reserve half of the daily judge budget for live cards (published within 6h)
                   // so an initial backfill cannot exhaust the day's judge budget.
                   const isLiveCard =
-                    dataNowMs - card.published_at <= LIVE_CARD_AGE_MS;
+                    judgeNowMs - card.published_at <= LIVE_CARD_AGE_MS;
                   const cardJudgeBudget = isLiveCard
                     ? judgeBudget
                     : Math.floor(judgeBudget * BACKLOG_JUDGE_BUDGET_SHARE);
@@ -1672,19 +1822,38 @@ export async function drainClusterJobs(
                   ) {
                     // Flush pending assignments before making a durable judge reservation so
                     // the target cluster is already committed in D1.
-                    if (!(await flushAssignBatch())) {
+                    const flush = await flushAssignBatch();
+                    if (flush.status === "failed") {
                       result.deferred += await deferRemainingJobs(
                         ctx.db,
-                        claimedJobs.slice(i),
+                        workQueue.slice(i),
                         ctx.nowMs,
                       );
                       return result;
+                    }
+                    if (flush.status === "expired") {
+                      workQueue.splice(
+                        i,
+                        0,
+                        ...flush.survivors.map((s) => s.job),
+                      );
+                      continue;
                     }
 
                     // Durably reserve the judge budget slot AND check the unified rolling 60s
                     // AI rate limit BEFORE calling Workers AI so crashes, rollbacks, or retries
                     // can never exceed CLUSTER_JUDGE_BUDGET or the model's RPM cap.
-                    const reserveNow = dataNowMs;
+                    const reserveNow = currentNowMs();
+                    if (row.published_at < reserveNow - SHADOW_WINDOW_MS) {
+                      await skipJob(ctx.db, {
+                        key: jobKey,
+                        claimToken: job.claim_token!,
+                        nowMs: ctx.nowMs,
+                        outputRef: "expired",
+                      });
+                      i++;
+                      continue;
+                    }
                     const judgeCapacity = buildAiCapacityClause({
                       model: judgeModel,
                       lane: "background",
@@ -1725,6 +1894,19 @@ export async function drainClusterJobs(
                             gray.best_article_id,
                           ),
                         ]);
+                      } else if (
+                        row.published_at <
+                        currentNowMs() - SHADOW_WINDOW_MS
+                      ) {
+                        await lease.write([
+                          lease.sql(
+                            `DELETE FROM shadow_judge_decisions
+                             WHERE article_id = ? AND candidate_article_id = ? AND reason = 'pending'`,
+                            card.article_id,
+                            gray.best_article_id,
+                          ),
+                        ]);
+                        expiredBeforeWrite = true;
                       } else {
                         state.judgeCalls++;
                         result.judge_calls++;
@@ -1791,6 +1973,17 @@ export async function drainClusterJobs(
             }
           }
 
+          if (expiredBeforeWrite) {
+            await skipJob(ctx.db, {
+              key: jobKey,
+              claimToken: job.claim_token!,
+              nowMs: ctx.nowMs,
+              outputRef: "expired",
+            });
+            i++;
+            continue;
+          }
+
           const isNewCluster = assignedClusterId === null;
           const clusterId =
             assignedClusterId ??
@@ -1806,6 +1999,21 @@ export async function drainClusterJobs(
           const nextVer = expectedVer === null ? 1 : expectedVer + 1;
 
           // Avoid fact_vectors D1 reads for new singleton clusters: every fact is novel.
+          if (!isNewCluster) {
+            await loadClusterFactVectors(ctx.db, nextMembers);
+          }
+          const writeNowMs = currentNowMs();
+          if (row.published_at < writeNowMs - SHADOW_WINDOW_MS) {
+            await skipJob(ctx.db, {
+              key: jobKey,
+              claimToken: job.claim_token!,
+              nowMs: ctx.nowMs,
+              outputRef: "expired",
+            });
+            i++;
+            continue;
+          }
+
           const metrics = isNewCluster
             ? {
                 lead_article_id: card.article_id,
@@ -1814,7 +2022,7 @@ export async function drainClusterJobs(
                 last_new_fact_at: card.published_at,
                 card_count: 1,
                 independent_outlet_count: 1,
-                rank_score: computeRankScore(1, card.published_at, dataNowMs),
+                rank_score: computeRankScore(1, card.published_at, writeNowMs),
                 members: [
                   {
                     article_id: card.article_id,
@@ -1827,15 +2035,12 @@ export async function drainClusterJobs(
                   },
                 ],
               }
-            : await (async () => {
-                await loadClusterFactVectors(ctx.db, nextMembers);
-                return computeClusterMetrics(nextMembers, dataNowMs);
-              })();
+            : computeClusterMetrics(nextMembers, writeNowMs);
 
-          // Guarded membership batch: claim fence + ordering barrier fence +
-          // cluster_ver fence + membership write + cluster_ver bump +
-          // story_dirty=1 + legacy state + cluster_assign done (changes() = 1) +
-          // enqueue story_materialize.
+          // Guarded membership batch: claim fence + card 36h window fence +
+          // ordering barrier fence + cluster_ver fence + membership write +
+          // cluster_ver bump + story_dirty=1 + legacy state + cluster_assign
+          // done (changes() = 1) + enqueue story_materialize.
           pendingAssignStmts.push(
             guardrailStatement(
               ctx.db,
@@ -1852,10 +2057,11 @@ export async function drainClusterJobs(
               job.claim_token!,
               ...(ctx.nowMs === undefined ? [] : [ctx.nowMs]),
             ),
+            cardInWindowGuardStatement(ctx.db, row.article_id, ctx.nowMs),
             noBlockingCardBeforeStatement(
               ctx.db,
               ctx.namespace,
-              dataNowMs,
+              ctx.nowMs,
               row.published_at,
               row.article_id,
             ),
@@ -1883,8 +2089,8 @@ export async function drainClusterJobs(
                 metrics.card_count,
                 metrics.independent_outlet_count,
                 metrics.rank_score,
-                dataNowMs,
-                dataNowMs,
+                writeNowMs,
+                writeNowMs,
               ),
             );
           } else {
@@ -1914,7 +2120,7 @@ export async function drainClusterJobs(
                 metrics.card_count,
                 metrics.independent_outlet_count,
                 metrics.rank_score,
-                dataNowMs,
+                writeNowMs,
                 clusterId,
                 expectedVer!,
               ),
@@ -1951,7 +2157,7 @@ export async function drainClusterJobs(
               myMeta.is_syndicated_copy,
               myMeta.new_facts_json,
               myMeta.new_fact_count,
-              dataNowMs,
+              writeNowMs,
             ),
           );
           pendingMemberMeta.push({ article_id: card.article_id, meta: myMeta });
@@ -2004,7 +2210,7 @@ export async function drainClusterJobs(
                  status='assigned', next_retry_at=0, last_error=NULL, updated_at=excluded.updated_at`,
               card.article_id,
               row.attempts ?? 0,
-              dataNowMs,
+              writeNowMs,
             ),
             ...completeJobStatements(ctx.db, {
               key: jobKey,
@@ -2045,27 +2251,37 @@ export async function drainClusterJobs(
           versions.set(clusterId, nextVer);
           metaById.set(card.article_id, myMeta);
 
+          i++;
           if (
             pendingAssignCards.length >= ASSIGN_BATCH_SIZE ||
             pendingAssignStmts.length >= ASSIGN_BATCH_MAX_STATEMENTS
           ) {
-            if (!(await flushAssignBatch())) {
+            const flush = await flushAssignBatch();
+            if (flush.status === "failed") {
               result.deferred += await deferRemainingJobs(
                 ctx.db,
-                claimedJobs.slice(i + 1),
+                workQueue.slice(i),
                 ctx.nowMs,
               );
               return result;
             }
+            if (flush.status === "expired") {
+              workQueue.splice(i, 0, ...flush.survivors.map((s) => s.job));
+            }
           }
         } catch (err) {
-          if (!(await flushAssignBatch())) {
+          const flush = await flushAssignBatch();
+          if (flush.status === "failed") {
             result.deferred += await deferRemainingJobs(
               ctx.db,
-              claimedJobs.slice(i),
+              workQueue.slice(i),
               ctx.nowMs,
             );
             return result;
+          }
+          if (flush.status === "expired") {
+            workQueue.splice(i, 0, ...flush.survivors.map((s) => s.job));
+            continue;
           }
           result.failed++;
           await failJob(ctx.db, {
@@ -2081,21 +2297,17 @@ export async function drainClusterJobs(
             row.article_id,
             row.attempts ?? 0,
             err,
-            dataNowMs,
+            currentNowMs(),
             lease,
           );
           // Stop and defer the suffix so later cards never jump over a failed assignment.
           result.deferred += await deferRemainingJobs(
             ctx.db,
-            claimedJobs.slice(i + 1),
+            workQueue.slice(i + 1),
             ctx.nowMs,
           );
           break;
         }
-      }
-
-      if (!(await flushAssignBatch())) {
-        return result;
       }
     }
 
@@ -2128,7 +2340,8 @@ export async function drainClusterJobs(
 
           const combinedMembers = [...target.members, ...source.members];
           await loadClusterFactVectors(ctx.db, combinedMembers);
-          const metrics = computeClusterMetrics(combinedMembers, dataNowMs);
+          const consNowMs = currentNowMs();
+          const metrics = computeClusterMetrics(combinedMembers, consNowMs);
 
           const sourceVer = consolidationVersions.get(merge.source_id) ?? 0;
           const targetVer = consolidationVersions.get(merge.target_id) ?? 0;
@@ -2155,7 +2368,7 @@ export async function drainClusterJobs(
                    updated_at = ?
                WHERE id = ? AND status = 'active'`,
               merge.target_id,
-              dataNowMs,
+              consNowMs,
               merge.source_id,
             ),
             lease.sql(
@@ -2177,7 +2390,7 @@ export async function drainClusterJobs(
               metrics.card_count,
               metrics.independent_outlet_count,
               metrics.rank_score,
-              dataNowMs,
+              consNowMs,
               merge.target_id,
             ),
           ];
@@ -2256,23 +2469,24 @@ export async function drainClusterJobs(
     }
 
     if (!options.skipMaintenance) {
+      const maintNowMs = currentNowMs();
       result.out_of_window_cleaned = await cleanupOutOfWindowSingletons(
         lease,
         ctx.db,
-        dataNowMs,
+        maintNowMs,
         ctx.deadlineMs,
       );
       result.ranks_refreshed = await refreshStaleClusterRanks(
         lease,
         ctx.db,
-        dataNowMs,
+        maintNowMs,
         ctx.deadlineMs,
       );
       if (options.runRetention !== false) {
         result.retention_deleted = await runRetentionCleanup(
           lease,
           ctx.db,
-          dataNowMs,
+          maintNowMs,
           ctx.deadlineMs,
         );
       }

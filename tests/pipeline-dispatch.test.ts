@@ -1,12 +1,13 @@
 import { readFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { upgradeSchema } from "./migrations";
 import worker from "../src/cards/worker";
 import { dispatchStages } from "../src/pipeline/dispatcher";
 import { pipelineLease } from "../src/pipeline/lease";
+import { claimDueJobs } from "../src/pipeline/ledger";
 import { pipelineMetrics } from "../src/pipeline/metrics";
-import { stageRegistry } from "../src/pipeline/registry";
+import { embedStage, stageRegistry } from "../src/pipeline/registry";
 import {
   CLUSTER_ALGO_VERSION,
   CLUSTER_ASSIGN_STAGE,
@@ -1468,5 +1469,764 @@ describe("unified stage dispatcher and embed/cluster migration", () => {
         },
       ],
     });
+  });
+
+  it("recomputes 36h cutoff after claim and before judge work while preserving exact 36h eligibility", async () => {
+    const baseNow = Date.now();
+    let clockNow = baseNow;
+    const nowSpy = vi.spyOn(Date, "now").mockImplementation(() => clockNow);
+    try {
+      await seedCard({
+        id: "claim-exp",
+        sourceId: "s1",
+        publishedAt: baseNow - SHADOW_WINDOW_MS + 500,
+        headline: "Anuncio que cruza 36h durante claim",
+        facts: ["Hecho que expira al reclamar."],
+        withVector: 51,
+      });
+      await seedCard({
+        id: "claim-exact",
+        sourceId: "s2",
+        publishedAt: baseNow - SHADOW_WINDOW_MS + 1_000,
+        headline: "Anuncio justo en el borde exacto de 36h",
+        facts: ["Hecho en el límite exacto."],
+        withVector: 52,
+      });
+      await seedClusterJobs(DB, "live", baseNow, 50);
+
+      let advanced = false;
+      const claimDelayDB = new Proxy(DB, {
+        get(target, prop) {
+          if (prop === "batch") {
+            return async (stmts: D1PreparedStatement[]) => {
+              const res = await target.batch(stmts);
+              const firstRow = res[0]?.results?.[0] as
+                | { stage?: string }
+                | undefined;
+              if (!advanced && firstRow?.stage === CLUSTER_ASSIGN_STAGE) {
+                advanced = true;
+                clockNow = baseNow + 1_000;
+              }
+              return res;
+            };
+          }
+          const value = target[prop as keyof D1Database];
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      });
+
+      const noopAI = {
+        async run() {
+          throw new Error("unexpected AI call");
+        },
+      } as unknown as Ai;
+
+      const claimRes = await dispatchStages(
+        { DB: claimDelayDB, AI: noopAI },
+        {
+          stages: [CLUSTER_ASSIGN_STAGE],
+          deadlineMs: baseNow + 120_000,
+        },
+      );
+      expect(advanced).toBe(true);
+      expect(claimRes.byStage[CLUSTER_ASSIGN_STAGE]).toMatchObject({
+        done: 1,
+        failed: 0,
+        details: { assigned: 1, singletons: 1 },
+      });
+      expect(
+        await DB.prepare(
+          "SELECT subject_id, status, output_ref FROM stage_jobs WHERE stage=? ORDER BY subject_id",
+        )
+          .bind(CLUSTER_ASSIGN_STAGE)
+          .all(),
+      ).toMatchObject({
+        results: [
+          {
+            subject_id: "claim-exact",
+            status: "done",
+            output_ref: `cluster:${SHADOW_CLUSTER_ID_PREFIX}claim-exact:v1`,
+          },
+          {
+            subject_id: "claim-exp",
+            status: "skipped",
+            output_ref: "expired",
+          },
+        ],
+      });
+      expect(
+        await DB.prepare(
+          "SELECT article_id FROM shadow_cluster_members ORDER BY article_id",
+        ).all(),
+      ).toMatchObject({
+        results: [{ article_id: "claim-exact" }],
+      });
+
+      // Gray-band judge path: expire once before reservation and once after AI slot reservation.
+      clockNow = baseNow;
+      await seedCard({
+        id: "judge-base",
+        sourceId: "s1",
+        publishedAt: baseNow - SHADOW_WINDOW_MS + 5_000,
+        headline: "Licitación pública del ministerio de transporte",
+        facts: ["Se abrió una licitación pública ferroviaria."],
+        withVector: 0,
+      });
+      await dispatchStages(
+        { DB, AI: noopAI },
+        { stages: [CLUSTER_ASSIGN_STAGE], deadlineMs: baseNow + 120_000 },
+      );
+
+      const vecTf = new Array<number>(EMBEDDING_DIM).fill(0);
+      vecTf[0] = 0.8;
+      vecTf[1] = 0.6;
+      const vecNt = new Array<number>(EMBEDDING_DIM).fill(0);
+      vecNt[0] = 0.75;
+      vecNt[1] = Math.sqrt(1 - 0.75 * 0.75);
+      const qTf = quantizeInt8(vecTf);
+      const qNt = quantizeInt8(vecNt);
+      const seedGrayCard = async (id: string, publishedAt: number) => {
+        await seedCard({
+          id,
+          sourceId: "s2",
+          publishedAt,
+          headline: "Nueva obra ferroviaria en revisión presupuestaria",
+          facts: ["Revisan partidas para obras ferroviarias."],
+        });
+        await DB.prepare(
+          "INSERT INTO shadow_card_vectors VALUES(?,?,?,?,?,?,?,?)",
+        )
+          .bind(
+            id,
+            EMBEDDING_MODEL,
+            qTf,
+            qNt,
+            qTf,
+            packFactVectors([qTf], EMBEDDING_DIM),
+            1,
+            publishedAt,
+          )
+          .run();
+      };
+
+      await seedGrayCard("judge-pre-res", baseNow - SHADOW_WINDOW_MS + 500);
+      await seedClusterJobs(DB, "live", baseNow, 50);
+
+      let judgeCalls = 0;
+      const judgeAI = {
+        async run() {
+          judgeCalls++;
+          return { response: '{"same_event": true, "reason": "same"}' };
+        },
+      } as unknown as Ai;
+
+      let advancedPreReserve = false;
+      const preReserveDB = new Proxy(DB, {
+        get(target, prop) {
+          if (prop === "prepare") {
+            return (sql: string) => {
+              const stmt = target.prepare(sql);
+              if (
+                !advancedPreReserve &&
+                sql.includes("SELECT same_event, reason FROM shadow_judge_decisions")
+              ) {
+                return new Proxy(stmt, {
+                  get(sTarget, sProp) {
+                    if (sProp === "bind") {
+                      return (...args: unknown[]) => {
+                        const bound = sTarget.bind(...args);
+                        return new Proxy(bound, {
+                          get(bTarget, bProp) {
+                            if (bProp === "first") {
+                              return async () => {
+                                advancedPreReserve = true;
+                                clockNow = baseNow + 1_000;
+                                return bTarget.first();
+                              };
+                            }
+                            const v = bTarget[bProp as keyof D1PreparedStatement];
+                            return typeof v === "function" ? v.bind(bTarget) : v;
+                          },
+                        });
+                      };
+                    }
+                    const v = sTarget[sProp as keyof D1PreparedStatement];
+                    return typeof v === "function" ? v.bind(sTarget) : v;
+                  },
+                });
+              }
+              return stmt;
+            };
+          }
+          const value = target[prop as keyof D1Database];
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      });
+
+      await dispatchStages(
+        { DB: preReserveDB, AI: judgeAI },
+        { stages: [CLUSTER_ASSIGN_STAGE], deadlineMs: baseNow + 120_000 },
+      );
+      expect(advancedPreReserve).toBe(true);
+      expect(judgeCalls).toBe(0);
+      expect(
+        await DB.prepare(
+          "SELECT status, output_ref FROM stage_jobs WHERE stage=? AND subject_id='judge-pre-res'",
+        )
+          .bind(CLUSTER_ASSIGN_STAGE)
+          .first(),
+      ).toEqual({ status: "skipped", output_ref: "expired" });
+      expect(
+        await DB.prepare(
+          "SELECT 1 FROM shadow_judge_decisions WHERE article_id='judge-pre-res'",
+        ).first(),
+      ).toBeNull();
+      expect(
+        await DB.prepare(
+          "SELECT 1 FROM shadow_cluster_members WHERE article_id='judge-pre-res'",
+        ).first(),
+      ).toBeNull();
+
+      clockNow = baseNow;
+      await seedGrayCard("judge-post-slot", baseNow - SHADOW_WINDOW_MS + 500);
+      await seedClusterJobs(DB, "live", baseNow, 50);
+
+      let advancedPostSlot = false;
+      const postSlotDB = new Proxy(DB, {
+        get(target, prop) {
+          if (prop === "batch") {
+            return async (stmts: D1PreparedStatement[]) => {
+              const res = await target.batch(stmts);
+              if (!advancedPostSlot) {
+                const countRow = await target
+                  .prepare("SELECT COUNT(*) AS n FROM ai_rate_requests")
+                  .first<{ n: number }>();
+                if ((countRow?.n ?? 0) > 0) {
+                  advancedPostSlot = true;
+                  clockNow = baseNow + 1_000;
+                }
+              }
+              return res;
+            };
+          }
+          if (prop === "prepare") {
+            return (sql: string) => {
+              const stmt = target.prepare(sql);
+              if (!advancedPostSlot && sql.includes("INSERT INTO ai_rate_requests")) {
+                return new Proxy(stmt, {
+                  get(sTarget, sProp) {
+                    if (sProp === "bind") {
+                      return (...args: unknown[]) => {
+                        const bound = sTarget.bind(...args);
+                        return new Proxy(bound, {
+                          get(bTarget, bProp) {
+                            if (bProp === "run") {
+                              return async () => {
+                                const r = await bTarget.run();
+                                advancedPostSlot = true;
+                                clockNow = baseNow + 1_000;
+                                return r;
+                              };
+                            }
+                            const v = bTarget[bProp as keyof D1PreparedStatement];
+                            return typeof v === "function" ? v.bind(bTarget) : v;
+                          },
+                        });
+                      };
+                    }
+                    const v = sTarget[sProp as keyof D1PreparedStatement];
+                    return typeof v === "function" ? v.bind(sTarget) : v;
+                  },
+                });
+              }
+              return stmt;
+            };
+          }
+          const value = target[prop as keyof D1Database];
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      });
+
+      await dispatchStages(
+        { DB: postSlotDB, AI: judgeAI },
+        { stages: [CLUSTER_ASSIGN_STAGE], deadlineMs: baseNow + 120_000 },
+      );
+      expect(advancedPostSlot).toBe(true);
+      expect(judgeCalls).toBe(0);
+      expect(
+        await DB.prepare(
+          "SELECT status, output_ref FROM stage_jobs WHERE stage=? AND subject_id='judge-post-slot'",
+        )
+          .bind(CLUSTER_ASSIGN_STAGE)
+          .first(),
+      ).toEqual({ status: "skipped", output_ref: "expired" });
+      expect(
+        await DB.prepare(
+          "SELECT 1 FROM shadow_judge_decisions WHERE article_id='judge-post-slot'",
+        ).first(),
+      ).toBeNull();
+      expect(
+        await DB.prepare(
+          "SELECT 1 FROM shadow_cluster_members WHERE article_id='judge-post-slot'",
+        ).first(),
+      ).toBeNull();
+    } finally {
+      nowSpy.mockRestore();
+    }
+  });
+
+  it("rolls back a queued membership batch crossing 36h, skips expired cards, and recomputes later assignments without them", async () => {
+    const baseNow = Date.now();
+    await seedCard({
+      id: "bat-a",
+      sourceId: "s1",
+      publishedAt: baseNow - SHADOW_WINDOW_MS + 5_000,
+      headline: "El Gobierno anunció un paquete fiscal",
+      facts: ["Se anunció un paquete fiscal."],
+      withVector: 55,
+    });
+    await seedCard({
+      id: "bat-b",
+      sourceId: "s2",
+      publishedAt: baseNow - 10_000,
+      headline: "El Gobierno anunció un paquete fiscal hoy",
+      facts: ["Confirmaron el paquete fiscal esta tarde."],
+      withVector: 55,
+    });
+    await seedClusterJobs(DB, "live", baseNow, 50);
+
+    let expiredBeforeCommit = false;
+    const expireAtCommitDB = (targetId: string) =>
+      new Proxy(DB, {
+        get(target, prop) {
+          if (prop === "batch") {
+            return async (stmts: D1PreparedStatement[]) => {
+              // Trigger on the membership write batch (pipeline lease guard + per-card fences + writes).
+              if (!expiredBeforeCommit && stmts.length >= 12) {
+                expiredBeforeCommit = true;
+                await target
+                  .prepare("UPDATE articles SET published_at = ? WHERE id = ?")
+                  .bind(baseNow - SHADOW_WINDOW_MS - 5_000, targetId)
+                  .run();
+              }
+              return target.batch(stmts);
+            };
+          }
+          const value = target[prop as keyof D1Database];
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      });
+
+    const noopAI = {
+      async run() {
+        throw new Error("unexpected AI call");
+      },
+    } as unknown as Ai;
+
+    const first = await dispatchStages(
+      { DB: expireAtCommitDB("bat-a"), AI: noopAI },
+      { stages: [CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE] },
+    );
+    expect(expiredBeforeCommit).toBe(true);
+    expect(first.byStage[CLUSTER_ASSIGN_STAGE]).toMatchObject({
+      done: 1,
+      failed: 0,
+      details: { assigned: 1, singletons: 1, merged_event: 0 },
+    });
+    expect(
+      await DB.prepare(
+        "SELECT subject_id, status, output_ref FROM stage_jobs WHERE stage=? ORDER BY subject_id",
+      )
+        .bind(CLUSTER_ASSIGN_STAGE)
+        .all(),
+    ).toMatchObject({
+      results: [
+        { subject_id: "bat-a", status: "skipped", output_ref: "expired" },
+        {
+          subject_id: "bat-b",
+          status: "done",
+          output_ref: `cluster:${SHADOW_CLUSTER_ID_PREFIX}bat-b:v1`,
+        },
+      ],
+    });
+    expect(
+      await DB.prepare(
+        "SELECT id, card_count, independent_outlet_count, cluster_ver, lead_article_id FROM shadow_clusters WHERE status='active'",
+      ).all(),
+    ).toMatchObject({
+      results: [
+        {
+          id: `${SHADOW_CLUSTER_ID_PREFIX}bat-b`,
+          card_count: 1,
+          independent_outlet_count: 1,
+          cluster_ver: 1,
+          lead_article_id: "bat-b",
+        },
+      ],
+    });
+    expect(
+      await DB.prepare(
+        "SELECT article_id, cluster_id, assigned_by FROM shadow_cluster_members ORDER BY article_id",
+      ).all(),
+    ).toMatchObject({
+      results: [
+        {
+          article_id: "bat-b",
+          cluster_id: `${SHADOW_CLUSTER_ID_PREFIX}bat-b`,
+          assigned_by: "singleton",
+        },
+      ],
+    });
+
+    // Existing cluster rollback: v1 + queued [exp, fresh] rolls back v2/v3 and recomputes v2 without exp.
+    await seedCard({
+      id: "ext-base",
+      sourceId: "s1",
+      publishedAt: baseNow - 60_000,
+      headline: "Subió el boleto de colectivos",
+      facts: ["Aumentó el boleto de colectivos."],
+      withVector: 56,
+    });
+    await dispatchStages(
+      { DB, AI: noopAI },
+      { stages: [CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE] },
+    );
+    await seedCard({
+      id: "ext-exp",
+      sourceId: "s2",
+      publishedAt: baseNow - SHADOW_WINDOW_MS + 5_000,
+      headline: "Subió el boleto de colectivos esta mañana",
+      facts: ["El aumento del boleto rige desde hoy."],
+      withVector: 56,
+    });
+    await seedCard({
+      id: "ext-fresh",
+      sourceId: "s2",
+      publishedAt: baseNow - 5_000,
+      headline: "Subió el boleto de colectivos en el área metropolitana",
+      facts: ["Confirmaron suba del boleto urbano."],
+      withVector: 56,
+    });
+    await seedClusterJobs(DB, "live", baseNow, 50);
+
+    expiredBeforeCommit = false;
+    await dispatchStages(
+      { DB: expireAtCommitDB("ext-exp"), AI: noopAI },
+      { stages: [CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE] },
+    );
+    expect(expiredBeforeCommit).toBe(true);
+    expect(
+      await DB.prepare(
+        "SELECT id, card_count, cluster_ver FROM shadow_clusters WHERE id=?",
+      )
+        .bind(`${SHADOW_CLUSTER_ID_PREFIX}ext-base`)
+        .first(),
+    ).toEqual({
+      id: `${SHADOW_CLUSTER_ID_PREFIX}ext-base`,
+      card_count: 2,
+      cluster_ver: 2,
+    });
+    expect(
+      await DB.prepare(
+        "SELECT article_id FROM shadow_cluster_members WHERE cluster_id=? ORDER BY article_id",
+      )
+        .bind(`${SHADOW_CLUSTER_ID_PREFIX}ext-base`)
+        .all(),
+    ).toMatchObject({
+      results: [{ article_id: "ext-base" }, { article_id: "ext-fresh" }],
+    });
+    expect(
+      await DB.prepare(
+        "SELECT status, output_ref FROM stage_jobs WHERE stage=? AND subject_id='ext-exp'",
+      )
+        .bind(CLUSTER_ASSIGN_STAGE)
+        .first(),
+    ).toEqual({ status: "skipped", output_ref: "expired" });
+  });
+
+  it("rechecks the 36h cutoff after embed AI slot reservation in mixed, all-expired, and single-job paths", async () => {
+    const baseNow = Date.now();
+    let clockNow = baseNow;
+    const nowSpy = vi.spyOn(Date, "now").mockImplementation(() => clockNow);
+    const makeReservationAdvancingDB = (onAdvance: () => void) => {
+      let fired = false;
+      const proxy = new Proxy(DB, {
+        get(target, prop) {
+          if (prop === "prepare") {
+            return (sql: string) => {
+              const stmt = target.prepare(sql);
+              if (!fired && sql.includes("INSERT INTO ai_rate_requests")) {
+                return new Proxy(stmt, {
+                  get(sTarget, sProp) {
+                    if (sProp === "bind") {
+                      return (...args: unknown[]) => {
+                        const bound = sTarget.bind(...args);
+                        return new Proxy(bound, {
+                          get(bTarget, bProp) {
+                            if (bProp === "run") {
+                              return async () => {
+                                const r = await bTarget.run();
+                                fired = true;
+                                onAdvance();
+                                return r;
+                              };
+                            }
+                            const v = bTarget[bProp as keyof D1PreparedStatement];
+                            return typeof v === "function" ? v.bind(bTarget) : v;
+                          },
+                        });
+                      };
+                    }
+                    const v = sTarget[sProp as keyof D1PreparedStatement];
+                    return typeof v === "function" ? v.bind(sTarget) : v;
+                  },
+                });
+              }
+              return stmt;
+            };
+          }
+          if (prop === "batch") {
+            return async (stmts: D1PreparedStatement[]) => {
+              const res = await target.batch(stmts);
+              if (!fired) {
+                const countRow = await target
+                  .prepare("SELECT COUNT(*) AS n FROM ai_rate_requests")
+                  .first<{ n: number }>();
+                if ((countRow?.n ?? 0) > 0) {
+                  fired = true;
+                  onAdvance();
+                }
+              }
+              return res;
+            };
+          }
+          const value = target[prop as keyof D1Database];
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      });
+      return { proxy, didFire: () => fired };
+    };
+
+    try {
+      // 1. Mixed chunk: expired card is omitted, exact-36h card and fresh card survive with correct offsets.
+      await seedCard({
+        id: "res-exp",
+        sourceId: "s1",
+        publishedAt: baseNow - SHADOW_WINDOW_MS + 500,
+        headline: "Titular vencido durante reserva",
+        facts: ["Hecho vencido en reserva."],
+      });
+      await seedCard({
+        id: "res-exact",
+        sourceId: "s2",
+        publishedAt: baseNow - SHADOW_WINDOW_MS + 1_000,
+        headline: "Titular en borde exacto 36h",
+        facts: ["Hecho exacto 36h."],
+      });
+      await seedCard({
+        id: "res-fresh",
+        sourceId: "s1",
+        publishedAt: baseNow - 10_000,
+        headline: "Titular vigente tras reserva",
+        facts: ["Hecho vigente tras reserva."],
+      });
+      await seedEmbedJobs(DB, "live", baseNow, 50);
+
+      const seenTexts: string[][] = [];
+      const exactVec = makeUnitVec(7);
+      const freshVec = makeUnitVec(19);
+      const mockAI = {
+        async run(model: string, input: { text?: string[] }) {
+          if (model === EMBEDDING_MODEL) {
+            const texts = input.text ?? [];
+            seenTexts.push(texts);
+            return {
+              data: texts.map((t) =>
+                t.includes("exacto") ? exactVec : freshVec,
+              ),
+            };
+          }
+          throw new Error("unexpected AI model");
+        },
+      } as unknown as Ai;
+
+      const mixed = makeReservationAdvancingDB(() => {
+        clockNow = baseNow + 1_000;
+      });
+      const mixedRes = await dispatchStages(
+        { DB: mixed.proxy, AI: mockAI },
+        { stages: [EMBED_STAGE], deadlineMs: baseNow + 120_000 },
+      );
+      expect(mixed.didFire()).toBe(true);
+      expect(seenTexts).toHaveLength(1);
+      expect(seenTexts[0]).toHaveLength(8);
+      expect(seenTexts[0].join(" ")).not.toContain("vencido");
+      expect(seenTexts[0].join(" ")).toContain("exacto");
+      expect(seenTexts[0].join(" ")).toContain("vigente");
+      expect(mixedRes.byStage[EMBED_STAGE]).toMatchObject({
+        done: 2,
+        failed: 0,
+        details: { embedded: 2, embed_requests: 1, total_ai_requests: 1 },
+      });
+      expect(
+        await DB.prepare(
+          "SELECT subject_id, status, output_ref FROM stage_jobs WHERE stage=? ORDER BY subject_id",
+        )
+          .bind(EMBED_STAGE)
+          .all(),
+      ).toMatchObject({
+        results: [
+          { subject_id: "res-exact", status: "done", output_ref: "vec:res-exact" },
+          { subject_id: "res-exp", status: "skipped", output_ref: "expired" },
+          { subject_id: "res-fresh", status: "done", output_ref: "vec:res-fresh" },
+        ],
+      });
+      const storedExact = await DB.prepare(
+        "SELECT vec_title_facts FROM shadow_card_vectors WHERE article_id='res-exact'",
+      ).first<{ vec_title_facts: number[] }>();
+      const storedFresh = await DB.prepare(
+        "SELECT vec_title_facts FROM shadow_card_vectors WHERE article_id='res-fresh'",
+      ).first<{ vec_title_facts: number[] }>();
+      expect(Buffer.from(storedExact!.vec_title_facts)).toEqual(
+        Buffer.from(quantizeInt8(exactVec)),
+      );
+      expect(Buffer.from(storedFresh!.vec_title_facts)).toEqual(
+        Buffer.from(quantizeInt8(freshVec)),
+      );
+      expect(
+        await DB.prepare(
+          "SELECT 1 FROM shadow_card_vectors WHERE article_id='res-exp'",
+        ).first(),
+      ).toBeNull();
+      expect(
+        await DB.prepare(
+          "SELECT subject_id FROM stage_jobs WHERE stage=? ORDER BY subject_id",
+        )
+          .bind(CLUSTER_ASSIGN_STAGE)
+          .all(),
+      ).toMatchObject({
+        results: [{ subject_id: "res-exact" }, { subject_id: "res-fresh" }],
+      });
+
+      // 2. All-expired chunk: AI call is omitted completely.
+      await DB.batch([
+        DB.prepare("DELETE FROM stage_jobs"),
+        DB.prepare("DELETE FROM shadow_card_vectors"),
+        DB.prepare("DELETE FROM shadow_cluster_state"),
+        DB.prepare("DELETE FROM ai_rate_requests"),
+        DB.prepare("DELETE FROM articles"),
+        DB.prepare("DELETE FROM article_cards"),
+      ]);
+      clockNow = baseNow;
+      seenTexts.length = 0;
+      await seedCard({
+        id: "res-all-exp",
+        sourceId: "s1",
+        publishedAt: baseNow - SHADOW_WINDOW_MS + 500,
+        headline: "Unica tarjeta vencida en reserva",
+        facts: ["Hecho único vencido."],
+      });
+      await seedEmbedJobs(DB, "live", baseNow, 50);
+
+      const allExp = makeReservationAdvancingDB(() => {
+        clockNow = baseNow + 1_000;
+      });
+      const allExpRes = await dispatchStages(
+        { DB: allExp.proxy, AI: mockAI },
+        { stages: [EMBED_STAGE], deadlineMs: baseNow + 120_000 },
+      );
+      expect(allExp.didFire()).toBe(true);
+      expect(seenTexts).toHaveLength(0);
+      expect(allExpRes.byStage[EMBED_STAGE]).toMatchObject({
+        done: 0,
+        failed: 0,
+        details: { embedded: 0, embed_requests: 0, total_ai_requests: 0 },
+      });
+      expect(
+        await DB.prepare(
+          "SELECT status, output_ref FROM stage_jobs WHERE stage=? AND subject_id='res-all-exp'",
+        )
+          .bind(EMBED_STAGE)
+          .first(),
+      ).toEqual({ status: "skipped", output_ref: "expired" });
+
+      // 3. Single-job path (embedStage.run): expired skips without AI; exact 36h succeeds.
+      await DB.batch([
+        DB.prepare("DELETE FROM stage_jobs"),
+        DB.prepare("DELETE FROM shadow_card_vectors"),
+        DB.prepare("DELETE FROM shadow_cluster_state"),
+        DB.prepare("DELETE FROM ai_rate_requests"),
+        DB.prepare("DELETE FROM articles"),
+        DB.prepare("DELETE FROM article_cards"),
+      ]);
+      clockNow = baseNow;
+      seenTexts.length = 0;
+      await seedCard({
+        id: "single-exp",
+        sourceId: "s1",
+        publishedAt: baseNow - SHADOW_WINDOW_MS + 500,
+        headline: "Single vencida en reserva",
+        facts: ["Hecho single vencido."],
+      });
+      await seedEmbedJobs(DB, "live", baseNow, 50);
+      const [singleExpJob] = await claimDueJobs(DB, {
+        namespace: "live",
+        stage: EMBED_STAGE,
+        limit: 1,
+        leaseTtlMs: 60_000,
+      });
+      const singleExpGuard = makeReservationAdvancingDB(() => {
+        clockNow = baseNow + 1_000;
+      });
+      const singleExpOutcome = await embedStage.run(singleExpJob, {
+        env: { DB: singleExpGuard.proxy, AI: mockAI },
+        db: singleExpGuard.proxy,
+        namespace: "live",
+        deadlineMs: baseNow + 120_000,
+      });
+      expect(singleExpGuard.didFire()).toBe(true);
+      expect(singleExpOutcome).toEqual({ status: "handled" });
+      expect(seenTexts).toHaveLength(0);
+      expect(
+        await DB.prepare(
+          "SELECT status, output_ref FROM stage_jobs WHERE stage=? AND subject_id='single-exp'",
+        )
+          .bind(EMBED_STAGE)
+          .first(),
+      ).toEqual({ status: "skipped", output_ref: "expired" });
+
+      clockNow = baseNow;
+      await seedCard({
+        id: "single-exact",
+        sourceId: "s2",
+        publishedAt: baseNow - SHADOW_WINDOW_MS + 1_000,
+        headline: "Single exacto 36h en reserva",
+        facts: ["Hecho single exacto."],
+      });
+      await seedEmbedJobs(DB, "live", baseNow, 50);
+      const [singleExactJob] = await claimDueJobs(DB, {
+        namespace: "live",
+        stage: EMBED_STAGE,
+        limit: 1,
+        leaseTtlMs: 60_000,
+      });
+      const singleExactGuard = makeReservationAdvancingDB(() => {
+        clockNow = baseNow + 1_000;
+      });
+      const singleExactOutcome = await embedStage.run(singleExactJob, {
+        env: { DB: singleExactGuard.proxy, AI: mockAI },
+        db: singleExactGuard.proxy,
+        namespace: "live",
+        deadlineMs: baseNow + 120_000,
+      });
+      expect(singleExactGuard.didFire()).toBe(true);
+      expect(seenTexts).toHaveLength(1);
+      expect(singleExactOutcome).toMatchObject({
+        status: "done",
+        outputRef: "vec:single-exact",
+      });
+    } finally {
+      nowSpy.mockRestore();
+    }
   });
 });
