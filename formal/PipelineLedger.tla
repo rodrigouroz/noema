@@ -82,7 +82,7 @@ Init ==
   /\ migPhase = "dual_run"
   /\ legacyClaimAfterCutover = FALSE
   /\ nextToken = 0
-  /\ jobStatus = "pending"
+  /\ jobStatus = "absent"
   /\ jobToken = 0
   /\ jobLeaseUntil = 0
   /\ jobAttempts = 0
@@ -187,18 +187,29 @@ StoryRead(w) ==
        flippedLog, flippedBuilt, flippedChecked, flippedWatermark
      >>
 
+EnqueueDirty ==
+  /\ storyDirty
+  /\ jobStatus = "absent"
+  /\ jobStatus' = "pending"
+  /\ UNCHANGED <<
+       now, liveReqs, bgReqs, migPhase, legacyClaimAfterCutover,
+       nextToken, jobToken, jobLeaseUntil, jobAttempts, jobNextRetry, worker, zombieWrite,
+       clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
+       nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+     >>
+
 MutateCluster ==
   /\ clusterVer < MaxClusterVer
   /\ clusterVer' = clusterVer + 1
   /\ members' = IF 2 \in members THEN {1} ELSE {1, 2}
   /\ storyDirty' = TRUE
-  /\ IF jobStatus \in {"done", "dlq"}
-     THEN /\ jobStatus' = "pending"
-          /\ jobAttempts' = 0
-          /\ jobNextRetry' = 0
-          /\ jobToken' = 0
-          /\ jobLeaseUntil' = 0
-     ELSE UNCHANGED <<jobStatus, jobAttempts, jobNextRetry, jobToken, jobLeaseUntil>>
+  \* Track only the current revision. Older claims can no longer publish.
+  /\ jobStatus' = "absent"
+  /\ jobAttempts' = 0
+  /\ jobNextRetry' = 0
+  /\ jobToken' = 0
+  /\ jobLeaseUntil' = 0
   /\ UNCHANGED <<
        now, liveReqs, bgReqs, migPhase, legacyClaimAfterCutover,
        nextToken, worker, zombieWrite,
@@ -354,6 +365,7 @@ Next ==
   \/ ReserveLive
   \/ ReserveBg
   \/ Cutover
+  \/ EnqueueDirty
   \/ MutateCluster
   \/ ArriveLog
   \/ BuildNs
@@ -372,7 +384,7 @@ Spec == Init /\ [][Next]_vars
 TypeOK ==
   /\ now \in 0..Horizon
   /\ migPhase \in {"dual_run", "cutover"}
-  /\ jobStatus \in {"pending", "leased", "done", "dlq"}
+  /\ jobStatus \in {"absent", "pending", "leased", "done", "dlq"}
   /\ jobAttempts \in 0..MaxAttempts
   /\ jobToken \in 0..MaxTokens
   /\ clusterVer \in 0..MaxClusterVer
@@ -396,6 +408,13 @@ LiveNeverStarvedByBg ==
 
 \* Strict reader invariant matching readMaterializedStory():
 \* every story eligible to be served matches authoritative members.
+ServedOutput ==
+  IF storyStatus = "live" /\ ~storyDirty /\ storyVer = clusterVer
+  THEN storyMembers
+  ELSE members
+
+ServedOutputAlwaysMatchesMembers == ServedOutput = members
+
 ServedStoryConsistent ==
   (storyStatus = "live" /\ ~storyDirty /\ storyVer = clusterVer)
     => storyMembers = members

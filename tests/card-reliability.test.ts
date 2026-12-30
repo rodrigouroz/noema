@@ -185,6 +185,7 @@ it("authenticates metrics and preserves hourly counts through pruning", async ()
   const res = await get("secret", "Bearer secret");
   expect(res.status).toBe(200);
   expect(await res.json()).toEqual({
+    stories: { pending_jobs: 0, dirty_clusters: 0, materialized_live: 0, dlq_jobs: 0 },
     card: {
       pending_count: 1,
       oldest_pending_age_ms: expect.any(Number),

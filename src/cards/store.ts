@@ -1,3 +1,4 @@
+import { visible } from "./visibility";
 import { assemble, type Member, type Story } from "./story";
 import { toUint8Array } from "../shadow-cluster/vectors";
 import { fold, searchTerms } from "./search";
@@ -142,8 +143,6 @@ export function cardStore(db: D1Database) {
   };
 }
 
-const visible =
-  "COALESCE(json_extract(f.card, '$.content_type'), 'news') != 'evergreen' AND COALESCE(json_array_length(f.card, '$.facts'), 0) > 0";
 export type Cursor = Pick<ArticleCard, "published_at" | "id">;
 type PageOptions = {
   limit: number;
@@ -221,27 +220,38 @@ async function page(
   args.push(limit + 1);
   // Page logical keys first. Novelty is the same publication timeline
   // maintained by the shadow writer, restricted to still-visible members.
+  // Match the writer's ordered visible IDs even if a hidden member didn't
+  // affect the timestamp. Return one row per hit, all members per miss.
   const sql = `WITH eligible AS MATERIALIZED (
- SELECT f.id,f.published_at,coalesce('story:'||s.id,f.id) AS key,
+ SELECT s.id AS cluster_id,f.id,f.published_at,coalesce('story:'||s.id,f.id) AS key,
  m.is_syndicated_copy AS copy,m.new_fact_count AS added,s.last_new_fact_at AS last_fact,(${match}) AS hit
  FROM factual_cards f
  LEFT JOIN shadow_cluster_members m ON m.article_id=f.id
  LEFT JOIN shadow_clusters s ON s.id=m.cluster_id AND s.status='active' AND s.independent_outlet_count>=2
  WHERE ${visible}
  ), entries AS MATERIALIZED (
- SELECT key,coalesce(max(published_at) FILTER (WHERE added>0),
+ SELECT key,cluster_id,min(id) AS first_id,coalesce(max(published_at) FILTER (WHERE added>0),
    max(published_at) FILTER (WHERE published_at=last_fact),min(published_at)) AS updated,count(*) AS size
  FROM eligible GROUP BY key HAVING max(hit)
  ), batch AS (
  SELECT * FROM entries ${cursor ? "WHERE updated < ? OR (updated=? AND key>?)" : ""}
  ORDER BY updated DESC,key LIMIT ?
+ ), page_rows AS MATERIALIZED (
+ SELECT b.*,st.payload_json
+ FROM batch b
+ LEFT JOIN shadow_clusters cl ON cl.id=b.cluster_id AND cl.status='active' AND cl.story_dirty=0
+ LEFT JOIN stories st ON st.cluster_id=cl.id AND st.namespace='live' AND st.status='live'
+   AND st.cluster_ver=cl.cluster_ver AND st.updated_at=b.updated
+   AND st.visible_ids=(SELECT json_group_array(x.id ORDER BY x.published_at,x.added DESC,x.id)
+                       FROM eligible x WHERE x.key=b.key)
  )
- SELECT b.key,b.updated,e.copy,f.id,f.published_at,f.outlet,f.source_url,f.card,
+ SELECT b.key,b.updated,e.copy,b.payload_json,f.id,f.published_at,f.outlet,f.source_url,f.card,
  a.source_id,CASE WHEN b.size>1 THEN coalesce(a.description,a.excerpt,'') ELSE '' END AS summary,v.fact_vectors,v.vec_orig_title_summary,
  (SELECT count(*) FROM entries) AS total
- FROM batch b JOIN eligible e ON e.key=b.key JOIN factual_cards f ON f.id=e.id
+ FROM page_rows b JOIN eligible e ON e.key=b.key AND (b.payload_json IS NULL OR e.id=b.first_id)
+ JOIN factual_cards f ON f.id=e.id
  JOIN articles a ON a.id=f.id
- LEFT JOIN shadow_card_vectors v ON b.size>1 AND v.article_id=f.id
+ LEFT JOIN shadow_card_vectors v ON b.payload_json IS NULL AND b.size>1 AND v.article_id=f.id
  ORDER BY b.updated DESC,b.key,e.published_at,e.added DESC,e.id`;
   const rows = await db
     .prepare(sql)
@@ -249,6 +259,7 @@ async function page(
     .all<
       Row & {
         key: string;
+        payload_json: string | null;
         updated: number;
         copy: number;
         source_id: string;
@@ -258,8 +269,19 @@ async function page(
         total: number;
       }
     >();
-  const entries = new Map<string, { updated: number; members: Member[] }>();
+  const entries = new Map<
+    string,
+    { updated: number; members: Member[]; cached?: ArticleCard | Story }
+  >();
   for (const row of rows.results) {
+    if (row.payload_json !== null) {
+      entries.set(row.key, {
+        updated: row.updated,
+        members: [],
+        cached: JSON.parse(row.payload_json),
+      });
+      continue;
+    }
     if (!entries.has(row.key))
       entries.set(row.key, { updated: row.updated, members: [] });
     entries.get(row.key)!.members.push({
@@ -273,12 +295,13 @@ async function page(
   }
   const cards: (ArticleCard | Story)[] = [];
   let last: Cursor | undefined;
-  for (const [id, { members, updated }] of entries) {
+  for (const [id, { members, updated, cached }] of entries) {
     if (cards.length === limit) break;
     cards.push(
-      members.length === 1
-        ? members[0].note
-        : assemble(id.slice(6), members, updated),
+      cached ??
+        (members.length === 1
+          ? members[0].note
+          : assemble(id.slice(6), members, updated)),
     );
     last = { id, published_at: updated };
   }

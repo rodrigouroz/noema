@@ -1,6 +1,9 @@
+import { shadowCluster } from "../src/shadow-cluster/runner";
+import * as stories from "../src/pipeline/stages/stories";
+import { cardStore } from "../src/cards/store";
 import { readFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { upgradeSchema } from "./migrations";
 import {
   AI_RATE_LIMIT_WINDOW_MS,
@@ -1579,5 +1582,147 @@ describe("namespace flip guard and stage registry", () => {
     const registry = createStageRegistry([def]);
     expect(registry.get("story_materialize")).toBe(def);
     expect(() => createStageRegistry([def, def])).toThrow(/Duplicate stage/);
+  });
+});
+
+describe("live story migration", () => {
+  it("respects deadlines, retries failed materialization and isolates the DLQ", async () => {
+    await seedArticleAndCard("bad", "s1", BASE_NOW, "Titular", "Hecho");
+    await DB.batch([
+      DB.prepare(`INSERT INTO shadow_clusters(id,status,lead_article_id,first_published_at,last_published_at,last_new_fact_at,rank_score,created_at,updated_at)
+        VALUES('broken','active','bad',0,0,0,1,0,0)`),
+      DB.prepare(`INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,assigned_at)
+        VALUES('bad','broken','singleton',0)`),
+    ]);
+    await stories.drainStoryMaterialization(DB, { deadlineMs: Date.now() - 1 });
+    expect(
+      await DB.prepare("SELECT count(*) AS n FROM stage_jobs").first("n"),
+    ).toBe(0);
+    await DB.prepare(
+      `CREATE TRIGGER reject_snapshot BEFORE INSERT ON stories
+      BEGIN SELECT RAISE(ABORT, 'snapshot failure'); END`,
+    ).run();
+    try {
+      for (const elapsed of [0, 1, 60_000, 180_000, 500_000]) {
+        await stories.drainStoryMaterialization(DB, {
+          nowMs: BASE_NOW + elapsed,
+        });
+        if (elapsed === 1) {
+          expect(
+            await DB.prepare("SELECT attempts,status FROM stage_jobs").first(),
+          ).toEqual({ attempts: 1, status: "pending" });
+        }
+      }
+      expect((await pipelineMetrics(DB)).stories).toEqual({
+        pending_jobs: 0,
+        dirty_clusters: 1,
+        materialized_live: 0,
+        dlq_jobs: 1,
+      });
+    } finally {
+      await DB.prepare("DROP TRIGGER reject_snapshot").run();
+    }
+  });
+
+  it("versions shadow assignments and catches up dirty revisions on idle ticks", async () => {
+    const now = Date.now();
+    const env = { DB, AI: {} as Ai };
+    const state = () =>
+      DB.prepare(
+        "SELECT cluster_ver, story_dirty, card_count FROM shadow_clusters",
+      ).first();
+    const seed = (id: string, source: string, at: number) =>
+      seedArticleAndCard(
+        id,
+        source,
+        at,
+        "El Congreso aprobó el presupuesto",
+        "El Congreso aprobó el presupuesto nacional.",
+      );
+    await seed("first", "s1", now - 2000);
+    expect(await shadowCluster(env)).toMatchObject({ assigned: 1 });
+    expect(await state()).toEqual({
+      cluster_ver: 1,
+      story_dirty: 0,
+      card_count: 1,
+    });
+    await seed("second", "s2", now - 1000);
+    // Simulate running out of time after the guarded assignment batch.
+    vi.spyOn(stories, "drainStoryMaterialization").mockResolvedValueOnce(
+      undefined,
+    );
+    expect(await shadowCluster(env)).toMatchObject({ assigned: 1 });
+    expect(await state()).toEqual({
+      cluster_ver: 2,
+      story_dirty: 1,
+      card_count: 2,
+    });
+    await shadowCluster(env);
+    expect(await state()).toEqual({
+      cluster_ver: 2,
+      story_dirty: 0,
+      card_count: 2,
+    });
+    expect(
+      (
+        await DB.prepare(
+          "SELECT input_revision,status FROM stage_jobs ORDER BY input_revision",
+        ).all()
+      ).results,
+    ).toEqual([
+      { input_revision: "1", status: "done" },
+      { input_revision: "2", status: "done" },
+    ]);
+  });
+
+  it("backfills multi-outlet stories first and fences page hits by revision, timestamp and visible members", async () => {
+    await seedArticleAndCard("one", "s1", BASE_NOW - 1, "Primero", "Hecho uno");
+    await seedArticleAndCard("two", "s2", BASE_NOW, "Segundo", "Hecho dos");
+    await seedArticleAndCard("three", "s1", BASE_NOW + 1, "Otro", "Hecho tres");
+    await DB.batch([
+      DB.prepare(
+        `INSERT INTO shadow_clusters(id,status,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at)
+        VALUES('pair','active','one',0,?,?,2,2,1,0,0),('solo','active','three',0,?,?,1,1,1,0,0)`,
+      ).bind(BASE_NOW, BASE_NOW, BASE_NOW + 1, BASE_NOW + 1),
+      DB.prepare(`INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,new_fact_count,assigned_at)
+        VALUES ('one','pair','singleton',1,0),('two','pair','event',1,0),('three','solo','singleton',1,0)`),
+    ]);
+    const page = () =>
+      cardStore(DB).page({ limit: 1, category: "Economía", q: "primero" });
+    const baseline = await page();
+    expect(baseline.cards[0]).toMatchObject({ kind: "story" });
+    await stories.drainStoryMaterialization(DB, { limit: 1 });
+    expect(await readMaterializedStory(DB, "live", "pair")).toBeTruthy();
+    expect(await page()).toEqual(baseline);
+    expect((await pipelineMetrics(DB)).stories).toEqual({
+      pending_jobs: 0,
+      dirty_clusters: 1,
+      materialized_live: 1,
+      dlq_jobs: 0,
+    });
+    await DB.prepare("DELETE FROM shadow_card_vectors").run();
+    // The snapshot retains vector-backed corroboration after vector retention.
+    expect(await page()).toEqual(baseline);
+    await DB.prepare("UPDATE shadow_clusters SET story_dirty=1").run();
+    const fallback = await page();
+    expect(fallback.cards[0]).toMatchObject({ kind: "story", confirmed: [] });
+    expect(fallback).not.toEqual(baseline);
+    await DB.prepare(
+      "UPDATE shadow_clusters SET story_dirty=0,cluster_ver=1 WHERE id='pair'",
+    ).run();
+    expect(await page()).toEqual(fallback);
+    await DB.prepare(
+      "UPDATE stories SET cluster_ver=1, updated_at=updated_at-1",
+    ).run();
+    expect(await page()).toEqual(fallback);
+    await DB.prepare("UPDATE stories SET updated_at=updated_at+1").run();
+    await DB.prepare(
+      "UPDATE article_cards SET card=json_set(card,'$.facts',json('[]')) WHERE article_id='one'",
+    ).run();
+    const filtered = await cardStore(DB).page({ limit: 1, q: "segundo" });
+    expect(filtered.cards[0]).toMatchObject({ id: "two" });
+    expect(
+      JSON.parse((await readStorySnapshot(DB, "live", "pair"))!.payloadJson),
+    ).toEqual(filtered.cards[0]);
   });
 });

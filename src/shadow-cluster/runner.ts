@@ -1,3 +1,5 @@
+import { drainStoryMaterialization } from "../pipeline/stages/stories";
+import { STORY_MATERIALIZE_STAGE } from "../pipeline/story-writer";
 import { logStage } from "../pipeline/metrics";
 import {
   buildAiCapacityClause,
@@ -580,7 +582,8 @@ async function refreshStaleClusterRanks(
   const stmts = staleRows.map((cl) =>
     lease.sql(
       `UPDATE shadow_clusters
-       SET rank_score = ?, updated_at = ?
+       SET cluster_ver = cluster_ver + 1, story_dirty = 1,
+           rank_score = ?, updated_at = ?
        WHERE id = ? AND status = 'active'`,
       computeRankScore(cl.independent_outlet_count, cl.last_new_fact_at, nowMs),
       nowMs,
@@ -618,6 +621,19 @@ export async function hasRemainingLegacySingletons(
     )
     .first();
   return row !== null;
+}
+
+// Physical deletion retires the snapshot and its jobs in the same lease
+// batch. A recreated deterministic cluster ID must be able to start at v1.
+function retireStories(lease: ReturnType<typeof pipelineLease>, ids: string[]) {
+  const placeholders = ids.map(() => "?").join(",");
+  return [
+    lease.sql(`UPDATE shadow_clusters SET cluster_ver=cluster_ver+1, story_dirty=1
+               WHERE id IN (${placeholders})`, ...ids),
+    lease.sql(`DELETE FROM stories WHERE namespace='live' AND cluster_id IN (${placeholders})`, ...ids),
+    lease.sql(`DELETE FROM stage_jobs WHERE namespace='live' AND stage=? AND subject_id IN (${placeholders})`,
+      STORY_MATERIALIZE_STAGE, ...ids),
+  ];
 }
 
 /**
@@ -658,6 +674,7 @@ export async function cleanupLegacySingletons(
     const cPlaceholders = clusterIds.map(() => "?").join(",");
     const aPlaceholders = articleIds.map(() => "?").join(",");
     const res = await lease.write([
+      ...retireStories(lease, clusterIds),
       lease.sql(
         `DELETE FROM shadow_cluster_members
          WHERE cluster_id IN (${cPlaceholders})`,
@@ -677,7 +694,7 @@ export async function cleanupLegacySingletons(
         ...articleIds,
       ),
     ]);
-    cleaned += res[1]?.meta.changes ?? 0;
+    cleaned += res.at(-2)?.meta.changes ?? 0;
   }
 
   return cleaned;
@@ -733,6 +750,7 @@ export async function cleanupOutOfWindowSingletons(
     const cPlaceholders = clusterIds.map(() => "?").join(",");
     const aPlaceholders = articleIds.map(() => "?").join(",");
     const res = await lease.write([
+      ...retireStories(lease, clusterIds),
       lease.sql(
         `DELETE FROM shadow_cluster_members
          WHERE cluster_id IN (${cPlaceholders})`,
@@ -752,7 +770,7 @@ export async function cleanupOutOfWindowSingletons(
         ...articleIds,
       ),
     ]);
-    cleaned += res[1]?.meta.changes ?? 0;
+    cleaned += res.at(-2)?.meta.changes ?? 0;
   }
 
   return cleaned;
@@ -837,10 +855,12 @@ export async function runRetentionCleanup(
       const chunk = ids.slice(i, i + MAX_RETENTION_ID_CHUNK);
       const placeholders = chunk.map(() => "?").join(",");
       const clusterRes = await lease.write([
+        ...retireStories(lease, chunk),
         // Clear any self-referencing merged_into pointers before deleting target clusters.
         lease.sql(
           `UPDATE shadow_clusters
-           SET merged_into = NULL
+           SET cluster_ver = cluster_ver + 1, story_dirty = 1,
+               merged_into = NULL
            WHERE merged_into IN (${placeholders})`,
           ...chunk,
         ),
@@ -855,8 +875,8 @@ export async function runRetentionCleanup(
           ...chunk,
         ),
       ]);
-      // Count deleted members + deleted clusters (skip the merged_into UPDATE count at index 0).
-      deleted += (clusterRes[1]?.meta.changes ?? 0) + (clusterRes[2]?.meta.changes ?? 0);
+      // Count deleted members + deleted clusters.
+      deleted += (clusterRes.at(-2)?.meta.changes ?? 0) + (clusterRes.at(-1)?.meta.changes ?? 0);
     }
   }
 
@@ -1326,8 +1346,8 @@ export async function shadowCluster(
                  id, status, merged_into, lead_article_id,
                  first_published_at, last_published_at, last_new_fact_at,
                  card_count, independent_outlet_count, rank_score,
-                 created_at, updated_at
-               ) VALUES (?, 'active', NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                 created_at, updated_at, cluster_ver, story_dirty
+               ) VALUES (?, 'active', NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1)`,
               clusterId,
               metrics.lead_article_id,
               metrics.first_published_at,
@@ -1344,7 +1364,8 @@ export async function shadowCluster(
           pendingAssignStmts.push(
             lease.sql(
               `UPDATE shadow_clusters
-               SET lead_article_id = ?,
+               SET cluster_ver = cluster_ver + 1, story_dirty = 1,
+                   lead_article_id = ?,
                    first_published_at = ?,
                    last_published_at = ?,
                    last_new_fact_at = ?,
@@ -1715,7 +1736,8 @@ export async function shadowCluster(
             ),
             lease.sql(
               `UPDATE shadow_clusters
-               SET status = 'merged',
+               SET cluster_ver = cluster_ver + 1, story_dirty = 1,
+                   status = 'merged',
                    merged_into = ?,
                    card_count = 0,
                    independent_outlet_count = 0,
@@ -1728,7 +1750,8 @@ export async function shadowCluster(
             ),
             lease.sql(
               `UPDATE shadow_clusters
-               SET lead_article_id = ?,
+               SET cluster_ver = cluster_ver + 1, story_dirty = 1,
+                   lead_article_id = ?,
                    first_published_at = ?,
                    last_published_at = ?,
                    last_new_fact_at = ?,
@@ -1823,6 +1846,11 @@ export async function shadowCluster(
     return summary;
   } finally {
     await lease.release();
+    try {
+      await drainStoryMaterialization(env.DB, { deadlineMs: deadline - 3000 });
+    } catch (error) {
+      console.warn("Story drain failed", error);
+    }
     await logStage(env.DB, "shadow", options.nowMs);
   }
 }
