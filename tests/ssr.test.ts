@@ -23,7 +23,7 @@ const card: ArticleCard = {
 };
 
 const page = vi.fn(
-  async ({ limit, category }: { limit: number; category: string }) => ({
+  async ({ limit }: { limit: number; categories: string[] }) => ({
     cards: Array.from({ length: limit }, (_, i) => ({
       ...card,
       id: String(i),
@@ -35,7 +35,7 @@ const page = vi.fn(
 vi.mock("../src/cards/store", () => ({
   cardStore: () => ({
     page,
-    categoryCounts: async () => [{ category: "Economía", count: 13 }],
+    categories: async () => ["Economía"],
   }),
 }));
 function get(path: string, headers: Record<string, string> = {}) {
@@ -54,10 +54,14 @@ it("serves searchable page one with inline reader styles and a short edge lifeti
   expect(response.headers.get("Content-Type")).toContain("text/html");
   const html = await response.text();
   expect(page).toHaveBeenCalledWith(
-    expect.objectContaining({ limit: 12, category: "Economía", q: "economia" }),
+    expect.objectContaining({
+      limit: 12,
+      categories: ["Economía"],
+      q: "economia",
+    }),
   );
   expect(html.match(/<article>/g)).toHaveLength(12);
-  expect(html).toContain("<option selected>Economía</option>");
+  expect(html).toContain('aria-pressed="true">Economía</button>');
   expect(html).toContain('method="get" action="/"');
   expect(html).toContain(
     "<style>" + readFileSync("client/phase1/reader.css", "utf8") + "</style>",
@@ -80,7 +84,7 @@ it("escapes input, story text and URLs and marks only editorial text", async () 
   const { html: story } = renderFeed({
     cards: [card],
     q: "economia",
-    category: "",
+    selected: [],
     total: 1,
     next: "",
   });
@@ -96,7 +100,7 @@ it("escapes input, story text and URLs and marks only editorial text", async () 
     renderFeed({
       cards: [{ ...card, source_url: "javascript:alert(1)" }],
       q: "",
-      category: "",
+      selected: [],
       total: 1,
       next: "",
     }).html,
@@ -125,23 +129,34 @@ it("negotiates fragments without changing JSON or repeating the previous day", a
   expect(await next.text()).toBe(first.match(/<article>.*<\/article>/s)![0]);
 });
 
-it("uses Buenos Aires publication days, category and search singulars in the footer", () => {
+it("uses selected period, category and search singulars in the footer", () => {
   const end = (cards: ArticleCard[], q = "", category = "") =>
-    renderFeed({ cards, q, category, total: cards.length, next: "" }).html;
+    renderFeed({
+      cards,
+      q,
+      selected: category ? [category] : [],
+      total: cards.length,
+      next: "",
+    }).html;
   const today = { ...card, published_at: Date.now() };
-  expect(end([today])).toContain("Llegaste al final · 1 noticia de hoy");
-  expect(end([card])).toContain(
-    "Llegaste al final · 1 noticia del 1 de febrero",
-  );
+  expect(
+    renderFeed({
+      cards: [today],
+      total: 1,
+      next: "",
+      selected: [],
+      q: "",
+      periodo: "hoy",
+    }).html,
+  ).toContain("Llegaste al final · 1 noticia de hoy");
+  expect(end([card])).toContain("Llegaste al final · 1 noticia</p>");
   expect(
     end(
       [{ ...card, published_at: card.published_at + 86400000 }, card],
       "",
       "Economía",
     ),
-  ).toContain(
-    "Llegaste al final · 2 noticias de Economía de los últimos 2 días",
-  );
+  ).toContain("Llegaste al final · 2 noticias de Economía</p>");
   expect(end([card], "empleo")).toContain(
     "No hay más resultados · 1 noticia</p>",
   );
@@ -172,25 +187,20 @@ it.each(["/", "/?categoria=economia&q=economia"])(
   },
 );
 
-it("clamps X-Day-Count and X-Loaded-Count to non-negative integers", () => {
-  const renderWith = (dayCount: string, loadedCount: string) =>
+it("clamps X-Loaded-Count to non-negative integers", () => {
+  const renderWith = (loadedCount: string) =>
     renderFeed(
-      { cards: [card], q: "", category: "", total: 1, next: "" },
+      { cards: [card], q: "", selected: [], total: 1, next: "" },
       new Headers({
         "X-Last-Day": "2026-02-01",
-        "X-Day-Count": dayCount,
         "X-Loaded-Count": loadedCount,
       }),
     ).html;
 
   for (const bad of ["-3", "NaN", "Infinity", "-Infinity", "", "   ", "abc"]) {
-    expect(renderWith(bad, bad)).toContain(
-      "Llegaste al final · 1 noticia del 1 de febrero",
-    );
+    expect(renderWith(bad)).toContain("Llegaste al final · 1 noticia</p>");
   }
-  expect(renderWith("2.9", "4.8")).toContain(
-    "Llegaste al final · 5 noticias de los últimos 2 días",
-  );
+  expect(renderWith("4.8")).toContain("Llegaste al final · 5 noticias</p>");
 });
 
 it.each([

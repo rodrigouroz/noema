@@ -1687,12 +1687,28 @@ describe("live story migration", () => {
       DB.prepare(`INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,new_fact_count,assigned_at)
         VALUES ('one','pair','singleton',1,0),('two','pair','event',1,0),('three','solo','singleton',1,0)`),
     ]);
-    const page = () =>
-      cardStore(DB).page({ limit: 1, category: "Economía", q: "primero" });
+    // The searchable member is older and has a different category from the primary.
+    await DB.prepare(
+      "UPDATE article_cards SET card=json_set(card,'$.category','Política') WHERE article_id='one'",
+    ).run();
+    const page = (category = "Economía") =>
+      cardStore(DB).page({ limit: 1, categories: [category], q: "primero" });
+    expect((await page("Política")).total).toBe(0);
     const baseline = await page();
     expect(baseline.cards[0]).toMatchObject({ kind: "story" });
     await stories.drainStoryMaterialization(DB, { limit: 1 });
     expect(await readMaterializedStory(DB, "live", "pair")).toBeTruthy();
+    expect((await page("Política")).total).toBe(0);
+    // Only the primary timestamp lies inside this rolling window.
+    const clock = vi.spyOn(Date, "now").mockReturnValue(BASE_NOW + 6 * 3600000);
+    try {
+      const recent = await cardStore(DB).page({
+        limit: 1, categories: ["Economía"], periodo: "6h", q: "primero",
+      });
+      expect(recent.cards).toEqual(baseline.cards);
+    } finally {
+      clock.mockRestore();
+    }
     expect(await page()).toEqual(baseline);
     expect((await pipelineMetrics(DB)).stories).toEqual({
       pending_jobs: 0,

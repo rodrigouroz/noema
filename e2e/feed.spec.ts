@@ -19,7 +19,7 @@ async function scrollToBottomAndWait(page: Page) {
 }
 
 test.describe("Noema reader E2E", () => {
-  test("first load shows header, tools, category selector, and initial batch of 12 cards", async ({
+  test("first load shows header, tools, category chips, and initial batch of 12 cards", async ({
     page,
   }) => {
     await page.goto("/");
@@ -37,10 +37,10 @@ test.describe("Noema reader E2E", () => {
     });
     await expect(searchInput).toBeVisible();
 
-    const categorySelect = page.getByRole("combobox", { name: "Categoría" });
-    await expect(categorySelect).toBeVisible();
-    await expect(categorySelect.locator("option")).toHaveText([
-      "Todas las categorías",
+    await page.getByRole("button", { name: "Filtros" }).click();
+    const economy = page.getByRole("button", { name: "Economía", exact: true });
+    await expect(economy).toBeVisible();
+    await expect(page.locator(".chip")).toHaveText([
       "Economía",
       "Internacionales",
       "Política",
@@ -69,9 +69,7 @@ test.describe("Noema reader E2E", () => {
     expect(new Set(headlines).size).toBe(TOTAL_VISIBLE);
 
     await expect(
-      page.getByText(
-        `Llegaste al final · ${TOTAL_VISIBLE} noticias de los últimos 4 días`,
-      ),
+      page.getByText(`Llegaste al final · ${TOTAL_VISIBLE} noticias`),
     ).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Volver arriba", exact: true }),
@@ -306,7 +304,8 @@ test.describe("Noema reader E2E", () => {
     await page.goto("/");
     await expect(articles(page)).toHaveCount(FIRST_PAGE);
 
-    const categorySelect = page.getByRole("combobox", { name: "Categoría" });
+    await page.getByRole("button", { name: "Filtros" }).click();
+    const economy = page.getByRole("button", { name: "Economía", exact: true });
     const searchInput = page.getByRole("searchbox", {
       name: "Buscar en las noticias",
     });
@@ -317,7 +316,7 @@ test.describe("Noema reader E2E", () => {
     await expect(articles(page)).toHaveCount(3);
 
     // Narrowing by category reduces 3 -> 1 and matches exact headline + category
-    await categorySelect.selectOption("Economía");
+    await economy.click();
     await expect(
       page.getByText(/1 resultado para “cordoba” en Economía/),
     ).toBeVisible();
@@ -336,9 +335,7 @@ test.describe("Noema reader E2E", () => {
     await searchInput.fill("");
     await expect(articles(page)).toHaveCount(7);
     await expect(
-      page.getByText(
-        "Llegaste al final · 7 noticias de Economía de los últimos 4 días",
-      ),
+      page.getByText("Llegaste al final · 7 noticias de Economía"),
     ).toBeVisible();
 
     const economyCount = await articles(page).count();
@@ -355,26 +352,33 @@ test.describe("Noema reader E2E", () => {
     await page.goto("/");
     await expect(articles(page)).toHaveCount(FIRST_PAGE);
 
-    const categorySelect = page.getByRole("combobox", { name: "Categoría" });
+    await page.getByRole("button", { name: "Filtros" }).click();
+    const economy = page.getByRole("button", { name: "Economía", exact: true });
     const searchInput = page.getByRole("searchbox", {
       name: "Buscar en las noticias",
     });
 
-    await categorySelect.selectOption("Economía");
+    await economy.click();
     await searchInput.fill("cordoba");
 
-    await expect(page).toHaveURL(/categoria=Econom%C3%ADa/);
+    await expect(page).toHaveURL(/cat=economia/);
     await expect(page).toHaveURL(/q=cordoba/);
     await expect(articles(page)).toHaveCount(1);
 
     await page.reload();
-    await expect(categorySelect).toHaveValue("Economía");
+    await expect(page.locator(".filters-toggle")).toHaveAccessibleName(
+      "Filtros, 1 activo: Economía",
+    );
+    await expect(page).toHaveURL(/cat=economia/);
     await expect(searchInput).toHaveValue("cordoba");
     await expect(articles(page)).toHaveCount(1);
 
     // Unaccented category in URL resolves to accented category
     await page.goto("/?categoria=economia&q=inflacion");
-    await expect(categorySelect).toHaveValue("Economía");
+    await expect(page.locator(".filters-toggle")).toHaveAccessibleName(
+      "Filtros, 1 activo: Economía",
+    );
+    await expect(page).toHaveURL(/cat=economia/);
     await expect(searchInput).toHaveValue("inflacion");
     await expect(articles(page)).toHaveCount(3);
   });
@@ -394,7 +398,7 @@ test.describe("Noema reader E2E", () => {
       page.getByRole("button", { name: /en todas las categorías/i }),
     ).toHaveCount(0);
     await expect(
-      page.getByRole("button", { name: "Ver todas las noticias" }),
+      page.getByRole("button", { name: "Limpiar búsqueda y filtros" }),
     ).toBeVisible();
 
     // 0 results in Política, 3 results globally in Economía
@@ -407,17 +411,19 @@ test.describe("Noema reader E2E", () => {
     ).toBeVisible();
     await page
       .getByRole("button", {
-        name: "Buscar “inflacion” en todas las categorías",
+        name: "Buscar en todas las categorías (3)",
       })
       .click();
 
     await expect(page).toHaveURL(/q=inflacion/);
-    await expect(page).not.toHaveURL(/categoria=/);
+    await expect(page).not.toHaveURL(/cat=/);
     await expect(articles(page)).toHaveCount(3);
 
-    // Now test "Ver todas las noticias" from a scoped empty state
+    // Now test "Limpiar búsqueda y filtros" from a scoped empty state
     await page.goto("/?categoria=Pol%C3%ADtica&q=inflacion");
-    await page.getByRole("button", { name: "Ver todas las noticias" }).click();
+    await page
+      .getByRole("button", { name: "Limpiar búsqueda y filtros" })
+      .click();
     await expect(page).toHaveURL(/\/$/);
     await expect(articles(page)).toHaveCount(FIRST_PAGE);
   });
@@ -453,7 +459,8 @@ test.describe("Noema reader E2E", () => {
         outlet: "Clarín",
       },
       {
-        headline: "La inflación mensual registró una desaceleración en noviembre",
+        headline:
+          "La inflación mensual registró una desaceleración en noviembre",
         href: "https://example.org/e2e/02",
         outlet: "La Nación",
       },
@@ -520,59 +527,43 @@ test.describe("Noema reader E2E", () => {
     ).toBeVisible();
   });
 
-  test("responsive viewports avoid horizontal overflow and stack category select at 320px", async ({
-    page,
-  }) => {
-    // 320px: category select stacks below tagline/subtitle, no horizontal overflow
-    await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto("/");
-    await expect(articles(page)).toHaveCount(FIRST_PAGE);
-
-    const overflow320 = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth,
-    );
-    expect(overflow320).toBe(false);
-
-    const taglineBox = await page
-      .getByText("Noticias agrupadas por historia. Resúmenes con IA.")
-      .boundingBox();
-    const selectBox = await page
-      .getByRole("combobox", { name: "Categoría" })
-      .boundingBox();
-    expect(taglineBox).not.toBeNull();
-    expect(selectBox).not.toBeNull();
-    expect(selectBox!.y).toBeGreaterThanOrEqual(
-      taglineBox!.y + taglineBox!.height - 1,
-    );
-
-    // 390px: mobile, no horizontal overflow
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
-    await expect(articles(page)).toHaveCount(FIRST_PAGE);
-    const overflow390 = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth,
-    );
-    expect(overflow390).toBe(false);
-
-    // 1280px: desktop, no horizontal overflow, controls fit on a single row
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto("/");
-    await expect(articles(page)).toHaveCount(FIRST_PAGE);
-    const overflow1280 = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth,
-    );
-    expect(overflow1280).toBe(false);
-
-    const searchBox = await page
-      .getByRole("searchbox", { name: "Buscar en las noticias" })
-      .boundingBox();
-    const desktopSelectBox = await page
-      .getByRole("combobox", { name: "Categoría" })
-      .boundingBox();
-    expect(searchBox).not.toBeNull();
-    expect(desktopSelectBox).not.toBeNull();
-    expect(Math.abs(searchBox!.y - desktopSelectBox!.y)).toBeLessThan(8);
-  });
+  for (const width of [320, 390, 1280])
+    test(`responsive filters at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(
+        "/?cat=economia,internacionales,politica,sociedad&periodo=6h",
+      );
+      const search = page.getByRole("searchbox", {
+        name: "Buscar en las noticias",
+      });
+      await expect(search).toHaveAttribute(
+        "placeholder",
+        width < 360 ? "Buscar…" : "Buscar en las noticias",
+      );
+      const toggle = page.locator(".filters-toggle");
+      expect((await search.boundingBox())!.y).toBe(
+        (await toggle.boundingBox())!.y,
+      );
+      await expect(page.locator(".fa-period")).toHaveText("· 6 horas");
+      await expect(page.locator(".filters-active-text")).toHaveAttribute(
+        "title",
+        "Economía, Internacionales, Política y Sociedad · las últimas 6 horas",
+      );
+      for (const open of [false, true]) {
+        if (open) await toggle.click();
+        await expect(toggle).toHaveAttribute("aria-expanded", String(open));
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth - innerWidth,
+          ),
+        ).toBe(0);
+      }
+      expect(
+        await page
+          .locator(".chip,.seg button")
+          .evaluateAll((els) => els.every((el) => el.clientHeight + 2 >= 44)),
+      ).toBe(true);
+    });
 
   test("basic accessibility: polite aria-live region and accessible control labels", async ({
     page,
@@ -587,15 +578,13 @@ test.describe("Noema reader E2E", () => {
     await expect(
       page.getByRole("searchbox", { name: "Buscar en las noticias" }),
     ).toBeVisible();
-    await expect(
-      page.getByRole("combobox", { name: "Categoría" }),
-    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Filtros" })).toBeVisible();
     await expect(page.getByLabel("Búsqueda y filtros")).toBeVisible();
 
     const searchInput = page.getByRole("searchbox", {
       name: "Buscar en las noticias",
     });
     await searchInput.fill("cordoba");
-    await expect(live).toContainText("3 resultados para cordoba");
+    await expect(live).toContainText("3 noticias para cordoba");
   });
 });

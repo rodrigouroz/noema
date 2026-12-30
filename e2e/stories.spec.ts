@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test("story disclosure, visit and member-only search/category", async ({
+test("story disclosure, visit and member-only search with primary category", async ({
   page,
 }) => {
-  await page.goto("/?q=genomica&categoria=Internacionales");
+  await page.goto("/?q=genomica&cat=internacionales");
+  await expect(page.getByRole("article")).toHaveCount(0);
+  await page.goto("/?q=genomica&cat=sociedad");
   const story = page.locator('[data-story="lab"]');
   await expect(page.getByRole("article")).toHaveCount(1);
   await expect(story.locator("h3")).toContainText("biotecnología");

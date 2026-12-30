@@ -2,14 +2,18 @@ import type { Fact, Story } from "./story";
 import { escapeUTF8 as escape } from "entities";
 import css from "../../client/phase1/reader.css";
 import { zone as timeZone, type ArticleCard } from "./card";
-import { fold, searchTerms } from "./search";
+import {
+  fold,
+  searchTerms,
+  names,
+  filterLabels,
+  news,
+  periods,
+  periodText,
+  type Period,
+} from "./search";
 
 const date = new Intl.DateTimeFormat("es-AR", { timeZone, dateStyle: "full" });
-const shortDate = new Intl.DateTimeFormat("es-AR", {
-  timeZone,
-  day: "numeric",
-  month: "long",
-});
 const dayKeyFmt = new Intl.DateTimeFormat("en-CA", {
   timeZone,
   year: "numeric",
@@ -158,39 +162,94 @@ function grouped(s: Story, terms: string[]) {
  </div></article>`;
 }
 
-function endText(
-  n: number,
-  days: number,
-  last: number,
-  searching: boolean,
-  category: string,
-) {
-  const count = `${n} ${n === 1 ? "noticia" : "noticias"}`;
-  if (searching) return `No hay más resultados · ${count}`;
-  const period =
-    days > 1
-      ? `de los últimos ${days} días`
-      : dayKeyFmt.format(last) === dayKeyFmt.format(Date.now())
-        ? "de hoy"
-        : "del " + shortDate.format(last);
-  return `Llegaste al final · ${count}${category ? " de " + category : ""} ${period}`;
-}
+function empty({
+  q,
+  selected,
+  periodo = "todo",
+  archive,
+  allCats,
+  today,
+}: Page) {
+  const category = names(selected);
+  if (!q && !category && periodo === "todo")
+    return '<div class="empty"><p>Todavía no hay noticias.</p></div>';
+  const when = periodText(periodo);
+  let title: string;
+  const actions: string[] = [];
+  function action(
+    label: string,
+    cats: string[],
+    p: Period,
+    query = q,
+    primary = false,
+  ) {
+    const fields = [
+      ["cat", cats.map(fold).join(",")],
+      ["periodo", p === "todo" ? "" : p],
+      ["q", query],
+    ];
+    actions.push(
+      `<form action="/" method="get">${fields.map(([k, v]) => (v ? `<input type="hidden" name="${k}" value="${escape(v)}">` : "")).join("")}<button${primary ? ' class="primary"' : ""}>${escape(label)}</button></form>`,
+    );
+  }
+  if (q)
+    title = `No encontramos noticias para “${q}”${category ? " en " + category : ""}${when ? " de " + when : ""}`;
+  else if (category)
+    title = `No hay noticias de ${category} ${periodo === "6h" ? "en " + when : when || "en el archivo"}`;
+  else title = "No hay noticias " + (periodo === "6h" ? "en " : "de ") + when;
 
-function empty(query: string, category: string) {
-  if (!query)
-    return '<div class="empty"><p role="status">Todavía no hay noticias.</p></div>';
-  const q = escape(query);
-  return `<div class="empty"><h2>No encontramos noticias para “${q}”</h2>
-<p>${category ? "Puede que esté en otra categoría. " : ""}Revisá la ortografía o probá con una palabra más general.</p>
-<form class="empty-actions" action="/" method="get">
-${category ? `<button class="primary" name="q" value="${q}">Buscar “${q}” en todas las categorías</button>` : ""}
-<button>Ver todas las noticias</button></form></div>`;
+  if (q || category) {
+    if (when && archive)
+      action(
+        `${q ? "Buscar" : "Ver " + category} en todo el archivo (${archive.toLocaleString("es-AR")})`,
+        selected,
+        "todo",
+      );
+    if (category && allCats)
+      action(
+        `${q ? "Buscar en" : "Ver"} todas las categorías (${allCats.toLocaleString("es-AR")})`,
+        [],
+        periodo,
+      );
+    action(
+      q ? "Limpiar búsqueda y filtros" : "Limpiar filtros",
+      [],
+      "todo",
+      "",
+      !!q,
+    );
+  } else if (periodo === "6h") {
+    if (today)
+      action(
+        `Ver las de hoy (${today.toLocaleString("es-AR")})`,
+        [],
+        "hoy",
+        "",
+        true,
+      );
+  } else if (archive)
+    action(
+      `Ver todo el archivo (${archive.toLocaleString("es-AR")})`,
+      [],
+      "todo",
+      "",
+      true,
+    );
+  const hint =
+    q && actions.length === 1
+      ? "<p>Revisá la ortografía o probá con una palabra más general.</p>"
+      : "";
+  return `<div class="empty"><h2>${escape(title)}</h2>${hint}<div class="empty-actions">${actions.join("")}</div></div>`;
 }
 
 type Page = {
+  selected: string[];
+  periodo?: Period;
+  archive?: number;
+  allCats?: number;
+  today?: number;
   cards: (ArticleCard | Story)[];
   q: string;
-  category: string;
   total: number;
   next: string;
 };
@@ -202,14 +261,13 @@ function nonNegativeInt(value: string | null | undefined, fallback: number) {
   return Number.isFinite(n) && n >= 0 ? Math.floor(n) : fallback;
 }
 
-export function renderFeed(
-  { cards, q, category, total, next }: Page,
-  previous?: Headers,
-) {
+export function renderFeed(page: Page, previous?: Headers) {
+  const { cards, q, selected, total, next, periodo = "todo" } = page;
+  const category = names(selected);
   const terms = searchTerms(q);
   const searching = terms.length > 0;
   let lastDay = previous?.get("X-Last-Day") ?? "";
-  let days = nonNegativeInt(previous?.get("X-Day-Count"), lastDay ? 1 : 0);
+
   const count =
     nonNegativeInt(previous?.get("X-Loaded-Count"), 0) + cards.length;
   let html = "";
@@ -221,28 +279,21 @@ export function renderFeed(
       html += `<section><h2>${date.format(card.published_at)}</h2>`;
       opened = true;
       lastDay = day;
-      days++;
     }
     html += "kind" in card ? grouped(card, terms) : story(card, terms);
   }
   if (opened) html += "</section>";
   if (!next && cards.length) {
-    const end = endText(
-      count,
-      days,
-      cards.at(-1)!.published_at,
-      searching,
-      category,
-    );
+    const end = searching
+      ? "No hay más resultados · " + news(count, "", "todo")
+      : "Llegaste al final · " + news(count, category, periodo);
     html += `<div class="list-end"><p>${escape(end)}</p><button type="button" class="link-btn">Volver arriba</button></div>`;
   }
   if (!previous) {
     const bar = searching
-      ? `<div class="results-bar"><p><strong>${total}</strong> ${total === 1 ? "resultado" : "resultados"} para <strong>“${escape(q)}”</strong>${category ? ` en <strong>${escape(category)}</strong>` : ""}</p></div>`
+      ? `<div class="results-bar"><p><strong>${total.toLocaleString("es-AR")}</strong> ${total === 1 ? "resultado" : "resultados"} para <strong>“${escape(q)}”</strong>${category ? ` en <strong>${escape(category)}</strong>` : ""}${periodo === "todo" ? "" : " · " + periodText(periodo)}</p></div>`
       : "";
-    html = cards.length
-      ? `${bar}<div class="feed">${html}</div>`
-      : empty(searching ? q : "", category);
+    html = cards.length ? `${bar}<div class="feed">${html}</div>` : empty(page);
   }
   return { html, lastDay };
 }
@@ -255,11 +306,18 @@ function skeleton(widths: string[]) {
 export function documentHtml(
   html: string,
   input: string,
-  category: string,
+  selected: string[],
+  periodo: Period,
   categories: string[],
   next: string,
   lastDay: string,
 ) {
+  const {
+    full: active,
+    count,
+    toggle,
+    short,
+  } = filterLabels(selected, periodo);
   return `<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -271,21 +329,35 @@ export function documentHtml(
 <header><h1>Noema</h1><span>Argentina · Hora local</span></header>
 <div class="tools" id="tools" tabindex="-1" aria-label="Búsqueda y filtros">
 <p class="tagline">Noticias agrupadas por historia. Resúmenes con IA.</p>
-<form id="search" class="search" role="search" method="get" action="/" autocomplete="off">
+<div class="search-row"><form id="search" class="search" role="search" method="get" action="/" autocomplete="off">
 <label class="sr-only" for="q">Buscar en las noticias</label>
 <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
 <input id="q" name="q" type="search" maxlength="100" placeholder="Buscar en las noticias" enterkeyhint="search" spellcheck="false" value="${escape(input)}">
 <button type="submit" hidden>Buscar</button>
 <button type="button" class="search-clear" aria-label="Limpiar búsqueda" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
 </form>
-<select form="search" name="categoria" aria-label="Categoría"><option value="">Todas las categorías</option>
-${categories
-  .toSorted((a, b) => a.localeCompare(b, "es"))
+<button type="button" class="filters-toggle" aria-label="${escape(toggle)}" aria-expanded="false" aria-controls="filters">Filtros<span class="filters-count"${count ? "" : " hidden"}>${count || ""}</span><svg class="filters-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div>
+<noscript>${categories.map((c) => `<label><input type="checkbox" form="search" name="cat" value="${escape(fold(c))}"${selected.includes(c) ? " checked" : ""}>${escape(c)}</label>`).join("")}
+${Object.entries(periods)
   .map(
-    (c) => `<option${c === category ? " selected" : ""}>${escape(c)}</option>`,
+    ([p, label]) =>
+      `<label><input type="radio" form="search" name="periodo" value="${p}"${p === periodo ? " checked" : ""}>${label}</label>`,
   )
-  .join("")}</select>
-<noscript><button form="search">Buscar</button></noscript></div>
+  .join("")}
+<button form="search">Buscar</button><style>#filters,.filters-toggle,.filters-active{display:none}</style></noscript></div>
+<div class="filters" id="filters" inert aria-hidden="true"><div class="filters-inner"><div class="filter-row">
+<div class="chips" role="group" aria-label="Categorías">${categories.map((c) => `<button type="button" class="chip" aria-pressed="${selected.includes(c)}">${escape(c)}</button>`).join("")}</div>
+<div class="seg" role="radiogroup" aria-label="Período">${Object.entries(
+    periods,
+  )
+    .map(
+      ([p, label]) =>
+        `<button type="button" role="radio" value="${p}" aria-checked="${p === periodo}" tabindex="${p === periodo ? 0 : -1}">${label}</button>`,
+    )
+    .join("")}</div>
+<p class="filter-summary"${active ? "" : " hidden"}><span>Filtros: ${escape(active)}</span><button type="button" class="link-btn">Limpiar filtros</button></p>
+</div></div></div>
+<div class="filters-active"${active ? "" : " hidden"}><p class="filters-active-text" title="${escape(active)}"><span class="fa-cats" aria-hidden="true">${escape(selected.join(", "))}</span> <span aria-hidden="true" class="fa-period">${short}</span><span class="sr-only">Filtros activos: ${escape(active)}</span></p><button type="button" class="link-btn" aria-label="Limpiar filtros">Limpiar</button></div>
 <div id="results" data-next="${escape(next)}" data-day="${escape(lastDay)}">${html}</div>
 <div class="sentinel" aria-hidden="true"${next ? "" : " hidden"}></div>
 <div class="more" hidden><div class="sk-list" aria-hidden="true">

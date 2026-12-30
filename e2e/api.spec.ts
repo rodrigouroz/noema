@@ -148,3 +148,105 @@ test.describe("Noema API E2E", () => {
     }
   });
 });
+
+test("category union, primary-only stories and cursor scope", async ({
+  request,
+}) => {
+  const get = (filters: string) => request.get("/api/cards?" + filters);
+  const both = await get("categories=politica,economia,unknown&limit=1");
+  expect(both.headers()["x-total-count"]).toBe("14");
+  const cursor = both.headers()["x-next-cursor"];
+  const restart = await get("categories=economia&limit=1&cursor=" + cursor);
+  expect(await restart.json()).toEqual(
+    await (await get("category=Economía&limit=1")).json(),
+  );
+  expect(restart.headers()["x-total-count"]).toBe("7");
+  for (const params of [
+    "categories=&periodo=random",
+    "categories=unknown",
+    "periodo=todo",
+  ])
+    expect((await get(params)).headers()["x-total-count"]).toBe("28");
+  for (const [cat, n] of [
+    ["sociedad", "1"],
+    ["internacionales", "0"],
+  ]) {
+    const res = await get("q=genomica&categories=" + cat);
+    expect(res.headers()["x-total-count"]).toBe(n);
+  }
+});
+
+test("rolling window and ART days count filtered entries and offer only useful exits", async ({
+  request,
+  page,
+}) => {
+  const now = Date.now();
+  const midnight =
+    Math.floor((now - 10800000) / 86400000) * 86400000 + 10800000;
+  const cleanup = () =>
+    runD1("DELETE FROM articles WHERE id LIKE 'period-test-%';");
+  const rows = [
+    ["Deportes", midnight - 86400000],
+    ["Salud", now],
+    ["Cultura", midnight - 1],
+    ["Judiciales", midnight - 86400001],
+    ["Tecnología", now - 21601000],
+    ["Internacional", now - 18000000],
+  ] as const;
+  try {
+    runD1(
+      rows
+        .map(
+          ([category, time], i) => `
+      INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at)
+      VALUES('period-test-${i}','clarin','https://example.org/p/${i}','https://example.org/p/${i}','p-${i}','PruebaRango',${time},${time});
+      INSERT INTO article_cards(article_id,version,status,card)
+      SELECT 'period-test-${i}',version,status,json_set(card,'$.category','${category}') FROM article_cards WHERE article_id='e2e-01';`,
+        )
+        .join("\n"),
+    );
+    for (const [filter, n] of [
+      ["ayer&categories=deportes,cultura,judiciales", "2"],
+      ["hoy&categories=salud,cultura", "1"],
+      ["6h&categories=salud,tecnologia,internacional", "2"],
+    ]) {
+      const res = await request.get(
+        "/api/cards?q=pruebarango&limit=1&periodo=" + filter,
+      );
+      expect(res.headers()["x-total-count"]).toBe(n);
+      expect(await res.json()).toHaveLength(1);
+    }
+    await page.goto("/?cat=deportes&periodo=6h");
+    await expect(
+      page.getByRole("heading", {
+        name: "No hay noticias de Deportes en las últimas 6 horas",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /Ver todas las categorías \([1-9]/ }),
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: "Ver Deportes en todo el archivo (1)" })
+      .click();
+    await expect(page.locator(".list-end")).toContainText(
+      "Llegaste al final · 1 noticia de Deportes",
+    );
+    await page.goto("/?cat=deportes&periodo=hoy&q=pruebarango");
+    await expect(
+      page.getByRole("button", { name: "Buscar en todo el archivo (1)" }),
+    ).toBeVisible();
+    const count = (
+      await request.get("/api/cards?periodo=hoy&q=pruebarango")
+    ).headers()["x-total-count"];
+    await page
+      .getByRole("button", {
+        name: `Buscar en todas las categorías (${count})`,
+      })
+      .click();
+    await expect(page.getByRole("article")).toHaveCount(Number(count));
+    await expect(page).toHaveURL(/periodo=hoy/);
+    await expect(page).toHaveURL(/q=pruebarango/);
+  } finally {
+    cleanup();
+  }
+});

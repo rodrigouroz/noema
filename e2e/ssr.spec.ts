@@ -17,9 +17,9 @@ test.describe("Without JavaScript", () => {
       }),
     ).toBeVisible();
     await page.getByRole("searchbox").fill("cordoba");
-    await page.getByRole("combobox").selectOption("Economía");
+    await page.getByRole("checkbox", { name: "Economía" }).check();
     await page.getByRole("button", { name: "Buscar", exact: true }).click();
-    await expect(page).toHaveURL(/q=cordoba&categoria=Econom%C3%ADa/);
+    await expect(page).toHaveURL(/q=cordoba&cat=economia/);
     await expect(page.getByRole("article")).toHaveCount(1);
     await expect(
       page.getByText("1 resultado para “cordoba” en Economía"),
