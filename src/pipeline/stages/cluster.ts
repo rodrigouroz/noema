@@ -758,13 +758,11 @@ export async function refreshStaleClusterRanks(
   if (staleRows.length === 0) return 0;
 
   const stmts: D1PreparedStatement[] = [];
-  const jobs: NewJob[] = [];
   for (const cl of staleRows) {
     stmts.push(
       lease.sql(
         `UPDATE shadow_clusters
-         SET cluster_ver = cluster_ver + 1, story_dirty = 1,
-             rank_score = ?, updated_at = ?
+         SET rank_score = ?, updated_at = ?
          WHERE id = ? AND status = 'active' AND cluster_ver = ?`,
         computeRankScore(cl.independent_outlet_count, cl.last_new_fact_at, nowMs),
         nowMs,
@@ -772,17 +770,7 @@ export async function refreshStaleClusterRanks(
         cl.cluster_ver,
       ),
     );
-    jobs.push(
-      storyJobForCluster(
-        "live",
-        cl.id,
-        cl.cluster_ver + 1,
-        cl.last_new_fact_at,
-        cl.independent_outlet_count,
-      ),
-    );
   }
-  stmts.push(...enqueueStatements(db, jobs, nowMs));
   await lease.write(stmts);
   return staleRows.length;
 }

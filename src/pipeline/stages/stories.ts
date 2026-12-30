@@ -21,6 +21,8 @@ function jobKeyFromRow(row: StageJobRow) {
   };
 }
 
+export const MAX_SUPERSEDED_SKIP_PER_RUN = 200;
+
 export const storyStage: StageDefinition = {
   stage: STORY_MATERIALIZE_STAGE,
   algoVersion: STORY_ALGO_VERSION,
@@ -126,6 +128,53 @@ export async function drainStoryMaterializationWithSummary(
     )
     .run();
   summary.seeded = seedRes.meta.changes ?? 0;
+
+  // Mark pending superseded revisions skipped in a bounded batch before claiming
+  // so older revisions never consume claim/read capacity. Never touch leased jobs.
+  if (Date.now() < deadlineMs) {
+    const skippedRes = await db
+      .prepare(
+        `UPDATE stage_jobs
+         SET status = 'skipped',
+             claim_token = NULL,
+             lease_until = 0,
+             last_error = NULL,
+             output_ref = 'superseded',
+             updated_at = ?
+         WHERE namespace = ?
+           AND stage = ?
+           AND algo_version = ?
+           AND status = 'pending'
+           AND rowid IN (
+             SELECT j.rowid
+             FROM stage_jobs j
+             JOIN ${clusters} c
+               ON ${scoped ? "c.namespace = j.namespace AND " : ""}c.id = j.subject_id
+             WHERE j.namespace = ?
+               AND j.stage = ?
+               AND j.algo_version = ?
+               AND j.status = 'pending'
+               AND (j.input_revision = '0' OR (j.input_revision GLOB '[1-9]*' AND j.input_revision NOT GLOB '*[^0-9]*'))
+               AND CAST(j.input_revision AS INTEGER) < c.cluster_ver
+             LIMIT ?
+           )`,
+      )
+      .bind(
+        timestamp,
+        namespace,
+        stage,
+        algoVersion,
+        namespace,
+        stage,
+        algoVersion,
+        MAX_SUPERSEDED_SKIP_PER_RUN,
+      )
+      .run();
+    const skippedSuperseded = skippedRes.meta.changes ?? 0;
+    if (skippedSuperseded > 0) {
+      summary.details = { skipped_superseded: skippedSuperseded };
+    }
+  }
 
   // Claim only a small group at a time so a deadline leaves little work leased.
   while (limit > 0 && Date.now() < deadlineMs) {

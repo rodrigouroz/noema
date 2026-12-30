@@ -302,3 +302,41 @@ Scope and verified properties (`Workers = {1, 2}`, `Horizon = 3`, `Window = 2`, 
 - **Non-inert migration `Cutover`**: `dual_run` allows both legacy and new workers to claim jobs; `Cutover` disables new legacy claims (`NoCutoverLegacyClaim`) while allowing already in-flight pre-cutover legacy workers to attempt late commits, fenced by the shared claim/version guardrail (`NoZombieWrite`).
 - **Namespace flip guard**: `FlipGuardSound` verifies a candidate namespace can become `active` only when `built = log`, `checked = log`, and `watermark = log` (blocking partial switches after late `ArriveLog` arrivals).
 
+## Story revision backlog (PR #27)
+
+`formal/StoryRevisionBacklog.tla` (with `formal/StoryRevisionBacklog.cfg`) complements `PipelineLedger.tla` by modeling multiple pending `story_materialize` revisions for the same cluster. `PipelineLedger.tla` tracks only the job for the current revision and resets it on mutation, so it cannot represent superseded pending revisions accumulating in `stage_jobs`.
+
+Run from the repository root with Everystate cached locally:
+
+```bash
+npx --offline everystate -workers 2 -config formal/StoryRevisionBacklog.cfg formal/StoryRevisionBacklog.tla
+```
+
+Scope (`MaxClusterVer = 4`, `MaxRankUpdates = 2`, `MaxSkipPerRun = 2`):
+
+- One story/cluster with `clusterVer`, `storyDirty`, `rankSeq` (rank-score update counter), and `jobs` keyed by integer revision (`absent | pending | leased | done | skipped`).
+- `MutateCluster` bumps `clusterVer`, sets `storyDirty = TRUE`, and enqueues a `pending` job for the new revision without deleting or overwriting older pending/leased jobs.
+- `RankRefresh` models the fixed PR #27 `refreshStaleClusterRanks` behavior: increments `rankSeq` only, without changing `clusterVer`, `storyDirty`, or `jobs`.
+- `DrainSeed` seeds a `pending` job for the current `clusterVer` when `storyDirty = TRUE` and no job exists for that revision, matching `drainStoryMaterializationWithSummary`.
+- `DrainSkipSuperseded` skips up to `MaxSkipPerRun` (modeling `MAX_SUPERSEDED_SKIP_PER_RUN = 200`) `pending` jobs with `r < clusterVer`, marking them `skipped` without touching `leased` jobs or the current revision.
+- `ClaimJob` / `CommitCurrentJob` materialize the story only when `r = clusterVer`, clearing `storyDirty` and marking that job `done`. `ClaimSkipSuperseded` models the existing claim/materialize path skipping a `leased` superseded job (`r < clusterVer`).
+- History variables `skipKind`, `skipClusterVer`, and `skipPrevState` record the skip path, `clusterVer`, and previous job status at the exact moment a job is skipped so later version bumps cannot hide a bad skip.
+
+Verified invariants and action property:
+
+- `SupersededPreClaimSkipSound`: every pre-claim skipped job had `r < skipClusterVer[r]` and `skipPrevState[r] = "pending"` (never `leased`).
+- `CurrentRevNeverPreClaimSkipped`: pre-claim skip never skips the current revision (`skipClusterVer[r] # r`).
+- `ClaimSkipSound`: every claim-path skipped job had `r < skipClusterVer[r]` and `skipPrevState[r] = "leased"`.
+- `SkipBatchBounded`: `skippedInRun <= MaxSkipPerRun`.
+- `DirtySeededHasCurrentJob`: after `DrainSeed` (and during the pre-claim skip phase), a dirty current revision always has a `pending`, `leased`, or `done` job.
+- `ServedStoryConsistent`: when `storyStatus = "live" /\ ~storyDirty /\ storyVer = clusterVer`, `storyContent = clusterVer`.
+- `RankRefreshOnlyUpdatesRank` (action property): `rankSeq' > rankSeq => clusterVer' = clusterVer /\ storyDirty' = storyDirty /\ jobs' = jobs`.
+
+Everystate 0.4.14 completed with 316,221 generated states, 99,240 distinct states, depth 20, 0 states left on queue, and 0 errors (in `<1s`).
+
+Negative controls (run in scratch copies outside the repo):
+
+- Restoring the old `RankRefresh` behavior (bumping `clusterVer`, setting `storyDirty = TRUE`, and enqueuing a pending job for `clusterVer + 1`) violated `RankRefreshOnlyUpdatesRank` at depth 2 (4 generated, 4 distinct, exit 13).
+- Changing `DrainSkipSuperseded` to allow `r <= clusterVer` (marking the current revision skipped) violated `SupersededPreClaimSkipSound` at depth 3 (19 generated, 16 distinct, exit 12).
+
+
