@@ -811,10 +811,10 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
   it("runs shadow clustering without changing HTML or /api/cards JSON by a single byte", async () => {
     const env = { DB };
     const htmlBefore = await (
-      await worker.fetch(new Request("https://noema.rodrigouroz.com/"), env)
+      await worker.fetch(new Request("https://noema.ar/"), env)
     ).text();
     const jsonBefore = await (
-      await worker.fetch(new Request("https://noema.rodrigouroz.com/api/cards"), env)
+      await worker.fetch(new Request("https://noema.ar/api/cards"), env)
     ).text();
 
     const sharedVec = Array.from(makeDeterministicVec(321));
@@ -848,10 +848,10 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
 
     // Feed HTML and JSON must be BYTE-IDENTICAL
     const htmlAfter = await (
-      await worker.fetch(new Request("https://noema.rodrigouroz.com/"), env)
+      await worker.fetch(new Request("https://noema.ar/"), env)
     ).text();
     const jsonAfter = await (
-      await worker.fetch(new Request("https://noema.rodrigouroz.com/api/cards"), env)
+      await worker.fetch(new Request("https://noema.ar/api/cards"), env)
     ).text();
     expect(htmlAfter).toBe(htmlBefore);
     expect(jsonAfter).toBe(jsonBefore);

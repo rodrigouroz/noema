@@ -804,7 +804,7 @@ describe("unified stage dispatcher and embed/cluster migration", () => {
     expect(body.byStage[STORY_MATERIALIZE_STAGE].done).toBe(1);
 
     const metricsRes = await worker.fetch(
-      new Request("https://noema.rodrigouroz.com/api/ops/metrics", {
+      new Request("https://noema.ar/api/ops/metrics", {
         headers: { Authorization: "Bearer tok" },
       }),
       { DB, REFRESH_TOKEN: "tok" },

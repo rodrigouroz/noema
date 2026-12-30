@@ -208,9 +208,23 @@ it("clamps X-Loaded-Count to non-negative integers", () => {
 });
 
 it.each([
+  ["GET", "noema.rodrigouroz.com", "/?cat=economia&periodo=hoy"],
+  ["GET", "noema.rodrigouroz.com", "/api/cards?limit=1"],
+  ["HEAD", "NOEMA.RODRIGOUROZ.COM", "/app.js?v=a%20b&v=2"],
+])("redirects %s https://%s%s permanently", async (method, host, path) => {
+  const res = await worker.fetch(new Request(`https://${host}${path}`, { method }), {
+    DB: {} as D1Database,
+  });
+  expect(res.status).toBe(301);
+  expect(res.headers.get("Location")).toBe(`https://noema.ar${path}`);
+  expect(await res.text()).toBe("");
+});
+
+it.each([
   "noema-preview.rodrigouroz.workers.dev",
   "branch-123.workers.dev",
   "noema.rodrigouroz.com.evil.example",
+  "noema.ar.evil.example",
   "localhost:8787",
 ])("blocks indexing on non-production host %s", async (host) => {
   const origin = `https://${host}`;
@@ -243,6 +257,9 @@ it.each([
   ] as const) {
     const res = await req(path, method);
     expect(res.status, `${method} ${path}`).toBe(status);
+    expect(res.headers.get("Location")).toBeNull();
+    if (path === "/" && method === "GET")
+      expect(await res.text()).not.toContain('rel="canonical"');
     expect(res.headers.get("X-Robots-Tag"), `${method} ${path}`).toBe(
       "noindex, nofollow",
     );
@@ -289,7 +306,7 @@ it("adds X-Robots-Tag to static asset responses on non-production hosts", async 
   expect(await notModified.text()).toBe("");
 });
 
-it.each(["noema.rodrigouroz.com", "NOEMA.RODRIGOUROZ.COM"])(
+it.each(["noema.ar", "NOEMA.AR"])(
   "allows crawling and serves sitemap on production host %s without X-Robots-Tag",
   async (host) => {
     const origin = `https://${host}`;
@@ -307,7 +324,7 @@ it.each(["noema.rodrigouroz.com", "NOEMA.RODRIGOUROZ.COM"])(
     expect(robotsBody).toContain("Allow: /");
     expect(robotsBody).not.toContain("Disallow: /");
     expect(robotsBody).toContain(
-      "Sitemap: https://noema.rodrigouroz.com/sitemap.xml",
+      "Sitemap: https://noema.ar/sitemap.xml",
     );
 
     const robotsHead = await req("/robots.txt", "HEAD");
@@ -329,7 +346,7 @@ it.each(["noema.rodrigouroz.com", "NOEMA.RODRIGOUROZ.COM"])(
       "http://www.sitemaps.org/schemas/sitemap/0.9",
     );
     expect(parsed.urlset.url).toEqual([
-      { loc: "https://noema.rodrigouroz.com/" },
+      { loc: "https://noema.ar/" },
     ]);
 
     const sitemapHead = await req("/sitemap.xml", "HEAD");
@@ -348,6 +365,9 @@ it.each(["noema.rodrigouroz.com", "NOEMA.RODRIGOUROZ.COM"])(
     ] as const) {
       const res = await req(path, method);
       expect(res.status, `${method} ${path}`).toBe(status);
+      expect(res.headers.get("Location")).toBeNull();
+      if (path === "/" && method === "GET")
+        expect(await res.text()).toContain('<link rel="canonical" href="https://noema.ar/">');
       expect(res.headers.get("X-Robots-Tag"), `${method} ${path}`).toBeNull();
     }
   },
@@ -355,7 +375,7 @@ it.each(["noema.rodrigouroz.com", "NOEMA.RODRIGOUROZ.COM"])(
 
 it("renders PostHog config attributes only when env vars are set", async () => {
   const unset = await (
-    await worker.fetch(new Request("https://noema.rodrigouroz.com/"), {
+    await worker.fetch(new Request("https://noema.ar/"), {
       DB: {} as D1Database,
     })
   ).text();
@@ -377,7 +397,7 @@ it("renders PostHog config attributes only when env vars are set", async () => {
   );
 
   const prod = await (
-    await worker.fetch(new Request("https://noema.rodrigouroz.com/"), {
+    await worker.fetch(new Request("https://noema.ar/"), {
       DB: {} as D1Database,
       POSTHOG_KEY: "phc_test",
       POSTHOG_HOST: "https://us.i.posthog.com",
