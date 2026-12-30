@@ -2620,4 +2620,222 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
     expect(res.merged_event).toBe(1);
     expect(memberUpdateSql.length).toBe(0);
   });
+
+  it("keeps reset cards with persisted vectors retry-eligible after exhausted assignment retries", async () => {
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM article_cards"),
+    ]);
+
+    const now = Date.now();
+    const pub = now - 2 * 3_600_000;
+    const vec = quantizeInt8(makeDeterministicVec(4242));
+    const factBlob = packFactVectors([vec], EMBEDDING_DIM);
+
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('rst-retry','clarin','https://clarin.com/rst','https://clarin.com/rst','hrst','Reset retry card','Summary',?,?)",
+      ).bind(pub, pub),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('rst-retry','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Noticia reseteada con reintentos",
+          facts: ["Hecho reseteado"],
+          entities: ["Argentina"],
+          category: "Política",
+          scope: "argentina",
+          canonical_event_date: formatPublishedDay(now),
+          date_precision: "day",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('rst-retry',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, vec, vec, vec, factBlob, pub),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc_rst_retry','active',NULL,'rst-retry',?,?,?,1,1,0,?,?)",
+      ).bind(pub, pub, pub, pub, pub),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('rst-retry','sc_rst_retry','singleton',NULL,0,'[]',0,?)",
+      ).bind(pub),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_state VALUES('rst-retry','assigned',0,0,NULL,?)",
+      ).bind(pub),
+    ]);
+
+    const lease = pipelineLease(DB, "rst-cleanup", SHADOW_LEASE_NAME);
+    expect(await lease.acquire()).toBe(true);
+    try {
+      expect(await cleanupLegacySingletons(lease, DB, Date.now() + 10_000)).toBe(1);
+    } finally {
+      await lease.release();
+    }
+
+    // Simulate 3 prior failed assignment attempts with next_retry_at now due.
+    await DB.prepare(
+      "INSERT INTO shadow_cluster_state(article_id,status,attempts,next_retry_at,last_error,updated_at) VALUES('rst-retry','failed',3,?,'simulated failure',?)",
+    )
+      .bind(now - 1_000, now - 60_000)
+      .run();
+
+    let aiCalls = 0;
+    const mockAI = {
+      run: async () => {
+        aiCalls++;
+        return { data: [] };
+      },
+    } as unknown as Ai;
+
+    // First verify that when a 4th assignment write fails, the card stays failed with
+    // capped backoff (900_000ms) instead of becoming permanently unrecoverable.
+    let failBatch = true;
+    const failAssignDB = new Proxy(DB, {
+      get(target, prop) {
+        if (prop === "batch") {
+          return async (stmts: D1PreparedStatement[]) => {
+            if (failBatch && stmts.length >= 2) {
+              failBatch = false;
+              throw new Error("Simulated transient assignment failure");
+            }
+            return target.batch(stmts);
+          };
+        }
+        const value = target[prop as keyof D1Database];
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+
+    const failRes = await shadowCluster(
+      { DB: failAssignDB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
+    );
+    expect(failRes.failed).toBe(1);
+    expect(failRes.assigned).toBe(0);
+    expect(aiCalls).toBe(0);
+
+    const afterFail = await DB.prepare(
+      "SELECT status, attempts, next_retry_at FROM shadow_cluster_state WHERE article_id='rst-retry'",
+    ).first<{ status: string; attempts: number; next_retry_at: number }>();
+    expect(afterFail).toMatchObject({
+      status: "failed",
+      attempts: 4,
+      next_retry_at: now + 900_000,
+    });
+
+    // Once backoff elapses, the card is retried and assigned using its persisted vectors.
+    const retryRes = await shadowCluster(
+      { DB, AI: mockAI },
+      {
+        nowMs: now + 900_000,
+        runConsolidation: false,
+        runRetention: false,
+        runLegacyCleanup: false,
+      },
+    );
+    expect(retryRes.assigned).toBe(1);
+    expect(aiCalls).toBe(0);
+
+    const mem = await DB.prepare(
+      "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='rst-retry'",
+    ).first<{ cluster_id: string; assigned_by: string }>();
+    expect(mem?.cluster_id.startsWith(SHADOW_CLUSTER_ID_PREFIX)).toBe(true);
+    expect(mem?.assigned_by).toBe("singleton");
+  });
+
+  it("stops at the first unembedded card when AI budget is exhausted to preserve publication order", async () => {
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM article_cards"),
+    ]);
+
+    const now = Date.now();
+    // Exhaust the rolling 60s AI budget.
+    const budgetStmts: D1PreparedStatement[] = [];
+    for (let i = 0; i < MAX_SHADOW_AI_REQUESTS_PER_MINUTE; i++) {
+      budgetStmts.push(
+        DB.prepare(
+          "INSERT INTO shadow_ai_requests(kind, created_at) VALUES('embed', ?)",
+        ).bind(now - 5_000 - i * 100),
+      );
+    }
+    await DB.batch(budgetStmts);
+
+    const vec = quantizeInt8(makeDeterministicVec(5151));
+    const factBlob = packFactVectors([vec], EMBEDDING_DIM);
+
+    // Earlier card has NO vectors; later card ALREADY has persisted vectors.
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('ord-b-early','clarin','https://clarin.com/obe','https://clarin.com/obe','hobe','Early unembedded','Res',?,?)",
+      ).bind(now - 10_000, now - 10_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('ord-b-early','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Temprana sin vector",
+          facts: ["Hecho temprano"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('ord-b-late','infobae','https://infobae.com/obl','https://infobae.com/obl','hobl','Late with vector','Res',?,?)",
+      ).bind(now - 5_000, now - 5_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('ord-b-late','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Tardia con vector",
+          facts: ["Hecho tardio"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('ord-b-late',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, vec, vec, vec, factBlob, now - 5_000),
+    ]);
+
+    let aiCalls = 0;
+    const mockAI = {
+      run: async () => {
+        aiCalls++;
+        return { data: [] };
+      },
+    } as unknown as Ai;
+
+    const res = await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
+    );
+
+    expect(aiCalls).toBe(0);
+    expect(res.embedded).toBe(0);
+    expect(res.assigned).toBe(0);
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_cluster_members WHERE article_id='ord-b-early'").first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_cluster_members WHERE article_id='ord-b-late'").first(),
+    ).toBeNull();
+
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+  });
 });

@@ -181,7 +181,9 @@ ShadowEmbedWriteFail(w, c) ==
                  clusterCount, mergedInto, everAssigned, assignCount,
                  gen, genAssignCount, resetCards, retiredCards, cardGenError>>
 
-(* Retry using already-persisted vectors without re-embedding *)
+(* Retry using already-persisted vectors without re-embedding.
+   Cards with persisted vectors (including reset legacy cards) stay retry-eligible
+   even after MaxAttempts failures with capped backoff while in the window. *)
 ShadowRetryWithVectors(w, c) ==
   /\ shadowLeaseOwner = w
   /\ workerEpoch[w] = shadowEpoch
@@ -190,7 +192,6 @@ ShadowRetryWithVectors(w, c) ==
   /\ c \notin retiredCards
   /\ cardState[c] \in {"pending", "failed"}
   /\ ~CardHasMembership(c)
-  /\ attempts[c] < MaxAttempts
   /\ hasVectors[c]
   /\ cardState' = [cardState EXCEPT ![c] = "embedded"]
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowLeaseOwner,
@@ -337,7 +338,8 @@ ShadowConsolidate(w, dst, src) ==
                  everAssigned, assignCount, gen, genAssignCount, resetCards, retiredCards,
                  cardGenError>>
 
-(* Step 4: Guarded failure & backoff retry never overwrites committed membership or cardGenState *)
+(* Step 4: Guarded failure & backoff retry never overwrites committed membership or cardGenState.
+   Cards with persisted vectors can continue failing with attempts capped at MaxAttempts. *)
 ShadowFail(w, c) ==
   /\ shadowLeaseOwner = w
   /\ workerEpoch[w] = shadowEpoch
@@ -345,9 +347,9 @@ ShadowFail(w, c) ==
   /\ c \notin retiredCards
   /\ cardState[c] \in {"pending", "embedded"}
   /\ ~CardHasMembership(c)
-  /\ attempts[c] < MaxAttempts
+  /\ (attempts[c] < MaxAttempts \/ hasVectors[c])
   /\ cardState' = [cardState EXCEPT ![c] = "failed"]
-  /\ attempts' = [attempts EXCEPT ![c] = @ + 1]
+  /\ attempts' = [attempts EXCEPT ![c] = IF @ < MaxAttempts THEN @ + 1 ELSE MaxAttempts]
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowLeaseOwner,
                  shadowEpoch, workerEpoch, workerAborted, hasVectors, members, clusterStatus,
                  clusterCount, mergedInto, everAssigned, assignCount,
@@ -388,14 +390,21 @@ ConsolidationNoCardLoss ==
       => (\E cl \in activeClusters : <<c, cl>> \in members)
 
 (* In-window cards reset for reprocessing are never lost, keep their vectors,
-   and remain in a reprocessable/active state rather than disappearing. *)
+   and remain either assigned to an active cluster or retry-eligible. *)
+RetryEligible(c) ==
+  /\ c \notin retiredCards
+  /\ ~CardHasMembership(c)
+  /\ (cardState[c] \in {"pending", "embedded"}
+      \/ (cardState[c] = "failed" /\ (attempts[c] < MaxAttempts \/ hasVectors[c])))
+
 ResetCardsReprocessable ==
   \A c \in resetCards :
     /\ c \notin retiredCards
     /\ hasVectors[c]
     /\ cardPublished[c]
     /\ cardGenState[c] = "ready"
-    /\ cardState[c] \in {"pending", "embedded", "assigned", "failed"}
+    /\ ((\E cl \in activeClusters : <<c, cl>> \in members) /\ cardState[c] = "assigned")
+       \/ RetryEligible(c)
 
 (* Only explicitly retired out-of-window cards may permanently leave active memberships. *)
 RetiredDisjointFromReset ==

@@ -266,8 +266,11 @@ function parseVectorRow(row: VectorRow): CardVectors {
 }
 
 function retryBackoffMs(attempts: number): number {
-  // Exponential backoff for retryable attempts (MAX_RETRY_ATTEMPTS = 3 -> retries after attempts 1 and 2).
-  return attempts <= 1 ? 60_000 : 300_000;
+  // Exponential backoff capped at 15 minutes so cards with persisted vectors
+  // (including reset legacy singletons) remain retry-eligible in the matching window.
+  if (attempts <= 1) return 60_000;
+  if (attempts === 2) return 300_000;
+  return 900_000;
 }
 
 async function embedTexts(
@@ -918,14 +921,16 @@ export async function shadowCluster(
          AND m.article_id IS NULL
          AND (st.article_id IS NULL
               OR st.status IN ('pending', 'embedded')
-              OR (st.status = 'failed' AND st.attempts < ? AND st.next_retry_at <= ?))
+              OR (st.status = 'failed'
+                  AND st.next_retry_at <= ?
+                  AND (st.attempts < ? OR v.article_id IS NOT NULL)))
        ORDER BY a.published_at ASC, a.id ASC
        LIMIT ?`,
     )
       .bind(
         nowMs - SHADOW_WINDOW_MS,
-        MAX_RETRY_ATTEMPTS,
         nowMs,
+        MAX_RETRY_ATTEMPTS,
         MAX_CARDS_PER_RUN,
       )
       .all<PendingCardRow>();
@@ -1063,7 +1068,6 @@ export async function shadowCluster(
 
     let embedRequests = 0;
     let totalShadowAiRequests = 0;
-    let embeddingStopped = false;
 
     const assignCard = async (
       row: PendingCardRow,
@@ -1140,7 +1144,6 @@ export async function shadowCluster(
                     assignScore = gray.score;
                   }
                 } else if (
-                  !embeddingStopped &&
                   summary.judge_calls < MAX_JUDGE_CALLS_PER_RUN &&
                   totalShadowAiRequests < MAX_SHADOW_AI_REQUESTS_PER_RUN &&
                   judgeUsed24h < cardJudgeBudget &&
@@ -1489,18 +1492,15 @@ export async function shadowCluster(
       // Next, if embedding is still allowed, pack consecutive cards missing vectors
       // into a single embed chunk (<= MAX_EMBED_CHUNK texts), persist it, and
       // immediately assign those cards before starting the next embed call.
-      if (embeddingStopped) {
-        idx++;
-        continue;
-      }
+      // Stop at the first unprocessable card on deadline/budget/pipeline deferral
+      // so later cards with persisted vectors are not assigned out of publication order.
       if (
         Date.now() >= deadline - 5000 ||
         embedRequests >= MAX_EMBED_REQUESTS_PER_RUN ||
         totalShadowAiRequests >= MAX_SHADOW_AI_REQUESTS_PER_RUN ||
         (await isPipelineLeaseActive(env.DB))
       ) {
-        embeddingStopped = true;
-        continue;
+        break;
       }
 
       const chunkItems: EmbedCardItem[] = [];
@@ -1531,8 +1531,7 @@ export async function shadowCluster(
 
       const aiSlotGranted = await reserveShadowAiRequest(lease, "embed");
       if (!aiSlotGranted) {
-        embeddingStopped = true;
-        continue;
+        break;
       }
 
       const texts: string[] = [];
@@ -1620,10 +1619,9 @@ export async function shadowCluster(
             nowMs,
           );
         }
-        // Stop embedding additional chunks on AI/D1 error to avoid tripping rate limits,
-        // while still assigning any later cards whose vectors already persisted.
-        embeddingStopped = true;
-        continue;
+        // Stop at the failed chunk to avoid tripping rate limits and preserve
+        // publication order; the failed cards are backoff-deferred via recordFailure().
+        break;
       }
 
       // Immediately assign the newly embedded chunk in publication order before
