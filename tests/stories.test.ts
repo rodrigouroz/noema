@@ -510,6 +510,100 @@ it("keeps Clarín retiro voluntario separate from compensated separation facts b
     ["2983"],
   ]);
 });
+it("separates pending decisions from resolved outcomes across group members", () => {
+  // Cluster 34: Noticias Argentinas (240) and TN (136) say Lijo still has to decide;
+  // TN Dec 29 update (2865) says he granted the request.
+  const lijo = groupFacts([
+    {
+      id: "240",
+      text: "El juzgado está vacante y lo subroga el juez Ariel Lijo, quien debe decidir si cita a los acusados.",
+      vector: quantizeInt8([1, 0, 0]),
+    },
+    {
+      id: "136",
+      text: "La decisión de citar a los imputados quedó en manos del juez federal Ariel Lijo.",
+      vector: quantizeInt8([0.708, 0.7062, 0]),
+    },
+    {
+      id: "2865",
+      text: "El juez federal Ariel Lijo hizo lugar al pedido de la fiscalía y las audiencias se fijarán a partir de febrero.",
+      vector: quantizeInt8([0.655, 0.3953, 0.644]),
+    },
+  ]);
+  expect(lijo.map((g) => g.items.map((i) => i.id))).toEqual([
+    ["240", "136"],
+    ["2865"],
+  ]);
+
+  // Cluster 80: Perfil (878) says CGT will seek talks; Clarín/El Destape report an agreement.
+  const cgt = groupFacts([
+    {
+      id: "878",
+      text: "La CGT buscará abrir una mesa de diálogo permanente con el Gobierno.",
+      vector: quantizeInt8([1, 0, 0]),
+    },
+    {
+      id: "3306",
+      text: "Pettovello y la CGT acordaron armar una mesa de diálogo para solucionar los conflictos.",
+      vector: quantizeInt8([0.704, 0.7102, 0]),
+    },
+    {
+      id: "3432",
+      text: "Pettovello y la CGT acordaron abrir una mesa de trabajo conjunta.",
+      vector: quantizeInt8([0.677, 0.5944, 0.4342]),
+    },
+  ]);
+  expect(cgt.map((g) => g.items.map((i) => i.id))).toEqual([
+    ["878"],
+    ["3306", "3432"],
+  ]);
+});
+it("separates bare conflicting weekdays and prevents travel-leg chaining across the group", () => {
+  // Cluster 189: Monday blue dollar vs Tuesday blue dollar at same $1,720 quote.
+  const dollar = groupFacts([
+    {
+      id: "957",
+      text: "El dólar blue se vendió a $1720 el lunes.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "1547",
+      text: "El dólar blue se ubica en $1.720 en el mercado informal este martes 29 de diciembre.",
+      vector: quantizeInt8([0.798, 0.6027]),
+    },
+  ]);
+  expect(dollar).toHaveLength(2);
+
+  // Cluster 75: Wednesday return (320, 604) must not chain in Monday departure (680)
+  // via Tuesday arrival (536).
+  const travel = groupFacts([
+    {
+      id: "320",
+      text: "Milei regresará a la Argentina el miércoles por la noche.",
+      vector: quantizeInt8([1, 0, 0]),
+    },
+    {
+      id: "604",
+      text: "Milei emprenderá el regreso al país el miércoles a las 11, con llegada estimada a Buenos Aires a las 19:45.",
+      vector: quantizeInt8([0.873, 0.4877, 0]),
+    },
+    {
+      id: "536",
+      text: "Milei tiene previsto llegar a Palm Beach, Florida, el martes a las 8, hora argentina.",
+      vector: quantizeInt8([0.763, 0.1394, 0.6312]),
+    },
+    {
+      id: "680",
+      text: "Javier Milei partió el lunes por la noche rumbo a Palm Beach, Estados Unidos.",
+      vector: quantizeInt8([0.652, -0.029, 0.7577]),
+    },
+  ]);
+  expect(travel.map((g) => g.items.map((i) => i.id))).toEqual([
+    ["320", "604"],
+    ["536"],
+    ["680"],
+  ]);
+});
 it("counts each court order separately even when one bullet covers both", () => {
   const groups = groupFacts([
     {

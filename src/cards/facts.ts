@@ -17,7 +17,7 @@ const stop = new Set(
 
 type Quant = { tag: "%" | "$" | "Q"; value: number };
 type Count = { tag: "casualty" | "people" | "vote" | "score" | "scoreline"; value: string };
-type EventDate = { d?: number; m?: string; y?: number };
+type EventDate = { d?: number; m?: string; y?: number; wd?: string };
 
 // Extract money, percentage, and scaled figures (ignoring ages, dates, times,
 // street numbers, and decree IDs) after normalizing Argentine thousands dots.
@@ -112,8 +112,9 @@ function extractCounts(s: string): Count[] {
 
 const MONTHS =
   "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre";
+const WEEKDAYS = "lunes|martes|miercoles|jueves|viernes|sabado|domingo";
 const DATE_RE = new RegExp(
-  `\\b(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)\\s+(\\d{1,2})(?:\\s+de\\s+(${MONTHS})(?:\\s+de\\s+((?:19|20)\\d{2}))?)?\\b` +
+  `\\b(${WEEKDAYS})(?:\\s+(\\d{1,2})(?:\\s+de\\s+(${MONTHS})(?:\\s+de\\s+((?:19|20)\\d{2}))?)?)?\\b` +
     `|\\b(\\d{1,2})\\s+de\\s+(${MONTHS})(?:\\s+de\\s+((?:19|20)\\d{2}))?\\b` +
     `|\\b(${MONTHS})\\s+de\\s+((?:19|20)\\d{2})\\b` +
     `|\\b((?:19|20)\\d{2})\\b`,
@@ -134,20 +135,25 @@ function extractDates(s: string): EventDate[] {
       )
     )
       continue;
-    if (m[1] !== undefined || m[4] !== undefined) {
-      const d = Number(m[1] ?? m[4]);
-      const rawM = m[2] ?? m[5];
-      const month = rawM === "setiembre" ? "septiembre" : rawM;
-      const y = m[3] ?? m[6];
-      if (d >= 1 && d <= 31)
-        out.push({ d, m: month, y: y ? Number(y) : undefined });
-    } else if (m[7] !== undefined) {
-      const month = m[7] === "setiembre" ? "septiembre" : m[7];
-      out.push({ m: month, y: Number(m[8]) });
-    } else if (m[9] !== undefined) {
+    if (m[1] !== undefined) {
+      const wd = m[1];
+      const d = m[2] !== undefined ? Number(m[2]) : undefined;
+      const month = m[3] === "setiembre" ? "septiembre" : m[3];
+      const y = m[4] ? Number(m[4]) : undefined;
+      if (d === undefined || (d >= 1 && d <= 31))
+        out.push({ wd, d, m: month, y });
+    } else if (m[5] !== undefined) {
+      const d = Number(m[5]);
+      const month = m[6] === "setiembre" ? "septiembre" : m[6];
+      const y = m[7] ? Number(m[7]) : undefined;
+      if (d >= 1 && d <= 31) out.push({ d, m: month, y });
+    } else if (m[8] !== undefined) {
+      const month = m[8] === "setiembre" ? "septiembre" : m[8];
+      out.push({ m: month, y: Number(m[9]) });
+    } else if (m[10] !== undefined) {
       // Skip decree/resolution IDs like "1540/2026".
       if (before.endsWith("/")) continue;
-      out.push({ y: Number(m[9]) });
+      out.push({ y: Number(m[10]) });
     }
   }
   return out;
@@ -210,6 +216,9 @@ function datesCompatible(a: EventDate[], b: EventDate[]) {
     !am.some((x) => bm.some((y) => x.m === y.m && x.y === y.y))
   )
     return false;
+  const aw = a.filter((x) => x.wd !== undefined).map((x) => x.wd!);
+  const bw = b.filter((x) => x.wd !== undefined).map((x) => x.wd!);
+  if (aw.length && bw.length && !aw.some((w) => bw.includes(w))) return false;
   return true;
 }
 
@@ -312,9 +321,9 @@ function polarityConflict(a: Claim, b: Claim) {
 // present/past wording of the same scheduled event (e.g. recibirá vs se reúne).
 type Stage = "request" | "pending_vote" | "enacted" | "neutral";
 const ENACTED_RE =
-  /\b(?:aprobo|aprobaron|sanciono|sancionaron|promulgo|promulgaron|dicto|dictaron|ordeno|ordenaron|prohibio|prohibieron|inhibio|inhibieron|condeno|condenaron|rechazo|rechazaron|desestimo|desestimaron|confirmo|confirmaron|dispuso|dispusieron|ratifico|ratificaron|derogo|derogaron)\b|\b(?:fue|fueron|ha sido|han sido|quedo|quedaron|resulto|resultaron)\s+(?:aprobad[oa]s?|sancionad[oa]s?|promulgad[oa]s?|dictad[oa]s?|ordenad[oa]s?|prohibid[oa]s?|inhibid[oa]s?|condenad[oa]s?|rechazad[oa]s?|desestimad[oa]s?|confirmad[oa]s?|dispuest[oa]s?|ratificad[oa]s?|derogad[oa]s?)\b/;
+  /\b(?:aprobo|aprobaron|sanciono|sancionaron|promulgo|promulgaron|dicto|dictaron|ordeno|ordenaron|prohibio|prohibieron|inhibio|inhibieron|condeno|condenaron|rechazo|rechazaron|desestimo|desestimaron|confirmo|confirmaron|dispuso|dispusieron|ratifico|ratificaron|derogo|derogaron|hizo lugar|hicieron lugar|acordo|acordaron|concedio|concedieron|otorgo|otorgaron|resolvio|resolvieron)\b|\b(?:fue|fueron|ha sido|han sido|quedo|quedaron|resulto|resultaron)\s+(?:aprobad[oa]s?|sancionad[oa]s?|promulgad[oa]s?|dictad[oa]s?|ordenad[oa]s?|prohibid[oa]s?|inhibid[oa]s?|condenad[oa]s?|rechazad[oa]s?|desestimad[oa]s?|confirmad[oa]s?|dispuest[oa]s?|ratificad[oa]s?|derogad[oa]s?)\b/;
 const PENDING_VOTE_RE =
-  /\b(?:votara|votaran|debatira|debatiran|tratara|trataran|analizara|analizaran|evaluara|evaluaran|definira|definiran|decidira|decidiran|discutira|discutiran|aprobara|aprobaran|sancionara|sancionaran|rechazara|rechazaran)\b|\b(?:sera|seran)\s+(?:votad[oa]s?|debatid[oa]s?|tratad[oa]s?|analizad[oa]s?|evaluad[oa]s?|definid[oa]s?|decidid[oa]s?|aprobad[oa]s?|sancionad[oa]s?|rechazad[oa]s?)\b|\b(?:va|van)\s+a\s+(?:votar|debatir|tratar|analizar|evaluar|aprobar|sancionar|rechazar|definir|decidir)\b|\b(?:podria|podrian|debera|deberan|preve|preven|planea|planean)\s+(?:votar|debatir|tratar|analizar|evaluar|aprobar|sancionar|rechazar|definir|decidir)\b/;
+  /\b(?:votara|votaran|debatira|debatiran|tratara|trataran|analizara|analizaran|evaluara|evaluaran|definira|definiran|decidira|decidiran|discutira|discutiran|aprobara|aprobaran|sancionara|sancionaran|rechazara|rechazaran|buscara|buscaran|intentara|intentaran)\b|\b(?:sera|seran)\s+(?:votad[oa]s?|debatid[oa]s?|tratad[oa]s?|analizad[oa]s?|evaluad[oa]s?|definid[oa]s?|decidid[oa]s?|aprobad[oa]s?|sancionad[oa]s?|rechazad[oa]s?)\b|\b(?:va|van)\s+a\s+(?:votar|debatir|tratar|analizar|evaluar|aprobar|sancionar|rechazar|definir|decidir)\b|\b(?:podria|podrian|debe|deben|debera|deberan|preve|preven|planea|planean)\s+(?:votar|debatir|tratar|analizar|evaluar|aprobar|sancionar|rechazar|definir|decidir)\b|\bqued[oa]\s+en\s+manos\b/;
 const REQUEST_RE =
   /\b(?:pidio|pidieron|solicito|solicitaron|reclamo|reclamaron|exigio|exigieron|propuso|propusieron|presento un proyecto|presentaron un proyecto|impulsa un proyecto|impulsan un proyecto)\b/;
 
@@ -411,18 +420,36 @@ export function groupFacts<T extends Evidence>(input: T[]) {
       let best = 0,
         target: (typeof groups)[number] | undefined;
       for (const group of groups) {
-        // Link to the best paraphrase, but veto incompatible details anywhere in the group.
-        let score = 0;
+        // Prevent single-link chaining when joining a group of 2+ members:
+        // require average cosine >= 0.71 and minimum pairwise cosine >= 0.65
+        // across non-keyed members, while vetoing incompatible details anywhere.
+        let vetoed = false;
+        let matched = false;
+        let minCos = Infinity;
+        let sumCos = 0;
         for (const prev of group) {
           const s = similarity(c, prev);
-          if (s < 0 || prev.item.id === item.id) {
-            score = 0;
+          if (s < 0 || prev.item.id === item.id || prev.key !== c.key) {
+            vetoed = true;
             break;
           }
-          score = Math.max(score, s);
+          if (s > 0) matched = true;
+          const cos = c.key
+            ? 1
+            : c.s === prev.s
+              ? 1
+              : c.item.vector && prev.item.vector
+                ? dotQuantized(c.item.vector, prev.item.vector)
+                : 0;
+          if (cos < minCos) minCos = cos;
+          sumCos += cos;
         }
-        if (score > best) {
-          best = score;
+        if (vetoed || !matched) continue;
+        const avg = sumCos / group.length;
+        if (!c.key && group.length >= 2 && (avg < 0.71 || minCos < 0.65))
+          continue;
+        if (avg > best) {
+          best = avg;
           target = group;
         }
       }
