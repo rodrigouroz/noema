@@ -275,10 +275,12 @@ describe("unified stage dispatcher and embed/cluster migration", () => {
     });
     expect(result.byStage[STORY_MATERIALIZE_STAGE]).toMatchObject({
       stage: STORY_MATERIALIZE_STAGE,
-      // Emitted directly by the guarded membership batch.
+      // Emitted directly by the guarded membership batch; v1 is skipped before claiming.
       seeded: 0,
-      done: 2,
+      claimed: 1,
+      done: 1,
       failed: 0,
+      details: { skipped_superseded: 1 },
     });
 
     const cluster = await DB.prepare(

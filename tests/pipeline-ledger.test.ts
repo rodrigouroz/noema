@@ -1,4 +1,10 @@
 import { shadowCluster } from "../src/shadow-cluster/runner";
+import { computeRankScore } from "../src/shadow-cluster/metrics";
+import {
+  RANK_REFRESH_INTERVAL_MS,
+  refreshStaleClusterRanks,
+  SHADOW_LEASE_NAME,
+} from "../src/pipeline/stages/cluster";
 import * as stories from "../src/pipeline/stages/stories";
 import { cardStore } from "../src/cards/store";
 import { readFileSync } from "node:fs";
@@ -1840,5 +1846,264 @@ describe("live story migration", () => {
     expect(
       JSON.parse((await readStorySnapshot(DB, "live", "pair"))!.payloadJson),
     ).toEqual(filtered.cards[0]);
+  });
+
+  it("refreshes stale rank_score without bumping cluster_ver, dirtying stories, or enqueuing jobs", async () => {
+    const now = BASE_NOW + 6 * 3_600_000;
+    const lastNewFactAt = now - 2 * 3_600_000;
+    const staleUpdatedAt = now - RANK_REFRESH_INTERVAL_MS - 1_000;
+    await seedArticleAndCard("rk1", "s1", lastNewFactAt, "Titular rank", "Hecho rank");
+    await DB.batch([
+      DB.prepare(
+        `INSERT INTO shadow_clusters(id,status,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,cluster_ver,story_dirty,created_at,updated_at)
+         VALUES('rk-cluster','active','rk1',?,?,?,1,1,9.9,3,0,?,?)`,
+      ).bind(lastNewFactAt, lastNewFactAt, lastNewFactAt, lastNewFactAt, staleUpdatedAt),
+      DB.prepare(
+        `INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,new_fact_count,assigned_at)
+         VALUES('rk1','rk-cluster','singleton',1,?)`,
+      ).bind(lastNewFactAt),
+      DB.prepare(
+        `INSERT INTO stories(namespace,cluster_id,cluster_ver,status,payload_json,confirmed_count,independent_outlets,rank_score,updated_at)
+         VALUES('live','rk-cluster',3,'live',?,0,1,9.9,?)`,
+      ).bind(sampleCard("Titular rank", "Hecho rank"), lastNewFactAt),
+    ]);
+
+    const lease = pipelineLease(DB, "rank-worker", SHADOW_LEASE_NAME);
+    expect(await lease.acquire()).toBe(true);
+    try {
+      const refreshed = await refreshStaleClusterRanks(
+        lease,
+        DB,
+        now,
+        Date.now() + 10_000,
+      );
+      expect(refreshed).toBe(1);
+    } finally {
+      await lease.release();
+    }
+
+    const expectedRank = computeRankScore(1, lastNewFactAt, now);
+    const row = await DB.prepare(
+      "SELECT rank_score, updated_at, cluster_ver, story_dirty FROM shadow_clusters WHERE id='rk-cluster'",
+    ).first<{
+      rank_score: number;
+      updated_at: number;
+      cluster_ver: number;
+      story_dirty: number;
+    }>();
+    expect(row).not.toBeNull();
+    expect(row!.rank_score).toBeCloseTo(expectedRank, 6);
+    expect(row!.rank_score).toBeLessThan(9.9);
+    expect(row!.updated_at).toBe(now);
+    expect(row!.cluster_ver).toBe(3);
+    expect(row!.story_dirty).toBe(0);
+    expect(
+      await DB.prepare(
+        "SELECT count(*) AS n FROM stage_jobs WHERE stage=?",
+      )
+        .bind(STORY_MATERIALIZE_STAGE)
+        .first("n"),
+    ).toBe(0);
+    const served = await readMaterializedStory(DB, "live", "rk-cluster");
+    expect(served?.clusterVer).toBe(3);
+  });
+
+  it("skips pending superseded story jobs without touching leased or malformed jobs and still materializes current revision", async () => {
+    const now = BASE_NOW;
+    await seedArticleAndCard("sup1", "s1", now, "Titular vigente", "Hecho vigente");
+    await seedArticleAndCard("sup2", "s2", now, "Titular raro", "Hecho raro");
+    await DB.batch([
+      DB.prepare(
+        `INSERT INTO shadow_clusters(id,status,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,cluster_ver,story_dirty,created_at,updated_at)
+         VALUES('sup-c','active','sup1',?,?,?,1,1,1.0,4,1,?,?),
+               ('sup-bad','active','sup2',?,?,?,1,1,1.0,2,0,?,?)`,
+      ).bind(now, now, now, now, now, now, now, now, now, now),
+      DB.prepare(
+        `INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,new_fact_count,assigned_at)
+         VALUES('sup1','sup-c','singleton',1,?),
+               ('sup2','sup-bad','singleton',1,?)`,
+      ).bind(now, now),
+      // Pending due superseded revision, pending retrying superseded revision,
+      // leased superseded revision (must never be touched), and current revision.
+      DB.prepare(
+        `INSERT INTO stage_jobs(namespace,stage,subject_id,input_revision,algo_version,status,sort_key,priority,attempts,next_retry_at,claim_token,lease_until,last_error,created_at,updated_at)
+         VALUES('live',?,'sup-c','1',?,'pending',?,0,1,?,NULL,0,'prev err',?,?),
+               ('live',?,'sup-c','2',?,'pending',?,0,0,0,NULL,0,NULL,?,?),
+               ('live',?,'sup-c','3',?,'leased',?,0,0,0,'tok-3',?,NULL,?,?),
+               ('live',?,'sup-c','4',?,'pending',?,0,0,0,NULL,0,NULL,?,?),
+               ('live',?,'sup-bad','abc',?,'pending',?,0,0,0,NULL,0,NULL,?,?)`,
+      ).bind(
+        STORY_MATERIALIZE_STAGE, STORY_ALGO_VERSION, -now, now + 60_000, now, now,
+        STORY_MATERIALIZE_STAGE, STORY_ALGO_VERSION, -now, now, now,
+        STORY_MATERIALIZE_STAGE, STORY_ALGO_VERSION, -now, now + 60_000, now, now,
+        STORY_MATERIALIZE_STAGE, STORY_ALGO_VERSION, -now, now, now,
+        STORY_MATERIALIZE_STAGE, STORY_ALGO_VERSION, -now, now, now,
+      ),
+    ]);
+
+    const summary = await stories.drainStoryMaterializationWithSummary(DB, {
+      nowMs: now,
+    });
+    expect(summary).toMatchObject({
+      stage: STORY_MATERIALIZE_STAGE,
+      seeded: 0,
+      claimed: 2,
+      done: 1,
+      failed: 1,
+      details: { skipped_superseded: 2 },
+    });
+
+    const jobs = (
+      await DB.prepare(
+        `SELECT subject_id, input_revision, status, output_ref, claim_token, last_error
+         FROM stage_jobs
+         WHERE stage=?
+         ORDER BY subject_id, input_revision`,
+      )
+        .bind(STORY_MATERIALIZE_STAGE)
+        .all()
+    ).results;
+    expect(jobs).toEqual([
+      {
+        subject_id: "sup-bad",
+        input_revision: "abc",
+        status: "pending",
+        output_ref: null,
+        claim_token: null,
+        last_error: "Error: Story job revision or algorithm mismatch",
+      },
+      {
+        subject_id: "sup-c",
+        input_revision: "1",
+        status: "skipped",
+        output_ref: "superseded",
+        claim_token: null,
+        last_error: null,
+      },
+      {
+        subject_id: "sup-c",
+        input_revision: "2",
+        status: "skipped",
+        output_ref: "superseded",
+        claim_token: null,
+        last_error: null,
+      },
+      {
+        subject_id: "sup-c",
+        input_revision: "3",
+        status: "leased",
+        output_ref: null,
+        claim_token: "tok-3",
+        last_error: null,
+      },
+      {
+        subject_id: "sup-c",
+        input_revision: "4",
+        status: "done",
+        output_ref: "story:live:sup-c:v4",
+        claim_token: null,
+        last_error: null,
+      },
+    ]);
+
+    expect(
+      await DB.prepare(
+        "SELECT cluster_ver, story_dirty FROM shadow_clusters WHERE id='sup-c'",
+      ).first(),
+    ).toEqual({ cluster_ver: 4, story_dirty: 0 });
+    expect((await readMaterializedStory(DB, "live", "sup-c"))?.clusterVer).toBe(4);
+  });
+
+  it("clears superseded pending story backlog in bounded batches across ticks", async () => {
+    const now = BASE_NOW;
+    const totalSuperseded = stories.MAX_SUPERSEDED_SKIP_PER_RUN + 5;
+    await seedArticleAndCard("bk1", "s1", now, "Titular backlog", "Hecho backlog");
+    await DB.batch([
+      DB.prepare(
+        `INSERT INTO shadow_clusters(id,status,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,cluster_ver,story_dirty,created_at,updated_at)
+         VALUES('bk-c','active','bk1',?,?,?,1,1,1.0,?,1,?,?)`,
+      ).bind(now, now, now, totalSuperseded + 1, now, now),
+      DB.prepare(
+        `INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,new_fact_count,assigned_at)
+         VALUES('bk1','bk-c','singleton',1,?)`,
+      ).bind(now),
+    ]);
+    const insertStmts: D1PreparedStatement[] = [];
+    for (let rev = 1; rev <= totalSuperseded; rev++) {
+      insertStmts.push(
+        DB.prepare(
+          `INSERT INTO stage_jobs(namespace,stage,subject_id,input_revision,algo_version,status,sort_key,priority,attempts,next_retry_at,created_at,updated_at)
+           VALUES('live',?,'bk-c',?,?,'pending',?,0,0,?,?,?)`,
+        ).bind(
+          STORY_MATERIALIZE_STAGE,
+          String(rev),
+          STORY_ALGO_VERSION,
+          -now,
+          now + 60_000,
+          now,
+          now,
+        ),
+      );
+    }
+    insertStmts.push(
+      DB.prepare(
+        `INSERT INTO stage_jobs(namespace,stage,subject_id,input_revision,algo_version,status,sort_key,priority,attempts,next_retry_at,created_at,updated_at)
+         VALUES('live',?,'bk-c',?,?,'pending',?,0,0,0,?,?)`,
+      ).bind(
+        STORY_MATERIALIZE_STAGE,
+        String(totalSuperseded + 1),
+        STORY_ALGO_VERSION,
+        -now,
+        now,
+        now,
+      ),
+    );
+    await DB.batch(insertStmts);
+
+    const tick1 = await stories.drainStoryMaterializationWithSummary(DB, { nowMs: now });
+    expect(tick1.details).toEqual({
+      skipped_superseded: stories.MAX_SUPERSEDED_SKIP_PER_RUN,
+    });
+    expect(
+      await DB.prepare(
+        "SELECT count(*) AS n FROM stage_jobs WHERE stage=? AND status='skipped' AND output_ref='superseded'",
+      )
+        .bind(STORY_MATERIALIZE_STAGE)
+        .first("n"),
+    ).toBe(stories.MAX_SUPERSEDED_SKIP_PER_RUN);
+    expect(
+      await DB.prepare(
+        "SELECT count(*) AS n FROM stage_jobs WHERE stage=? AND status='pending'",
+      )
+        .bind(STORY_MATERIALIZE_STAGE)
+        .first("n"),
+    ).toBe(5);
+    expect((await readMaterializedStory(DB, "live", "bk-c"))?.clusterVer).toBe(
+      totalSuperseded + 1,
+    );
+
+    const tick2 = await stories.drainStoryMaterializationWithSummary(DB, { nowMs: now });
+    expect(tick2.details).toEqual({ skipped_superseded: 5 });
+    expect(
+      await DB.prepare(
+        "SELECT count(*) AS n FROM stage_jobs WHERE stage=?",
+      )
+        .bind(STORY_MATERIALIZE_STAGE)
+        .first("n"),
+    ).toBe(totalSuperseded + 1);
+    expect(
+      await DB.prepare(
+        "SELECT count(*) AS n FROM stage_jobs WHERE stage=? AND status='skipped' AND output_ref='superseded'",
+      )
+        .bind(STORY_MATERIALIZE_STAGE)
+        .first("n"),
+    ).toBe(totalSuperseded);
+    expect(
+      await DB.prepare(
+        "SELECT count(*) AS n FROM stage_jobs WHERE stage=? AND status='pending'",
+      )
+        .bind(STORY_MATERIALIZE_STAGE)
+        .first("n"),
+    ).toBe(0);
   });
 });
