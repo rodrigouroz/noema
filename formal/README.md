@@ -241,17 +241,20 @@ Bounded model scope: `N = 2` cards/clusters, `Workers = {1, 2}`, `MaxAttempts = 
 - read-only `pipeline` lease checking before shadow AI calls (`ShadowEmbed`, `ShadowEmbedWriteFail`),
 - vector persistence across retries and embedding chunk D1 write failure (`ShadowEmbedWriteFail` leaves `hasVectors[c] = FALSE` so cards cannot be assigned without persisted vectors),
 - ambiguous D1 commits followed by guarded failure updates and immediate run abort,
-- explicit legacy/expiration singleton cleanup and reprocessing (`ShadowCleanupReprocess`, preserving `hasVectors[c]`, never removing multi-card or `merged_into`-referenced clusters, advancing generation `gen[c]` so new singletons are never repeatedly deleted), and
+- explicit temporary reset of in-window legacy singletons (`ShadowResetLegacyInWindow`, preserving `hasVectors[c]`, never removing multi-card or `merged_into`-referenced clusters, advancing generation `gen[c]` so new singletons are never repeatedly deleted) distinct from permanent retirement of out-of-window singletons (`ShadowRetireOutOfWindow`, the only transition that may permanently remove a card from active memberships), and
 - atomic consolidation merges that zero absorbed cluster counts.
 
-Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, not a single-valued function) and historical assignments are tracked in `everAssigned \subseteq Cards`. Everystate 0.4.14 checks nine invariants across all 232,399 generated / 50,376 distinct states (depth 25) with 0 errors:
+Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, not a single-valued function) and historical assignments are tracked in `everAssigned \subseteq Cards`. Everystate 0.4.14 checks eleven invariants and one action property across all 326,551 generated / 70,536 distinct states (depth 26) with 0 errors:
 
 - `AtMostOneCluster`: `\A c \in Cards : Cardinality({cl \in Clusters : <<c, cl>> \in members}) <= 1`.
-- `ConsolidationNoCardLoss`: `\A c \in everAssigned : c \in cleanedCards \/ (\E cl \in activeClusters : <<c, cl>> \in members)` — consolidation and assignment never lose cards; only explicitly modeled `ShadowCleanupReprocess` removes a singleton membership, and reassignment clears `c` from `cleanedCards`.
-- `NoDoubleAssign`: `\A c \in Cards : genAssignCount[c] <= 1` — no double assignment within a processing generation.
+- `ConsolidationNoCardLoss`: `\A c \in everAssigned : (c \notin retiredCards /\ c \notin resetCards) => (\E cl \in activeClusters : <<c, cl>> \in members)` — consolidation, retries, and failures never lose assigned cards; only explicitly retired out-of-window cards (`retiredCards`) may permanently leave active memberships, and temporarily reset in-window cards (`resetCards`) return to active clusters upon reassignment.
+- `ResetCardsReprocessable`: `\A c \in resetCards : c \notin retiredCards /\ hasVectors[c] /\ cardPublished[c] /\ cardGenState[c] = "ready" /\ cardState[c] \in {"pending", "embedded", "assigned", "failed"}` — in-window legacy cards reset for reprocessing retain their vectors, are never retired, and remain in a non-lost state (retryable if a transient failure occurs before reassignment).
+- `RetiredDisjointFromReset`: `retiredCards \cap resetCards = {}` — permanent retirement and temporary reset are disjoint.
+- `NoDoubleAssign`: `\A c \in Cards : genAssignCount[c] <= 1 /\ (gen[c] = 0 => assignCount[c] <= 1)` — concurrent runs never double-assign within a generation or without an explicit legacy reset.
 - `AssignBoundedByGeneration`: `\A c \in Cards : assignCount[c] <= gen[c] + 1`.
 - `MembershipHasVectors`: `\A c \in Cards : CardHasMembership(c) => hasVectors[c]` — cards are never assigned without persisted vectors.
 - `CardGenIsolated`: shadow clustering failures and retries leave card generation (`cardGenState`) completely unaffected.
 - `ActiveMembershipOnly`: no cluster member references a merged or nonexistent cluster.
 - `AggregateConsistent`: every cluster's persisted `card_count` equals the exact cardinality of its members in `members`.
 - `CommittedMembershipAssigned`: every card with a membership row in `members` has `cardState[c] = "assigned"`.
+- `ConsolidationActionPreservesCards` (action property): every consolidation step itself preserves the exact set of cards belonging to active clusters.

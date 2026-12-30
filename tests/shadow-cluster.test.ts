@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { getPlatformProxy } from "wrangler";
-import worker, { SHADOW_CLUSTER_CRONS } from "../src/cards/worker";
+import worker, {
+  CARD_REFRESH_CRONS,
+  SHADOW_CLUSTER_CRONS,
+} from "../src/cards/worker";
 import { pipelineLease } from "../src/pipeline/lease";
 import {
   averageLinkageScore,
@@ -31,15 +34,19 @@ import {
   BACKLOG_JUDGE_BUDGET_SHARE,
   cleanupLegacySingletons,
   cleanupOutOfWindowSingletons,
+  countRecentShadowAiRequests,
   isPipelineLeaseActive,
   LIVE_CARD_AGE_MS,
   MAX_CARDS_PER_RUN,
   MAX_EMBED_CHUNK,
   MAX_EMBED_REQUESTS_PER_RUN,
   MAX_JUDGE_CALLS_PER_RUN,
+  MAX_SHADOW_AI_REQUESTS_PER_MINUTE,
   MAX_SHADOW_AI_REQUESTS_PER_RUN,
   parseJudgeBudget,
+  reserveShadowAiRequest,
   runRetentionCleanup,
+  SHADOW_AI_RATE_LIMIT_WINDOW_MS,
   SHADOW_CLUSTER_ID_PREFIX,
   shadowCluster,
   SHADOW_LEASE_NAME,
@@ -1655,6 +1662,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
   });
 
   it("assigns pending cards in published_at ASC order even when fetched_at is reversed", async () => {
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
     const now = Date.parse("2026-12-30T12:00:00-03:00");
     const earlierPub = now - 2 * 3_600_000;
     const laterPub = now - 1 * 3_600_000;
@@ -1717,6 +1725,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
   });
 
   it("reserves part of the daily judge budget for live cards so backfill cannot exhaust it", async () => {
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
     expect(BACKLOG_JUDGE_BUDGET_SHARE).toBe(0.5);
     expect(LIVE_CARD_AGE_MS).toBe(6 * 3_600_000);
 
@@ -1966,6 +1975,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       },
     } as unknown as Ai;
 
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
     const res = await shadowCluster(
       { DB, AI: mockAI },
       { nowMs: now, runConsolidation: false, runRetention: false },
@@ -1984,6 +1994,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
   });
 
   it("never assigns cards from an embedding chunk whose D1 write failed", async () => {
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
     const now = Date.now();
     const pub = now - 2 * 3_600_000;
     const cardJson = (i: number) =>
@@ -2268,5 +2279,345 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       await pipe.release();
     }
     expect(await isPipelineLeaseActive(DB)).toBe(false);
+  });
+
+  it("ignores obsolete or unknown cron triggers instead of calling refresh()", async () => {
+    expect([...CARD_REFRESH_CRONS]).toEqual(["*/3 * * * *"]);
+    expect([...SHADOW_CLUSTER_CRONS].sort()).toEqual([
+      "1-59/3 * * * *",
+      "2-59/3 * * * *",
+    ]);
+
+    let dbTouched = false;
+    const guardDB = {
+      prepare: () => {
+        dbTouched = true;
+        throw new Error("DB should not be touched for unknown cron");
+      },
+    } as unknown as D1Database;
+    let aiTouched = false;
+    const guardAI = {
+      run: async () => {
+        aiTouched = true;
+        throw new Error("AI should not be touched for unknown cron");
+      },
+    } as unknown as Ai;
+
+    // Obsolete shadow cron from before migration must be a no-op during cron propagation.
+    await worker.scheduled(
+      { cron: "1-59/6 * * * *" } as ScheduledController,
+      { DB: guardDB, AI: guardAI },
+    );
+    await worker.scheduled(
+      { cron: "0 * * * *" } as ScheduledController,
+      { DB: guardDB, AI: guardAI },
+    );
+    expect(dbTouched).toBe(false);
+    expect(aiTouched).toBe(false);
+  });
+
+  it("enforces a durable rolling 60-second AI budget of 10 requests across invocations", async () => {
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+    const nowWall = Date.now();
+    // Seed 9 recent requests within the rolling 60-second window (plus 1 expired row).
+    const seedStmts: D1PreparedStatement[] = [];
+    for (let i = 0; i < 9; i++) {
+      seedStmts.push(
+        DB.prepare(
+          "INSERT INTO shadow_ai_requests(kind, created_at) VALUES(?, ?)",
+        ).bind(i % 2 === 0 ? "embed" : "judge", nowWall - 10_000 - i * 1_000),
+      );
+    }
+    seedStmts.push(
+      DB.prepare(
+        "INSERT INTO shadow_ai_requests(kind, created_at) VALUES('embed', ?)",
+      ).bind(nowWall - SHADOW_AI_RATE_LIMIT_WINDOW_MS - 5_000),
+    );
+    await DB.batch(seedStmts);
+
+    expect(MAX_SHADOW_AI_REQUESTS_PER_MINUTE).toBe(10);
+    expect(await countRecentShadowAiRequests(DB)).toBe(9);
+
+    const lease = pipelineLease(DB, "ai-budget-test", SHADOW_LEASE_NAME);
+    expect(await lease.acquire()).toBe(true);
+    try {
+      // 10th request in rolling 60s succeeds; 11th is durably rejected.
+      expect(await reserveShadowAiRequest(lease, "embed")).toBe(true);
+      expect(await reserveShadowAiRequest(lease, "judge")).toBe(false);
+      expect(await countRecentShadowAiRequests(DB)).toBe(10);
+    } finally {
+      await lease.release();
+    }
+
+    // Now test through shadowCluster(): with 10 requests already used in the rolling
+    // 60s window, shadowCluster() must make 0 AI calls while still assigning any
+    // cards that already have persisted vectors.
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM article_cards"),
+    ]);
+    const now = nowWall;
+    const baseVec = quantizeInt8(makeDeterministicVec(1));
+    const factBlob = packFactVectors([baseVec], EMBEDDING_DIM);
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('rl-vec','infobae','https://infobae.com/rlv','https://infobae.com/rlv','hrlv','Has vec','Summary',?,?)",
+      ).bind(now - 2_000, now - 2_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('rl-vec','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Noticia con vector",
+          facts: ["Hecho con vector"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('rl-vec',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now - 2_000),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('rl-new','infobae','https://infobae.com/rln','https://infobae.com/rln','hrln','Needs embed','Summary',?,?)",
+      ).bind(now - 1_000, now - 1_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('rl-new','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Noticia sin vector",
+          facts: ["Hecho nuevo"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+    ]);
+
+    let aiCalls = 0;
+    const mockAI = {
+      run: async () => {
+        aiCalls++;
+        return { data: [] };
+      },
+    } as unknown as Ai;
+
+    const res = await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
+    );
+    expect(aiCalls).toBe(0);
+    expect(res.embedded).toBe(0);
+    expect(res.assigned).toBe(1);
+    const assignedRow = await DB.prepare(
+      "SELECT article_id FROM shadow_cluster_members WHERE article_id='rl-vec'",
+    ).first();
+    expect(assignedRow).not.toBeNull();
+    const unembeddedRow = await DB.prepare(
+      "SELECT article_id FROM shadow_cluster_members WHERE article_id='rl-new'",
+    ).first();
+    expect(unembeddedRow).toBeNull();
+
+    // Clean up so subsequent tests aren't affected.
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+  });
+
+  it("interleaves embedding and assignment so chunk 1 is assigned before chunk 2 is embedded", async () => {
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM article_cards"),
+    ]);
+    const now = Date.now();
+
+    // Insert 25 cards with 1 fact each (4 texts/card = 100 texts total -> 2 chunks of <= 80 texts).
+    const stmts: D1PreparedStatement[] = [];
+    for (let i = 0; i < 25; i++) {
+      const id = `il-${String(i).padStart(2, "0")}`;
+      stmts.push(
+        DB.prepare(
+          "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES(?,'infobae',?,?,?,?,'Summary',?,?)",
+        ).bind(
+          id,
+          `https://infobae.com/${id}`,
+          `https://infobae.com/${id}`,
+          `h_${id}`,
+          `Title ${i}`,
+          now - 100_000 + i * 1_000,
+          now - 100_000 + i * 1_000,
+        ),
+        DB.prepare(
+          "INSERT INTO article_cards(article_id,version,status,card) VALUES(?,'v4','ready',?)",
+        ).bind(
+          id,
+          JSON.stringify({
+            content_type: "news",
+            neutral_headline: `Interleaved ${i}`,
+            facts: [`Unique fact ${i}`],
+            entities: [`Entity${i}`],
+            category: "Economía",
+            scope: "argentina",
+            canonical_event_date: null,
+            date_precision: "unknown",
+          }),
+        ),
+      );
+    }
+    await DB.batch(stmts);
+
+    let embedCalls = 0;
+    let assignedBeforeSecondEmbed = -1;
+    const mockAI = {
+      run: async (_model: string, input: { text: string[] }) => {
+        embedCalls++;
+        if (embedCalls === 2) {
+          const row = await DB.prepare(
+            "SELECT COUNT(*) AS count FROM shadow_cluster_members WHERE article_id LIKE 'il-%'",
+          ).first<{ count: number }>();
+          assignedBeforeSecondEmbed = row?.count ?? 0;
+        }
+        return {
+          data: input.text.map((_, idx) => {
+            const v = new Array<number>(EMBEDDING_DIM).fill(0);
+            v[(embedCalls * 100 + idx) % EMBEDDING_DIM] = 1;
+            return v;
+          }),
+        };
+      },
+    } as unknown as Ai;
+
+    const res = await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
+    );
+    expect(embedCalls).toBe(2);
+    expect(res.embedded).toBe(25);
+    expect(res.assigned).toBe(25);
+    // Chunk 1 (20 cards = 80 texts) MUST already be committed in shadow_cluster_members
+    // before the second embedding call starts.
+    expect(assignedBeforeSecondEmbed).toBe(20);
+  });
+
+  it("skips redundant member UPDATE statements when joining an existing cluster", async () => {
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM article_cards"),
+    ]);
+    const now = Date.now();
+    const baseVec = quantizeInt8(makeDeterministicVec(2));
+    const factBlob = packFactVectors([baseVec], EMBEDDING_DIM);
+
+    // Seed an existing 2-member cluster with accurate metadata already persisted.
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('rw-1','infobae','https://infobae.com/rw1','https://infobae.com/rw1','hrw1','Evento económico','Resumen 1',?,?)",
+      ).bind(now - 30_000, now - 30_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('rw-1','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Evento económico",
+          facts: ["F1"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('rw-1',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now - 30_000),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('rw-2','clarin','https://clarin.com/rw2','https://clarin.com/rw2','hrw2','Evento económico','Resumen 2',?,?)",
+      ).bind(now - 20_000, now - 20_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('rw-2','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Evento económico",
+          facts: ["F1"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('rw-2',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now - 20_000),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc2_rw','active',NULL,'rw-1',?,?,?,2,2,1.0,?,?)",
+      ).bind(now - 30_000, now - 20_000, now - 30_000, now - 20_000, now - 20_000),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('rw-1','sc2_rw','singleton',NULL,0,'[\"F1\"]',1,?)",
+      ).bind(now - 30_000),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('rw-2','sc2_rw','event',0.99,1,'[]',0,?)",
+      ).bind(now - 20_000),
+      // New 3rd member that joins sc2_rw without changing rw-1 or rw-2 metadata.
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('rw-3','infobae','https://infobae.com/rw3','https://infobae.com/rw3','hrw3','Evento económico','Resumen 3',?,?)",
+      ).bind(now - 10_000, now - 10_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('rw-3','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Evento económico",
+          facts: ["F1"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('rw-3',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now - 10_000),
+    ]);
+
+    const memberUpdateSql: string[] = [];
+    const spyingDB = {
+      prepare(sql: string) {
+        if (/UPDATE\s+shadow_cluster_members/i.test(sql)) {
+          memberUpdateSql.push(sql);
+        }
+        return DB.prepare(sql);
+      },
+      batch: (stmts: D1PreparedStatement[]) => DB.batch(stmts),
+      exec: (sql: string) => DB.exec(sql),
+      dump: () => DB.dump(),
+    } as unknown as D1Database;
+
+    const mockAI = {
+      run: async () => ({ data: [] }),
+    } as unknown as Ai;
+
+    const res = await shadowCluster(
+      { DB: spyingDB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
+    );
+    expect(res.assigned).toBe(1);
+    expect(res.merged_event).toBe(1);
+    expect(memberUpdateSql.length).toBe(0);
   });
 });
