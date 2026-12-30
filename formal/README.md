@@ -259,3 +259,19 @@ Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, no
 - `AggregateConsistent`: every cluster's persisted `card_count` equals the exact cardinality of its members in `members`.
 - `CommittedMembershipAssigned`: every card with a membership row in `members` has `cardState[c] = "assigned"`.
 - `ConsolidationActionPreservesCards` (action property): every consolidation step itself preserves the exact set of cards belonging to active clusters.
+
+## Pipeline reliability
+
+Run from the repository root with Everystate cached locally.
+
+```bash
+npx --offline everystate -config formal/PipelineReliability.cfg formal/PipelineReliability.tla
+```
+
+Everystate 0.4.14 exhaustively checked 693,834 generated states and 228,212 distinct states at depth 21. The queue was empty and there were no errors. Deadlock checking is enabled. Time advances through ticks 0–5, with an explicit stuttering step at the horizon.
+
+This model supersedes the pipeline-lease deferral assumption in the earlier ShadowClustering model. Independent shadow calls can interleave with multiple card workers, each identified by its unique reservation index. The model tracks one in-window article. Slot reservation and claiming are separate actions. A crash can leave a reservation unused or a claim unfinished. After three ticks another worker can reclaim it. Late completions must leave the row unchanged. A successful terminal result represents either ready or invalid. Failures schedule delays of 1, 3 and 9 ticks, with exhaustion at three failures.
+
+The model counts durable reservations in the rolling interval `(now - W, now]`, including multiple calls at the same tick. The bounds use a two-tick window with one card slot and two shadow slots. Production uses ten slots per lane over 60 seconds. Reservations conservatively count even if a worker loses a claim or stops before contacting AI. The model assumes serialized D1 writes and abstracts provider timing.
+
+The five invariants check per-lane and combined limits, enabled card admission at full shadow capacity, token fencing, bounded failures and preservation of the card. Under weak fairness of reservation, AdmissionProgress checks that a due card with available capacity eventually leaves the due set or fills the card budget. This does not guarantee provider success or eventual completion after repeated crashes. In scratch copies, removing the token comparison violated NoStaleOverwrite and requiring spare shadow capacity violated CardNeverStarvedByShadow.

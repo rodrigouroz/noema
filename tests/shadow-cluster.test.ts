@@ -1732,7 +1732,8 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
     expect(BACKLOG_JUDGE_BUDGET_SHARE).toBe(0.5);
     expect(LIVE_CARD_AGE_MS).toBe(6 * 3_600_000);
 
-    const now = Date.now();
+    // Replay two hours behind wall time. Both seeds are outside the wall-clock budget.
+    const now = Date.now() - 2 * 3_600_000;
     const baseVec = makeDeterministicVec(777);
     const rawV = makeDeterministicVec(778);
     const dot = cosineF32(baseVec, rawV);
@@ -1764,10 +1765,10 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
     await DB.batch([
       DB.prepare(
         "INSERT INTO shadow_judge_decisions(article_id,candidate_cluster_id,candidate_article_id,pair_score,model,same_event,reason,created_at) VALUES('res-prev-1','sc_prev','p1',0.68,'m',0,'no',?)",
-      ).bind(now - 60_000),
+      ).bind(now - 23 * 3_600_000),
       DB.prepare(
         "INSERT INTO shadow_judge_decisions(article_id,candidate_cluster_id,candidate_article_id,pair_score,model,same_event,reason,created_at) VALUES('res-prev-2','sc_prev','p2',0.68,'m',0,'no',?)",
-      ).bind(now - 30_000),
+      ).bind(now - 23 * 3_600_000),
       // Existing active cluster inside both backfill & live 24h pairwise windows
       DB.prepare(
         "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('res-base','clarin','https://clarin.com/rb','https://clarin.com/rb','hrb','Base reserva','Res base',?,?)",
@@ -1851,6 +1852,9 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       { nowMs: now, judgeBudget: effectiveBudget, runConsolidation: false, runRetention: false },
     );
     expect(judgeCalls).toBe(1);
+    expect(await DB.prepare(
+      "SELECT created_at FROM shadow_judge_decisions WHERE article_id='res-live'",
+    ).first("created_at")).toBe(now);
     const liveMem = await DB.prepare(
       "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='res-live'",
     ).first<{ cluster_id: string; assigned_by: string }>();
@@ -2249,7 +2253,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
     }
   });
 
-  it("defers shadow AI when the card-generation pipeline lease is active (read-only) and matches production crons", async () => {
+  it("keeps the pipeline lease intact during shadow runs and matches production crons", async () => {
     expect([...SHADOW_CLUSTER_CRONS].sort()).toEqual([
       "1-59/3 * * * *",
       "2-59/3 * * * *",
@@ -2261,18 +2265,10 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
 
     const pipe = pipelineLease(DB, "pipe-active-test", "pipeline");
     expect(await pipe.acquire()).toBe(true);
-    let aiCalls = 0;
-    const mockAI = {
-      run: async () => {
-        aiCalls++;
-        return { data: [] };
-      },
-    } as unknown as Ai;
     try {
       expect(await isPipelineLeaseActive(DB)).toBe(true);
-      const res = await shadowCluster({ DB, AI: mockAI });
-      expect(res.skipped).toBe("pipeline_active");
-      expect(aiCalls).toBe(0);
+      const res = await shadowCluster({ DB, AI: {} as Ai });
+      expect(res.skipped ?? "ran").toMatch(/^(idle|ran)$/);
       // Pipeline lease must still be held by the exact same owner (read-only check).
       const row = await DB.prepare(
         "SELECT owner_id FROM pipeline_leases WHERE name='pipeline'",
@@ -2413,21 +2409,33 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       },
     } as unknown as Ai;
 
-    const res = await shadowCluster(
-      { DB, AI: mockAI },
-      { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
-    );
-    expect(aiCalls).toBe(0);
-    expect(res.embedded).toBe(0);
-    expect(res.assigned).toBe(1);
-    const assignedRow = await DB.prepare(
-      "SELECT article_id FROM shadow_cluster_members WHERE article_id='rl-vec'",
-    ).first();
-    expect(assignedRow).not.toBeNull();
-    const unembeddedRow = await DB.prepare(
-      "SELECT article_id FROM shadow_cluster_members WHERE article_id='rl-new'",
-    ).first();
-    expect(unembeddedRow).toBeNull();
+    const pipe = pipelineLease(DB, "concurrent-card-run");
+    expect(await pipe.acquire()).toBe(true);
+    try {
+      const res = await shadowCluster(
+        { DB, AI: mockAI },
+        { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
+      );
+      expect(aiCalls).toBe(0);
+      expect(res.embedded).toBe(0);
+      expect(res.assigned).toBe(1);
+      const assignedRow = await DB.prepare(
+        "SELECT article_id FROM shadow_cluster_members WHERE article_id='rl-vec'",
+      ).first();
+      expect(assignedRow).not.toBeNull();
+      const unembeddedRow = await DB.prepare(
+        "SELECT article_id FROM shadow_cluster_members WHERE article_id='rl-new'",
+      ).first();
+      expect(unembeddedRow).toBeNull();
+
+      await DB.prepare("DELETE FROM shadow_ai_requests WHERE id=(SELECT max(id) FROM shadow_ai_requests)").run();
+      await shadowCluster({ DB, AI: mockAI }, { nowMs: now, runRetention: false });
+      expect(aiCalls).toBe(1);
+      expect(await countRecentShadowAiRequests(DB)).toBe(10);
+      expect(await isPipelineLeaseActive(DB)).toBe(true);
+    } finally {
+      await pipe.release();
+    }
 
     // Clean up so subsequent tests aren't affected.
     await DB.prepare("DELETE FROM shadow_ai_requests").run();

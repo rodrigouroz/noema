@@ -1,3 +1,5 @@
+import { logStage } from "../pipeline/metrics";
+import { SHADOW_WINDOW_MS, MAX_RETRY_ATTEMPTS, shadowWindow, shadowDue } from "./pending";
 import type { Env } from "../env";
 import {
   ProviderTimeout,
@@ -35,7 +37,7 @@ import {
 export const SHADOW_LEASE_NAME = "shadow_cluster";
 /** Prefix for cluster IDs created by the fixed version; legacy rows use "sc_". */
 export const SHADOW_CLUSTER_ID_PREFIX = "sc2_";
-export const SHADOW_WINDOW_MS = 36 * 3_600_000;
+export { SHADOW_WINDOW_MS, MAX_RETRY_ATTEMPTS };
 /** Aligned with SHADOW_WINDOW_MS so every selected card sees matching in-window candidates. */
 export const ACTIVE_WINDOW_MS = SHADOW_WINDOW_MS;
 export const LIVE_CARD_AGE_MS = 6 * 3_600_000;
@@ -52,7 +54,6 @@ export const MAX_SHADOW_AI_REQUESTS_PER_RUN = 8;
 /** Durable rolling 60-second Workers AI budget across all shadow invocations. */
 export const SHADOW_AI_RATE_LIMIT_WINDOW_MS = 60_000;
 export const MAX_SHADOW_AI_REQUESTS_PER_MINUTE = 10;
-export const MAX_RETRY_ATTEMPTS = 3;
 export const ACTIVE_MEMBER_PAGE_SIZE = 200;
 export const MAX_CONSOLIDATION_CLUSTERS = 120;
 export const MAX_CONSOLIDATION_MERGES = 20;
@@ -130,7 +131,7 @@ interface StaleRankClusterRow {
 }
 
 export interface ShadowClusterSummary {
-  skipped?: "lease" | "ai_unavailable" | "idle" | "pipeline_active";
+  skipped?: "lease" | "ai_unavailable" | "idle";
   attempted: number;
   embedded: number;
   assigned: number;
@@ -804,7 +805,7 @@ export async function runRetentionCleanup(
     lease.sql(
       `DELETE FROM shadow_ai_requests
        WHERE created_at <= ${sqliteNow} - ?`,
-      SHADOW_AI_RATE_LIMIT_WINDOW_MS * 2,
+      3_600_000, // Keep reservations for hourly metrics.
     ),
   ];
 
@@ -889,11 +890,6 @@ export async function shadowCluster(
     return { ...summary, skipped: "ai_unavailable" };
   }
 
-  // Read-only check: skip shadow AI if card generation currently holds 'pipeline' lease.
-  if (await isPipelineLeaseActive(env.DB)) {
-    return { ...summary, skipped: "pipeline_active" };
-  }
-
   const lease = pipelineLease(env.DB, crypto.randomUUID(), SHADOW_LEASE_NAME);
   if (!(await lease.acquire())) {
     return { ...summary, skipped: "lease" };
@@ -936,21 +932,7 @@ export async function shadowCluster(
               c.card AS card,
               st.attempts AS attempts,
               CASE WHEN v.article_id IS NOT NULL THEN 1 ELSE 0 END AS has_vectors
-       FROM article_cards c
-       JOIN articles a ON a.id = c.article_id
-       LEFT JOIN shadow_cluster_members m ON m.article_id = c.article_id
-       LEFT JOIN shadow_cluster_state st ON st.article_id = c.article_id
-       LEFT JOIN shadow_card_vectors v ON v.article_id = c.article_id
-       WHERE c.status = 'ready'
-         AND COALESCE(json_extract(c.card, '$.content_type'), 'news') != 'evergreen'
-         AND COALESCE(json_array_length(c.card, '$.facts'), 0) > 0
-         AND a.published_at >= ?
-         AND m.article_id IS NULL
-         AND (st.article_id IS NULL
-              OR st.status IN ('pending', 'embedded')
-              OR (st.status = 'failed'
-                  AND st.next_retry_at <= ?
-                  AND (st.attempts < ? OR v.article_id IS NOT NULL)))
+       ${shadowWindow} AND ${shadowDue}
        ORDER BY a.published_at ASC, a.id ASC
        LIMIT ?`,
     )
@@ -1042,7 +1024,7 @@ export async function shadowCluster(
       const budgetRow = await env.DB.prepare(
         `SELECT COUNT(*) AS count FROM shadow_judge_decisions WHERE created_at >= ?`,
       )
-        .bind(Date.now() - 24 * 3_600_000)
+        .bind(nowMs - 24 * 3_600_000)
         .first<{ count: number }>();
       judgeUsed24h = budgetRow?.count ?? 0;
       return { activeClusters, memberMetaById };
@@ -1174,8 +1156,7 @@ export async function shadowCluster(
                   summary.judge_calls < MAX_JUDGE_CALLS_PER_RUN &&
                   totalShadowAiRequests < MAX_SHADOW_AI_REQUESTS_PER_RUN &&
                   judgeUsed24h < cardJudgeBudget &&
-                  Date.now() < deadline - JUDGE_TIMEOUT_MS &&
-                  !(await isPipelineLeaseActive(env.DB))
+                  Date.now() < deadline - JUDGE_TIMEOUT_MS
                 ) {
                   // Flush pending assignments before making a durable judge reservation so
                   // the target cluster is already committed in D1.
@@ -1186,7 +1167,7 @@ export async function shadowCluster(
                   // Durably reserve the judge budget slot AND check the rolling 60s AI budget
                   // BEFORE calling Workers AI so crashes, rollbacks, or retries can never exceed
                   // CLUSTER_JUDGE_BUDGET or MAX_SHADOW_AI_REQUESTS_PER_MINUTE.
-                  const reserveNow = Date.now();
+                  const reserveNow = nowMs;
                   const [reserveRes] = await lease.write([
                     lease.sql(
                       `INSERT INTO shadow_judge_decisions(
@@ -1519,13 +1500,12 @@ export async function shadowCluster(
       // Next, if embedding is still allowed, pack consecutive cards missing vectors
       // into a single embed chunk (<= MAX_EMBED_CHUNK texts), persist it, and
       // immediately assign those cards before starting the next embed call.
-      // Stop at the first unprocessable card on deadline/budget/pipeline deferral
+      // Stop at the first unprocessable card on deadline or budget deferral
       // so later cards with persisted vectors are not assigned out of publication order.
       if (
         Date.now() >= deadline - EMBED_MIN_REMAINING_MS ||
         embedRequests >= MAX_EMBED_REQUESTS_PER_RUN ||
-        totalShadowAiRequests >= MAX_SHADOW_AI_REQUESTS_PER_RUN ||
-        (await isPipelineLeaseActive(env.DB))
+        totalShadowAiRequests >= MAX_SHADOW_AI_REQUESTS_PER_RUN
       ) {
         break;
       }
@@ -1576,8 +1556,7 @@ export async function shadowCluster(
         texts.push(...item.texts);
       }
 
-      // Recheck deadline after async D1 operations (pipeline lease check and
-      // AI slot reservation) so embedding never starts below the minimum budget.
+      // Recheck deadline after AI slot reservation so embedding never starts below the minimum budget.
       if (Date.now() >= deadline - EMBED_MIN_REMAINING_MS) {
         break;
       }
@@ -1828,5 +1807,6 @@ export async function shadowCluster(
     return summary;
   } finally {
     await lease.release();
+    await logStage(env.DB, "shadow", options.nowMs);
   }
 }

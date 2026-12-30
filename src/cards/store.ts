@@ -5,43 +5,119 @@ import type { ArticleCard, Card } from "./card";
 import type { Article } from "./model";
 import { WINDOW } from "../pipeline/cluster";
 
+import { sqliteNow } from "../pipeline/lease";
+
+export const MAX_CARD_RETRY_ATTEMPTS = 3;
+export const CARD_STARTED_STALE_MS = 5 * 60_000;
+export const CARD_RETRY_BASE_MS = 5 * 60_000;
+export const MAX_CARD_AI_REQUESTS_PER_MINUTE = 10;
+
+const reclaimable = `attempts < ? AND (
+  (status='failed' AND next_retry_at <= ?) OR
+  (status='started' AND started_at <= ?))`;
+export const cardDue = `c.article_id IS NULL OR (${reclaimable})`;
+export const retryParams = (now: number) => [
+  MAX_CARD_RETRY_ATTEMPTS,
+  now,
+  now - CARD_STARTED_STALE_MS,
+];
+
 export function cardStore(db: D1Database) {
   return {
-    async pending() {
+    async pruneRequests() {
+      await db.batch([
+        db.prepare(
+          `DELETE FROM card_ai_requests WHERE created_at < ${sqliteNow} - 120000`,
+        ),
+        db.prepare(
+          `DELETE FROM card_ai_history WHERE created_at <= ${sqliteNow} - 3600000`,
+        ),
+      ]);
+    },
+    async reserveAiRequest() {
+      const result = await db
+        .prepare(
+          `INSERT INTO card_ai_requests(created_at)
+        SELECT ${sqliteNow} WHERE (
+          SELECT count(*) FROM card_ai_requests WHERE created_at > ${sqliteNow} - 60000
+        ) < ?`,
+        )
+        .bind(MAX_CARD_AI_REQUESTS_PER_MINUTE)
+        .run();
+      return result.meta.changes === 1;
+    },
+    async pending(nowMs = Date.now()) {
       return (
         await db
           .prepare(
-            `SELECT id,title,description,excerpt,published_at,fetched_at FROM articles a
- WHERE published_at>=? AND NOT EXISTS (SELECT 1 FROM article_cards WHERE article_id=a.id)
- ORDER BY published_at DESC,id LIMIT 10`,
+            `SELECT a.id,title,description,excerpt,published_at,fetched_at FROM articles a
+           LEFT JOIN article_cards c ON c.article_id=a.id
+           WHERE published_at>=? AND (${cardDue})
+           ORDER BY a.published_at DESC,a.id LIMIT 10`,
           )
-          .bind(Date.now() - WINDOW)
+          .bind(nowMs - WINDOW, ...retryParams(nowMs))
           .all<Article>()
       ).results;
     },
-    async reserve(id: string, version: string) {
-      return (
-        (
-          await db
-            .prepare(
-              "INSERT INTO article_cards(article_id,version,status) VALUES(?,?,'started') ON CONFLICT DO NOTHING",
-            )
-            .bind(id, version)
-            .run()
-        ).meta.changes === 1
-      );
-    },
-    async finish(id: string, result: "invalid" | "failed" | Card) {
-      const [status, card] =
-        typeof result === "string"
-          ? [result, null]
-          : ["ready", JSON.stringify(result)];
-      await db
+    async reserve(
+      id: string,
+      version: string,
+      claimToken: string,
+      nowMs = Date.now(),
+    ) {
+      const inserted = await db
         .prepare(
-          "UPDATE article_cards SET status=?,card=? WHERE article_id=? AND status='started'",
+          `INSERT INTO article_cards(article_id,version,status,started_at,claim_token,updated_at)
+         VALUES(?,?,'started',?,?,?) ON CONFLICT DO NOTHING`,
         )
-        .bind(status, card, id)
+        .bind(id, version, nowMs, claimToken, nowMs)
         .run();
+      if (inserted.meta.changes !== 0) return inserted.meta.changes === 1;
+      const reclaimed = await db
+        .prepare(
+          `UPDATE article_cards SET version=?,status='started',started_at=?,claim_token=?,updated_at=?
+         WHERE article_id=? AND ${reclaimable}`,
+        )
+        .bind(version, nowMs, claimToken, nowMs, id, ...retryParams(nowMs))
+        .run();
+      return reclaimed.meta.changes === 1;
+    },
+    async finish(
+      id: string,
+      result: "invalid" | "failed" | Card,
+      claimToken: string,
+      nowMs = Date.now(),
+      errorMsg?: string,
+    ) {
+      const fence = "WHERE article_id=? AND status='started' AND claim_token=?";
+      const update =
+        result === "failed"
+          ? db
+              .prepare(
+                `UPDATE article_cards SET status='failed',attempts=attempts+1,
+            next_retry_at=? + ? * CASE attempts WHEN 0 THEN 1 WHEN 1 THEN 3 ELSE 9 END,
+            claim_token=NULL,last_error=?,updated_at=? ${fence}`,
+              )
+              .bind(
+                nowMs,
+                CARD_RETRY_BASE_MS,
+                errorMsg?.slice(0, 200) ?? null,
+                nowMs,
+                id,
+                claimToken,
+              )
+          : db
+              .prepare(
+                `UPDATE article_cards SET status=?,card=?,claim_token=NULL,last_error=NULL,updated_at=? ${fence}`,
+              )
+              .bind(
+                result === "invalid" ? "invalid" : "ready",
+                result === "invalid" ? null : JSON.stringify(result),
+                nowMs,
+                id,
+                claimToken,
+              );
+      return (await update.run()).meta.changes === 1;
     },
     async latest() {
       return (await page(db, { limit: 100 })).cards;
