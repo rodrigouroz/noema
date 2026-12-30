@@ -1576,6 +1576,12 @@ export async function shadowCluster(
         texts.push(...item.texts);
       }
 
+      // Recheck deadline after async D1 operations (pipeline lease check and
+      // AI slot reservation) so embedding never starts below the minimum budget.
+      if (Date.now() >= deadline - EMBED_MIN_REMAINING_MS) {
+        break;
+      }
+
       try {
         embedRequests++;
         totalShadowAiRequests++;
