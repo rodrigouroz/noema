@@ -20,6 +20,31 @@ CREATE TABLE pipeline_namespaces (
 INSERT OR IGNORE INTO pipeline_namespaces(namespace, status, created_at, updated_at)
 VALUES('live', 'active', 0, 0);
 
+CREATE TABLE pipeline_log_head (
+  id INTEGER PRIMARY KEY CHECK(id = 1),
+  article_count INTEGER NOT NULL DEFAULT 0,
+  head_seq INTEGER NOT NULL DEFAULT 0
+);
+
+INSERT INTO pipeline_log_head(id, article_count, head_seq)
+VALUES (1, (SELECT COUNT(*) FROM articles), (SELECT COUNT(*) FROM articles));
+
+CREATE TRIGGER track_article_insert AFTER INSERT ON articles
+BEGIN
+  UPDATE pipeline_log_head
+  SET article_count = article_count + 1,
+      head_seq = head_seq + 1
+  WHERE id = 1;
+END;
+
+CREATE TRIGGER track_article_delete AFTER DELETE ON articles
+BEGIN
+  UPDATE pipeline_log_head
+  SET article_count = MAX(0, article_count - 1),
+      head_seq = head_seq + 1
+  WHERE id = 1;
+END;
+
 CREATE TABLE stage_jobs (
   namespace TEXT NOT NULL,
   stage TEXT NOT NULL,

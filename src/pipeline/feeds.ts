@@ -152,7 +152,8 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
     }
     while (inserts.length) {
       const results = await write(inserts.splice(0, 50));
-      for (const r of results) stats.kept += r.meta.changes;
+      // D1 meta.changes includes the track_article_insert trigger update on pipeline_log_head.
+      for (const r of results) if (r.meta.changes > 0) stats.kept++;
     }
 
     const end = Date.now();

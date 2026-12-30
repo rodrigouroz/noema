@@ -68,6 +68,13 @@ ClaimValid(w) ==
   /\ jobToken = worker[w].token
   /\ now < jobLeaseUntil
 
+\* Independent pre-state ownership oracle used on every accepted commit in both
+\* fenced and unfenced branches so mutating ClaimValid(w) cannot mask a zombie write.
+PreStateClaimHeld(w) ==
+  /\ jobStatus = "leased"
+  /\ jobToken = worker[w].token
+  /\ now < jobLeaseUntil
+
 Init ==
   /\ now = 0
   /\ liveReqs = <<>>
@@ -201,31 +208,28 @@ MutateCluster ==
      >>
 
 StoryCommit(w) ==
+  LET fenced == worker[w].kind = "new" \/ FenceLegacy
+      accepted ==
+        IF fenced
+        THEN ClaimValid(w) /\ clusterVer = worker[w].readVer
+        ELSE TRUE
+  IN
   /\ worker[w].kind # "none"
   /\ worker[w].phase = "read"
   /\ worker' = [worker EXCEPT ![w] = IdleWorker]
-  /\ IF worker[w].kind = "new" \/ FenceLegacy
-     THEN /\ UNCHANGED zombieWrite
-          /\ IF ClaimValid(w) /\ clusterVer = worker[w].readVer
-             THEN /\ storyStatus' = "live"
-                  /\ storyVer' = worker[w].readVer
-                  /\ storyMembers' = worker[w].readMembers
-                  /\ storyDirty' = FALSE
-                  /\ jobStatus' = "done"
-                  /\ jobToken' = 0
-                  /\ jobLeaseUntil' = 0
-             ELSE UNCHANGED <<
-                    storyStatus, storyVer, storyMembers, storyDirty,
-                    jobStatus, jobToken, jobLeaseUntil
-                  >>
-     ELSE /\ zombieWrite' = (zombieWrite \/ ~ClaimValid(w))
-          /\ storyStatus' = "live"
-          /\ storyVer' = clusterVer
+  /\ IF accepted
+     THEN /\ storyStatus' = "live"
+          /\ storyVer' = IF fenced THEN worker[w].readVer ELSE clusterVer
           /\ storyMembers' = worker[w].readMembers
           /\ storyDirty' = FALSE
           /\ jobStatus' = "done"
           /\ jobToken' = 0
           /\ jobLeaseUntil' = 0
+          /\ zombieWrite' = (zombieWrite \/ ~PreStateClaimHeld(w))
+     ELSE UNCHANGED <<
+            storyStatus, storyVer, storyMembers, storyDirty,
+            jobStatus, jobToken, jobLeaseUntil, zombieWrite
+          >>
   /\ UNCHANGED <<
        now, liveReqs, bgReqs, migPhase, legacyClaimAfterCutover,
        nextToken, jobAttempts, jobNextRetry,

@@ -2336,8 +2336,9 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_ai_requests(kind, created_at) VALUES('embed', ?)",
       ).bind(nowWall - SHADOW_AI_RATE_LIMIT_WINDOW_MS - 5_000),
     );
-    // Also saturate the unified ai_rate_requests rolling 60s cap (60) for bge-m3.
-    for (let i = 0; i < 60; i++) {
+    // Seed 54 new bge-m3 reservations so combined with 6 unexpired legacy embed rows
+    // (5 seeded above + 1 reserved below) the rolling 60s cap (60) is saturated.
+    for (let i = 0; i < 54; i++) {
       seedStmts.push(
         DB.prepare(
           "INSERT INTO ai_rate_requests(model, lane, created_at) VALUES(?, 'background', ?)",
@@ -2445,7 +2446,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       expect(aiCalls).toBe(1);
       expect(
         await DB.prepare("SELECT COUNT(*) AS n FROM ai_rate_requests WHERE model=?").bind(EMBEDDING_MODEL).first("n"),
-      ).toBe(60);
+      ).toBe(54);
       expect(await isPipelineLeaseActive(DB)).toBe(true);
     } finally {
       await pipe.release();

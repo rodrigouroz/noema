@@ -78,6 +78,60 @@ export function isGuardrailError(error: unknown): boolean {
   return /NOT NULL constraint failed:\s*guardrail\.v/i.test(message);
 }
 
+/**
+ * Aborts the enclosing D1 batch if the immediately preceding DML statement did
+ * not modify exactly one row (for example, if a lease expired mid-batch).
+ */
+export function requireChangedRowStatement(
+  db: D1Database,
+): D1PreparedStatement {
+  return db.prepare(
+    "INSERT INTO guardrail(id, v) SELECT 1, NULL WHERE changes() != 1",
+  );
+}
+
+export interface CompleteJobTransitionOptions {
+  key: JobKey;
+  claimToken: string;
+  nowMs?: number;
+  outputRef?: string | null;
+}
+
+/**
+ * Builds the guarded `done` transition and immediately following `changes() = 1`
+ * assertion so mid-batch lease expiry rolls back all writes and prevents emits.
+ */
+export function completeJobStatements(
+  db: D1Database,
+  options: CompleteJobTransitionOptions,
+): D1PreparedStatement[] {
+  const now = nowClause(options.nowMs);
+  return [
+    db
+      .prepare(
+        `UPDATE stage_jobs
+         SET status = 'done',
+             claim_token = NULL,
+             lease_until = 0,
+             last_error = NULL,
+             output_ref = ?,
+             updated_at = ${now.expr}
+         WHERE ${KEY_WHERE}
+           AND status = 'leased'
+           AND claim_token = ?
+           AND lease_until > ${now.expr}`,
+      )
+      .bind(
+        options.outputRef ?? null,
+        ...now.params,
+        ...keyParams(options.key),
+        options.claimToken,
+        ...now.params,
+      ),
+    requireChangedRowStatement(db),
+  ];
+}
+
 export function jobClaimGuardStatement(
   db: D1Database,
   key: JobKey,
@@ -232,15 +286,52 @@ export async function completeJob(
   db: D1Database,
   options: CompleteJobOptions,
 ): Promise<boolean> {
-  const now = nowClause(options.nowMs);
   const stmts: D1PreparedStatement[] = [
     jobClaimGuardStatement(db, options.key, options.claimToken, options.nowMs),
     ...(options.extraGuards ?? []),
     ...(options.writes ?? []),
+    ...completeJobStatements(db, {
+      key: options.key,
+      claimToken: options.claimToken,
+      nowMs: options.nowMs,
+      outputRef: options.outputRef,
+    }),
+    ...enqueueStatements(db, options.emit ?? [], options.nowMs),
+  ];
+
+  try {
+    await db.batch(stmts);
+    return true;
+  } catch (error) {
+    if (isGuardrailError(error)) return false;
+    throw error;
+  }
+}
+
+export interface SkipJobOptions {
+  key: JobKey;
+  claimToken: string;
+  nowMs?: number;
+  outputRef?: string | null;
+  extraGuards?: readonly D1PreparedStatement[];
+}
+
+/**
+ * Mark a leased job `skipped` atomically (for example, when a newer revision
+ * superseded it). Rolls back on stale/expired claim or failed extra guards.
+ */
+export async function skipJob(
+  db: D1Database,
+  options: SkipJobOptions,
+): Promise<boolean> {
+  const now = nowClause(options.nowMs);
+  const stmts: D1PreparedStatement[] = [
+    jobClaimGuardStatement(db, options.key, options.claimToken, options.nowMs),
+    ...(options.extraGuards ?? []),
     db
       .prepare(
         `UPDATE stage_jobs
-         SET status = 'done',
+         SET status = 'skipped',
              claim_token = NULL,
              lease_until = 0,
              last_error = NULL,
@@ -258,7 +349,7 @@ export async function completeJob(
         options.claimToken,
         ...now.params,
       ),
-    ...enqueueStatements(db, options.emit ?? [], options.nowMs),
+    requireChangedRowStatement(db),
   ];
 
   try {
@@ -321,6 +412,7 @@ export async function failJob(
         options.claimToken,
         ...now.params,
       ),
+    requireChangedRowStatement(db),
   ];
 
   try {
@@ -371,6 +463,7 @@ export async function deferJob(
         options.claimToken,
         ...now.params,
       ),
+    requireChangedRowStatement(db),
   ];
 
   try {

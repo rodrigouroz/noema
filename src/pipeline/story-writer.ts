@@ -1,12 +1,13 @@
 import { assemble, type Member, type Story } from "../cards/story";
 import type { ArticleCard } from "../cards/card";
 import { toUint8Array } from "../shadow-cluster/vectors";
-import { sqliteNow } from "./lease";
 import {
+  completeJobStatements,
   enqueueStatements,
   guardrailStatement,
   isGuardrailError,
   jobClaimGuardStatement,
+  skipJob,
   type JobKey,
   type NewJob,
 } from "./ledger";
@@ -30,12 +31,6 @@ export function clusterTablesFor(namespace: string): {
         members: "namespace_cluster_members",
         scoped: true,
       };
-}
-
-function nowClause(nowMs?: number): { expr: string; params: number[] } {
-  return nowMs === undefined
-    ? { expr: `(${sqliteNow})`, params: [] }
-    : { expr: "?", params: [nowMs] };
 }
 
 interface ClusterHeaderRow {
@@ -203,6 +198,12 @@ export async function readStorySnapshot(
   };
 }
 
+function parseCanonicalRevision(raw: string): number | null {
+  if (!/^(?:0|[1-9]\d*)$/.test(raw)) return null;
+  const parsed = Number(raw);
+  return Number.isSafeInteger(parsed) ? parsed : null;
+}
+
 export interface CommitStoryOptions {
   job?: { key: JobKey; claimToken: string };
   nowMs?: number;
@@ -211,12 +212,13 @@ export interface CommitStoryOptions {
 
 export type MaterializeStoryResult =
   | { ok: true; status: "live" | "deleted"; clusterVer: number }
-  | { ok: false; reason: "missing" | "stale" };
+  | { ok: false; reason: "missing" | "stale" | "mismatch" | "superseded" };
 
 /**
- * Phase B of the 2-phase story materializer: runs one guarded D1 batch asserting
- * `cluster_ver = snapshot.clusterVer` (and `stage_jobs` claim token if job-driven),
- * upserts `stories`, clears `story_dirty = 0`, and marks the job `done`.
+ * Phase B of the 2-phase story materializer: verifies that any supplied job key
+ * matches this snapshot and writer, skips superseded jobs (`cluster_ver > rev`),
+ * and otherwise runs one guarded D1 batch asserting `cluster_ver = snapshot.clusterVer`,
+ * valid claim token, and `changes() = 1` on the terminal job transition.
  */
 export async function commitStorySnapshot(
   db: D1Database,
@@ -224,11 +226,56 @@ export async function commitStorySnapshot(
   options: CommitStoryOptions = {},
 ): Promise<Exclude<MaterializeStoryResult, { ok: false; reason: "missing" }>> {
   const tables = clusterTablesFor(snapshot.namespace);
-  const now = nowClause(options.nowMs);
   const clusterWhere = tables.scoped ? "namespace = ? AND id = ?" : "id = ?";
   const clusterKeyParams = tables.scoped
     ? [snapshot.namespace, snapshot.clusterId]
     : [snapshot.clusterId];
+
+  let boundJobKey: JobKey | null = null;
+  if (options.job) {
+    const { key, claimToken } = options.job;
+    if (
+      key.namespace !== snapshot.namespace ||
+      key.stage !== STORY_MATERIALIZE_STAGE ||
+      key.subjectId !== snapshot.clusterId ||
+      key.algoVersion !== STORY_ALGO_VERSION
+    ) {
+      return { ok: false, reason: "mismatch" };
+    }
+    const jobRevision = parseCanonicalRevision(key.inputRevision);
+    if (jobRevision === null) {
+      return { ok: false, reason: "mismatch" };
+    }
+    if (snapshot.clusterVer > jobRevision) {
+      const skipped = await skipJob(db, {
+        key,
+        claimToken,
+        nowMs: options.nowMs,
+        outputRef: `superseded:story:${snapshot.namespace}:${snapshot.clusterId}:v${snapshot.clusterVer}`,
+        extraGuards: [
+          guardrailStatement(
+            db,
+            `SELECT 1 FROM ${tables.clusters} WHERE ${clusterWhere} AND cluster_ver > ?`,
+            ...clusterKeyParams,
+            jobRevision,
+          ),
+        ],
+      });
+      return skipped
+        ? { ok: false, reason: "superseded" }
+        : { ok: false, reason: "stale" };
+    }
+    if (key.inputRevision !== String(snapshot.clusterVer)) {
+      return { ok: false, reason: "mismatch" };
+    }
+    boundJobKey = {
+      namespace: snapshot.namespace,
+      stage: STORY_MATERIALIZE_STAGE,
+      subjectId: snapshot.clusterId,
+      inputRevision: String(snapshot.clusterVer),
+      algoVersion: STORY_ALGO_VERSION,
+    };
+  }
 
   const stmts: D1PreparedStatement[] = [
     guardrailStatement(
@@ -239,11 +286,11 @@ export async function commitStorySnapshot(
     ),
   ];
 
-  if (options.job) {
+  if (options.job && boundJobKey) {
     stmts.push(
       jobClaimGuardStatement(
         db,
-        options.job.key,
+        boundJobKey,
         options.job.claimToken,
         options.nowMs,
       ),
@@ -287,33 +334,14 @@ export async function commitStorySnapshot(
       .bind(...clusterKeyParams, snapshot.clusterVer),
   );
 
-  if (options.job) {
-    const job = options.job;
+  if (options.job && boundJobKey) {
     stmts.push(
-      db
-        .prepare(
-          `UPDATE stage_jobs
-           SET status = 'done',
-               claim_token = NULL,
-               lease_until = 0,
-               last_error = NULL,
-               output_ref = ?,
-               updated_at = ${now.expr}
-           WHERE namespace = ? AND stage = ? AND subject_id = ?
-             AND input_revision = ? AND algo_version = ?
-             AND status = 'leased' AND claim_token = ? AND lease_until > ${now.expr}`,
-        )
-        .bind(
-          `story:${snapshot.namespace}:${snapshot.clusterId}:v${snapshot.clusterVer}`,
-          ...now.params,
-          job.key.namespace,
-          job.key.stage,
-          job.key.subjectId,
-          job.key.inputRevision,
-          job.key.algoVersion,
-          job.claimToken,
-          ...now.params,
-        ),
+      ...completeJobStatements(db, {
+        key: boundJobKey,
+        claimToken: options.job.claimToken,
+        outputRef: `story:${snapshot.namespace}:${snapshot.clusterId}:v${snapshot.clusterVer}`,
+        nowMs: options.nowMs,
+      }),
     );
   }
 

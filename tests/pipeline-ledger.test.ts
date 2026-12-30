@@ -18,6 +18,7 @@ import {
   deferJob,
   enqueueJob,
   failJob,
+  skipJob,
   type JobKey,
 } from "../src/pipeline/ledger";
 import {
@@ -35,6 +36,7 @@ import {
 import {
   flipNamespace,
   getActiveNamespace,
+  getLogHead,
   recordNamespaceProgress,
   startNamespace,
 } from "../src/pipeline/namespace";
@@ -141,6 +143,9 @@ beforeEach(async () => {
     DB.prepare("DELETE FROM shadow_ai_requests"),
     DB.prepare("DELETE FROM pipeline_leases"),
     DB.prepare("DELETE FROM pipeline_namespaces"),
+    DB.prepare(
+      "UPDATE pipeline_log_head SET article_count = 0, head_seq = 0 WHERE id = 1",
+    ),
     DB.prepare(
       "INSERT INTO pipeline_namespaces(namespace, status, input_watermark, built_count, checked_count, created_at, updated_at) VALUES('live', 'active', 0, 0, 0, 0, 0)",
     ),
@@ -425,6 +430,229 @@ describe("stage_jobs ledger and guardrail", () => {
       }
     }
   });
+
+  it("rolls back completeJob, failJob, deferJob, and commitStorySnapshot when the lease expires mid-batch", async () => {
+    const busyWriteSql =
+      "WITH RECURSIVE t(n) AS (VALUES(0) UNION ALL SELECT n+1 FROM t WHERE n<800000) UPDATE pipeline_namespaces SET built_count=(SELECT max(n) FROM t) WHERE namespace='live'";
+
+    // Helper proxy that injects a slow SQLite write immediately before the terminal
+    // UPDATE stage_jobs statement so SQLite's wall clock crosses lease_until mid-batch.
+    const withSlowWriteBeforeJobUpdate = (base: D1Database): D1Database =>
+      new Proxy(base, {
+        get(target, prop) {
+          if (prop === "batch") {
+            return async (stmts: D1PreparedStatement[]) => {
+              const idx = stmts.findIndex((s) => {
+                const raw = (s as unknown as { statement?: string }).statement;
+                return typeof raw === "string" && raw.includes("UPDATE stage_jobs");
+              });
+              const insertAt = idx >= 0 ? idx : Math.max(0, stmts.length - 1);
+              const next = [...stmts];
+              next.splice(insertAt, 0, target.prepare(busyWriteSql));
+              return target.batch(next);
+            };
+          }
+          const value = Reflect.get(target, prop);
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      });
+
+    // 1. Direct completeJob reproduction without mocking time.
+    await enqueueJob(
+      DB,
+      {
+        namespace: "live",
+        stage: "embed",
+        subjectId: "mid-parent",
+        inputRevision: "1",
+        algoVersion: "v1",
+        sortKey: 1,
+      },
+    );
+    const [parent] = await claimDueJobs(DB, {
+      namespace: "live",
+      stage: "embed",
+      limit: 1,
+      leaseTtlMs: 30,
+    });
+    expect(
+      await completeJob(DB, {
+        key: jobKeyFromRow(parent),
+        claimToken: parent.claim_token!,
+        writes: [DB.prepare(busyWriteSql)],
+        emit: [
+          {
+            namespace: "live",
+            stage: "assign",
+            subjectId: "mid-child",
+            inputRevision: "1",
+            algoVersion: "v1",
+            sortKey: 2,
+          },
+        ],
+      }),
+    ).toBe(false);
+    expect(
+      await DB.prepare(
+        "SELECT built_count FROM pipeline_namespaces WHERE namespace='live'",
+      ).first("built_count"),
+    ).toBe(0);
+    expect(
+      await DB.prepare(
+        "SELECT 1 FROM stage_jobs WHERE subject_id='mid-child'",
+      ).first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare(
+        "SELECT status FROM stage_jobs WHERE subject_id='mid-parent'",
+      ).first("status"),
+    ).toBe("leased");
+
+    // 2. Mid-batch expiry on failJob and deferJob must return false and roll back.
+    const slowDb = withSlowWriteBeforeJobUpdate(DB);
+    const [failTarget] = await claimDueJobs(DB, {
+      namespace: "live",
+      stage: "embed",
+      limit: 1,
+      leaseTtlMs: 30,
+    });
+    expect(
+      await failJob(slowDb, {
+        key: jobKeyFromRow(failTarget),
+        claimToken: failTarget.claim_token!,
+        error: "late-fail",
+      }),
+    ).toBe(false);
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, last_error FROM stage_jobs WHERE subject_id='mid-parent'",
+      ).first(),
+    ).toEqual({ status: "leased", attempts: 0, last_error: null });
+    expect(
+      await DB.prepare(
+        "SELECT built_count FROM pipeline_namespaces WHERE namespace='live'",
+      ).first("built_count"),
+    ).toBe(0);
+
+    const [deferTarget] = await claimDueJobs(DB, {
+      namespace: "live",
+      stage: "embed",
+      limit: 1,
+      leaseTtlMs: 30,
+    });
+    expect(
+      await deferJob(slowDb, {
+        key: jobKeyFromRow(deferTarget),
+        claimToken: deferTarget.claim_token!,
+        retryAfterMs: 5_000,
+      }),
+    ).toBe(false);
+    expect(
+      await DB.prepare(
+        "SELECT status, next_retry_at FROM stage_jobs WHERE subject_id='mid-parent'",
+      ).first(),
+    ).toEqual({ status: "leased", next_retry_at: 0 });
+
+    // 3. Mid-batch expiry in story-writer must roll back stories, story_dirty, job, and emit.
+    await seedArticleAndCard("mw1", "s1", BASE_NOW, "Mid batch story", "Hecho mid");
+    await commitMembershipChange(DB, {
+      namespace: "live",
+      clusters: [{ clusterId: "c-mid", isNew: true }],
+      nowMs: BASE_NOW,
+      writes: () => [
+        DB.prepare(
+          "INSERT INTO shadow_clusters(id,status,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('c-mid','active','mw1',?,?,?,1,1,1.0,?,?)",
+        ).bind(BASE_NOW, BASE_NOW, BASE_NOW, BASE_NOW, BASE_NOW),
+        DB.prepare(
+          "INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,is_syndicated_copy,new_facts_json,new_fact_count,assigned_at) VALUES('mw1','c-mid','singleton',0,'[]',1,?)",
+        ).bind(BASE_NOW),
+      ],
+    });
+    const snap = await readStorySnapshot(DB, "live", "c-mid", BASE_NOW);
+    const [storyJob] = await claimDueJobs(DB, {
+      namespace: "live",
+      stage: STORY_MATERIALIZE_STAGE,
+      limit: 1,
+      leaseTtlMs: 30,
+    });
+    expect(
+      await commitStorySnapshot(slowDb, snap!, {
+        job: { key: jobKeyFromRow(storyJob), claimToken: storyJob.claim_token! },
+        emit: [
+          {
+            namespace: "live",
+            stage: "notify",
+            subjectId: "c-mid",
+            inputRevision: "1",
+            algoVersion: "v1",
+            sortKey: 1,
+          },
+        ],
+      }),
+    ).toEqual({ ok: false, reason: "stale" });
+    expect(
+      await DB.prepare("SELECT * FROM stories WHERE cluster_id='c-mid'").first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare(
+        "SELECT story_dirty FROM shadow_clusters WHERE id='c-mid'",
+      ).first("story_dirty"),
+    ).toBe(1);
+    expect(
+      await DB.prepare(
+        "SELECT status FROM stage_jobs WHERE stage=? AND subject_id='c-mid'",
+      )
+        .bind(STORY_MATERIALIZE_STAGE)
+        .first("status"),
+    ).toBe("leased");
+    expect(
+      await DB.prepare(
+        "SELECT 1 FROM stage_jobs WHERE stage='notify' AND subject_id='c-mid'",
+      ).first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare(
+        "SELECT built_count FROM pipeline_namespaces WHERE namespace='live'",
+      ).first("built_count"),
+    ).toBe(0);
+    expect(
+      await DB.prepare("SELECT COUNT(*) AS n FROM guardrail").first("n"),
+    ).toBe(0);
+
+    // 4. skipJob respects claim token guard.
+    expect(
+      await skipJob(DB, {
+        key: jobKeyFromRow(storyJob),
+        claimToken: "wrong-token",
+        outputRef: "superseded",
+      }),
+    ).toBe(false);
+    const [reclaimed] = await claimDueJobs(DB, {
+      namespace: "live",
+      stage: STORY_MATERIALIZE_STAGE,
+      limit: 1,
+      leaseTtlMs: 30_000,
+    });
+    expect(
+      await skipJob(DB, {
+        key: jobKeyFromRow(reclaimed),
+        claimToken: reclaimed.claim_token!,
+        outputRef: "superseded:test",
+      }),
+    ).toBe(true);
+    expect(
+      await DB.prepare(
+        "SELECT status, claim_token, lease_until, output_ref FROM stage_jobs WHERE stage=? AND subject_id='c-mid'",
+      )
+        .bind(STORY_MATERIALIZE_STAGE)
+        .first(),
+    ).toEqual({
+      status: "skipped",
+      claim_token: null,
+      lease_until: 0,
+      output_ref: "superseded:test",
+    });
+  });
 });
 
 describe("unified ai-limiter and metrics", () => {
@@ -651,6 +879,243 @@ describe("unified ai-limiter and metrics", () => {
       ai_calls_last_1h: 4,
     });
   });
+
+  it("counts unexpired legacy card and shadow rows toward admission in per_model mode without double-counting metrics", async () => {
+    // 10 unexpired card_ai_requests + 2 expired rows leave 8 DeepSeek slots out of 18.
+    const seedCard: D1PreparedStatement[] = [];
+    for (let i = 0; i < 10; i++) {
+      seedCard.push(
+        DB.prepare("INSERT INTO card_ai_requests(created_at) VALUES(?)").bind(
+          BASE_NOW - 1_000,
+        ),
+      );
+    }
+    seedCard.push(
+      DB.prepare("INSERT INTO card_ai_requests(created_at) VALUES(?)").bind(
+        BASE_NOW - AI_RATE_LIMIT_WINDOW_MS,
+      ),
+    );
+    await DB.batch(seedCard);
+
+    for (let i = 0; i < 8; i++) {
+      expect(
+        await reserveAiSlot(DB, {
+          model: CARD_MODEL,
+          lane: "live",
+          nowMs: BASE_NOW,
+        }),
+      ).toBe(true);
+    }
+    expect(
+      await reserveAiSlot(DB, {
+        model: CARD_MODEL,
+        lane: "live",
+        nowMs: BASE_NOW,
+      }),
+    ).toBe(false);
+
+    // 5 unexpired legacy embed rows leave 55 bge-m3 slots out of 60.
+    const seedEmbed: D1PreparedStatement[] = [];
+    for (let i = 0; i < 5; i++) {
+      seedEmbed.push(
+        DB.prepare(
+          "INSERT INTO shadow_ai_requests(kind,created_at) VALUES('embed',?)",
+        ).bind(BASE_NOW - 1_000),
+      );
+    }
+    seedEmbed.push(
+      DB.prepare(
+        "INSERT INTO shadow_ai_requests(kind,created_at) VALUES('embed',?)",
+      ).bind(BASE_NOW - AI_RATE_LIMIT_WINDOW_MS),
+    );
+    await DB.batch(seedEmbed);
+
+    for (let i = 0; i < 55; i++) {
+      expect(
+        await reserveAiSlot(DB, {
+          model: EMBEDDING_MODEL,
+          lane: "background",
+          nowMs: BASE_NOW,
+        }),
+      ).toBe(true);
+    }
+    expect(
+      await reserveAiSlot(DB, {
+        model: EMBEDDING_MODEL,
+        lane: "background",
+        nowMs: BASE_NOW,
+      }),
+    ).toBe(false);
+
+    // 4 unexpired legacy judge rows leave 16 llama slots out of 20 and 1 unknown-model bg slot out of 5.
+    const seedJudge: D1PreparedStatement[] = [];
+    for (let i = 0; i < 4; i++) {
+      seedJudge.push(
+        DB.prepare(
+          "INSERT INTO shadow_ai_requests(kind,created_at) VALUES('judge',?)",
+        ).bind(BASE_NOW - 1_000),
+      );
+    }
+    await DB.batch(seedJudge);
+
+    for (let i = 0; i < 16; i++) {
+      expect(
+        await reserveAiSlot(DB, {
+          model: DEFAULT_JUDGE_MODEL,
+          lane: "background",
+          nowMs: BASE_NOW,
+        }),
+      ).toBe(true);
+    }
+    expect(
+      await reserveAiSlot(DB, {
+        model: DEFAULT_JUDGE_MODEL,
+        lane: "background",
+        nowMs: BASE_NOW,
+      }),
+    ).toBe(false);
+
+    expect(
+      await reserveAiSlot(DB, {
+        model: "@cf/custom/judge",
+        lane: "background",
+        nowMs: BASE_NOW,
+      }),
+    ).toBe(true);
+    expect(
+      await reserveAiSlot(DB, {
+        model: "@cf/custom/judge",
+        lane: "background",
+        nowMs: BASE_NOW,
+      }),
+    ).toBe(false);
+
+    // Verify metrics count each legacy and new reservation exactly once.
+    // The 60s-old rows are excluded from 1m admission/counts but remain inside 1h.
+    const metrics = await pipelineMetrics(DB, BASE_NOW);
+    expect(metrics.card).toMatchObject({
+      ai_calls_last_1m: 18,
+      ai_calls_last_1h: 19,
+    });
+    expect(metrics.shadow).toMatchObject({
+      ai_embed_calls_last_1m: 60,
+      ai_judge_calls_last_1m: 21,
+      ai_calls_last_1h: 82,
+    });
+
+    // Clear new DeepSeek rows and verify conservative judge accounting against CARD_MODEL too.
+    await DB.prepare("DELETE FROM ai_rate_requests WHERE model = ?")
+      .bind(CARD_MODEL)
+      .run();
+    // 10 card_ai_requests + 4 legacy judge rows = 14 used -> 4 DeepSeek slots left.
+    for (let i = 0; i < 4; i++) {
+      expect(
+        await reserveAiSlot(DB, {
+          model: CARD_MODEL,
+          lane: "live",
+          nowMs: BASE_NOW,
+        }),
+      ).toBe(true);
+    }
+    expect(
+      await reserveAiSlot(DB, {
+        model: CARD_MODEL,
+        lane: "live",
+        nowMs: BASE_NOW,
+      }),
+    ).toBe(false);
+  });
+
+  it("counts unexpired legacy card and shadow rows toward admission in shared mode without double-counting metrics", async () => {
+    await DB.batch([
+      // 3 unexpired live legacy card rows + 1 expired row.
+      DB.prepare("INSERT INTO card_ai_requests(created_at) VALUES(?)").bind(
+        BASE_NOW - 1_000,
+      ),
+      DB.prepare("INSERT INTO card_ai_requests(created_at) VALUES(?)").bind(
+        BASE_NOW - 1_000,
+      ),
+      DB.prepare("INSERT INTO card_ai_requests(created_at) VALUES(?)").bind(
+        BASE_NOW - 1_000,
+      ),
+      DB.prepare("INSERT INTO card_ai_requests(created_at) VALUES(?)").bind(
+        BASE_NOW - AI_RATE_LIMIT_WINDOW_MS,
+      ),
+      // 4 unexpired embed + 2 unexpired judge = 6 legacy background rows + 1 expired row.
+      DB.prepare(
+        "INSERT INTO shadow_ai_requests(kind,created_at) VALUES('embed',?)",
+      ).bind(BASE_NOW - 1_000),
+      DB.prepare(
+        "INSERT INTO shadow_ai_requests(kind,created_at) VALUES('embed',?)",
+      ).bind(BASE_NOW - 1_000),
+      DB.prepare(
+        "INSERT INTO shadow_ai_requests(kind,created_at) VALUES('embed',?)",
+      ).bind(BASE_NOW - 1_000),
+      DB.prepare(
+        "INSERT INTO shadow_ai_requests(kind,created_at) VALUES('embed',?)",
+      ).bind(BASE_NOW - 1_000),
+      DB.prepare(
+        "INSERT INTO shadow_ai_requests(kind,created_at) VALUES('judge',?)",
+      ).bind(BASE_NOW - 1_000),
+      DB.prepare(
+        "INSERT INTO shadow_ai_requests(kind,created_at) VALUES('judge',?)",
+      ).bind(BASE_NOW - 1_000),
+      DB.prepare(
+        "INSERT INTO shadow_ai_requests(kind,created_at) VALUES('judge',?)",
+      ).bind(BASE_NOW - AI_RATE_LIMIT_WINDOW_MS),
+    ]);
+
+    // 6 legacy background rows leave exactly 4 background slots out of bgCap=10.
+    for (let i = 0; i < 4; i++) {
+      expect(
+        await reserveAiSlot(DB, {
+          model: EMBEDDING_MODEL,
+          lane: "background",
+          mode: "shared",
+          nowMs: BASE_NOW,
+        }),
+      ).toBe(true);
+    }
+    expect(
+      await reserveAiSlot(DB, {
+        model: DEFAULT_JUDGE_MODEL,
+        lane: "background",
+        mode: "shared",
+        nowMs: BASE_NOW,
+      }),
+    ).toBe(false);
+
+    // 3 legacy live + 10 total background = 13 used -> exactly 7 live slots left out of totalCap=20.
+    for (let i = 0; i < 7; i++) {
+      expect(
+        await reserveAiSlot(DB, {
+          model: CARD_MODEL,
+          lane: "live",
+          mode: "shared",
+          nowMs: BASE_NOW,
+        }),
+      ).toBe(true);
+    }
+    expect(
+      await reserveAiSlot(DB, {
+        model: CARD_MODEL,
+        lane: "live",
+        mode: "shared",
+        nowMs: BASE_NOW,
+      }),
+    ).toBe(false);
+
+    const metrics = await pipelineMetrics(DB, BASE_NOW);
+    expect(metrics.card).toMatchObject({
+      ai_calls_last_1m: 10,
+      ai_calls_last_1h: 11,
+    });
+    expect(metrics.shadow).toMatchObject({
+      ai_embed_calls_last_1m: 8,
+      ai_judge_calls_last_1m: 2,
+      ai_calls_last_1h: 11,
+    });
+  });
 });
 
 describe("membership-writer and 2-phase story-writer", () => {
@@ -845,29 +1310,183 @@ describe("membership-writer and 2-phase story-writer", () => {
     );
     expect(await readMaterializedStory(DB, "live", "rc1")).toBeNull();
   });
+
+  it("rejects wrong-subject/key job bindings and explicitly skips jobs superseded before Phase A", async () => {
+    await seedArticleAndCard("sa1", "s1", BASE_NOW - 10_000, "Historia A", "Hecho A");
+    await seedArticleAndCard("sb1", "s2", BASE_NOW - 9_000, "Historia B", "Hecho B");
+    await seedArticleAndCard("sa2", "s2", BASE_NOW - 8_000, "Historia A2", "Hecho A2");
+
+    await commitMembershipChange(DB, {
+      namespace: "live",
+      clusters: [{ clusterId: "A", isNew: true }],
+      nowMs: BASE_NOW,
+      writes: () => [
+        DB.prepare(
+          "INSERT INTO shadow_clusters(id,status,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('A','active','sa1',?,?,?,1,1,1.0,?,?)",
+        ).bind(BASE_NOW - 10_000, BASE_NOW - 10_000, BASE_NOW - 10_000, BASE_NOW, BASE_NOW),
+        DB.prepare(
+          "INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,is_syndicated_copy,new_facts_json,new_fact_count,assigned_at) VALUES('sa1','A','singleton',0,'[]',1,?)",
+        ).bind(BASE_NOW),
+      ],
+    });
+    await commitMembershipChange(DB, {
+      namespace: "live",
+      clusters: [{ clusterId: "B", isNew: true }],
+      nowMs: BASE_NOW + 100,
+      writes: () => [
+        DB.prepare(
+          "INSERT INTO shadow_clusters(id,status,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('B','active','sb1',?,?,?,1,1,1.0,?,?)",
+        ).bind(BASE_NOW - 9_000, BASE_NOW - 9_000, BASE_NOW - 9_000, BASE_NOW, BASE_NOW),
+        DB.prepare(
+          "INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,is_syndicated_copy,new_facts_json,new_fact_count,assigned_at) VALUES('sb1','B','singleton',0,'[]',1,?)",
+        ).bind(BASE_NOW),
+      ],
+    });
+
+    const claimedJobs = await claimDueJobs(DB, {
+      namespace: "live",
+      stage: STORY_MATERIALIZE_STAGE,
+      limit: 5,
+      leaseTtlMs: 30_000,
+      nowMs: BASE_NOW + 200,
+    });
+    const jobA1 = claimedJobs.find(
+      (j) => j.subject_id === "A" && j.input_revision === "1",
+    )!;
+    const snapB = await readStorySnapshot(DB, "live", "B", BASE_NOW + 200);
+
+    // Claim for A@1 must NOT commit snapshot for B@1.
+    expect(
+      await commitStorySnapshot(DB, snapB!, {
+        job: { key: jobKeyFromRow(jobA1), claimToken: jobA1.claim_token! },
+        nowMs: BASE_NOW + 200,
+      }),
+    ).toEqual({ ok: false, reason: "mismatch" });
+    expect(
+      await DB.prepare("SELECT * FROM stories WHERE cluster_id='B'").first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare(
+        "SELECT status, output_ref FROM stage_jobs WHERE subject_id='A' AND input_revision='1'",
+      ).first(),
+    ).toEqual({ status: "leased", output_ref: null });
+
+    // Wrong stage, namespace, algoVersion, or future/non-canonical inputRevision must also fail closed.
+    const snapA1 = await readStorySnapshot(DB, "live", "A", BASE_NOW + 200);
+    for (const badKey of [
+      { ...jobKeyFromRow(jobA1), namespace: "other" },
+      { ...jobKeyFromRow(jobA1), stage: "embed" },
+      { ...jobKeyFromRow(jobA1), algoVersion: "story-v0" },
+      { ...jobKeyFromRow(jobA1), inputRevision: "99" },
+      { ...jobKeyFromRow(jobA1), inputRevision: "01" },
+    ]) {
+      expect(
+        await commitStorySnapshot(DB, snapA1!, {
+          job: { key: badKey, claimToken: jobA1.claim_token! },
+          nowMs: BASE_NOW + 200,
+        }),
+      ).toEqual({ ok: false, reason: "mismatch" });
+    }
+
+    // Advance A to v2 BEFORE Phase A runs under the v1 claim -> v1 job becomes 'skipped'.
+    await commitMembershipChange(DB, {
+      namespace: "live",
+      clusters: [{ clusterId: "A" }],
+      nowMs: BASE_NOW + 300,
+      writes: () => [
+        DB.prepare(
+          "UPDATE shadow_clusters SET card_count=2, independent_outlet_count=2 WHERE id='A'",
+        ),
+        DB.prepare(
+          "INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,is_syndicated_copy,new_facts_json,new_fact_count,assigned_at) VALUES('sa2','A','event',0,'[]',1,?)",
+        ).bind(BASE_NOW + 300),
+      ],
+    });
+
+    expect(
+      await materializeStory(DB, {
+        namespace: "live",
+        clusterId: "A",
+        job: { key: jobKeyFromRow(jobA1), claimToken: jobA1.claim_token! },
+        nowMs: BASE_NOW + 400,
+      }),
+    ).toEqual({ ok: false, reason: "superseded" });
+    expect(
+      await DB.prepare("SELECT * FROM stories WHERE cluster_id='A'").first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare(
+        "SELECT story_dirty, cluster_ver FROM shadow_clusters WHERE id='A'",
+      ).first(),
+    ).toEqual({ story_dirty: 1, cluster_ver: 2 });
+    expect(
+      await DB.prepare(
+        "SELECT status, claim_token, lease_until, output_ref FROM stage_jobs WHERE subject_id='A' AND input_revision='1'",
+      ).first(),
+    ).toEqual({
+      status: "skipped",
+      claim_token: null,
+      lease_until: 0,
+      output_ref: "superseded:story:live:A:v2",
+    });
+
+    // The v2 job can now materialize cleanly.
+    const [jobA2] = await claimDueJobs(DB, {
+      namespace: "live",
+      stage: STORY_MATERIALIZE_STAGE,
+      limit: 5,
+      leaseTtlMs: 30_000,
+      nowMs: BASE_NOW + 500,
+    });
+    expect(jobA2.subject_id).toBe("A");
+    expect(jobA2.input_revision).toBe("2");
+    expect(
+      await materializeStory(DB, {
+        namespace: "live",
+        clusterId: "A",
+        job: { key: jobKeyFromRow(jobA2), claimToken: jobA2.claim_token! },
+        nowMs: BASE_NOW + 500,
+      }),
+    ).toEqual({ ok: true, status: "live", clusterVer: 2 });
+  });
 });
 
 describe("namespace flip guard and stage registry", () => {
-  it("rejects partial, stale-watermark, and unresolved-job flips, and atomically flips when complete", async () => {
+  it("compares flip against the authoritative durable log head and blocks stale arguments after late arrivals", async () => {
+    for (let i = 1; i <= 5; i++) {
+      await DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at) VALUES(?,'s1',?,?,?,?,?,?)",
+      )
+        .bind(
+          `art-${i}`,
+          `https://uno.example/art-${i}`,
+          `https://uno.example/art-${i}`,
+          `h-art-${i}`,
+          `Nota ${i}`,
+          BASE_NOW + i,
+          BASE_NOW + i,
+        )
+        .run();
+    }
+    // Duplicate URL (ON CONFLICT DO NOTHING) must not advance the log head.
+    await DB.prepare(
+      "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at) VALUES('art-dup','s1','https://uno.example/art-1','https://uno.example/art-1','h-art-1','Dup',?,?) ON CONFLICT(url_hash) DO NOTHING",
+    )
+      .bind(BASE_NOW + 1, BASE_NOW + 1)
+      .run();
+
+    expect(await getLogHead(DB)).toEqual({ articleCount: 5, headSeq: 5 });
     expect(await getActiveNamespace(DB)).toBe("live");
-    expect(await startNamespace(DB, "v2", 100, BASE_NOW)).toBe(true);
-    expect(await startNamespace(DB, "v2", 200, BASE_NOW)).toBe(false);
+    expect(await startNamespace(DB, "v2", 5, BASE_NOW)).toBe(true);
+    expect(await startNamespace(DB, "v2", 99, BASE_NOW)).toBe(false);
 
     // Partial progress rejected.
     await recordNamespaceProgress(DB, "v2", 5, 4, BASE_NOW + 10);
-    expect(await flipNamespace(DB, "v2", 5, 100, BASE_NOW + 20)).toBe(false);
+    expect(await flipNamespace(DB, "v2", 5, 5, BASE_NOW + 20)).toBe(false);
     expect(await getActiveNamespace(DB)).toBe("live");
 
-    // Late arrival (expectedLogCount = 6 > built = checked = 5) rejected.
+    // Matching counts and watermark, pending job blocks flip.
     await recordNamespaceProgress(DB, "v2", 5, 5, BASE_NOW + 30);
-    expect(await flipNamespace(DB, "v2", 6, 100, BASE_NOW + 40)).toBe(false);
-    expect(await getActiveNamespace(DB)).toBe("live");
-
-    // Watermark mismatch rejected.
-    expect(await flipNamespace(DB, "v2", 5, 101, BASE_NOW + 50)).toBe(false);
-    expect(await getActiveNamespace(DB)).toBe("live");
-
-    // Pending job for target namespace blocks flip.
     await enqueueJob(
       DB,
       {
@@ -878,28 +1497,67 @@ describe("namespace flip guard and stage registry", () => {
         algoVersion: "story-v1",
         sortKey: 1,
       },
-      BASE_NOW + 60,
+      BASE_NOW + 40,
     );
-    expect(await flipNamespace(DB, "v2", 5, 100, BASE_NOW + 70)).toBe(false);
+    expect(await flipNamespace(DB, "v2", 5, 5, BASE_NOW + 50)).toBe(false);
     expect(await getActiveNamespace(DB)).toBe("live");
 
-    // Mark job done -> flip succeeds atomically and retires previous active namespace.
+    // Complete job so target queue has zero unresolved rows (only 'done').
     const [job] = await claimDueJobs(DB, {
       namespace: "v2",
       stage: "story_materialize",
       limit: 1,
       leaseTtlMs: 30_000,
-      nowMs: BASE_NOW + 80,
+      nowMs: BASE_NOW + 60,
     });
     expect(
       await completeJob(DB, {
         key: jobKeyFromRow(job),
         claimToken: job.claim_token!,
-        nowMs: BASE_NOW + 90,
+        nowMs: BASE_NOW + 70,
       }),
     ).toBe(true);
 
-    expect(await flipNamespace(DB, "v2", 5, 100, BASE_NOW + 100)).toBe(true);
+    // Capture caller arguments before a late 6th article arrives with NO target stage_jobs created.
+    const captured = await getLogHead(DB);
+    expect(captured).toEqual({ articleCount: 5, headSeq: 5 });
+
+    await DB.prepare(
+      "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at) VALUES('art-6','s1','https://uno.example/art-6','https://uno.example/art-6','h-art-6','Nota 6',?,?)",
+    )
+      .bind(BASE_NOW + 80, BASE_NOW + 80)
+      .run();
+
+    expect(
+      await flipNamespace(
+        DB,
+        "v2",
+        captured!.articleCount,
+        captured!.headSeq,
+        BASE_NOW + 90,
+      ),
+    ).toBe(false);
+    expect(await getActiveNamespace(DB)).toBe("live");
+
+    // Catch up to 6, then insert+delete a 7th article (ABA: article_count stays 6 while head_seq advances to 8).
+    await recordNamespaceProgress(DB, "v2", 6, 6, BASE_NOW + 100, 6);
+    await DB.prepare(
+      "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at) VALUES('art-7','s1','https://uno.example/art-7','https://uno.example/art-7','h-art-7','Nota 7',?,?)",
+    )
+      .bind(BASE_NOW + 105, BASE_NOW + 105)
+      .run();
+    await DB.prepare("DELETE FROM articles WHERE id='art-7'").run();
+    expect(await getLogHead(DB)).toEqual({ articleCount: 6, headSeq: 8 });
+    expect(await flipNamespace(DB, "v2", 6, 6, BASE_NOW + 110)).toBe(false);
+    expect(await getActiveNamespace(DB)).toBe("live");
+
+    // Watermark mismatch rejected.
+    await recordNamespaceProgress(DB, "v2", 6, 6, BASE_NOW + 115, 8);
+    expect(await flipNamespace(DB, "v2", 6, 7, BASE_NOW + 120)).toBe(false);
+    expect(await getActiveNamespace(DB)).toBe("live");
+
+    // Once built, checked, and watermark all match the durable log head -> flip succeeds atomically.
+    expect(await flipNamespace(DB, "v2", 6, 8, BASE_NOW + 130)).toBe(true);
     expect(await getActiveNamespace(DB)).toBe("v2");
     expect(
       await DB.prepare(

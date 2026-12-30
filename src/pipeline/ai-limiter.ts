@@ -1,3 +1,5 @@
+import { model as CARD_MODEL } from "../cards/model";
+import { EMBEDDING_MODEL } from "../shadow-cluster/types";
 import { pipelineLease, sqliteNow } from "./lease";
 
 export type AiLane = "live" | "background";
@@ -57,9 +59,26 @@ export interface AiCapacityOptions {
   nowMs?: number;
 }
 
+interface CountTerm {
+  sql: string;
+  params: (string | number)[];
+}
+
+function sumUnderCap(terms: readonly CountTerm[], cap: number): CountTerm {
+  return {
+    sql: `(${terms.map((t) => t.sql).join(" + ")}) < ?`,
+    params: [...terms.flatMap((t) => t.params), cap],
+  };
+}
+
 /**
  * Returns the SQL boolean predicate (and bound params) asserting that one slot
- * is available in `ai_rate_requests` for the given model, lane, and mode.
+ * is available for the given model, lane, and mode across `ai_rate_requests` and
+ * unexpired legacy `card_ai_requests` / `shadow_ai_requests` transition rows.
+ *
+ * Legacy `shadow_ai_requests` does not record `CLUSTER_JUDGE_MODEL`, so `judge`
+ * rows are counted conservatively against every non-embedding model in `per_model`
+ * mode and against both total and background caps in `shared` mode.
  */
 export function buildAiCapacityClause(options: AiCapacityOptions): {
   sql: string;
@@ -71,48 +90,100 @@ export function buildAiCapacityClause(options: AiCapacityOptions): {
     return { sql: "0 = 1", params: [] };
   }
   const now = nowClause(options.nowMs);
+  const windowParams = (): (string | number)[] => [
+    ...now.params,
+    AI_RATE_LIMIT_WINDOW_MS,
+  ];
+
   if (mode === "shared") {
-    const totalSql = `(SELECT COUNT(*) FROM ai_rate_requests WHERE created_at > ${now.expr} - ?) < ?`;
-    const totalParams: (string | number)[] = [
-      ...now.params,
-      AI_RATE_LIMIT_WINDOW_MS,
-      limit.totalCap,
-    ];
-    if (options.lane === "live") {
-      return { sql: totalSql, params: totalParams };
-    }
-    const bgSql = `(SELECT COUNT(*) FROM ai_rate_requests WHERE lane = 'background' AND created_at > ${now.expr} - ?) < ?`;
-    return {
-      sql: `${totalSql} AND ${bgSql}`,
-      params: [
-        ...totalParams,
-        ...now.params,
-        AI_RATE_LIMIT_WINDOW_MS,
-        limit.bgCap,
+    const total = sumUnderCap(
+      [
+        {
+          sql: `(SELECT COUNT(*) FROM ai_rate_requests WHERE created_at > ${now.expr} - ?)`,
+          params: windowParams(),
+        },
+        {
+          sql: `(SELECT COUNT(*) FROM card_ai_requests WHERE created_at > ${now.expr} - ?)`,
+          params: windowParams(),
+        },
+        {
+          sql: `(SELECT COUNT(*) FROM shadow_ai_requests WHERE created_at > ${now.expr} - ?)`,
+          params: windowParams(),
+        },
       ],
+      limit.totalCap,
+    );
+    if (options.lane === "live") {
+      return total;
+    }
+    const bg = sumUnderCap(
+      [
+        {
+          sql: `(SELECT COUNT(*) FROM ai_rate_requests WHERE lane = 'background' AND created_at > ${now.expr} - ?)`,
+          params: windowParams(),
+        },
+        {
+          sql: `(SELECT COUNT(*) FROM shadow_ai_requests WHERE created_at > ${now.expr} - ?)`,
+          params: windowParams(),
+        },
+      ],
+      limit.bgCap,
+    );
+    return {
+      sql: `${total.sql} AND ${bg.sql}`,
+      params: [...total.params, ...bg.params],
     };
   }
 
-  const totalSql = `(SELECT COUNT(*) FROM ai_rate_requests WHERE model = ? AND created_at > ${now.expr} - ?) < ?`;
-  const totalParams: (string | number)[] = [
-    options.model,
-    ...now.params,
-    AI_RATE_LIMIT_WINDOW_MS,
-    limit.totalCap,
+  const totalTerms: CountTerm[] = [
+    {
+      sql: `(SELECT COUNT(*) FROM ai_rate_requests WHERE model = ? AND created_at > ${now.expr} - ?)`,
+      params: [options.model, ...windowParams()],
+    },
   ];
-  if (options.lane === "live") {
-    return { sql: totalSql, params: totalParams };
+  if (options.model === CARD_MODEL) {
+    totalTerms.push({
+      sql: `(SELECT COUNT(*) FROM card_ai_requests WHERE created_at > ${now.expr} - ?)`,
+      params: windowParams(),
+    });
   }
-  const bgSql = `(SELECT COUNT(*) FROM ai_rate_requests WHERE model = ? AND lane = 'background' AND created_at > ${now.expr} - ?) < ?`;
+  if (options.model === EMBEDDING_MODEL) {
+    totalTerms.push({
+      sql: `(SELECT COUNT(*) FROM shadow_ai_requests WHERE kind = 'embed' AND created_at > ${now.expr} - ?)`,
+      params: windowParams(),
+    });
+  } else {
+    totalTerms.push({
+      sql: `(SELECT COUNT(*) FROM shadow_ai_requests WHERE kind = 'judge' AND created_at > ${now.expr} - ?)`,
+      params: windowParams(),
+    });
+  }
+  const total = sumUnderCap(totalTerms, limit.totalCap);
+  if (options.lane === "live") {
+    return total;
+  }
+
+  const bgTerms: CountTerm[] = [
+    {
+      sql: `(SELECT COUNT(*) FROM ai_rate_requests WHERE model = ? AND lane = 'background' AND created_at > ${now.expr} - ?)`,
+      params: [options.model, ...windowParams()],
+    },
+  ];
+  if (options.model === EMBEDDING_MODEL) {
+    bgTerms.push({
+      sql: `(SELECT COUNT(*) FROM shadow_ai_requests WHERE kind = 'embed' AND created_at > ${now.expr} - ?)`,
+      params: windowParams(),
+    });
+  } else {
+    bgTerms.push({
+      sql: `(SELECT COUNT(*) FROM shadow_ai_requests WHERE kind = 'judge' AND created_at > ${now.expr} - ?)`,
+      params: windowParams(),
+    });
+  }
+  const bg = sumUnderCap(bgTerms, limit.bgCap);
   return {
-    sql: `${totalSql} AND ${bgSql}`,
-    params: [
-      ...totalParams,
-      options.model,
-      ...now.params,
-      AI_RATE_LIMIT_WINDOW_MS,
-      limit.bgCap,
-    ],
+    sql: `${total.sql} AND ${bg.sql}`,
+    params: [...total.params, ...bg.params],
   };
 }
 

@@ -285,9 +285,11 @@ npx --offline everystate -workers auto -config formal/PipelineLedger.cfg formal/
 npx --offline everystate -workers auto -config formal/PipelineLedgerUnfencedLegacy.cfg formal/PipelineLedger.tla
 ```
 
-Everystate 0.4.14 exhaustively checked `formal/PipelineLedger.cfg` (`FenceLegacy = TRUE`, deadlock checking enabled) with 22,343,369 generated states, 2,907,456 distinct states, depth 24, and 0 states left on the queue in 8 seconds (0 errors).
+Everystate 0.4.14 exhaustively checked `formal/PipelineLedger.cfg` (`FenceLegacy = TRUE`, deadlock checking enabled) with 22,343,369 generated states, 2,907,456 distinct states, depth 24, and 0 states left on the queue in 10 seconds (0 errors).
 
 The negative config `formal/PipelineLedgerUnfencedLegacy.cfg` (`FenceLegacy = FALSE`) failed immediately as expected (exit status 12, `NoZombieWrite` violated at depth 5, 3,105 generated / 1,278 distinct states, `<1s`): legacy worker 1 claimed token 1 with `leaseUntil = 1`, ticked to `now = 1` (lease expired), performed `StoryRead(1)`, and committed `StoryCommit(1)` without checking the guardrail.
+
+`StoryCommit` derives `zombieWrite'` uniformly on every accepted commit in both fenced and unfenced branches from an independent pre-state ownership predicate (`PreStateClaimHeld(w)` checking `jobStatus = "leased"`, `jobToken = worker[w].token`, and `now < jobLeaseUntil`). Replacing `ClaimValid(w)` with `TRUE` inside `StoryCommit` in a scratch copy with `PipelineLedger.cfg` (`FenceLegacy = TRUE`) immediately violated `NoZombieWrite` (exit status 12, depth 6, 11,544 generated / 4,097 distinct states, `<1s`).
 
 Scope and verified properties (`Workers = {1, 2}`, `Horizon = 3`, `Window = 2`, `TotalCap = 2`, `BgCap = 1`, `LeaseTTL = 2`, `MaxAttempts = 2`, `MaxTokens = 3`, `MaxClusterVer = 2`, `MaxLog = 2`):
 
