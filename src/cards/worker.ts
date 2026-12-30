@@ -1,3 +1,4 @@
+import { pipelineMetrics, logStage } from "../pipeline/metrics";
 import type { Env } from "../env";
 import { within } from "../pipeline/deadline";
 import { pollFeeds } from "../pipeline/feeds";
@@ -29,10 +30,13 @@ export async function refresh({ DB, AI, TAVILY_API_KEY }: Env) {
       return { ai: "unavailable" as const, fetched: stats.fetched, ...counts };
     }
     const store = cardStore(DB);
+    await store.pruneRequests();
     for (const article of await store.pending()) {
       if (deadline - Date.now() < 15000) break;
       const input = inputFor(article);
-      if (!(await store.reserve(article.id, version))) continue;
+      if (!(await store.reserveAiRequest())) break;
+      const token = crypto.randomUUID();
+      if (!(await store.reserve(article.id, version, token))) continue;
       counts.attempted++;
       let output;
       try {
@@ -45,18 +49,19 @@ export async function refresh({ DB, AI, TAVILY_API_KEY }: Env) {
           article_id: article.id,
           error: message.slice(0, 200),
         });
-        await store.finish(article.id, "failed");
+        await store.finish(article.id, "failed", token, Date.now(), message);
         counts.failed++;
         continue;
       }
       const card = parseCard(output);
-      await store.finish(article.id, card ?? "invalid");
+      await store.finish(article.id, card ?? "invalid", token);
       if (card) counts.ready++;
       else counts.invalid++;
     }
     return { fetched: stats.fetched, ...counts };
   } finally {
     await lease.release();
+    await logStage(DB, "card");
   }
 }
 
@@ -271,16 +276,19 @@ async function handle(request: Request, env: Env, production: boolean) {
         })
       : response;
   }
-  if (request.method === "POST" && pathname === "/api/refresh") {
+  if (
+    (request.method === "GET" && pathname === "/api/ops/metrics") ||
+    (request.method === "POST" &&
+      ["/api/refresh", "/api/shadow-cluster"].includes(pathname))
+  ) {
     if (!env.REFRESH_TOKEN) return new Response(null, { status: 404 });
     if (!(await authorized(request, env.REFRESH_TOKEN)))
       return new Response(null, { status: 401 });
-    return Response.json(await refresh(env));
-  }
-  if (request.method === "POST" && pathname === "/api/shadow-cluster") {
-    if (!env.REFRESH_TOKEN) return new Response(null, { status: 404 });
-    if (!(await authorized(request, env.REFRESH_TOKEN)))
-      return new Response(null, { status: 401 });
+    if (pathname === "/api/ops/metrics")
+      return Response.json(await pipelineMetrics(env.DB), {
+        headers: { "Cache-Control": "no-store" },
+      });
+    if (pathname === "/api/refresh") return Response.json(await refresh(env));
     return Response.json(await shadowCluster(env));
   }
   if (env.ASSETS) return env.ASSETS.fetch(request);

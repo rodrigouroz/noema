@@ -492,10 +492,10 @@ it("hides evergreen cards from cardStore.latest while keeping news, opinion and 
           .bind(id, JSON.stringify(card))
           .run();
       } else {
-        expect(await store.reserve(id, "phase1-cards-v4")).toBe(true);
+        expect(await store.reserve(id, "phase1-cards-v4", id)).toBe(true);
         const parsed = parseCard(card);
         expect(parsed).not.toBeNull();
-        await store.finish(id, parsed!);
+        await store.finish(id, parsed!, id);
       }
     }
     const latest = await store.latest();
