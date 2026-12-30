@@ -1,16 +1,21 @@
 import { pipelineMetrics, logStage } from "../pipeline/metrics";
+import {
+  pruneAiRateRequests,
+  reserveAiSlot,
+  resolveAiLimitMode,
+} from "../pipeline/ai-limiter";
 import type { Env } from "../env";
 import { within } from "../pipeline/deadline";
 import { pollFeeds } from "../pipeline/feeds";
 import { pipelineLease } from "../pipeline/lease";
 import { parseCard } from "./card";
-import { generate, inputFor, version } from "./model";
+import { generate, inputFor, model as cardModel, version } from "./model";
 import { documentHtml, renderFeed } from "./render";
 import { FIRST_LIMIT, resolveCategory } from "./search";
 import { cardStore, type Cursor } from "./store";
 import { shadowCluster } from "../shadow-cluster/runner";
 
-export async function refresh({ DB, AI, TAVILY_API_KEY }: Env) {
+export async function refresh({ DB, AI, TAVILY_API_KEY, AI_LIMIT_MODE }: Env) {
   const lease = pipelineLease(DB, crypto.randomUUID());
   if (!(await lease.acquire())) return { skipped: "lease" as const };
   try {
@@ -30,11 +35,20 @@ export async function refresh({ DB, AI, TAVILY_API_KEY }: Env) {
       return { ai: "unavailable" as const, fetched: stats.fetched, ...counts };
     }
     const store = cardStore(DB);
+    const aiLimitMode = resolveAiLimitMode(AI_LIMIT_MODE);
     await store.pruneRequests();
+    await pruneAiRateRequests(DB);
     for (const article of await store.pending()) {
       if (deadline - Date.now() < 15000) break;
       const input = inputFor(article);
-      if (!(await store.reserveAiRequest())) break;
+      if (
+        !(await reserveAiSlot(DB, {
+          model: cardModel,
+          lane: "live",
+          mode: aiLimitMode,
+        }))
+      )
+        break;
       const token = crypto.randomUUID();
       if (!(await store.reserve(article.id, version, token))) continue;
       counts.attempted++;

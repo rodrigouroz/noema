@@ -10,6 +10,7 @@ import {
   MAX_RETRY_ATTEMPTS,
   SHADOW_WINDOW_MS,
 } from "../shadow-cluster/pending";
+import { EMBEDDING_MODEL } from "../shadow-cluster/types";
 import { WINDOW } from "./cluster";
 
 const hour = 3_600_000;
@@ -30,9 +31,12 @@ function cardMetrics(db: D1Database, now: number) {
       count(*) FILTER (WHERE status='failed' AND attempts>=?) AS exhausted_failed_count,
       count(*) FILTER (WHERE status='invalid') AS invalid_count,
       count(*) FILTER (WHERE status='ready') AS ready_count,
-      (SELECT count(*) FROM card_ai_requests WHERE created_at>?) AS ai_calls_last_1m,
       (SELECT count(*) FROM card_ai_requests WHERE created_at>?) +
-      (SELECT count(*) FROM card_ai_history WHERE created_at>?) AS ai_calls_last_1h
+      (SELECT count(*) FROM ai_rate_requests WHERE lane='live' AND created_at>?) AS ai_calls_last_1m,
+      (SELECT count(*) FROM card_ai_requests WHERE created_at>?) +
+      (SELECT count(*) FROM card_ai_history WHERE created_at>?) +
+      (SELECT count(*) FROM ai_rate_requests WHERE lane='live' AND created_at>?) +
+      (SELECT count(*) FROM ai_rate_history WHERE lane='live' AND created_at>?) AS ai_calls_last_1h
     FROM cards`,
     )
     .bind(
@@ -43,6 +47,9 @@ function cardMetrics(db: D1Database, now: number) {
       MAX_CARD_RETRY_ATTEMPTS,
       MAX_CARD_RETRY_ATTEMPTS,
       now - 60000,
+      now - 60000,
+      now - hour,
+      now - hour,
       now - hour,
       now - hour,
     )
@@ -66,9 +73,13 @@ function shadowMetrics(db: D1Database, now: number) {
       count(*) FILTER (WHERE assigned) AS assigned_count,
       count(*) FILTER (WHERE status='failed' AND NOT exhausted) AS retrying_count,
       count(*) FILTER (WHERE status='failed' AND exhausted) AS exhausted_failed_count,
-      (SELECT count(*) FROM shadow_ai_requests WHERE kind='embed' AND created_at>?) AS ai_embed_calls_last_1m,
-      (SELECT count(*) FROM shadow_ai_requests WHERE kind='judge' AND created_at>?) AS ai_judge_calls_last_1m,
-      (SELECT count(*) FROM shadow_ai_requests WHERE created_at>?) AS ai_calls_last_1h,
+      (SELECT count(*) FROM shadow_ai_requests WHERE kind='embed' AND created_at>?) +
+      (SELECT count(*) FROM ai_rate_requests WHERE lane='background' AND model=? AND created_at>?) AS ai_embed_calls_last_1m,
+      (SELECT count(*) FROM shadow_ai_requests WHERE kind='judge' AND created_at>?) +
+      (SELECT count(*) FROM ai_rate_requests WHERE lane='background' AND model!=? AND created_at>?) AS ai_judge_calls_last_1m,
+      (SELECT count(*) FROM shadow_ai_requests WHERE created_at>?) +
+      (SELECT count(*) FROM ai_rate_requests WHERE lane='background' AND created_at>?) +
+      (SELECT count(*) FROM ai_rate_history WHERE lane='background' AND created_at>?) AS ai_calls_last_1h,
       (SELECT count(*) FROM shadow_judge_decisions WHERE created_at>=?) AS judge_used_24h
     FROM cards`,
     )
@@ -79,7 +90,13 @@ function shadowMetrics(db: D1Database, now: number) {
       now - SHADOW_WINDOW_MS,
       now,
       now - 60000,
+      EMBEDDING_MODEL,
       now - 60000,
+      now - 60000,
+      EMBEDDING_MODEL,
+      now - 60000,
+      now - hour,
+      now - hour,
       now - hour,
       now - 24 * hour,
     )

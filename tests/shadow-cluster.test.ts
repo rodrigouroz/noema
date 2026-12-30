@@ -1036,10 +1036,10 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_card_vectors VALUES('c-b',?,?,?,?,?,1,?)",
       ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc2_ca','active',NULL,'c-a',?,?,?,1,1,1.0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc2_ca','active',NULL,'c-a',?,?,?,1,1,1.0,?,?)",
       ).bind(now - 20_000, now - 20_000, now - 20_000, now, now),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc2_cb','active',NULL,'c-b',?,?,?,1,1,1.0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc2_cb','active',NULL,'c-b',?,?,?,1,1,1.0,?,?)",
       ).bind(now - 10_000, now - 10_000, now - 10_000, now, now),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('c-a','sc2_ca','singleton',NULL,0,'[]',1,?)",
@@ -1235,7 +1235,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_card_vectors VALUES('jb-base',?,?,?,?,?,1,?)",
       ).bind(EMBEDDING_MODEL, uQ, uQ, uQ, factBlob, now),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc2_jb_base','active',NULL,'jb-base',?,?,?,1,1,1.0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc2_jb_base','active',NULL,'jb-base',?,?,?,1,1,1.0,?,?)",
       ).bind(now - 5_000, now - 5_000, now - 5_000, now, now),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('jb-base','sc2_jb_base','singleton',NULL,0,'[]',1,?)",
@@ -1350,7 +1350,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_card_vectors VALUES('jr-base',?,?,?,?,?,1,?)",
       ).bind(EMBEDDING_MODEL, uQ, uQ, uQ, factBlob, now),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc2_jr_base','active',NULL,'jr-base',?,?,?,1,1,1.0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc2_jr_base','active',NULL,'jr-base',?,?,?,1,1,1.0,?,?)",
       ).bind(now - 5_000, now - 5_000, now - 5_000, now, now),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('jr-base','sc2_jr_base','singleton',NULL,0,'[]',1,?)",
@@ -1439,7 +1439,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       const cid = `sc_ret_bulk_${String(i).padStart(3, "0")}`;
       insertStmts.push(
         DB.prepare(
-          "INSERT INTO shadow_clusters VALUES(?,'active',NULL,'ret-bulk',?,?,?,1,1,0,?,?)",
+          "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES(?,'active',NULL,'ret-bulk',?,?,?,1,1,0,?,?)",
         ).bind(cid, oldTableTs, oldTableTs, oldTableTs, oldTableTs, oldTableTs),
       );
     }
@@ -1528,10 +1528,10 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_judge_decisions(article_id,candidate_cluster_id,candidate_article_id,pair_score,model,same_event,reason,created_at) VALUES('ret-old','sc_ret_target','x',0.7,'m',0,'old',?)",
       ).bind(oldTableTs),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc_ret_target','active',NULL,'ret-old',?,?,?,1,1,0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc_ret_target','active',NULL,'ret-old',?,?,?,1,1,0,?,?)",
       ).bind(oldTableTs, oldTableTs, oldTableTs, oldTableTs, oldTableTs),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc_ret_src','merged','sc_ret_target','ret-old',?,?,?,0,0,0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc_ret_src','merged','sc_ret_target','ret-old',?,?,?,0,0,0,?,?)",
       ).bind(oldTableTs, oldTableTs, oldTableTs, oldTableTs, oldTableTs),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('ret-old','sc_ret_target','singleton',NULL,0,'[]',0,?)",
@@ -1780,7 +1780,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_card_vectors VALUES('res-base',?,?,?,?,?,0,?)",
       ).bind(EMBEDDING_MODEL, qBase, qBase, qBase, new Uint8Array(0), basePub),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc2_res_base','active',NULL,'res-base',?,?,?,1,1,0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc2_res_base','active',NULL,'res-base',?,?,?,1,1,0,?,?)",
       ).bind(basePub, basePub, basePub, basePub, basePub),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('res-base','sc2_res_base','singleton',NULL,0,'[]',0,?)",
@@ -1875,7 +1875,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO article_cards(article_id,version,status,card) VALUES('oow-sing','v4','ready','{\"content_type\":\"news\",\"facts\":[\"x\"]}')",
       ),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc_oow_sing','active',NULL,'oow-sing',?,?,?,1,1,0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc_oow_sing','active',NULL,'oow-sing',?,?,?,1,1,0,?,?)",
       ).bind(outOfWindowTs, outOfWindowTs, outOfWindowTs, outOfWindowTs, outOfWindowTs),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('oow-sing','sc_oow_sing','singleton',NULL,0,'[]',0,?)",
@@ -1894,7 +1894,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO article_cards(article_id,version,status,card) VALUES('iw-sing','v4','ready','{\"content_type\":\"news\",\"facts\":[\"y\"]}')",
       ),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc2_iw_sing','active',NULL,'iw-sing',?,?,?,1,1,0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc2_iw_sing','active',NULL,'iw-sing',?,?,?,1,1,0,?,?)",
       ).bind(inWindowTs, inWindowTs, inWindowTs, inWindowTs, inWindowTs),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('iw-sing','sc2_iw_sing','singleton',NULL,0,'[]',0,?)",
@@ -2129,7 +2129,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_card_vectors VALUES('leg-early',?,?,?,?,?,0,?)",
       ).bind(EMBEDDING_MODEL, sharedVec, sharedVec, sharedVec, new Uint8Array(0), now),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc_leg_early','active',NULL,'leg-early',?,?,?,1,1,0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc_leg_early','active',NULL,'leg-early',?,?,?,1,1,0,?,?)",
       ).bind(earlyPub, earlyPub, earlyPub, now, now),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('leg-early','sc_leg_early','singleton',NULL,0,'[]',0,?)",
@@ -2150,7 +2150,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_card_vectors VALUES('leg-late',?,?,?,?,?,0,?)",
       ).bind(EMBEDDING_MODEL, sharedVec, sharedVec, sharedVec, new Uint8Array(0), now),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc_leg_late','active',NULL,'leg-late',?,?,?,1,1,0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc_leg_late','active',NULL,'leg-late',?,?,?,1,1,0,?,?)",
       ).bind(latePub, latePub, latePub, now, now),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('leg-late','sc_leg_late','singleton',NULL,0,'[]',0,?)",
@@ -2172,7 +2172,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO article_cards(article_id,version,status,card) VALUES('leg-mc-2','v4','ready',?)",
       ).bind(cardJson("Evento multi-card legacy")),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc_leg_multi','active',NULL,'leg-mc-1',?,?,?,2,2,0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc_leg_multi','active',NULL,'leg-mc-1',?,?,?,2,2,0,?,?)",
       ).bind(earlyPub, latePub, latePub, now, now),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('leg-mc-1','sc_leg_multi','singleton',NULL,0,'[]',0,?)",
@@ -2188,7 +2188,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO article_cards(article_id,version,status,card) VALUES('new-sc2','v4','ready',?)",
       ).bind(cardJson("Nuevo singleton v2")),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc2_new_keep','active',NULL,'new-sc2',?,?,?,1,1,0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc2_new_keep','active',NULL,'new-sc2',?,?,?,1,1,0,?,?)",
       ).bind(earlyPub, earlyPub, earlyPub, now, now),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('new-sc2','sc2_new_keep','singleton',NULL,0,'[]',0,?)",
@@ -2316,7 +2316,11 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
   });
 
   it("enforces a durable rolling 60-second AI budget of 10 requests across invocations", async () => {
-    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM ai_rate_requests"),
+      DB.prepare("DELETE FROM ai_rate_history"),
+    ]);
     const nowWall = Date.now();
     // Seed 9 recent requests within the rolling 60-second window (plus 1 expired row).
     const seedStmts: D1PreparedStatement[] = [];
@@ -2332,6 +2336,15 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_ai_requests(kind, created_at) VALUES('embed', ?)",
       ).bind(nowWall - SHADOW_AI_RATE_LIMIT_WINDOW_MS - 5_000),
     );
+    // Seed 54 new bge-m3 reservations so combined with 6 unexpired legacy embed rows
+    // (5 seeded above + 1 reserved below) the rolling 60s cap (60) is saturated.
+    for (let i = 0; i < 54; i++) {
+      seedStmts.push(
+        DB.prepare(
+          "INSERT INTO ai_rate_requests(model, lane, created_at) VALUES(?, 'background', ?)",
+        ).bind(EMBEDDING_MODEL, nowWall - 10_000 - i * 100),
+      );
+    }
     await DB.batch(seedStmts);
 
     expect(MAX_SHADOW_AI_REQUESTS_PER_MINUTE).toBe(10);
@@ -2428,17 +2441,23 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       ).first();
       expect(unembeddedRow).toBeNull();
 
-      await DB.prepare("DELETE FROM shadow_ai_requests WHERE id=(SELECT max(id) FROM shadow_ai_requests)").run();
+      await DB.prepare("DELETE FROM ai_rate_requests WHERE id=(SELECT max(id) FROM ai_rate_requests)").run();
       await shadowCluster({ DB, AI: mockAI }, { nowMs: now, runRetention: false });
       expect(aiCalls).toBe(1);
-      expect(await countRecentShadowAiRequests(DB)).toBe(10);
+      expect(
+        await DB.prepare("SELECT COUNT(*) AS n FROM ai_rate_requests WHERE model=?").bind(EMBEDDING_MODEL).first("n"),
+      ).toBe(54);
       expect(await isPipelineLeaseActive(DB)).toBe(true);
     } finally {
       await pipe.release();
     }
 
     // Clean up so subsequent tests aren't affected.
-    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM ai_rate_requests"),
+      DB.prepare("DELETE FROM ai_rate_history"),
+    ]);
   });
 
   it("interleaves embedding and assignment so chunk 1 is assigned before chunk 2 is embedded", async () => {
@@ -2575,7 +2594,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_card_vectors VALUES('rw-2',?,?,?,?,?,1,?)",
       ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now - 20_000),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc2_rw','active',NULL,'rw-1',?,?,?,2,2,1.0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc2_rw','active',NULL,'rw-1',?,?,?,2,2,1.0,?,?)",
       ).bind(now - 30_000, now - 20_000, now - 30_000, now - 20_000, now - 20_000),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('rw-1','sc2_rw','singleton',NULL,0,'[\"F1\"]',1,?)",
@@ -2669,7 +2688,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_card_vectors VALUES('rst-retry',?,?,?,?,?,1,?)",
       ).bind(EMBEDDING_MODEL, vec, vec, vec, factBlob, pub),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc_rst_retry','active',NULL,'rst-retry',?,?,?,1,1,0,?,?)",
+        "INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES('sc_rst_retry','active',NULL,'rst-retry',?,?,?,1,1,0,?,?)",
       ).bind(pub, pub, pub, pub, pub),
       DB.prepare(
         "INSERT INTO shadow_cluster_members VALUES('rst-retry','sc_rst_retry','singleton',NULL,0,'[]',0,?)",
@@ -2765,17 +2784,19 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       DB.prepare("DELETE FROM shadow_cluster_state"),
       DB.prepare("DELETE FROM shadow_card_vectors"),
       DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM ai_rate_requests"),
+      DB.prepare("DELETE FROM ai_rate_history"),
       DB.prepare("DELETE FROM article_cards"),
     ]);
 
     const now = Date.now();
-    // Exhaust the rolling 60s AI budget.
+    // Exhaust the unified rolling 60s bge-m3 AI budget (60 background slots).
     const budgetStmts: D1PreparedStatement[] = [];
-    for (let i = 0; i < MAX_SHADOW_AI_REQUESTS_PER_MINUTE; i++) {
+    for (let i = 0; i < 60; i++) {
       budgetStmts.push(
         DB.prepare(
-          "INSERT INTO shadow_ai_requests(kind, created_at) VALUES('embed', ?)",
-        ).bind(now - 5_000 - i * 100),
+          "INSERT INTO ai_rate_requests(model, lane, created_at) VALUES(?, 'background', ?)",
+        ).bind(EMBEDDING_MODEL, now - 5_000 - i * 50),
       );
     }
     await DB.batch(budgetStmts);
@@ -2847,7 +2868,11 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       await DB.prepare("SELECT 1 FROM shadow_cluster_members WHERE article_id='ord-b-late'").first(),
     ).toBeNull();
 
-    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM ai_rate_requests"),
+      DB.prepare("DELETE FROM ai_rate_history"),
+    ]);
   });
 
   it("skips starting embeddings when insufficient deadline remains and defers deadline interruptions without consuming retries", async () => {
@@ -3161,7 +3186,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
           if (prop === "prepare") {
             return (sql: string) => {
               const stmt = target.prepare(sql);
-              if (sql.includes("shadow_ai_requests")) {
+              if (sql.includes("ai_rate_requests")) {
                 return new Proxy(stmt, {
                   get(stmtTarget, stmtProp) {
                     if (stmtProp === "bind") {
