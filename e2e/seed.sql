@@ -93,3 +93,21 @@ INSERT INTO article_cards(article_id, version, status, card) VALUES
   ('e2e-26', 'e2e', 'ready', '{"neutral_headline":"Intendentes pidieron acelerar la transferencia de fondos viales","facts":["El reclamo fue elevado mediante una nota formal al Ejecutivo.","Las comunas priorizan el mantenimiento de caminos rurales."],"attributions":[],"canonical_event_date":"2026-12-25","date_precision":"day","category":"Política","scope":"argentina","entities":["intendentes","caminos"]}'),
   ('e2e-27', 'e2e', 'ready', '{"neutral_headline":"Inauguran tres bibliotecas barriales con acceso digital","facts":["Cada sede cuenta con 4.000 ejemplares y puestos de lectura.","También se dictarán talleres gratuitos de alfabetización digital."],"attributions":[],"canonical_event_date":"2026-12-25","date_precision":"day","category":"Sociedad","scope":"argentina","entities":["bibliotecas","educación"]}'),
   ('e2e-28', 'e2e', 'ready', '{"neutral_headline":"Países andinos avanzan en un acuerdo de integración energética","facts":["El proyecto busca interconectar líneas de alta tensión en frontera.","Las mesas técnicas presentarán estudios de factibilidad en abril."],"attributions":[],"canonical_event_date":"2026-12-25","date_precision":"day","category":"Internacionales","scope":"internacional","entities":["energía","Andes"]}');
+
+-- A matching older article on the last page must only appear in the story on page two.
+INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at)
+VALUES ('lab-early','perfil','https://example.org/lab','https://example.org/lab','h-lab','Laboratorios',1798200000000,1798200001000);
+INSERT INTO article_cards(article_id,version,status,card)
+VALUES ('lab-early','e2e','ready','{"neutral_headline":"Anuncian laboratorios","facts":["El edificio cuenta con cuatro laboratorios de alta complejidad.","Participa el instituto de genómica."],"attributions":["El equipo anticipó otra etapa."],"canonical_event_date":null,"date_precision":"unknown","category":"Internacionales","scope":"argentina","entities":[]}');
+INSERT INTO shadow_clusters VALUES ('lab','active',NULL,'lab-early',1798200000000,1798304400000,1798304400000,4,2,9,0,0);
+INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,new_fact_count,assigned_at) VALUES
+ ('lab-early','lab','singleton',2,0),('e2e-15','lab','event',1,0),
+ ('e2e-ev1','lab','event',1,0),('e2e-zf1','lab','event',0,0);
+-- A later repeat must not advance the story to page one or change its headline.
+INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at)
+VALUES ('lab-repeat','infobae','https://example.org/repeat','https://example.org/repeat','h-repeat','Repetición',1798478200000,1798478201000);
+INSERT INTO article_cards(article_id,version,status,card)
+SELECT 'lab-repeat',version,status,json_set(card,'$.neutral_headline','Repetición del anuncio') FROM article_cards WHERE article_id='e2e-15';
+INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,is_syndicated_copy,new_fact_count,assigned_at)
+VALUES ('lab-repeat','lab','event',1,0,0);
+UPDATE shadow_clusters SET card_count=5,last_published_at=1798478200000 WHERE id='lab';
