@@ -395,7 +395,7 @@ function similarity(a: Claim, b: Claim) {
   if (!a.item.vector || !b.item.vector) return 0;
   const cos = dotQuantized(a.item.vector, b.item.vector);
   if (cos >= 0.8) return cos;
-  if (cos < 0.68) return 0;
+  if (cos < 0.7) return 0;
   let shared = 0;
   for (const w of a.words) if (b.words.has(w)) shared++;
   return shared >= 2 && shared >= 0.3 * Math.min(a.words.size, b.words.size)

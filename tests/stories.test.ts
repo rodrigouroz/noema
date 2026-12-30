@@ -482,6 +482,34 @@ it("vetoes verb-governed counts, implicit vote units, and scorelines after de", 
   ]);
   expect(scoreAfterDe).toHaveLength(2);
 });
+it("keeps Clarín retiro voluntario separate from compensated separation facts below 0.70 cosine", () => {
+  const groups = groupFacts([
+    {
+      id: "800",
+      text: "El Gobierno nacional estableció que los trabajadores del sector público nacional que acuerden su desvinculación con una compensación económica extraordinaria no podrán volver a trabajar en el Estado nacional durante al menos cinco años.",
+      vector: quantizeInt8([1, 0, 0]),
+    },
+    {
+      id: "1779",
+      text: "El Decreto 1540/2026, publicado este martes en el Boletín Oficial, establece que los empleados estatales que se desvinculen con una compensación económica no podrán volver a trabajar en el Estado por al menos cinco años.",
+      vector: quantizeInt8([0.81, 0.5864, 0]),
+    },
+    {
+      id: "3410",
+      text: "El Gobierno nacional estableció nuevas restricciones para la reincorporación de trabajadores al Estado, formalizadas mediante el Decreto 1540/2026 publicado en el Boletín Oficial.",
+      vector: quantizeInt8([0.684, 0.347, -0.645]),
+    },
+    {
+      id: "2983",
+      text: "El Gobierno estableció un plazo mínimo de cinco años para volver al Estado a quienes acepten un retiro voluntario.",
+      vector: quantizeInt8([0.686, 0, 0.7276]),
+    },
+  ]);
+  expect(groups.map((g) => g.items.map((i) => i.id))).toEqual([
+    ["800", "1779", "3410"],
+    ["2983"],
+  ]);
+});
 it("counts each court order separately even when one bullet covers both", () => {
   const groups = groupFacts([
     {
