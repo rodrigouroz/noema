@@ -1,3 +1,4 @@
+import {initStories} from "./stories";
 import { FIRST_LIMIT, resolveCategory } from "../../src/cards/search";
 
 const PAGE_LIMIT = 10;
@@ -83,6 +84,7 @@ async function load(after = "") {
     if (controller.signal.aborted) return;
     if (after) append(html);
     else results.innerHTML = html;
+    initStories(results);
     lastDay = response.headers.get("X-Last-Day")!;
     cursor = response.headers.get("X-Next-Cursor") ?? "";
     const available: string[] = JSON.parse(
@@ -249,3 +251,4 @@ visibility();
 clear.hidden = !input.value;
 syncUrl();
 if (cursor) observer.observe(sentinel);
+initStories(results);

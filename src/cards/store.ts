@@ -1,3 +1,5 @@
+import { assemble, type Member, type Story } from "./story";
+import { toUint8Array } from "../shadow-cluster/vectors";
 import { fold, searchTerms } from "./search";
 import type { ArticleCard, Card } from "./card";
 import type { Article } from "./model";
@@ -74,79 +76,139 @@ type PageOptions = {
   q?: string;
 };
 
+type Row = Cursor & { outlet: string; source_url: string; card: string };
+function note({
+  id,
+  published_at,
+  outlet,
+  source_url,
+  card,
+}: Row): ArticleCard {
+  return {
+    content_type: "news",
+    ...JSON.parse(card),
+    id,
+    published_at,
+    outlet,
+    source_url,
+  };
+}
+
+// Keep the Spanish accent folding of the original search. Only IDs go back
+// into SQL so an old match can select the entire story before pagination.
+async function matchingIds(
+  db: D1Database,
+  tokens: string[],
+  category?: string,
+) {
+  const rows = await db
+    .prepare(
+      `SELECT f.id,f.published_at,f.outlet,f.source_url,f.card,a.title FROM factual_cards f
+ JOIN articles a ON a.id=f.id WHERE ${visible} ${category ? "AND f.category=?" : ""}`,
+    )
+    .bind(...(category ? [category] : []))
+    .all<Row & { title: string }>();
+  return rows.results.flatMap((row) => {
+    const c = note(row);
+    const text = fold(
+      [
+        c.neutral_headline,
+        ...c.facts,
+        ...c.attributions,
+        ...c.entities,
+        c.outlet,
+        c.category,
+        row.title,
+      ].join(" "),
+    );
+    return tokens.every((t) => text.includes(t)) ? [c.id] : [];
+  });
+}
+
 async function page(
   db: D1Database,
   { limit, cursor, category, q = "" }: PageOptions,
 ) {
   const tokens = searchTerms(q);
-  const search = tokens.length > 0;
-  const values: (string | number)[] = [];
-  let sql = `SELECT f.id,f.outlet,f.source_url,f.published_at,f.card${search ? ",a.title" : ""}
-    FROM factual_cards f ${search ? "JOIN articles a ON a.id=f.id" : ""}
-    WHERE ${visible}`;
-  if (category) {
-    sql += " AND f.category = ?";
-    values.push(category);
+  const args: (string | number)[] = [];
+  let match = "1";
+  if (tokens.length) {
+    const ids = await matchingIds(db, tokens, category);
+    if (!ids.length) return { cards: [], next: undefined, total: 0 };
+    match = "f.id IN (SELECT value FROM json_each(?))";
+    args.push(JSON.stringify(ids));
+  } else if (category) {
+    match = "f.category=?";
+    args.push(category);
   }
-  if (!search && cursor) {
-    sql += " AND (f.published_at < ? OR (f.published_at = ? AND f.id > ?))";
-    values.push(cursor.published_at, cursor.published_at, cursor.id);
-  }
-  sql += " ORDER BY f.published_at DESC,f.id ASC";
-  if (!search) {
-    sql += " LIMIT ?";
-    values.push(limit + 1);
-  }
-
-  const { results } = await db
+  if (cursor) args.push(cursor.published_at, cursor.published_at, cursor.id);
+  args.push(limit + 1);
+  // Page logical keys first. Novelty is the same publication timeline
+  // maintained by the shadow writer, restricted to still-visible members.
+  const sql = `WITH eligible AS MATERIALIZED (
+ SELECT f.id,f.published_at,coalesce('story:'||s.id,f.id) AS key,
+ m.is_syndicated_copy AS copy,m.new_fact_count AS added,s.last_new_fact_at AS last_fact,(${match}) AS hit
+ FROM factual_cards f
+ LEFT JOIN shadow_cluster_members m ON m.article_id=f.id
+ LEFT JOIN shadow_clusters s ON s.id=m.cluster_id AND s.status='active' AND s.independent_outlet_count>=2
+ WHERE ${visible}
+ ), entries AS MATERIALIZED (
+ SELECT key,coalesce(max(published_at) FILTER (WHERE added>0),
+   max(published_at) FILTER (WHERE published_at=last_fact),min(published_at)) AS updated,count(*) AS size
+ FROM eligible GROUP BY key HAVING max(hit)
+ ), batch AS (
+ SELECT * FROM entries ${cursor ? "WHERE updated < ? OR (updated=? AND key>?)" : ""}
+ ORDER BY updated DESC,key LIMIT ?
+ )
+ SELECT b.key,b.updated,e.copy,f.id,f.published_at,f.outlet,f.source_url,f.card,
+ a.source_id,CASE WHEN b.size>1 THEN coalesce(a.description,a.excerpt,'') ELSE '' END AS summary,v.fact_vectors,v.vec_orig_title_summary,
+ (SELECT count(*) FROM entries) AS total
+ FROM batch b JOIN eligible e ON e.key=b.key JOIN factual_cards f ON f.id=e.id
+ JOIN articles a ON a.id=f.id
+ LEFT JOIN shadow_card_vectors v ON b.size>1 AND v.article_id=f.id
+ ORDER BY b.updated DESC,b.key,e.published_at,e.added DESC,e.id`;
+  const rows = await db
     .prepare(sql)
-    .bind(...values)
+    .bind(...args)
     .all<
-      Cursor & {
-        outlet: string;
-        source_url: string;
-        card: string;
-        title?: string;
+      Row & {
+        key: string;
+        updated: number;
+        copy: number;
+        source_id: string;
+        summary: string;
+        fact_vectors: unknown;
+        vec_orig_title_summary: unknown;
+        total: number;
       }
     >();
-  const cards: ArticleCard[] = [];
-  let total = 0;
-  let next: ArticleCard | undefined;
-  for (const { card, title, ...origin } of results) {
-    const item: ArticleCard = {
-      content_type: "news",
-      ...JSON.parse(card),
-      ...origin,
-    };
-    // SQLite's built-in case folding doesn't cover Spanish accents.
-    if (search) {
-      const text = fold(
-        [
-          item.neutral_headline,
-          ...item.facts,
-          ...item.attributions,
-          ...item.entities,
-          item.outlet,
-          item.category,
-          title,
-        ].join(" "),
-      );
-      if (!tokens.every((token) => text.includes(token))) continue;
-      total++;
-      if (
-        cursor &&
-        (item.published_at > cursor.published_at ||
-          (item.published_at === cursor.published_at && item.id <= cursor.id))
-      )
-        continue;
-    }
-    if (cards.length === limit) {
-      next = cards[limit - 1];
-      if (!search) break;
-      continue;
-    }
-    cards.push(item);
+  const entries = new Map<string, { updated: number; members: Member[] }>();
+  for (const row of rows.results) {
+    if (!entries.has(row.key))
+      entries.set(row.key, { updated: row.updated, members: [] });
+    entries.get(row.key)!.members.push({
+      note: note(row),
+      copy: !!row.copy,
+      source: row.source_id,
+      summary: row.summary,
+      vectors: toUint8Array(row.fact_vectors ?? []),
+      original: toUint8Array(row.vec_orig_title_summary ?? []),
+    });
   }
-  if (!search) return { cards, next, total: undefined };
-  return { cards, next, total };
+  const cards: (ArticleCard | Story)[] = [];
+  let last: Cursor | undefined;
+  for (const [id, { members, updated }] of entries) {
+    if (cards.length === limit) break;
+    cards.push(
+      members.length === 1
+        ? members[0].note
+        : assemble(id.slice(6), members, updated),
+    );
+    last = { id, published_at: updated };
+  }
+  return {
+    cards,
+    next: entries.size > limit ? last : undefined,
+    total: rows.results[0]?.total ?? 0,
+  };
 }

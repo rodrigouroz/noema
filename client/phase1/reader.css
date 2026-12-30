@@ -665,3 +665,206 @@ mark {
   outline: 2px solid var(--focus);
   outline-offset: 6px;
 }
+.upd {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  overflow: hidden;
+  column-gap: 18px;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.story-meta .cnt {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.story-meta .outs {
+  color: var(--muted);
+}
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--accent);
+  font:
+    14px/1.3 Inter,
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.tbtn .lbl,
+.tbtn .less {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tbtn:hover .lbl {
+  color: var(--ink);
+}
+.tbtn .chev {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s ease-out;
+}
+.tbtn[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+.facts {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.facts li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 22px;
+}
+.facts li + li {
+  margin-top: 9px;
+}
+.facts li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.facts .n {
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.facts li.solo::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--muted);
+}
+.facts li.solo {
+  color: var(--ink);
+}
+.subh {
+  margin: 22px 0 0;
+  font:
+    600 14px/1.4 Inter,
+    sans-serif;
+  color: var(--ink);
+}
+.subh .c {
+  font-weight: 450;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.note {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--mark-bg);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  vertical-align: 1px;
+}
+.solo-list {
+  margin-top: 4px;
+}
+.solo-list .facts {
+  margin-top: 6px;
+}
+.medios {
+  margin-top: 6px;
+}
+.medios ol {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.medios li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  min-height: 44px;
+}
+.medios li time {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.medios li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.medios .rep {
+  color: var(--muted);
+  font-size: 13px;
+}
+.decl {
+  margin-top: 18px;
+}
+.decl p .src {
+  color: var(--muted);
+}
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 6px;
+}
+.src-line {
+  margin-top: 8px;
+}
+.facts.cont {
+  margin-top: 9px;
+}
+.story-meta .since {
+  color: var(--ink);
+}
+/* Clip the separator in the gap when a flex item wraps to the left edge. */
+.story-meta > span {
+  position: relative;
+}
+.story-meta > span + span::before {
+  content: "·";
+  position: absolute;
+  left: -11px;
+}
+.tbtn[aria-expanded="true"] .lbl {
+  display: none;
+}
+.tbtn[aria-expanded="false"] .less {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tbtn .chev {
+    transition: none;
+  }
+}
