@@ -274,6 +274,214 @@ it("handles plural/passive decision stages without letting subordinate modality 
   ]);
   expect(subordinate).toHaveLength(1);
 });
+it("preserves conflicting event years without vetoing incidental historical comparisons", () => {
+  const elections = assemble(
+    "chubut",
+    [
+      member(
+        "TN",
+        1,
+        "La Libertad Avanza cerró un acuerdo electoral con el gobernador de Chubut, Ignacio Torres, para las elecciones provinciales de 2027.",
+      ),
+      member(
+        "Noticias Argentinas",
+        2,
+        "La Libertad Avanza selló un acuerdo electoral con el gobernador de Chubut, Ignacio Torres, de cara a los comicios provinciales del 21 de marzo de 2027.",
+      ),
+      member(
+        "Perfil",
+        3,
+        "La Libertad Avanza acordó con Ignacio Torres acompañar su reelección como gobernador de Chubut.",
+      ),
+      member(
+        "La Nación",
+        4,
+        "La Libertad Avanza ganó las elecciones legislativas nacionales de octubre de 2025 en Chubut y relegó al tercer lugar al oficialismo provincial de Ignacio Torres.",
+      ),
+    ],
+    4,
+  );
+  if (!("kind" in elections)) throw Error("expected story");
+  const laNacion2025 = [
+    ...elections.confirmed.map((f) => f.text),
+    ...elections.single.map((f) => f.text),
+  ].find((t) => t.includes("octubre de 2025"));
+  expect(laNacion2025).toBeDefined();
+  expect(
+    elections.confirmed.some((f) => f.text.includes("octubre de 2025")),
+  ).toBe(false);
+
+  const yearOnly = groupFacts([
+    {
+      id: "A",
+      text: "La elección se realizará en 2027.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "La elección se realizó en 2025.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(yearOnly).toHaveLength(2);
+
+  const riskComparison = groupFacts([
+    {
+      id: "A",
+      text: "El riesgo país de JP Morgan subió siete unidades, a 803 puntos básicos a las 11:20 horas, su nivel más alto desde el 17 de diciembre.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "El riesgo país de Argentina subió siete unidades y se ubicó en 803 puntos básicos este martes 29 de diciembre.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(riskComparison).toHaveLength(1);
+
+  const sinceYear = groupFacts([
+    {
+      id: "A",
+      text: "El índice alcanzó su máximo desde diciembre de 2025 este martes 29 de diciembre.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "El índice alcanzó un máximo este martes 29 de diciembre.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(sinceYear).toHaveLength(1);
+
+  const missingSince = groupFacts([
+    {
+      id: "A",
+      text: "Facundo Herrera, de 22 años, cayó al río Luján en la madrugada del lunes 28 de diciembre.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "Facundo Herrera, de 22 años, está desaparecido desde el domingo 27 de diciembre, cuando cayó al río Luján.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(missingSince).toHaveLength(1);
+});
+it("classifies the action governed by reporting and modal verbs", () => {
+  const confirmedPending = groupFacts([
+    {
+      id: "A",
+      text: "El Senado confirmó que votará la reforma.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "El Senado aprobó la reforma.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(confirmedPending).toHaveLength(2);
+
+  const modalPending = groupFacts([
+    {
+      id: "A",
+      text: "El Senado informó que podría aprobar la reforma.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "El Senado aprobó la reforma.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(modalPending).toHaveLength(2);
+});
+it("compares negation on the shared action without splitting dual-negation paraphrases", () => {
+  const futureNeg = groupFacts([
+    {
+      id: "A",
+      text: "La ley no se aplicará en Córdoba.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "La ley se aplicará en Córdoba.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(futureNeg).toHaveLength(2);
+
+  const sharedActionNeg = groupFacts([
+    {
+      id: "A",
+      text: "El Senado no aprobó la ley.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "El Senado aprobó la ley sin cambios y no hubo debate.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(sharedActionNeg).toHaveLength(2);
+
+  const dualNegParaphrase = groupFacts([
+    {
+      id: "A",
+      text: "La vicepresidenta afirmó que, al no pertenecer a un partido político, puede hablar con todo el espectro político.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "Villarruel sostuvo que puede hablar con todo el espectro político porque no tiene que defender una estructura partidaria.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(dualNegParaphrase).toHaveLength(1);
+});
+it("vetoes verb-governed counts, implicit vote units, and scorelines after de", () => {
+  const minors = groupFacts([
+    {
+      id: "A",
+      text: "En el choque murieron 3 menores.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "En el choque murieron 5 menores.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(minors).toHaveLength(2);
+
+  const implicitVotes = groupFacts([
+    {
+      id: "A",
+      text: "El proyecto obtuvo 129 votos a favor.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "El proyecto obtuvo 130 a favor.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(implicitVotes).toHaveLength(2);
+
+  const scoreAfterDe = groupFacts([
+    {
+      id: "A",
+      text: "River ganó el clásico por un marcador de 2-1.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "River ganó el clásico por un marcador de 3-0.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(scoreAfterDe).toHaveLength(2);
+});
 it("counts each court order separately even when one bullet covers both", () => {
   const groups = groupFacts([
     {

@@ -17,7 +17,7 @@ const stop = new Set(
 
 type Quant = { tag: "%" | "$" | "Q"; value: number };
 type Count = { tag: "casualty" | "people" | "vote" | "score" | "scoreline"; value: string };
-type EventDate = { d: number; m?: string };
+type EventDate = { d?: number; m?: string; y?: number };
 
 // Extract money, percentage, and scaled figures (ignoring ages, dates, times,
 // street numbers, and decree IDs) after normalizing Argentine thousands dots.
@@ -48,7 +48,7 @@ function extractQuant(s: string): Quant[] {
 }
 
 const COUNT_RE =
-  /\b(\d+(?:\.\d{3})*)\s+(muertos?|fallecidos?|victimas?|heridos?|lesionados?|detenidos?|arrestados?|demorados?|desaparecidos?|evacuados?|contagiados?|casos?|internados?|hospitalizados?|pasajeros?|personas?|trabajadores?|empleados?|alumnos?|estudiantes?|hinchas?|manifestantes?|agentes?|efectivos?|policias?|soldados?|civiles?|familias?|usuarios?|clientes?|socios?|votantes?|senadores?|diputados?|legisladores?|jueces?|ministros?|funcionarios?|votos?|afirmativos?|negativos?|abstenciones?|bancas?|escanos?|goles?|tantos?|puntos?|sets?|medallas?)\b/g;
+  /\b(\d+(?:\.\d{3})*)\s+(muertos?|fallecidos?|victimas?|heridos?|lesionados?|detenidos?|arrestados?|demorados?|desaparecidos?|evacuados?|contagiados?|casos?|internados?|hospitalizados?|pasajeros?|personas?|trabajadores?|empleados?|alumnos?|estudiantes?|hinchas?|manifestantes?|agentes?|efectivos?|policias?|soldados?|civiles?|familias?|usuarios?|clientes?|socios?|votantes?|senadores?|diputados?|legisladores?|jueces?|ministros?|funcionarios?|menores?|ninos?|ninas?|jovenes?|adultos?|bebes?|mujeres?|hombres?|ocupantes?|tripulantes?|vecinos?|pacientes?|votos?|afirmativos?|negativos?|abstenciones?|bancas?|escanos?|goles?|tantos?|puntos?|sets?|medallas?)\b/g;
 
 function countTag(noun: string): Count["tag"] {
   if (
@@ -63,6 +63,12 @@ function countTag(noun: string): Count["tag"] {
   return "people";
 }
 
+const VERB_CASUALTY_RE =
+  /\b(?:murio|murieron|fallecio|fallecieron|resulto\s+herid[oa]|resultaron\s+herid[oa]s|detuvieron|arrestaron|internaron|evacuaron)\s+(?:a\s+|unos?\s+|unas?\s+|al\s+menos\s+|mas\s+de\s+)?(\d+(?:\.\d{3})*)\b/g;
+
+const IMPLICIT_VOTE_RE =
+  /\b(\d+(?:\.\d{3})*)\s+(?:a favor|en contra)\b/g;
+
 function extractCounts(s: string): Count[] {
   const norm = s.replace(/\b(\d{1,3}(?:\.\d{3})+)\b/g, (m) =>
     m.replace(/\./g, ""),
@@ -73,32 +79,76 @@ function extractCounts(s: string): Count[] {
   while ((m = COUNT_RE.exec(norm))) {
     out.push({ tag: countTag(m[2]), value: String(Number(m[1])) });
   }
+  VERB_CASUALTY_RE.lastIndex = 0;
+  while ((m = VERB_CASUALTY_RE.exec(norm))) {
+    out.push({ tag: "casualty", value: String(Number(m[1])) });
+  }
+  IMPLICIT_VOTE_RE.lastIndex = 0;
+  while ((m = IMPLICIT_VOTE_RE.exec(norm))) {
+    out.push({ tag: "vote", value: String(Number(m[1])) });
+  }
   const scoreRe = /\b(\d{1,3})\s*(?:a|-)\s*(\d{1,3})\b/g;
   while ((m = scoreRe.exec(norm))) {
     const a = Number(m[1]);
     const b = Number(m[2]);
-    // Skip clock/hour ranges like "6 a 12 hs" or "8 a 12"
-    const after = norm.slice(scoreRe.lastIndex, scoreRe.lastIndex + 8);
-    if (/^\s*(?:hs?\b|horas?\b|anos?\b|dias?\b|meses?\b|%)/.test(after)) continue;
-    const before = norm.slice(Math.max(0, m.index - 8), m.index);
-    if (/(?:de|entre)\s+$/.test(before)) continue;
+    // Skip measurement/time ranges (e.g. "de 6 a 12 hs", "entre 30 y 70 mm").
+    const after = norm.slice(scoreRe.lastIndex, scoreRe.lastIndex + 12);
+    if (
+      /^\s*(?:hs?\b|horas?\b|anos?\b|dias?\b|meses?\b|minutos?\b|%|mm\b|cm\b|km\b|grados?\b|mil\b|millon)/.test(
+        after,
+      )
+    )
+      continue;
+    const before = norm.slice(Math.max(0, m.index - 16), m.index);
+    if (/(?:entre|rango\s+de|plazo\s+de|lapso\s+de|desde)\s+$/.test(before))
+      continue;
+    if (/-\d/.test(norm.slice(scoreRe.lastIndex, scoreRe.lastIndex + 2)))
+      continue;
+    if (/\d-$/.test(norm.slice(Math.max(0, m.index - 2), m.index))) continue;
     out.push({ tag: "scoreline", value: `${a}-${b}` });
   }
   return out;
 }
 
-const DATE_RE =
-  /\b(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)\s+(\d{1,2})(?:\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre))?\b|\b(\d{1,2})\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\b/g;
+const MONTHS =
+  "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre";
+const DATE_RE = new RegExp(
+  `\\b(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)\\s+(\\d{1,2})(?:\\s+de\\s+(${MONTHS})(?:\\s+de\\s+((?:19|20)\\d{2}))?)?\\b` +
+    `|\\b(\\d{1,2})\\s+de\\s+(${MONTHS})(?:\\s+de\\s+((?:19|20)\\d{2}))?\\b` +
+    `|\\b(${MONTHS})\\s+de\\s+((?:19|20)\\d{2})\\b` +
+    `|\\b((?:19|20)\\d{2})\\b`,
+  "g",
+);
 
 function extractDates(s: string): EventDate[] {
   const out: EventDate[] = [];
   let m: RegExpExecArray | null;
   DATE_RE.lastIndex = 0;
   while ((m = DATE_RE.exec(s))) {
-    const d = Number(m[1] ?? m[3]);
-    const rawM = m[2] ?? m[4];
-    const month = rawM === "setiembre" ? "septiembre" : rawM;
-    if (d >= 1 && d <= 31) out.push({ d, m: month });
+    // Ignore incidental historical comparisons/starting points (e.g. "desde el 17 de diciembre",
+    // "máximo desde diciembre de 2025", "desaparecido desde el domingo 27", "creado en 2022").
+    const before = s.slice(Math.max(0, m.index - 28), m.index);
+    if (
+      /\b(?:desde|(?:cread|fundad|iniciad|lanzad)[oa]s?\s+en)\s+(?:el\s+|la\s+)?$/.test(
+        before,
+      )
+    )
+      continue;
+    if (m[1] !== undefined || m[4] !== undefined) {
+      const d = Number(m[1] ?? m[4]);
+      const rawM = m[2] ?? m[5];
+      const month = rawM === "setiembre" ? "septiembre" : rawM;
+      const y = m[3] ?? m[6];
+      if (d >= 1 && d <= 31)
+        out.push({ d, m: month, y: y ? Number(y) : undefined });
+    } else if (m[7] !== undefined) {
+      const month = m[7] === "setiembre" ? "septiembre" : m[7];
+      out.push({ m: month, y: Number(m[8]) });
+    } else if (m[9] !== undefined) {
+      // Skip decree/resolution IDs like "1540/2026".
+      if (before.endsWith("/")) continue;
+      out.push({ y: Number(m[9]) });
+    }
   }
   return out;
 }
@@ -134,13 +184,40 @@ function countsCompatible(a: Count[], b: Count[]) {
 
 function datesCompatible(a: EventDate[], b: EventDate[]) {
   if (!a.length || !b.length) return true;
-  return a.some((x) =>
-    b.some((y) => x.d === y.d && (!x.m || !y.m || x.m === y.m)),
-  );
+  const ay = a.filter((x) => x.y !== undefined).map((x) => x.y!);
+  const by = b.filter((x) => x.y !== undefined).map((x) => x.y!);
+  if (ay.length && by.length && !ay.some((y) => by.includes(y))) return false;
+  const ad = a.filter((x) => x.d !== undefined);
+  const bd = b.filter((x) => x.d !== undefined);
+  if (
+    ad.length &&
+    bd.length &&
+    !ad.some((x) =>
+      bd.some(
+        (y) =>
+          x.d === y.d &&
+          (!x.m || !y.m || x.m === y.m) &&
+          (!x.y || !y.y || x.y === y.y),
+      ),
+    )
+  )
+    return false;
+  const am = a.filter((x) => x.m !== undefined && x.y !== undefined);
+  const bm = b.filter((x) => x.m !== undefined && x.y !== undefined);
+  if (
+    am.length &&
+    bm.length &&
+    !am.some((x) => bm.some((y) => x.m === y.m && x.y === y.y))
+  )
+    return false;
+  return true;
 }
 
+const ANY_NEG_RE =
+  /\b(?:no(?:\s+(?:se|le|les|lo|la|los|las))?|nunca|jamas)\s+([a-z]{3,})\b/g;
+
 const NEG_CUE =
-  /\bno\s+(?:se\s+)?(?:aplica|aplican|rige|rigen|alcanza|alcanzan|corresponde|corresponden|permite|permiten|incluye|incluyen|establece|establecen|fue|fueron|es|son|esta|estan|hubo|habra|habia|sera|seran|existe|existen|tiene|tienen|puede|pueden|debe|deben|hay|logro|lograron|confirmo|confirmaron|aprobo|aprobaron|rechazo|rechazaron|correspondia|aplicaba|ve|ven)\b|\bnunca\b|\bjamas\b/;
+  /\bno\s+(?:se\s+)?(?:aplica\w*|rige\w*|alcanza\w*|corresponde\w*|permite\w*|incluye\w*|establece\w*|fue|fueron|es|son|esta|estan|hubo|habra|habia|sera|seran|existe\w*|tiene\w*|puede\w*|debe\w*|hay|logro|lograron|confirmo|confirmaron|aprobo|aprobaron|rechazo|rechazaron|correspondia|ve|ven)\b|\bnunca\b|\bjamas\b/;
 
 const COMPAT_NEG_PAIRS: [RegExp, RegExp][] = [
   [
@@ -166,17 +243,40 @@ function clauseWords(clause: string) {
   );
 }
 
+function negatedStems(s: string): Set<string> {
+  const out = new Set<string>();
+  ANY_NEG_RE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = ANY_NEG_RE.exec(s))) {
+    const word = m[1];
+    if (stop.has(word) || word.length < 4) continue;
+    out.add(word.slice(0, 6));
+  }
+  return out;
+}
+
+function positiveStems(s: string, negStems: Set<string>): Set<string> {
+  const stripped = s.replace(ANY_NEG_RE, " ");
+  const out = new Set<string>();
+  for (const w of stripped.match(/[a-z]{4,}/g) ?? []) {
+    if (stop.has(w)) continue;
+    const stem = w.slice(0, 6);
+    if (!negStems.has(stem)) out.add(stem);
+  }
+  return out;
+}
+
+function hasCompatParaphrase(negText: string, posText: string) {
+  return COMPAT_NEG_PAIRS.some(
+    ([negRe, compatRe]) => negRe.test(negText) && compatRe.test(posText),
+  );
+}
+
 function hasAsymmetricNegation(negText: string, posText: string, posWords: Set<string>) {
   const clauses = negText.split(/[:;.]+/);
   for (const clause of clauses) {
     if (!NEG_CUE.test(clause)) continue;
-    // Skip known compatible paraphrases / litotes
-    if (
-      COMPAT_NEG_PAIRS.some(
-        ([negRe, compatRe]) => negRe.test(clause) && compatRe.test(posText),
-      )
-    )
-      continue;
+    if (hasCompatParaphrase(clause, posText)) continue;
     const cWords = clauseWords(clause);
     let shared = 0;
     for (const w of cWords) if (posWords.has(w)) shared++;
@@ -186,10 +286,24 @@ function hasAsymmetricNegation(negText: string, posText: string, posWords: Set<s
 }
 
 function polarityConflict(a: Claim, b: Claim) {
-  const aNeg = NEG_CUE.test(a.s);
-  const bNeg = NEG_CUE.test(b.s);
-  if (aNeg === bNeg) return false;
-  return aNeg
+  const aNegStems = negatedStems(a.s);
+  const bNegStems = negatedStems(b.s);
+  // First, check whether the same action is negated on one side and affirmed on the other.
+  if (aNegStems.size || bNegStems.size) {
+    const aPos = positiveStems(a.s, aNegStems);
+    const bPos = positiveStems(b.s, bNegStems);
+    for (const stem of aNegStems) {
+      if (bPos.has(stem) && !hasCompatParaphrase(a.s, b.s)) return true;
+    }
+    for (const stem of bNegStems) {
+      if (aPos.has(stem) && !hasCompatParaphrase(b.s, a.s)) return true;
+    }
+  }
+  // If both sides contain negation (e.g. "no pertenecer" vs "no tiene"), avoid
+  // splitting paraphrases when no shared action flips polarity.
+  if (aNegStems.size > 0 && bNegStems.size > 0) return false;
+  if (aNegStems.size === 0 && bNegStems.size === 0) return false;
+  return aNegStems.size > 0
     ? hasAsymmetricNegation(a.s, b.s, b.words)
     : hasAsymmetricNegation(b.s, a.s, a.words);
 }
@@ -204,12 +318,17 @@ const PENDING_VOTE_RE =
 const REQUEST_RE =
   /\b(?:pidio|pidieron|solicito|solicitaron|reclamo|reclamaron|exigio|exigieron|propuso|propusieron|presento un proyecto|presentaron un proyecto|impulsa un proyecto|impulsan un proyecto)\b/;
 
+const REPORTING_RE =
+  /\b(?:confirmo|confirmaron|informo|informaron|anuncio|anunciaron|adelanto|adelantaron|dijo|dijeron|aseguro|aseguraron|senalo|senalaron|indico|indicaron|anticipo|anticiparon|sostuvo|sostuvieron|comunico|comunicaron)\s+que\s+(.*)$/;
+
 function stageTag(s: string): Stage {
-  // Strip trailing subordinate clauses starting with "que podria(n) ..." so
-  // modality on an unrelated consequence does not override a completed action.
-  const main = s.replace(/,?\s*\b(?:lo\s+)?que\s+podrian?\b.*$/, "");
-  if (ENACTED_RE.test(main)) return "enacted";
+  // If a reporting verb introduces a "que ..." clause, classify the governed action.
+  const rep = REPORTING_RE.exec(s);
+  const main = rep
+    ? rep[1]
+    : s.replace(/,?\s*\b(?:lo\s+)?que\s+podrian?\b.*$/, "");
   if (PENDING_VOTE_RE.test(main)) return "pending_vote";
+  if (ENACTED_RE.test(main)) return "enacted";
   if (REQUEST_RE.test(main)) return "request";
   return "neutral";
 }
