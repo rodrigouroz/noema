@@ -50,7 +50,7 @@ function keyParams(key: JobKey): string[] {
   ];
 }
 
-function nowClause(nowMs?: number): { expr: string; params: number[] } {
+export function nowClause(nowMs?: number): { expr: string; params: number[] } {
   return nowMs === undefined
     ? { expr: `(${sqliteNow})`, params: [] }
     : { expr: "?", params: [nowMs] };
@@ -372,11 +372,14 @@ export interface FailJobOptions {
   maxRetries?: number;
   baseBackoffMs?: number;
   backoffFactor?: 2 | 3;
+  writes?: readonly D1PreparedStatement[];
 }
 
 /**
- * Record a guarded failure on a leased job: increments `attempts` and either
- * transitions to `dlq` at `maxRetries` or reschedules with exponential backoff.
+ * Record a guarded failure on a leased job atomically alongside any domain
+ * writes: increments `attempts` and either transitions to `dlq` at `maxRetries`
+ * or reschedules with exponential backoff. Rolls back on stale/expired claim
+ * or failed write guards.
  */
 export async function failJob(
   db: D1Database,
@@ -391,6 +394,7 @@ export async function failJob(
   const now = nowClause(options.nowMs);
   const stmts: D1PreparedStatement[] = [
     jobClaimGuardStatement(db, options.key, options.claimToken, options.nowMs),
+    ...(options.writes ?? []),
     db
       .prepare(
         `UPDATE stage_jobs

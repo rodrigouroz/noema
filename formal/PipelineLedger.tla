@@ -837,11 +837,12 @@ InvalidNeverEmitsEmbed ==
     (articleCardStatus[c] = "invalid" \/ cardJobStatus[c] = "skipped")
       => (embedStatus[c] = "absent" /\ assignStatus[c] = "absent" /\ ~clusterAssigned[c])
 
-\* Checked at commit time because card_generate runs newest-first and may turn
-\* an older card ready after a newer ready card was already assigned; the
-\* embed/cluster barrier blocks card 2 whenever card 1 is already ready.
+\* Checked on state transitions (independent of ChainAssignComplete) because
+\* card_generate runs newest-first and may turn an older card ready after a
+\* newer ready card was already assigned; the embed/cluster barrier blocks
+\* assigning card 2 whenever card 1 is already ready.
 StrictAssignOrder ==
-  [][(\E w \in Workers : ChainAssignComplete(w, 2)) =>
+  [][(~clusterAssigned[2] /\ clusterAssigned'[2]) =>
        (articleCardStatus[1] # "ready"
         \/ embedStatus[1] = "dlq"
         \/ clusterAssigned[1])]_chainVars

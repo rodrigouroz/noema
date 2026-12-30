@@ -2706,6 +2706,115 @@ describe("card_generate stage migration and unified cron routing", () => {
     expect(ai.run).toHaveBeenCalledTimes(3);
   });
 
+  it("commits transient card failure atomically with stage_jobs and rolls back on mismatched article_cards claim", async () => {
+    const baseNow = Date.now();
+    const errMsg = "transient-" + "z".repeat(250);
+    await insertArticle("c-atomic-ok", baseNow - 10_000, "Nota falla atomica");
+    const okAi = makeCardAi(() => {
+      throw new Error(errMsg);
+    });
+
+    const okSummary = await drainCardJobs({
+      env: { DB, AI: okAi as unknown as Ai },
+      db: DB,
+      namespace: "live",
+      nowMs: baseNow,
+      deadlineMs: Date.now() + 60_000,
+    });
+    expect(okSummary).toMatchObject({
+      claimed: 1,
+      done: 0,
+      failed: 1,
+      details: { attempted: 1, failed: 1 },
+    });
+    const expectedRetryAt = baseNow + 5 * 60_000;
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at, claim_token, lease_until, last_error, updated_at FROM stage_jobs WHERE stage=? AND subject_id='c-atomic-ok'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first(),
+    ).toEqual({
+      status: "pending",
+      attempts: 1,
+      next_retry_at: expectedRetryAt,
+      claim_token: null,
+      lease_until: 0,
+      last_error: errMsg.slice(0, 500),
+      updated_at: baseNow,
+    });
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at, claim_token, last_error, updated_at FROM article_cards WHERE article_id='c-atomic-ok'",
+      ).first(),
+    ).toEqual({
+      status: "failed",
+      attempts: 1,
+      next_retry_at: expectedRetryAt,
+      claim_token: null,
+      last_error: errMsg.slice(0, 200),
+      updated_at: baseNow,
+    });
+
+    // Mutate article_cards.claim_token mid-flight before throwing: failJob must
+    // abort the whole batch, leaving stage_jobs leased and unchanged.
+    await insertArticle(
+      "c-atomic-mismatch",
+      baseNow - 5_000,
+      "Nota claim distinto",
+    );
+    let preFailureJob: Record<string, unknown> | null = null;
+    const mismatchAi = makeCardAi(async () => {
+      preFailureJob = await DB.prepare(
+        "SELECT status, attempts, next_retry_at, claim_token, lease_until, last_error, updated_at FROM stage_jobs WHERE stage=? AND subject_id='c-atomic-mismatch'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first();
+      await DB.prepare(
+        "UPDATE article_cards SET claim_token='other-card-claim' WHERE article_id='c-atomic-mismatch'",
+      ).run();
+      throw new Error("should-roll-back");
+    });
+
+    const mismatchSummary = await drainCardJobs({
+      env: { DB, AI: mismatchAi as unknown as Ai },
+      db: DB,
+      namespace: "live",
+      nowMs: baseNow,
+      deadlineMs: Date.now() + 60_000,
+    });
+    expect(mismatchSummary).toMatchObject({
+      claimed: 1,
+      done: 0,
+      failed: 0,
+      details: { attempted: 1, failed: 0 },
+    });
+    expect(preFailureJob).toMatchObject({
+      status: "leased",
+      attempts: 0,
+      next_retry_at: 0,
+      last_error: null,
+    });
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at, claim_token, lease_until, last_error, updated_at FROM stage_jobs WHERE stage=? AND subject_id='c-atomic-mismatch'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first(),
+    ).toEqual(preFailureJob);
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at, claim_token, last_error FROM article_cards WHERE article_id='c-atomic-mismatch'",
+      ).first(),
+    ).toEqual({
+      status: "started",
+      attempts: 0,
+      next_retry_at: 0,
+      claim_token: "other-card-claim",
+      last_error: null,
+    });
+  });
+
   it("defers claimed card jobs on AI rate-limit denial with no attempt increment", async () => {
     const now = Date.now();
     await insertArticle("rl-1", now - 10_000);

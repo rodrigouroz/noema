@@ -26,6 +26,7 @@ import {
   completeJob,
   deferJob,
   failJob,
+  nowClause,
   requireChangedRowStatement,
   skipJob,
   type JobKey,
@@ -365,7 +366,7 @@ async function processClaimedCardJob(
       article_id: row.id,
       error: message.slice(0, 200),
     });
-    const failedAt = currentNowMs();
+    const now = nowClause(ctx.nowMs);
     const failedOk = await failJob(ctx.db, {
       key,
       claimToken,
@@ -374,10 +375,31 @@ async function processClaimedCardJob(
       maxRetries: MAX_CARD_RETRY_ATTEMPTS,
       baseBackoffMs: CARD_RETRY_BASE_MS,
       backoffFactor: 3,
+      writes: [
+        ctx.db
+          .prepare(
+            `UPDATE article_cards
+             SET status='failed',
+                 attempts=attempts+1,
+                 next_retry_at=${now.expr} + ? * CASE attempts WHEN 0 THEN 1 WHEN 1 THEN 3 ELSE 9 END,
+                 claim_token=NULL,
+                 last_error=?,
+                 updated_at=${now.expr}
+             WHERE article_id=? AND status='started' AND claim_token=?`,
+          )
+          .bind(
+            ...now.params,
+            CARD_RETRY_BASE_MS,
+            message.slice(0, 200),
+            ...now.params,
+            row.id,
+            claimToken,
+          ),
+        requireChangedRowStatement(ctx.db),
+      ],
     });
     if (failedOk) {
       details.failed++;
-      await store.finish(row.id, "failed", claimToken, failedAt, message);
       return "failed";
     }
     return "skipped";
