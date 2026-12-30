@@ -275,3 +275,25 @@ This model supersedes the pipeline-lease deferral assumption in the earlier Shad
 The model counts durable reservations in the rolling interval `(now - W, now]`, including multiple calls at the same tick. The bounds use a two-tick window with one card slot and two shadow slots. Production uses ten slots per lane over 60 seconds. Reservations conservatively count even if a worker loses a claim or stops before contacting AI. The model assumes serialized D1 writes and abstracts provider timing.
 
 The five invariants check per-lane and combined limits, enabled card admission at full shadow capacity, token fencing, bounded failures and preservation of the card. Under weak fairness of reservation, AdmissionProgress checks that a due card with available capacity eventually leaves the due set or fills the card budget. This does not guarantee provider success or eventual completion after repeated crashes. In scratch copies, removing the token comparison violated NoStaleOverwrite and requiring spare shadow capacity violated CardNeverStarvedByShadow.
+
+## Pipeline ledger, unified limiter, story materialization, and namespace flip
+
+Run from the repository root with Everystate cached locally:
+
+```bash
+npx --offline everystate -workers auto -config formal/PipelineLedger.cfg formal/PipelineLedger.tla
+npx --offline everystate -workers auto -config formal/PipelineLedgerUnfencedLegacy.cfg formal/PipelineLedger.tla
+```
+
+Everystate 0.4.14 exhaustively checked `formal/PipelineLedger.cfg` (`FenceLegacy = TRUE`, deadlock checking enabled) with 22,343,369 generated states, 2,907,456 distinct states, depth 24, and 0 states left on the queue in 8 seconds (0 errors).
+
+The negative config `formal/PipelineLedgerUnfencedLegacy.cfg` (`FenceLegacy = FALSE`) failed immediately as expected (exit status 12, `NoZombieWrite` violated at depth 5, 3,105 generated / 1,278 distinct states, `<1s`): legacy worker 1 claimed token 1 with `leaseUntil = 1`, ticked to `now = 1` (lease expired), performed `StoryRead(1)`, and committed `StoryCommit(1)` without checking the guardrail.
+
+Scope and verified properties (`Workers = {1, 2}`, `Horizon = 3`, `Window = 2`, `TotalCap = 2`, `BgCap = 1`, `LeaseTTL = 2`, `MaxAttempts = 2`, `MaxTokens = 3`, `MaxClusterVer = 2`, `MaxLog = 2`):
+
+- **Discrete-timestamp rolling AI limiter**: `liveReqs` and `bgReqs` store exact integer timestamps pruned strictly when `t + Window <= now`. `RateLimitBounded` checks combined and background caps across the rolling interval `(now - Window, now]`, and `LiveNeverStarvedByBg` proves `ReserveLive` stays enabled when background fills `BgCap` while total capacity remains.
+- **2-phase story materialization & strict reader invariant**: `StoryRead` snapshots `clusterVer` and `members` non-atomically; concurrent `MutateCluster` advances `clusterVer`, changes `members`, and sets `storyDirty = TRUE`; `StoryCommit` is fenced by both the claim guardrail and `clusterVer = readVer`. `ServedStoryConsistent` enforces that any story eligible to be served (`status = "live" /\ ~storyDirty /\ storyVer = clusterVer`) matches authoritative `members`.
+- **Multi-worker claims, expiry, defer, and retry/DLQ**: `ClaimTokenExclusive` ensures at most one worker holds the current leased token and at most one worker holds a valid claim at any time. `BoundedAttempts` bounds retries to `0..MaxAttempts`. Action property `DeferDoesNotBumpAttempts` verifies `DeferJob` leaves `attempts` unchanged.
+- **Non-inert migration `Cutover`**: `dual_run` allows both legacy and new workers to claim jobs; `Cutover` disables new legacy claims (`NoCutoverLegacyClaim`) while allowing already in-flight pre-cutover legacy workers to attempt late commits, fenced by the shared claim/version guardrail (`NoZombieWrite`).
+- **Namespace flip guard**: `FlipGuardSound` verifies a candidate namespace can become `active` only when `built = log`, `checked = log`, and `watermark = log` (blocking partial switches after late `ArriveLog` arrivals).
+

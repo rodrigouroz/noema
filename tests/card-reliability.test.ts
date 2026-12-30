@@ -6,9 +6,11 @@ import {
   cardStore,
   CARD_STARTED_STALE_MS,
   MAX_CARD_RETRY_ATTEMPTS,
-  MAX_CARD_AI_REQUESTS_PER_MINUTE,
 } from "../src/cards/store";
 import { parseCard } from "../src/cards/card";
+import { model as cardModel } from "../src/cards/model";
+import { PER_MODEL_AI_LIMITS, reserveAiSlot } from "../src/pipeline/ai-limiter";
+import { EMBEDDING_MODEL } from "../src/shadow-cluster/types";
 import worker, { refresh } from "../src/cards/worker";
 
 let DB: D1Database;
@@ -52,6 +54,8 @@ beforeEach(async () => {
       "card_ai_requests",
       "card_ai_history",
       "shadow_ai_requests",
+      "ai_rate_requests",
+      "ai_rate_history",
     ].map((table) => DB.prepare(`DELETE FROM ${table}`)),
   );
   await seed("a");
@@ -117,24 +121,34 @@ it("reclaims only stale starts and fences late failures and successes", async ()
   expect(await store.reserve("a", "v", "again", stale + 600000)).toBe(false);
 });
 
-it("stops refresh at the durable cap without claiming or failing another article", async () => {
+it("stops refresh at the unified DeepSeek cap without claiming or failing another article", async () => {
   vi.stubGlobal(
     "fetch",
     async () => new Response("<rss><channel></channel></rss>"),
   );
   const run = vi.fn(async () => ({ response: "{}" }));
-  expect(MAX_CARD_AI_REQUESTS_PER_MINUTE).toBe(10);
+  expect(PER_MODEL_AI_LIMITS[cardModel].totalCap).toBe(18);
+  // Saturated bge-m3 background slots must not block live card generation.
+  for (let i = 0; i < 60; i++) {
+    expect(
+      await reserveAiSlot(DB, { model: EMBEDDING_MODEL, lane: "background" }),
+    ).toBe(true);
+  }
   const slots = await Promise.all(
-    Array.from({ length: 15 }, () => store.reserveAiRequest()),
+    Array.from({ length: 22 }, () =>
+      reserveAiSlot(DB, { model: cardModel, lane: "live" }),
+    ),
   );
-  expect(slots.filter(Boolean)).toHaveLength(10);
+  expect(slots.filter(Boolean)).toHaveLength(18);
   const env = { DB, AI: { run } as unknown as Ai };
   expect(await refresh(env)).toMatchObject({ attempted: 0, failed: 0 });
   expect(run).not.toHaveBeenCalled();
   expect(await row()).toBeNull();
   await DB.prepare(
-    "UPDATE card_ai_requests SET created_at=created_at-61000 WHERE id=(SELECT min(id) FROM card_ai_requests)",
-  ).run();
+    "UPDATE ai_rate_requests SET created_at=created_at-61000 WHERE id=(SELECT min(id) FROM ai_rate_requests WHERE model=?)",
+  )
+    .bind(cardModel)
+    .run();
   expect(await refresh(env)).toMatchObject({ attempted: 1, invalid: 1 });
   expect(run).toHaveBeenCalledTimes(1);
   expect(await store.pending(now + 600000)).toHaveLength(0);

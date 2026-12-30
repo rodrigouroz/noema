@@ -1,4 +1,10 @@
 import { logStage } from "../pipeline/metrics";
+import {
+  buildAiCapacityClause,
+  pruneAiRateStatements,
+  reserveAiSlot,
+  resolveAiLimitMode,
+} from "../pipeline/ai-limiter";
 import { SHADOW_WINDOW_MS, MAX_RETRY_ATTEMPTS, shadowWindow, shadowDue } from "./pending";
 import type { Env } from "../env";
 import {
@@ -807,6 +813,7 @@ export async function runRetentionCleanup(
        WHERE created_at <= ${sqliteNow} - ?`,
       3_600_000, // Keep reservations for hourly metrics.
     ),
+    ...pruneAiRateStatements(db),
   ];
 
   const batchRes = await lease.write(stmts);
@@ -902,6 +909,7 @@ export async function shadowCluster(
   const judgeBudget = parseJudgeBudget(
     options.judgeBudget ?? env.CLUSTER_JUDGE_BUDGET,
   );
+  const aiLimitMode = resolveAiLimitMode(env.AI_LIMIT_MODE);
   const activePageSize = options.activePageSize ?? ACTIVE_MEMBER_PAGE_SIZE;
 
   try {
@@ -1164,10 +1172,15 @@ export async function shadowCluster(
                     return false;
                   }
 
-                  // Durably reserve the judge budget slot AND check the rolling 60s AI budget
-                  // BEFORE calling Workers AI so crashes, rollbacks, or retries can never exceed
-                  // CLUSTER_JUDGE_BUDGET or MAX_SHADOW_AI_REQUESTS_PER_MINUTE.
+                  // Durably reserve the judge budget slot AND check the unified rolling 60s
+                  // AI rate limit BEFORE calling Workers AI so crashes, rollbacks, or retries
+                  // can never exceed CLUSTER_JUDGE_BUDGET or the model's RPM cap.
                   const reserveNow = nowMs;
+                  const judgeCapacity = buildAiCapacityClause({
+                    model: judgeModel,
+                    lane: "background",
+                    mode: aiLimitMode,
+                  });
                   const [reserveRes] = await lease.write([
                     lease.sql(
                       `INSERT INTO shadow_judge_decisions(
@@ -1175,10 +1188,7 @@ export async function shadowCluster(
                          pair_score, model, same_event, reason, created_at
                        )
                        SELECT ?, ?, ?, ?, ?, 0, 'pending', ?
-                       WHERE (
-                         SELECT COUNT(*) FROM shadow_ai_requests
-                         WHERE created_at > ${sqliteNow} - ?
-                       ) < ?
+                       WHERE ${judgeCapacity.sql}
                        ON CONFLICT(article_id, candidate_article_id) DO NOTHING`,
                       card.article_id,
                       gray.cluster_id,
@@ -1186,16 +1196,17 @@ export async function shadowCluster(
                       gray.score,
                       judgeModel,
                       reserveNow,
-                      SHADOW_AI_RATE_LIMIT_WINDOW_MS,
-                      MAX_SHADOW_AI_REQUESTS_PER_MINUTE,
+                      ...judgeCapacity.params,
                     ),
                   ]);
 
                   if ((reserveRes?.meta.changes ?? 0) === 1) {
-                    const aiSlotGranted = await reserveShadowAiRequest(
+                    const aiSlotGranted = await reserveAiSlot(env.DB, {
+                      model: judgeModel,
+                      lane: "background",
+                      mode: aiLimitMode,
                       lease,
-                      "judge",
-                    );
+                    });
                     if (!aiSlotGranted) {
                       // Rolling 60s AI budget was exhausted concurrently; remove the unused
                       // pending reservation so this pair can still be judged on a later run.
@@ -1536,7 +1547,12 @@ export async function shadowCluster(
 
       if (chunkItems.length === 0) continue;
 
-      const aiSlotGranted = await reserveShadowAiRequest(lease, "embed");
+      const aiSlotGranted = await reserveAiSlot(env.DB, {
+        model: EMBEDDING_MODEL,
+        lane: "background",
+        mode: aiLimitMode,
+        lease,
+      });
       if (!aiSlotGranted) {
         break;
       }
