@@ -1675,6 +1675,34 @@ describe("live story migration", () => {
     ]);
   });
 
+  it("uses the assembled primary category for timestamp ties and novelty fallbacks", async () => {
+    await seedArticleAndCard("a", "s1", BASE_NOW, "Primero", "Hecho uno");
+    await seedArticleAndCard("b", "s2", BASE_NOW, "Segundo", "Hecho dos");
+    await DB.batch([
+      DB.prepare("UPDATE article_cards SET card=json_set(card,'$.category','Política') WHERE article_id='b'"),
+      DB.prepare(`INSERT INTO shadow_clusters(id,status,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at)
+        VALUES('tie','active','a',0,?,?,2,2,1,0,0)`).bind(BASE_NOW, BASE_NOW),
+      DB.prepare(`INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,new_fact_count,assigned_at)
+        VALUES ('a','tie','singleton',1,0),('b','tie','event',2,0)`),
+    ]);
+    const check = async (id: string, category: string) => {
+      const store = cardStore(DB);
+      const { cards } = await store.page({ limit: 1 });
+      expect(cards[0]).toMatchObject({ kind: "story", primary: { id, category } });
+      expect((await store.page({ limit: 1, categories: [category] })).cards).toEqual(cards);
+      const other = category === "Política" ? "Economía" : "Política";
+      expect((await store.page({ limit: 1, categories: [other] })).total).toBe(0);
+    };
+    await check("b", "Política");
+    await DB.prepare("UPDATE shadow_cluster_members SET new_fact_count=1").run();
+    await check("a", "Economía");
+    await DB.prepare("UPDATE shadow_cluster_members SET new_fact_count=0").run();
+    await DB.prepare("UPDATE articles SET published_at=published_at-1 WHERE id='a'").run();
+    await check("b", "Política");
+    await DB.prepare("UPDATE shadow_clusters SET last_new_fact_at=0").run();
+    await check("a", "Economía");
+  });
+
   it("backfills multi-outlet stories first and fences page hits by revision, timestamp and visible members", async () => {
     await seedArticleAndCard("one", "s1", BASE_NOW - 1, "Primero", "Hecho uno");
     await seedArticleAndCard("two", "s2", BASE_NOW, "Segundo", "Hecho dos");

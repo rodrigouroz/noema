@@ -2,6 +2,21 @@ import { expect, test } from "@playwright/test";
 
 test.describe("Without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
+  test("the 320px search placeholder and feed fit before any scripts", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto("/");
+    await expect(
+      page.getByRole("searchbox", { name: "Buscar en las noticias" }),
+    ).toHaveAttribute("placeholder", "Buscar…");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - innerWidth,
+      ),
+    ).toBe(0);
+  });
+
   test("the first page and combined GET filters work without JavaScript", async ({
     page,
   }) => {

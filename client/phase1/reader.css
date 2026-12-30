@@ -308,6 +308,9 @@ mark {
 }
 
 /* Resultados de búsqueda */
+#results.restoring {
+  visibility: hidden;
+}
 .results-bar {
   display: flex;
   align-items: baseline;

@@ -261,13 +261,6 @@ toggle.onkeydown = panel.onkeydown = (e) => {
   }
 };
 
-const narrow = matchMedia("(max-width: 359px)");
-function placeholder() {
-  input.placeholder = narrow.matches ? "Buscar…" : "Buscar en las noticias";
-}
-narrow.onchange = placeholder;
-placeholder();
-
 function reset() {
   input.value = "";
   live.textContent = "Búsqueda borrada";
@@ -314,19 +307,6 @@ window.onpopstate = () => {
   readFilters(new URLSearchParams(location.search));
   apply(false);
 };
-
-function restore() {
-  const params = new URLSearchParams(location.search);
-  if (["cat", "categoria", "periodo", "q"].some((k) => params.has(k)))
-    return false;
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) ?? "null")?.cats;
-    if (Array.isArray(saved)) cats = available.filter((c) => saved.includes(c));
-  } catch {}
-  if (!cats.length) return false;
-  apply(false);
-  return true;
-}
 
 const topButton = find(".totop");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -380,7 +360,12 @@ window.addEventListener("scroll", visibility, { passive: true });
 window.addEventListener("resize", visibility);
 visibility();
 clear.hidden = !input.value;
-if (!restore()) {
+if (results.classList.contains("restoring")) {
+  // Discard the hidden SSR cards before revealing the fragment target.
+  results.replaceChildren();
+  results.classList.remove("restoring");
+  apply(false);
+} else {
   syncUrl();
   if (cursor) observer.observe(sentinel);
   initStories(results);

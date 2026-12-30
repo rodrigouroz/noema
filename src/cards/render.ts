@@ -303,6 +303,47 @@ function skeleton(widths: string[]) {
 <div class="sk-body">${widths.map((w) => `<span class="sk ${w}"></span>`).join("")}</div></div>`;
 }
 
+// Runs synchronously after the controls, before the parser reaches any cards.
+// The deferred client reads the checked chips, so storage is only read once.
+const initialFilters = `<script>
+(() => {
+  const q = document.getElementById("q");
+  const wide = matchMedia("(min-width: 360px)");
+  wide.onchange = () => q.placeholder = wide.matches ? "Buscar en las noticias" : "Buscar…";
+  wide.onchange();
+
+  const params = new URLSearchParams(location.search);
+  if (["cat","categoria","periodo","q"].some(k => params.has(k))) return;
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem("noema:filtros"))?.cats; } catch { return; }
+  if (!Array.isArray(saved) || !saved.length) return;
+  const chips = [...document.querySelectorAll(".chip")].filter(b => saved.includes(b.textContent));
+  const n = chips.length;
+  if (!n) return;
+
+  const find = selector => document.querySelector(selector);
+  const cats = chips.map(b => b.textContent);
+  const full = n === 1 ? cats[0] : cats.slice(0,-1).join(", ") + " y " + cats.at(-1);
+  chips.forEach(b => b.ariaPressed = "true");
+  find(".filters-count").textContent = n;
+  find(".filters-count").hidden = false;
+  find(".filters-toggle").ariaLabel = "Filtros, " + n + (n === 1 ? " activo: " : " activos: ") + full;
+  find(".fa-cats").textContent = cats.join(", ");
+  find(".filters-active-text").title = full;
+  find(".filters-active .sr-only").textContent = "Filtros activos: " + full;
+  find(".filters-active").hidden = false;
+  const results = find("#results");
+  results.classList.add("restoring");
+  // If the deferred bundle fails, let the server render the selection.
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!results.classList.contains("restoring")) return;
+    const url = new URL(location.href);
+    url.searchParams.set("cat", cats.join(","));
+    location.replace(url);
+  }, {once:true});
+})();
+</script>`;
+
 export function documentHtml(
   html: string,
   input: string,
@@ -332,7 +373,7 @@ export function documentHtml(
 <div class="search-row"><form id="search" class="search" role="search" method="get" action="/" autocomplete="off">
 <label class="sr-only" for="q">Buscar en las noticias</label>
 <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-<input id="q" name="q" type="search" maxlength="100" placeholder="Buscar en las noticias" enterkeyhint="search" spellcheck="false" value="${escape(input)}">
+<input id="q" name="q" type="search" maxlength="100" placeholder="Buscar…" enterkeyhint="search" spellcheck="false" value="${escape(input)}">
 <button type="submit" hidden>Buscar</button>
 <button type="button" class="search-clear" aria-label="Limpiar búsqueda" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
 </form>
@@ -358,7 +399,7 @@ ${Object.entries(periods)
 <p class="filter-summary"${active ? "" : " hidden"}><span>Filtros: ${escape(active)}</span><button type="button" class="link-btn">Limpiar filtros</button></p>
 </div></div></div>
 <div class="filters-active"${active ? "" : " hidden"}><p class="filters-active-text" title="${escape(active)}"><span class="fa-cats" aria-hidden="true">${escape(selected.join(", "))}</span> <span aria-hidden="true" class="fa-period">${short}</span><span class="sr-only">Filtros activos: ${escape(active)}</span></p><button type="button" class="link-btn" aria-label="Limpiar filtros">Limpiar</button></div>
-<div id="results" data-next="${escape(next)}" data-day="${escape(lastDay)}">${html}</div>
+<div id="results" data-next="${escape(next)}" data-day="${escape(lastDay)}">${initialFilters}${html}</div>
 <div class="sentinel" aria-hidden="true"${next ? "" : " hidden"}></div>
 <div class="more" hidden><div class="sk-list" aria-hidden="true">
 ${skeleton(["sk-h w-90", "sk-h w-60", "w-40 sk-meta", "w-95", "w-80", "w-70"])}

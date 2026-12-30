@@ -219,12 +219,14 @@ async function page(
     match = "f.id IN (SELECT value FROM json_each(?))";
     args.push(JSON.stringify(ids));
   }
-  // assemble takes the first visible member at updated in the order below.
-  // Search can still find an older member without changing that primary.
+  // Pick the category during grouping, without rescanning eligible per story.
+  // Mirror updated: newest novelty, then last_fact, then earliest publication.
+  // At that timestamp assemble takes the first member by added DESC, id.
   const byCategory = categories.length
-    ? `(CASE WHEN size=1 THEN single_category ELSE
-         (SELECT x.category FROM eligible x WHERE x.key=g.key AND x.published_at=g.updated
-          ORDER BY x.added DESC,x.id LIMIT 1) END) IN (SELECT value FROM json_each(?))`
+    ? `(json_group_array(category ORDER BY
+         CASE WHEN added>0 THEN 0 WHEN published_at=last_fact THEN 1 ELSE 2 END,
+         CASE WHEN added>0 THEN published_at END DESC, published_at, added DESC, id
+       ) ->> 0) IN (SELECT value FROM json_each(?))`
     : "1";
   if (categories.length) args.push(JSON.stringify(categories));
   const now = Date.now();
@@ -246,11 +248,11 @@ async function page(
  LEFT JOIN shadow_clusters s ON s.id=m.cluster_id AND s.status='active' AND s.independent_outlet_count>=2
  WHERE ${visible}
  ), grouped AS (
- SELECT key,cluster_id,min(id) AS first_id,max(category) AS single_category,coalesce(max(published_at) FILTER (WHERE added>0),
+ SELECT key,cluster_id,min(id) AS first_id,${byCategory} AS in_cat,coalesce(max(published_at) FILTER (WHERE added>0),
    max(published_at) FILTER (WHERE published_at=last_fact),min(published_at)) AS updated,count(*) AS size
  FROM eligible GROUP BY key HAVING max(hit)
  ), matches AS MATERIALIZED (
- SELECT g.*, ${byCategory} AS in_cat, ${range ? "updated>=? AND updated<?" : "1"} AS in_period FROM grouped g
+ SELECT g.*, ${range ? "updated>=? AND updated<?" : "1"} AS in_period FROM grouped g
  ), totals AS (
  SELECT count(*) FILTER (WHERE in_cat AND in_period) AS total,
  count(*) FILTER (WHERE in_cat) AS archive, count(*) FILTER (WHERE in_period) AS allCats,

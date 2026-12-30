@@ -156,3 +156,123 @@ test("a filtered scroll carries its cursor and starts over on a new selection", 
     "false",
   );
 });
+
+test("saved categories reserve the summary and never paint the unfiltered feed", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "noema:filtros",
+      JSON.stringify({ cats: ["Política"] }),
+    );
+    new PerformanceObserver(() => performance.mark("shift")).observe({
+      type: "layout-shift",
+      buffered: true,
+    });
+    function checkFrame() {
+      for (const category of document.querySelectorAll(
+        "article .byline span:first-of-type",
+      )) {
+        if (
+          category.textContent !== "Política" &&
+          category.checkVisibility({ visibilityProperty: true })
+        ) {
+          performance.mark("wrong-category");
+          return;
+        }
+      }
+      requestAnimationFrame(checkFrame);
+    }
+    requestAnimationFrame(checkFrame);
+  });
+
+  // Hold each response separately so we inspect both sides of app startup.
+  let start!: () => void, finish!: () => void;
+  const bundle = new Promise<void>((resolve) => (start = resolve));
+  const fragment = new Promise<void>((resolve) => (finish = resolve));
+  await page.route("**/app.js", async (route) => {
+    await bundle;
+    await route.continue();
+  });
+  await page.route("**/api/cards?*", async (route) => {
+    await fragment;
+    await route.continue();
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  const results = page.locator("#results");
+  await expect(results.locator("article")).toHaveCount(12);
+  await expect(results).toHaveCSS("visibility", "hidden");
+  await expect(page.locator(".filters-toggle")).toHaveAccessibleName(
+    "Filtros, 1 activo: Política",
+  );
+  await expect(page.locator(".filters-count")).toHaveText("1");
+  await expect(page.locator(".fa-cats")).toBeVisible();
+  await expect(
+    page.getByRole("searchbox", { name: "Buscar en las noticias" }),
+  ).toHaveAttribute("placeholder", "Buscar…");
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  const top = await results.evaluate((el) => el.getBoundingClientRect().top);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    ),
+  ).toBe(0);
+
+  start();
+  await expect(page).toHaveURL(/\?cat=politica$/);
+  await expect(results.locator("article")).toHaveCount(0);
+  await expect(page.getByText("Cargando noticias…")).toBeVisible();
+  finish();
+  await expect(page.getByRole("article")).toHaveCount(7);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  expect(await results.evaluate((el) => el.getBoundingClientRect().top)).toBe(
+    top,
+  );
+  expect(
+    await page.evaluate(() => performance.getEntriesByName("wrong-category")),
+  ).toHaveLength(0);
+  expect(
+    await page.evaluate(() => performance.getEntriesByName("shift")),
+  ).toHaveLength(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    ),
+  ).toBe(0);
+});
+
+test("a failed saved-category request shows a usable retry", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    localStorage.setItem("noema:filtros", '{"cats":["Política"]}'),
+  );
+  await page.route(
+    "**/api/cards?*",
+    (route) => route.fulfill({ status: 500 }),
+    { times: 1 },
+  );
+  await page.goto("/");
+  await expect(page.getByRole("alert")).toBeVisible();
+  await page.getByRole("button", { name: "Reintentar" }).click();
+  await expect(page.getByRole("article")).toHaveCount(7);
+});
+
+test("saved categories fall back to filtered SSR if the client bundle fails", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    localStorage.setItem("noema:filtros", '{"cats":["Política"]}'),
+  );
+  await page.route("**/app.js", (route) => route.abort());
+  await page.goto("/?source=test", { waitUntil: "commit" });
+  await page.waitForURL(/source=test&cat=/);
+  await expect(page.getByRole("article")).toHaveCount(7);
+  await expect(page.locator(".fa-cats")).toHaveText("Política");
+});
