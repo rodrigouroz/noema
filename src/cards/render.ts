@@ -270,7 +270,7 @@ export function documentHtml(
 <body><main>
 <header><h1>Noema</h1><span>Argentina · Hora local</span></header>
 <div class="tools" id="tools" tabindex="-1" aria-label="Búsqueda y filtros">
-<p class="tagline">Una fuente por nota. Resúmenes con IA.</p>
+<p class="tagline">Noticias agrupadas por historia. Resúmenes con IA.</p>
 <form id="search" class="search" role="search" method="get" action="/" autocomplete="off">
 <label class="sr-only" for="q">Buscar en las noticias</label>
 <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>

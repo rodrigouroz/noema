@@ -29,7 +29,7 @@ test.describe("Noema reader E2E", () => {
     ).toBeVisible();
     await expect(page.getByText("Argentina · Hora local")).toBeVisible();
     await expect(
-      page.getByText("Una fuente por nota. Resúmenes con IA."),
+      page.getByText("Noticias agrupadas por historia. Resúmenes con IA."),
     ).toBeVisible();
 
     const searchInput = page.getByRole("searchbox", {
@@ -534,7 +534,7 @@ test.describe("Noema reader E2E", () => {
     expect(overflow320).toBe(false);
 
     const taglineBox = await page
-      .getByText("Una fuente por nota. Resúmenes con IA.")
+      .getByText("Noticias agrupadas por historia. Resúmenes con IA.")
       .boundingBox();
     const selectBox = await page
       .getByRole("combobox", { name: "Categoría" })
