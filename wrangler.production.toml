@@ -28,6 +28,7 @@ migrations_dir = "migrations"
 
 [assets]
 directory = "./dist/phase1"
+binding = "ASSETS"
 run_worker_first = true
 
 [[rules]]
