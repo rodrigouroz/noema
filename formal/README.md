@@ -236,13 +236,21 @@ Run `npx everystate -workers 2 formal/TwoStage.tla`. The model checks three arti
 
 Run `npx everystate -deadlock -workers 2 formal/ShadowClustering.tla -config formal/ShadowClustering.cfg`.
 
-Bounded model scope: `N = 2` cards/clusters, `Workers = {1, 2}`, `MaxAttempts = 3` (matching `MAX_RETRY_ATTEMPTS = 3`), `shadowEpoch <= 2`. Models concurrent shadow clustering workers competing over the independent `shadow_cluster` lease (acquire, expiry without immediate takeover, epoch-fenced takeover, release, stale-write rejection) alongside independent card generation holding the `pipeline` lease. Also models vector persistence across retries, ambiguous D1 commits followed by guarded failure updates, and atomic consolidation merges that zero absorbed cluster counts.
+Bounded model scope: `N = 2` cards/clusters, `Workers = {1, 2}`, `MaxAttempts = 3` (matching `MAX_RETRY_ATTEMPTS = 3`), `shadowEpoch <= 2`, `gen \in 0..1`. Models concurrent shadow clustering workers competing over the independent `shadow_cluster` lease (acquire, expiry without immediate takeover, epoch-fenced takeover, release, stale-write rejection) alongside independent card generation holding the `pipeline` lease. Also models:
 
-Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, not a single-valued function) and historical assignments are tracked in `everAssigned \subseteq Cards`. Everystate 0.4.14 checks seven invariants across all 45,277 generated / 10,056 distinct states (depth 20) with 0 errors:
+- read-only `pipeline` lease checking before shadow AI calls (`ShadowEmbed`, `ShadowEmbedWriteFail`),
+- vector persistence across retries and embedding chunk D1 write failure (`ShadowEmbedWriteFail` leaves `hasVectors[c] = FALSE` so cards cannot be assigned without persisted vectors),
+- ambiguous D1 commits followed by guarded failure updates and immediate run abort,
+- explicit legacy/expiration singleton cleanup and reprocessing (`ShadowCleanupReprocess`, preserving `hasVectors[c]`, never removing multi-card or `merged_into`-referenced clusters, advancing generation `gen[c]` so new singletons are never repeatedly deleted), and
+- atomic consolidation merges that zero absorbed cluster counts.
+
+Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, not a single-valued function) and historical assignments are tracked in `everAssigned \subseteq Cards`. Everystate 0.4.14 checks nine invariants across all 232,399 generated / 50,376 distinct states (depth 25) with 0 errors:
 
 - `AtMostOneCluster`: `\A c \in Cards : Cardinality({cl \in Clusters : <<c, cl>> \in members}) <= 1`.
-- `ConsolidationNoCardLoss`: `\A c \in everAssigned : \E cl \in activeClusters : <<c, cl>> \in members`.
-- `NoDoubleAssign`: concurrent runs, ambiguous commits, and lease takeovers never double-assign a card.
+- `ConsolidationNoCardLoss`: `\A c \in everAssigned : c \in cleanedCards \/ (\E cl \in activeClusters : <<c, cl>> \in members)` — consolidation and assignment never lose cards; only explicitly modeled `ShadowCleanupReprocess` removes a singleton membership, and reassignment clears `c` from `cleanedCards`.
+- `NoDoubleAssign`: `\A c \in Cards : genAssignCount[c] <= 1` — no double assignment within a processing generation.
+- `AssignBoundedByGeneration`: `\A c \in Cards : assignCount[c] <= gen[c] + 1`.
+- `MembershipHasVectors`: `\A c \in Cards : CardHasMembership(c) => hasVectors[c]` — cards are never assigned without persisted vectors.
 - `CardGenIsolated`: shadow clustering failures and retries leave card generation (`cardGenState`) completely unaffected.
 - `ActiveMembershipOnly`: no cluster member references a merged or nonexistent cluster.
 - `AggregateConsistent`: every cluster's persisted `card_count` equals the exact cardinality of its members in `members`.

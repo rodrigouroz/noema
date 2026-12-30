@@ -29,13 +29,16 @@ VARIABLES
 
   (* Historical ghost / verification state *)
   everAssigned,        (* SUBSET Cards: every card ever committed to a cluster *)
-  assignCount,         (* [Cards -> Nat]: how many times a card was assigned *)
+  assignCount,         (* [Cards -> Nat]: total times a card was assigned across generations *)
+  gen,                 (* [Cards -> 0..1]: processing generation; incremented only by cleanup/reprocessing *)
+  genAssignCount,      (* [Cards -> Nat]: times a card was assigned in its current generation *)
+  cleanedCards,        (* SUBSET Cards: cards currently removed by explicit cleanup/reprocessing *)
   cardGenError         (* BOOLEAN: TRUE if shadow failure ever corrupted cardGenState *)
 
 vars == <<cardPublished, cardGenState, cardLeaseOwner, shadowLeaseOwner,
           shadowEpoch, workerEpoch, workerAborted, cardState, hasVectors, attempts,
           members, clusterStatus, clusterCount, mergedInto, everAssigned, assignCount,
-          cardGenError>>
+          gen, genAssignCount, cleanedCards, cardGenError>>
 
 activeClusters == {cl \in Clusters : clusterStatus[cl] = "active"}
 
@@ -58,6 +61,9 @@ Init ==
   /\ mergedInto = [k \in Clusters |-> 0]
   /\ everAssigned = {}
   /\ assignCount = [c \in Cards |-> 0]
+  /\ gen = [c \in Cards |-> 0]
+  /\ genAssignCount = [c \in Cards |-> 0]
+  /\ cleanedCards = {}
   /\ cardGenError = FALSE
 
 (* Card generation acquires its own independent "pipeline" lease *)
@@ -67,7 +73,7 @@ CardGenAcquire(w) ==
   /\ UNCHANGED <<cardPublished, cardGenState, shadowLeaseOwner, shadowEpoch,
                  workerEpoch, workerAborted, cardState, hasVectors, attempts, members,
                  clusterStatus, clusterCount, mergedInto, everAssigned,
-                 assignCount, cardGenError>>
+                 assignCount, gen, genAssignCount, cleanedCards, cardGenError>>
 
 CardGenPublish(w, c) ==
   /\ cardLeaseOwner = w
@@ -77,7 +83,8 @@ CardGenPublish(w, c) ==
   /\ cardState' = [cardState EXCEPT ![c] = "pending"]
   /\ UNCHANGED <<cardLeaseOwner, shadowLeaseOwner, shadowEpoch, workerEpoch,
                  workerAborted, hasVectors, attempts, members, clusterStatus, clusterCount,
-                 mergedInto, everAssigned, assignCount, cardGenError>>
+                 mergedInto, everAssigned, assignCount, gen, genAssignCount, cleanedCards,
+                 cardGenError>>
 
 CardGenRelease(w) ==
   /\ cardLeaseOwner = w
@@ -85,7 +92,7 @@ CardGenRelease(w) ==
   /\ UNCHANGED <<cardPublished, cardGenState, shadowLeaseOwner, shadowEpoch,
                  workerEpoch, workerAborted, cardState, hasVectors, attempts, members,
                  clusterStatus, clusterCount, mergedInto, everAssigned,
-                 assignCount, cardGenError>>
+                 assignCount, gen, genAssignCount, cleanedCards, cardGenError>>
 
 (* Shadow clustering acquires its own independent "shadow_cluster" lease *)
 ShadowAcquire(w) ==
@@ -97,7 +104,8 @@ ShadowAcquire(w) ==
   /\ workerAborted' = [workerAborted EXCEPT ![w] = FALSE]
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, cardState,
                  hasVectors, attempts, members, clusterStatus, clusterCount,
-                 mergedInto, everAssigned, assignCount, cardGenError>>
+                 mergedInto, everAssigned, assignCount, gen, genAssignCount, cleanedCards,
+                 cardGenError>>
 
 (* Lease expires WITHOUT immediate takeover; owner becomes 0 while old workerEpoch persists *)
 ShadowExpire(w) ==
@@ -106,7 +114,7 @@ ShadowExpire(w) ==
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowEpoch,
                  workerEpoch, workerAborted, cardState, hasVectors, attempts, members,
                  clusterStatus, clusterCount, mergedInto, everAssigned,
-                 assignCount, cardGenError>>
+                 assignCount, gen, genAssignCount, cleanedCards, cardGenError>>
 
 (* Lease expiry with immediate takeover by another worker at a higher epoch *)
 ShadowExpireAndTakeover(w) ==
@@ -119,7 +127,8 @@ ShadowExpireAndTakeover(w) ==
   /\ workerAborted' = [workerAborted EXCEPT ![w] = FALSE]
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, cardState,
                  hasVectors, attempts, members, clusterStatus, clusterCount,
-                 mergedInto, everAssigned, assignCount, cardGenError>>
+                 mergedInto, everAssigned, assignCount, gen, genAssignCount, cleanedCards,
+                 cardGenError>>
 
 ShadowRelease(w) ==
   /\ shadowLeaseOwner = w
@@ -128,11 +137,13 @@ ShadowRelease(w) ==
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowEpoch,
                  workerEpoch, cardState, hasVectors, attempts, members,
                  clusterStatus, clusterCount, mergedInto, everAssigned,
-                 assignCount, cardGenError>>
+                 assignCount, gen, genAssignCount, cleanedCards, cardGenError>>
 
-(* Step 1: Embed a pending or retryable failed card (vectors persisted across retries) *)
+(* Step 1: Embed a pending or retryable failed card (vectors persisted across retries).
+   Read-only pipeline lease check ensures shadow AI skips while card generation is active. *)
 ShadowEmbed(w, c) ==
   /\ shadowLeaseOwner = w
+  /\ cardLeaseOwner = 0
   /\ workerEpoch[w] = shadowEpoch
   /\ ~workerAborted[w]
   /\ cardPublished[c]
@@ -145,7 +156,26 @@ ShadowEmbed(w, c) ==
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowLeaseOwner,
                  shadowEpoch, workerEpoch, workerAborted, attempts, members, clusterStatus,
                  clusterCount, mergedInto, everAssigned, assignCount,
-                 cardGenError>>
+                 gen, genAssignCount, cleanedCards, cardGenError>>
+
+(* Embedding chunk D1 write failure: AI returned vectors, but D1 commit threw.
+   Vectors MUST NOT be exposed as assignable; card moves to 'failed' with attempts incremented. *)
+ShadowEmbedWriteFail(w, c) ==
+  /\ shadowLeaseOwner = w
+  /\ cardLeaseOwner = 0
+  /\ workerEpoch[w] = shadowEpoch
+  /\ ~workerAborted[w]
+  /\ cardPublished[c]
+  /\ cardState[c] \in {"pending", "failed"}
+  /\ ~CardHasMembership(c)
+  /\ attempts[c] < MaxAttempts
+  /\ ~hasVectors[c]
+  /\ cardState' = [cardState EXCEPT ![c] = "failed"]
+  /\ attempts' = [attempts EXCEPT ![c] = @ + 1]
+  /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowLeaseOwner,
+                 shadowEpoch, workerEpoch, workerAborted, hasVectors, members, clusterStatus,
+                 clusterCount, mergedInto, everAssigned, assignCount,
+                 gen, genAssignCount, cleanedCards, cardGenError>>
 
 (* Retry using already-persisted vectors without re-embedding *)
 ShadowRetryWithVectors(w, c) ==
@@ -153,7 +183,7 @@ ShadowRetryWithVectors(w, c) ==
   /\ workerEpoch[w] = shadowEpoch
   /\ ~workerAborted[w]
   /\ cardPublished[c]
-  /\ cardState[c] = "failed"
+  /\ cardState[c] \in {"pending", "failed"}
   /\ ~CardHasMembership(c)
   /\ attempts[c] < MaxAttempts
   /\ hasVectors[c]
@@ -161,7 +191,7 @@ ShadowRetryWithVectors(w, c) ==
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowLeaseOwner,
                  shadowEpoch, workerEpoch, workerAborted, hasVectors, attempts, members,
                  clusterStatus, clusterCount, mergedInto, everAssigned,
-                 assignCount, cardGenError>>
+                 assignCount, gen, genAssignCount, cleanedCards, cardGenError>>
 
 (* Step 2a: Assign card as a new singleton cluster (lease + PK guarded) *)
 ShadowAssignSingleton(w, c) ==
@@ -169,6 +199,7 @@ ShadowAssignSingleton(w, c) ==
   /\ workerEpoch[w] = shadowEpoch
   /\ ~workerAborted[w]
   /\ cardState[c] = "embedded"
+  /\ hasVectors[c]
   /\ ~CardHasMembership(c)
   /\ clusterStatus[c] = "none"
   /\ members' = members \cup {<<c, c>>}
@@ -177,9 +208,11 @@ ShadowAssignSingleton(w, c) ==
   /\ cardState' = [cardState EXCEPT ![c] = "assigned"]
   /\ everAssigned' = everAssigned \cup {c}
   /\ assignCount' = [assignCount EXCEPT ![c] = @ + 1]
+  /\ genAssignCount' = [genAssignCount EXCEPT ![c] = @ + 1]
+  /\ cleanedCards' = cleanedCards \ {c}
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowLeaseOwner,
                  shadowEpoch, workerEpoch, workerAborted, hasVectors, attempts, mergedInto,
-                 cardGenError>>
+                 gen, cardGenError>>
 
 (* Step 2b: Assign card into an existing active cluster (lease + PK guarded) *)
 ShadowAssignJoin(w, c, k) ==
@@ -187,6 +220,7 @@ ShadowAssignJoin(w, c, k) ==
   /\ workerEpoch[w] = shadowEpoch
   /\ ~workerAborted[w]
   /\ cardState[c] = "embedded"
+  /\ hasVectors[c]
   /\ ~CardHasMembership(c)
   /\ clusterStatus[k] = "active"
   /\ members' = members \cup {<<c, k>>}
@@ -194,9 +228,11 @@ ShadowAssignJoin(w, c, k) ==
   /\ cardState' = [cardState EXCEPT ![c] = "assigned"]
   /\ everAssigned' = everAssigned \cup {c}
   /\ assignCount' = [assignCount EXCEPT ![c] = @ + 1]
+  /\ genAssignCount' = [genAssignCount EXCEPT ![c] = @ + 1]
+  /\ cleanedCards' = cleanedCards \ {c}
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowLeaseOwner,
                  shadowEpoch, workerEpoch, workerAborted, hasVectors, attempts, clusterStatus,
-                 mergedInto, cardGenError>>
+                 mergedInto, gen, cardGenError>>
 
 (* Ambiguous commit: D1 batch ACTUALLY committed singleton membership, then transport threw.
    The guarded recordFailure() MUST NOT overwrite status='assigned' or existing membership.
@@ -206,6 +242,7 @@ ShadowAmbiguousCommit(w, c) ==
   /\ workerEpoch[w] = shadowEpoch
   /\ ~workerAborted[w]
   /\ cardState[c] = "embedded"
+  /\ hasVectors[c]
   /\ ~CardHasMembership(c)
   /\ clusterStatus[c] = "none"
   /\ members' = members \cup {<<c, c>>}
@@ -213,13 +250,39 @@ ShadowAmbiguousCommit(w, c) ==
   /\ clusterCount' = [clusterCount EXCEPT ![c] = 1]
   /\ everAssigned' = everAssigned \cup {c}
   /\ assignCount' = [assignCount EXCEPT ![c] = @ + 1]
+  /\ genAssignCount' = [genAssignCount EXCEPT ![c] = @ + 1]
+  /\ cleanedCards' = cleanedCards \ {c}
   (* Guarded failure update is a no-op because card is already in members & assigned *)
   /\ cardState' = [cardState EXCEPT ![c] = "assigned"]
   (* Worker observed transport error on commit and holds stale local view: MUST abort run *)
   /\ workerAborted' = [workerAborted EXCEPT ![w] = TRUE]
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowLeaseOwner,
                  shadowEpoch, workerEpoch, hasVectors, attempts, mergedInto,
-                 cardGenError>>
+                 gen, cardGenError>>
+
+(* Explicit cleanup/reprocessing of a legacy (gen=0) active singleton cluster.
+   Removes only singleton membership/cluster/state atomically, preserves vectors for reuse,
+   advances processing generation, and never harms multi-card or merged_into-referenced clusters. *)
+ShadowCleanupReprocess(w, c) ==
+  /\ shadowLeaseOwner = w
+  /\ workerEpoch[w] = shadowEpoch
+  /\ ~workerAborted[w]
+  /\ gen[c] < 1
+  /\ \E k \in Clusters :
+       /\ clusterStatus[k] = "active"
+       /\ clusterCount[k] = 1
+       /\ <<c, k>> \in members
+       /\ ~\E other \in Clusters : mergedInto[other] = k
+       /\ members' = members \ {<<c, k>>}
+       /\ clusterStatus' = [clusterStatus EXCEPT ![k] = "none"]
+       /\ clusterCount' = [clusterCount EXCEPT ![k] = 0]
+       /\ cardState' = [cardState EXCEPT ![c] = "pending"]
+       /\ gen' = [gen EXCEPT ![c] = @ + 1]
+       /\ genAssignCount' = [genAssignCount EXCEPT ![c] = 0]
+       /\ cleanedCards' = cleanedCards \cup {c}
+  /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowLeaseOwner,
+                 shadowEpoch, workerEpoch, workerAborted, hasVectors, attempts,
+                 mergedInto, everAssigned, assignCount, cardGenError>>
 
 (* Step 3: Atomic consolidation moves all pairs from src to dst and zeros src count *)
 ShadowConsolidate(w, dst, src) ==
@@ -239,7 +302,7 @@ ShadowConsolidate(w, dst, src) ==
        /\ mergedInto' = [mergedInto EXCEPT ![src] = dst]
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowLeaseOwner,
                  shadowEpoch, workerEpoch, workerAborted, cardState, hasVectors, attempts,
-                 everAssigned, assignCount, cardGenError>>
+                 everAssigned, assignCount, gen, genAssignCount, cleanedCards, cardGenError>>
 
 (* Step 4: Guarded failure & backoff retry never overwrites committed membership or cardGenState *)
 ShadowFail(w, c) ==
@@ -254,7 +317,7 @@ ShadowFail(w, c) ==
   /\ UNCHANGED <<cardPublished, cardGenState, cardLeaseOwner, shadowLeaseOwner,
                  shadowEpoch, workerEpoch, workerAborted, hasVectors, members, clusterStatus,
                  clusterCount, mergedInto, everAssigned, assignCount,
-                 cardGenError>>
+                 gen, genAssignCount, cleanedCards, cardGenError>>
 
 (* Stale worker write attempt is rejected by lease guard (no-op) *)
 StaleWriteRejected(w) ==
@@ -270,9 +333,9 @@ Next ==
        ShadowAcquire(w) \/ ShadowExpire(w) \/ ShadowExpireAndTakeover(w)
        \/ ShadowRelease(w) \/ StaleWriteRejected(w)
   \/ \E w \in Workers, c \in Cards :
-       ShadowEmbed(w, c) \/ ShadowRetryWithVectors(w, c)
+       ShadowEmbed(w, c) \/ ShadowEmbedWriteFail(w, c) \/ ShadowRetryWithVectors(w, c)
        \/ ShadowAssignSingleton(w, c) \/ ShadowAmbiguousCommit(w, c)
-       \/ ShadowFail(w, c)
+       \/ ShadowCleanupReprocess(w, c) \/ ShadowFail(w, c)
   \/ \E w \in Workers, c \in Cards, k \in Clusters : ShadowAssignJoin(w, c, k)
   \/ \E w \in Workers, dst \in Clusters, src \in Clusters : ShadowConsolidate(w, dst, src)
 
@@ -285,10 +348,16 @@ AtMostOneCluster ==
 
 ConsolidationNoCardLoss ==
   \A c \in everAssigned :
-    \E cl \in activeClusters : <<c, cl>> \in members
+    c \in cleanedCards \/ (\E cl \in activeClusters : <<c, cl>> \in members)
 
 NoDoubleAssign ==
-  \A c \in Cards : assignCount[c] <= 1
+  \A c \in Cards : genAssignCount[c] <= 1
+
+AssignBoundedByGeneration ==
+  \A c \in Cards : assignCount[c] <= gen[c] + 1
+
+MembershipHasVectors ==
+  \A c \in Cards : CardHasMembership(c) => hasVectors[c]
 
 CardGenIsolated ==
   /\ ~cardGenError

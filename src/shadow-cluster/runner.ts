@@ -1,6 +1,6 @@
 import type { Env } from "../env";
 import { within } from "../pipeline/deadline";
-import { pipelineLease } from "../pipeline/lease";
+import { pipelineLease, sqliteNow } from "../pipeline/lease";
 import { planConsolidationMerges, type ActiveCluster } from "./consolidate";
 import { callWorkersAiJudge, selectGrayBandCandidate } from "./judge";
 import { computeClusterMetrics, computeRankScore } from "./metrics";
@@ -29,6 +29,8 @@ import {
 } from "./vectors";
 
 export const SHADOW_LEASE_NAME = "shadow_cluster";
+/** Prefix for cluster IDs created by the fixed version; legacy rows use "sc_". */
+export const SHADOW_CLUSTER_ID_PREFIX = "sc2_";
 export const SHADOW_WINDOW_MS = 36 * 3_600_000;
 /** Aligned with SHADOW_WINDOW_MS so every selected card sees matching in-window candidates. */
 export const ACTIVE_WINDOW_MS = SHADOW_WINDOW_MS;
@@ -37,9 +39,12 @@ export const BACKLOG_JUDGE_BUDGET_SHARE = 0.5;
 export const VECTOR_RETENTION_MS = 72 * 3_600_000;
 export const TABLE_RETENTION_MS = 7 * 24 * 3_600_000;
 export const RANK_REFRESH_INTERVAL_MS = 15 * 60_000;
-export const MAX_CARDS_PER_RUN = 100;
+export const MAX_CARDS_PER_RUN = 50;
 export const MAX_EMBED_CHUNK = 80;
+export const MAX_EMBED_REQUESTS_PER_RUN = 5;
 export const MAX_JUDGE_CALLS_PER_RUN = 3;
+/** Hard combined Workers AI request budget (embeddings + judge) per shadow run. */
+export const MAX_SHADOW_AI_REQUESTS_PER_RUN = 8;
 export const MAX_RETRY_ATTEMPTS = 3;
 export const ACTIVE_MEMBER_PAGE_SIZE = 200;
 export const MAX_CONSOLIDATION_CLUSTERS = 120;
@@ -47,7 +52,10 @@ export const MAX_CONSOLIDATION_MERGES = 20;
 export const MAX_RANK_REFRESH_PER_RUN = 50;
 export const MAX_RETENTION_BATCH = 200;
 export const MAX_OUT_OF_WINDOW_CLEANUP = 200;
+export const MAX_LEGACY_CLEANUP = 200;
 export const MAX_RETENTION_ID_CHUNK = 40;
+export const ASSIGN_BATCH_SIZE = 10;
+export const ASSIGN_BATCH_MAX_STATEMENTS = 30;
 export const RUN_DEADLINE_MS = 45_000;
 const JUDGE_TIMEOUT_MS = 12_000;
 const EMPTY_BYTES = new Uint8Array(0);
@@ -104,7 +112,7 @@ interface StaleRankClusterRow {
 }
 
 export interface ShadowClusterSummary {
-  skipped?: "lease" | "ai_unavailable" | "idle";
+  skipped?: "lease" | "ai_unavailable" | "idle" | "pipeline_active";
   attempted: number;
   embedded: number;
   assigned: number;
@@ -114,9 +122,23 @@ export interface ShadowClusterSummary {
   judge_calls: number;
   consolidated: number;
   ranks_refreshed: number;
+  legacy_cleaned: number;
   out_of_window_cleaned: number;
   retention_deleted: number;
   failed: number;
+}
+
+/**
+ * Read-only check for whether the card-generation 'pipeline' lease is currently held.
+ * Never acquires, modifies, or deletes the pipeline lease.
+ */
+export async function isPipelineLeaseActive(db: D1Database): Promise<boolean> {
+  const row = await db
+    .prepare(
+      `SELECT 1 FROM pipeline_leases WHERE name = 'pipeline' AND expires_at > ${sqliteNow}`,
+    )
+    .first();
+  return row !== null;
 }
 
 /**
@@ -485,6 +507,80 @@ async function refreshStaleClusterRanks(
 }
 
 /**
+ * Bounded, atomic, idempotent, lease-protected cleanup of legacy singleton clusters
+ * created before the fixed version (cluster id prefix "sc_" instead of "sc2_").
+ * Removes only shadow_cluster_members, shadow_clusters, and shadow_cluster_state so
+ * existing shadow_card_vectors are reused and in-window cards are reassigned in
+ * publication order. Never harms multi-card clusters or clusters referenced by
+ * merged_into. Preserves shadow_judge_decisions for budget accounting.
+ */
+export async function cleanupLegacySingletons(
+  lease: ReturnType<typeof pipelineLease>,
+  db: D1Database,
+  deadline: number,
+): Promise<number> {
+  if (Date.now() >= deadline - 1500) return 0;
+
+  const { results: legacySingletons } = await db
+    .prepare(
+      `SELECT cl.id AS cluster_id, m.article_id AS article_id
+       FROM shadow_clusters cl
+       JOIN shadow_cluster_members m ON m.cluster_id = cl.id
+       WHERE cl.status = 'active'
+         AND cl.card_count = 1
+         AND cl.id LIKE 'sc\\_%' ESCAPE '\\'
+         AND m.assigned_by = 'singleton'
+         AND NOT EXISTS (
+           SELECT 1 FROM shadow_cluster_members m2
+           WHERE m2.cluster_id = cl.id AND m2.article_id != m.article_id
+         )
+         AND NOT EXISTS (
+           SELECT 1 FROM shadow_clusters other
+           WHERE other.merged_into = cl.id
+         )
+       ORDER BY cl.last_published_at ASC, cl.id ASC
+       LIMIT ?`,
+    )
+    .bind(MAX_LEGACY_CLEANUP)
+    .all<{ cluster_id: string; article_id: string }>();
+
+  if (legacySingletons.length === 0) return 0;
+
+  let cleaned = 0;
+  for (let i = 0; i < legacySingletons.length; i += MAX_RETENTION_ID_CHUNK) {
+    if (Date.now() >= deadline - 1500) break;
+    const chunk = legacySingletons.slice(i, i + MAX_RETENTION_ID_CHUNK);
+    const clusterIds = chunk.map((r) => r.cluster_id);
+    const articleIds = chunk.map((r) => r.article_id);
+    const cPlaceholders = clusterIds.map(() => "?").join(",");
+    const aPlaceholders = articleIds.map(() => "?").join(",");
+    const res = await lease.write([
+      lease.sql(
+        `DELETE FROM shadow_cluster_members
+         WHERE cluster_id IN (${cPlaceholders})`,
+        ...clusterIds,
+      ),
+      lease.sql(
+        `DELETE FROM shadow_clusters
+         WHERE id IN (${cPlaceholders})
+           AND status = 'active'
+           AND card_count = 1`,
+        ...clusterIds,
+      ),
+      lease.sql(
+        `DELETE FROM shadow_cluster_state
+         WHERE article_id IN (${aPlaceholders})
+           AND status = 'assigned'`,
+        ...articleIds,
+      ),
+    ]);
+    cleaned += res[1]?.meta.changes ?? 0;
+  }
+
+  return cleaned;
+}
+
+/**
  * Bounded, idempotent, lease-protected cleanup of active singleton clusters
  * whose cards are strictly outside the matching window (published_at < now - SHADOW_WINDOW_MS).
  * Preserves shadow_judge_decisions (judge accounting) and shadow_card_vectors.
@@ -662,6 +758,7 @@ export interface ShadowClusterOptions {
   nowMs?: number;
   runConsolidation?: boolean;
   runRetention?: boolean;
+  runLegacyCleanup?: boolean;
   activePageSize?: number;
   judgeBudget?: number;
   judgeModel?: string;
@@ -681,6 +778,7 @@ export async function shadowCluster(
     judge_calls: 0,
     consolidated: 0,
     ranks_refreshed: 0,
+    legacy_cleaned: 0,
     out_of_window_cleaned: 0,
     retention_deleted: 0,
     failed: 0,
@@ -688,6 +786,11 @@ export async function shadowCluster(
 
   if (!env.AI) {
     return { ...summary, skipped: "ai_unavailable" };
+  }
+
+  // Read-only check: skip shadow AI if card generation currently holds 'pipeline' lease.
+  if (await isPipelineLeaseActive(env.DB)) {
+    return { ...summary, skipped: "pipeline_active" };
   }
 
   const lease = pipelineLease(env.DB, crypto.randomUUID(), SHADOW_LEASE_NAME);
@@ -705,6 +808,17 @@ export async function shadowCluster(
   const activePageSize = options.activePageSize ?? ACTIVE_MEMBER_PAGE_SIZE;
 
   try {
+    // 0. Clean up legacy singletons (id prefix "sc_") BEFORE selecting pending cards
+    // so in-window legacy cards immediately reuse their existing vectors and are
+    // reassigned in normal publication order with "sc2_" cluster IDs.
+    if (options.runLegacyCleanup !== false) {
+      summary.legacy_cleaned = await cleanupLegacySingletons(
+        lease,
+        env.DB,
+        deadline,
+      );
+    }
+
     // 1. Load up to MAX_CARDS_PER_RUN pending visible ready cards in the 36h window,
     // ordered oldest-to-newest by published_at (tie-broken by article id) so online
     // assignment builds clusters in publication order.
@@ -766,6 +880,7 @@ export async function shadowCluster(
         );
       }
       if (
+        summary.legacy_cleaned === 0 &&
         summary.out_of_window_cleaned === 0 &&
         summary.ranks_refreshed === 0 &&
         summary.retention_deleted === 0
@@ -840,8 +955,19 @@ export async function shadowCluster(
       }
       if (currentChunk.length > 0) chunks.push(currentChunk);
 
+      let embedRequests = 0;
+      let shadowAiRequests = 0;
       for (const chunkItems of chunks) {
         if (Date.now() >= deadline - 5000) break;
+        if (
+          embedRequests >= MAX_EMBED_REQUESTS_PER_RUN ||
+          shadowAiRequests >= MAX_SHADOW_AI_REQUESTS_PER_RUN
+        ) {
+          break;
+        }
+        if (await isPipelineLeaseActive(env.DB)) {
+          break;
+        }
 
         const texts: string[] = [];
         const offsets: {
@@ -859,8 +985,11 @@ export async function shadowCluster(
         }
 
         try {
+          embedRequests++;
+          shadowAiRequests++;
           const embeddings = await embedTexts(env.AI, texts, deadline);
           const writeStmts: D1PreparedStatement[] = [];
+          const chunkVectors: CardVectors[] = [];
           for (const off of offsets) {
             const id = off.item.card.article_id;
             const vecTf = quantizeInt8(embeddings[off.start]);
@@ -871,7 +1000,7 @@ export async function shadowCluster(
               qFacts.push(quantizeInt8(embeddings[off.start + 3 + k]));
             }
             const packedFacts = packFactVectors(qFacts, EMBEDDING_DIM);
-            vectorsById.set(id, {
+            chunkVectors.push({
               article_id: id,
               embedding_model: EMBEDDING_MODEL,
               vec_title_facts: vecTf,
@@ -909,6 +1038,10 @@ export async function shadowCluster(
             );
           }
           await lease.write(writeStmts);
+          // Only expose chunk vectors for assignment after their D1 commit succeeds.
+          for (const cv of chunkVectors) {
+            vectorsById.set(cv.article_id, cv);
+          }
           summary.embedded += offsets.length;
         } catch (err) {
           for (const item of chunkItems) {
@@ -922,13 +1055,20 @@ export async function shadowCluster(
             );
           }
           // Stop embedding additional chunks on AI/D1 error to avoid tripping rate limits,
-          // while still assigning any cards from earlier chunks whose vectors succeeded.
+          // while still assigning any cards from earlier chunks whose vectors persisted.
           break;
         }
       }
+      // Share the combined Workers AI request count with the judge phase below.
+      void embedRequests;
+      (summary as unknown as { __shadowAiRequests?: number }).__shadowAiRequests = shadowAiRequests;
     }
 
-    // 3. Load active clusters inside the 24h window in bounded pages (without fact_vectors).
+    let totalShadowAiRequests =
+      (summary as unknown as { __shadowAiRequests?: number }).__shadowAiRequests ?? 0;
+    delete (summary as unknown as { __shadowAiRequests?: number }).__shadowAiRequests;
+
+    // 3. Load active clusters inside the 36h window in bounded pages (without fact_vectors).
     const activeClusters = await loadActiveClustersPaged(
       env.DB,
       nowMs - ACTIVE_WINDOW_MS,
@@ -943,14 +1083,46 @@ export async function shadowCluster(
       .first<{ count: number }>();
     let judgeUsed24h = budgetRow?.count ?? 0;
 
-    // 5. Assign each pending card one by one.
+    // 5. Assign each pending card in publication order, batching D1 commits atomically.
+    let pendingAssignStmts: D1PreparedStatement[] = [];
+    let pendingAssignCards: {
+      article_id: string;
+      attempts: number;
+      assignedBy: AssignedBy;
+    }[] = [];
+
+    const flushAssignBatch = async (): Promise<boolean> => {
+      if (pendingAssignStmts.length === 0) return true;
+      const stmts = pendingAssignStmts;
+      const cards = pendingAssignCards;
+      pendingAssignStmts = [];
+      pendingAssignCards = [];
+      try {
+        await lease.write(stmts);
+        for (const c of cards) {
+          summary.assigned++;
+          if (c.assignedBy === "event") summary.merged_event++;
+          else if (c.assignedBy === "llm_judge") summary.merged_judge++;
+          else summary.singletons++;
+        }
+        return true;
+      } catch (err) {
+        for (const c of cards) {
+          summary.failed++;
+          await recordFailure(lease, c.article_id, c.attempts, err, nowMs);
+        }
+        // Ambiguous D1 batch commit failure: abort immediately so stale in-memory
+        // cluster state can never flow into further assignment, consolidation, or rank refresh.
+        return false;
+      }
+    };
+
     for (const { row, card } of pendingCards) {
       if (Date.now() > deadline - 5000) break;
       const vectors = vectorsById.get(card.article_id);
       if (!vectors) continue;
 
       summary.attempted++;
-      let commitAttempted = false;
       try {
         const candidate: MemberVectorData = {
           card,
@@ -1014,9 +1186,17 @@ export async function shadowCluster(
                   }
                 } else if (
                   summary.judge_calls < MAX_JUDGE_CALLS_PER_RUN &&
+                  totalShadowAiRequests < MAX_SHADOW_AI_REQUESTS_PER_RUN &&
                   judgeUsed24h < cardJudgeBudget &&
-                  Date.now() < deadline - JUDGE_TIMEOUT_MS
+                  Date.now() < deadline - JUDGE_TIMEOUT_MS &&
+                  !(await isPipelineLeaseActive(env.DB))
                 ) {
+                  // Flush pending assignments before making a durable judge reservation so
+                  // the target cluster is already committed in D1.
+                  if (!(await flushAssignBatch())) {
+                    return summary;
+                  }
+
                   // Durably reserve the judge budget slot BEFORE calling Workers AI so
                   // crashes, rollbacks, or retries can never exceed CLUSTER_JUDGE_BUDGET.
                   const reserveNow = Date.now();
@@ -1038,6 +1218,7 @@ export async function shadowCluster(
 
                   if ((reserveRes?.meta.changes ?? 0) === 1) {
                     summary.judge_calls++;
+                    totalShadowAiRequests++;
                     judgeUsed24h++;
 
                     const decision = await within(
@@ -1101,19 +1282,42 @@ export async function shadowCluster(
         }
 
         const isNewCluster = assignedClusterId === null;
-        const clusterId = assignedClusterId ?? `sc_${card.article_id.slice(0, 24)}`;
+        const clusterId =
+          assignedClusterId ?? `${SHADOW_CLUSTER_ID_PREFIX}${card.article_id.slice(0, 24)}`;
         const existingCluster = activeClusters.get(clusterId);
         const nextMembers = existingCluster
           ? [...existingCluster.members, candidate]
           : [candidate];
 
-        // Lazily load fact_vectors only for the specific cluster being updated.
-        await loadClusterFactVectors(env.DB, nextMembers);
-        const metrics = computeClusterMetrics(nextMembers, nowMs);
+        // Avoid fact_vectors D1 reads for new singleton clusters: every fact is novel.
+        const metrics = isNewCluster
+          ? {
+              lead_article_id: card.article_id,
+              first_published_at: card.published_at,
+              last_published_at: card.published_at,
+              last_new_fact_at: card.published_at,
+              card_count: 1,
+              independent_outlet_count: 1,
+              rank_score: computeRankScore(1, card.published_at, nowMs),
+              members: [
+                {
+                  article_id: card.article_id,
+                  is_syndicated_copy: false,
+                  new_facts: card.facts.slice(0, candidate.vectors.fact_count),
+                  new_fact_count: Math.min(
+                    card.facts.length,
+                    candidate.vectors.fact_count,
+                  ),
+                },
+              ],
+            }
+          : await (async () => {
+              await loadClusterFactVectors(env.DB, nextMembers);
+              return computeClusterMetrics(nextMembers, nowMs);
+            })();
 
-        const stmts: D1PreparedStatement[] = [];
         if (isNewCluster) {
-          stmts.push(
+          pendingAssignStmts.push(
             lease.sql(
               `INSERT INTO shadow_clusters(
                  id, status, merged_into, lead_article_id,
@@ -1134,7 +1338,7 @@ export async function shadowCluster(
             ),
           );
         } else {
-          stmts.push(
+          pendingAssignStmts.push(
             lease.sql(
               `UPDATE shadow_clusters
                SET lead_article_id = ?,
@@ -1162,7 +1366,7 @@ export async function shadowCluster(
         const myMetric = metrics.members.find(
           (m) => m.article_id === card.article_id,
         )!;
-        stmts.push(
+        pendingAssignStmts.push(
           lease.sql(
             `INSERT INTO shadow_cluster_members(
                article_id, cluster_id, assigned_by, assign_score,
@@ -1183,7 +1387,7 @@ export async function shadowCluster(
         if (!isNewCluster) {
           for (const mm of metrics.members) {
             if (mm.article_id === card.article_id) continue;
-            stmts.push(
+            pendingAssignStmts.push(
               lease.sql(
                 `UPDATE shadow_cluster_members
                  SET is_syndicated_copy = ?,
@@ -1200,7 +1404,7 @@ export async function shadowCluster(
           }
         }
 
-        stmts.push(
+        pendingAssignStmts.push(
           lease.sql(
             `INSERT INTO shadow_cluster_state(
                article_id, status, attempts, next_retry_at, last_error, updated_at
@@ -1213,21 +1417,33 @@ export async function shadowCluster(
           ),
         );
 
-        commitAttempted = true;
-        await lease.write(stmts);
+        pendingAssignCards.push({
+          article_id: card.article_id,
+          attempts: row.attempts ?? 0,
+          assignedBy,
+        });
 
-        // Update in-memory activeClusters only after atomic D1 commit succeeded.
+        // Tentatively update activeClusters for publication-order matching within this batch;
+        // if flushAssignBatch() throws (ambiguous commit), we abort immediately so this
+        // tentative view never flows further.
         activeClusters.set(clusterId, {
           id: clusterId,
           first_published_at: metrics.first_published_at,
           members: nextMembers,
         });
 
-        summary.assigned++;
-        if (assignedBy === "event") summary.merged_event++;
-        else if (assignedBy === "llm_judge") summary.merged_judge++;
-        else summary.singletons++;
+        if (
+          pendingAssignCards.length >= ASSIGN_BATCH_SIZE ||
+          pendingAssignStmts.length >= ASSIGN_BATCH_MAX_STATEMENTS
+        ) {
+          if (!(await flushAssignBatch())) {
+            return summary;
+          }
+        }
       } catch (err) {
+        if (!(await flushAssignBatch())) {
+          return summary;
+        }
         summary.failed++;
         await recordFailure(
           lease,
@@ -1236,13 +1452,11 @@ export async function shadowCluster(
           err,
           nowMs,
         );
-        // After an ambiguous D1 batch commit failure, return immediately so stale
-        // in-memory cluster state can never flow into further assignment, consolidation,
-        // or rank refresh. The finally block releases the lease.
-        if (commitAttempted) {
-          return summary;
-        }
       }
+    }
+
+    if (!(await flushAssignBatch())) {
+      return summary;
     }
 
     // 6. Periodic exact average-linkage consolidation over active clusters in the 24h window.
