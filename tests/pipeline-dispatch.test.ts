@@ -511,8 +511,7 @@ describe("unified stage dispatcher and embed/cluster migration", () => {
       ).first(),
     ).toBeNull();
 
-    // Backing-off failed attempt (attempts > 0, next_retry_at > now) unblocks bar-2,
-    // while rate-limit deferral (attempts = 0, even with future next_retry_at) still blocks.
+    // Rate-limit deferral (attempts = 0, even with future next_retry_at) still blocks.
     await DB.prepare(
       "UPDATE stage_jobs SET status='pending', claim_token=NULL, lease_until=0, attempts=0, next_retry_at=? WHERE stage=? AND subject_id='bar-1'",
     )
@@ -790,5 +789,684 @@ describe("unified stage dispatcher and embed/cluster migration", () => {
     expect(metricsJson.stories).toBeTruthy();
     expect(metricsJson.stage_jobs[EMBED_STAGE].done).toBe(2);
     expect(metricsJson.stage_jobs[CLUSTER_ASSIGN_STAGE].done).toBe(2);
+  });
+
+  it("keeps a retrying embed failure in the strict barrier until the earlier card recovers", async () => {
+    const now = Date.now();
+    await seedCard({
+      id: "retry-a",
+      sourceId: "s1",
+      publishedAt: now - 30_000,
+      headline: "El Gobierno anunció medidas fiscales",
+      facts: ["El Gobierno anunció nuevas medidas fiscales."],
+    });
+    await seedCard({
+      id: "retry-b",
+      sourceId: "s2",
+      publishedAt: now - 10_000,
+      headline: "El Gobierno anunció medidas fiscales hoy",
+      facts: ["El equipo económico confirmó medidas fiscales esta tarde."],
+      withVector: 12,
+    });
+
+    const failingAI = {
+      async run() {
+        throw new Error("bge-m3 transient 503");
+      },
+    } as unknown as Ai;
+
+    // First embed attempt fails: attempts=1, next_retry_at=now+60_000.
+    const embedFail = await dispatchStages(
+      { DB, AI: failingAI },
+      { stages: [EMBED_STAGE], nowMs: now },
+    );
+    expect(embedFail.byStage[EMBED_STAGE]).toMatchObject({
+      seeded: 1,
+      failed: 1,
+      done: 0,
+    });
+    const embedRow = await DB.prepare(
+      "SELECT status, attempts, next_retry_at FROM stage_jobs WHERE stage=? AND subject_id='retry-a'",
+    )
+      .bind(EMBED_STAGE)
+      .first<{ status: string; attempts: number; next_retry_at: number }>();
+    expect(embedRow?.status).toBe("pending");
+    expect(embedRow?.attempts).toBe(1);
+    expect(embedRow!.next_retry_at).toBeGreaterThan(now);
+
+    // Card B (pre-embedded) must NOT assign while card A is backing off.
+    const blocked = await dispatchStages(
+      { DB, AI: failingAI },
+      { stages: [CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE], nowMs: now },
+    );
+    expect(blocked.byStage[CLUSTER_ASSIGN_STAGE]).toMatchObject({
+      seeded: 1,
+      claimed: 1,
+      done: 0,
+      deferred: 1,
+      details: { assigned: 0 },
+    });
+    expect(
+      await DB.prepare(
+        "SELECT 1 FROM shadow_cluster_members WHERE article_id='retry-b'",
+      ).first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare("SELECT COUNT(*) AS n FROM stories").first("n"),
+    ).toBe(0);
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts FROM stage_jobs WHERE stage=? AND subject_id='retry-b'",
+      )
+        .bind(CLUSTER_ASSIGN_STAGE)
+        .first(),
+    ).toEqual({ status: "pending", attempts: 0 });
+
+    // Once card A recovers at next_retry_at, A assigns first and B follows.
+    const vec = makeUnitVec(12);
+    const workingAI = {
+      async run(_model: string, input: { text?: string[] }) {
+        return { data: (input.text ?? []).map(() => vec) };
+      },
+    } as unknown as Ai;
+    const recovered = await dispatchStages(
+      { DB, AI: workingAI },
+      { stages: PIPELINE_STAGES, nowMs: embedRow!.next_retry_at },
+    );
+    expect(recovered.byStage[EMBED_STAGE].done).toBe(1);
+    expect(recovered.byStage[CLUSTER_ASSIGN_STAGE]).toMatchObject({
+      done: 2,
+      deferred: 0,
+      details: { assigned: 2 },
+    });
+    const memA = await DB.prepare(
+      "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='retry-a'",
+    ).first<{ cluster_id: string; assigned_by: string }>();
+    const memB = await DB.prepare(
+      "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='retry-b'",
+    ).first<{ cluster_id: string; assigned_by: string }>();
+    expect(memA).toEqual({
+      cluster_id: `${SHADOW_CLUSTER_ID_PREFIX}retry-a`,
+      assigned_by: "singleton",
+    });
+    expect(memB).toEqual({
+      cluster_id: `${SHADOW_CLUSTER_ID_PREFIX}retry-a`,
+      assigned_by: "event",
+    });
+  });
+
+  it("defers a later assignment when an earlier embed completes between claim and barrier read", async () => {
+    const now = Date.now();
+    await seedCard({
+      id: "gap-a",
+      sourceId: "s1",
+      publishedAt: now - 30_000,
+      headline: "Subió la tasa de referencia",
+      facts: ["El banco central subió la tasa de referencia."],
+    });
+    await seedCard({
+      id: "gap-b",
+      sourceId: "s2",
+      publishedAt: now - 10_000,
+      headline: "Subió la tasa de referencia hoy",
+      facts: ["La autoridad monetaria elevó la tasa de referencia."],
+      withVector: 25,
+    });
+
+    await seedEmbedJobs(DB, "live", now, 50);
+    await seedClusterJobs(DB, "live", now, 50);
+
+    const vec = makeUnitVec(25);
+    const mockAI = {
+      async run(_model: string, input: { text?: string[] }) {
+        return { data: (input.text ?? []).map(() => vec) };
+      },
+    } as unknown as Ai;
+
+    let injected = false;
+    const racingDB = new Proxy(DB, {
+      get(target, prop) {
+        if (prop === "batch") {
+          return async (stmts: D1PreparedStatement[]) => {
+            const res = await target.batch(stmts);
+            const firstRow = res[0]?.results?.[0] as
+              | { stage?: string; subject_id?: string }
+              | undefined;
+            if (
+              !injected &&
+              firstRow?.stage === CLUSTER_ASSIGN_STAGE &&
+              firstRow.subject_id === "gap-b"
+            ) {
+              injected = true;
+              // Finish gap-a's embed (vector + done + child cluster_assign)
+              // right after gap-b is claimed and before the barrier query runs.
+              await dispatchStages(
+                { DB: target, AI: mockAI },
+                { stages: [EMBED_STAGE], nowMs: now },
+              );
+            }
+            return res;
+          };
+        }
+        const value = target[prop as keyof D1Database];
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+
+    const first = await dispatchStages(
+      { DB: racingDB, AI: mockAI },
+      { stages: [CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE], nowMs: now },
+    );
+    expect(injected).toBe(true);
+    expect(first.byStage[CLUSTER_ASSIGN_STAGE]).toMatchObject({
+      done: 0,
+      deferred: 1,
+      failed: 0,
+      details: { assigned: 0 },
+    });
+    expect(
+      await DB.prepare(
+        "SELECT 1 FROM shadow_cluster_members WHERE article_id IN ('gap-a', 'gap-b')",
+      ).first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare("SELECT COUNT(*) AS n FROM stories").first("n"),
+    ).toBe(0);
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts FROM stage_jobs WHERE stage=? AND subject_id='gap-a'",
+      )
+        .bind(CLUSTER_ASSIGN_STAGE)
+        .first(),
+    ).toEqual({ status: "pending", attempts: 0 });
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts FROM stage_jobs WHERE stage=? AND subject_id='gap-b'",
+      )
+        .bind(CLUSTER_ASSIGN_STAGE)
+        .first(),
+    ).toEqual({ status: "pending", attempts: 0 });
+
+    const second = await dispatchStages(
+      { DB, AI: mockAI },
+      { stages: [CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE], nowMs: now },
+    );
+    expect(second.byStage[CLUSTER_ASSIGN_STAGE].done).toBe(2);
+    expect(
+      await DB.prepare(
+        "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='gap-a'",
+      ).first(),
+    ).toEqual({
+      cluster_id: `${SHADOW_CLUSTER_ID_PREFIX}gap-a`,
+      assigned_by: "singleton",
+    });
+    expect(
+      await DB.prepare(
+        "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='gap-b'",
+      ).first(),
+    ).toEqual({
+      cluster_id: `${SHADOW_CLUSTER_ID_PREFIX}gap-a`,
+      assigned_by: "event",
+    });
+  });
+
+  it("aborts and defers without failing if an earlier card arrives between barrier read and commit", async () => {
+    const now = Date.now();
+    await seedCard({
+      id: "sql-b",
+      sourceId: "s2",
+      publishedAt: now - 10_000,
+      headline: "Tarjeta posterior",
+      facts: ["Hecho posterior."],
+      withVector: 31,
+    });
+    await seedClusterJobs(DB, "live", now, 50);
+
+    let injected = false;
+    const racingDB = new Proxy(DB, {
+      get(target, prop) {
+        if (prop === "batch") {
+          return async (stmts: D1PreparedStatement[]) => {
+            if (!injected && stmts.length >= 6) {
+              injected = true;
+              // Simulate a delayed earlier card becoming embedded and pending
+              // after the JS barrier check and immediately before lease.write.
+              await seedCard({
+                id: "sql-a",
+                sourceId: "s1",
+                publishedAt: now - 30_000,
+                headline: "Tarjeta anterior",
+                facts: ["Hecho anterior."],
+                withVector: 31,
+              });
+              await seedClusterJobs(target, "live", now, 50);
+            }
+            return target.batch(stmts);
+          };
+        }
+        const value = target[prop as keyof D1Database];
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+
+    const noopAI = {
+      async run() {
+        throw new Error("unexpected AI call");
+      },
+    } as unknown as Ai;
+
+    const first = await dispatchStages(
+      { DB: racingDB, AI: noopAI },
+      { stages: [CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE], nowMs: now },
+    );
+    expect(injected).toBe(true);
+    expect(first.byStage[CLUSTER_ASSIGN_STAGE]).toMatchObject({
+      done: 0,
+      deferred: 1,
+      failed: 0,
+    });
+    expect(
+      await DB.prepare(
+        "SELECT 1 FROM shadow_cluster_members WHERE article_id='sql-b'",
+      ).first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts FROM stage_jobs WHERE stage=? AND subject_id='sql-b'",
+      )
+        .bind(CLUSTER_ASSIGN_STAGE)
+        .first(),
+    ).toEqual({ status: "pending", attempts: 0 });
+
+    const second = await dispatchStages(
+      { DB, AI: noopAI },
+      { stages: [CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE], nowMs: now },
+    );
+    expect(second.byStage[CLUSTER_ASSIGN_STAGE].done).toBe(2);
+    expect(
+      await DB.prepare(
+        "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='sql-a'",
+      ).first(),
+    ).toEqual({
+      cluster_id: `${SHADOW_CLUSTER_ID_PREFIX}sql-a`,
+      assigned_by: "singleton",
+    });
+  });
+
+  it("defers a later assignment while an earlier embedded card's cluster_assign is leased outside the batch", async () => {
+    const now = Date.now();
+    await seedCard({
+      id: "leased-a",
+      sourceId: "s1",
+      publishedAt: now - 30_000,
+      headline: "Primera con lease activo",
+      facts: ["Hecho primero."],
+      withVector: 19,
+    });
+    await seedCard({
+      id: "leased-b",
+      sourceId: "s2",
+      publishedAt: now - 10_000,
+      headline: "Segunda pendiente",
+      facts: ["Hecho segundo."],
+      withVector: 19,
+    });
+
+    await seedClusterJobs(DB, "live", now, 50);
+    await DB.prepare(
+      "UPDATE stage_jobs SET status='leased', claim_token='stale-tok', lease_until=? WHERE stage=? AND subject_id='leased-a'",
+    )
+      .bind(now + 60_000, CLUSTER_ASSIGN_STAGE)
+      .run();
+
+    const noopAI = {
+      async run() {
+        throw new Error("unexpected AI call");
+      },
+    } as unknown as Ai;
+
+    const blocked = await dispatchStages(
+      { DB, AI: noopAI },
+      { stages: [CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE], nowMs: now },
+    );
+    expect(blocked.byStage[CLUSTER_ASSIGN_STAGE]).toMatchObject({
+      claimed: 1,
+      done: 0,
+      deferred: 1,
+      details: { assigned: 0 },
+    });
+    expect(
+      await DB.prepare(
+        "SELECT 1 FROM shadow_cluster_members WHERE article_id IN ('leased-a', 'leased-b')",
+      ).first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare(
+        "SELECT status, claim_token FROM stage_jobs WHERE stage=? AND subject_id='leased-a'",
+      )
+        .bind(CLUSTER_ASSIGN_STAGE)
+        .first(),
+    ).toEqual({ status: "leased", claim_token: "stale-tok" });
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts FROM stage_jobs WHERE stage=? AND subject_id='leased-b'",
+      )
+        .bind(CLUSTER_ASSIGN_STAGE)
+        .first(),
+    ).toEqual({ status: "pending", attempts: 0 });
+
+    // After leased-a's job lease expires, both reclaim/assign in strict order.
+    const recovered = await dispatchStages(
+      { DB, AI: noopAI },
+      {
+        stages: [CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE],
+        nowMs: now + 60_000,
+      },
+    );
+    expect(recovered.byStage[CLUSTER_ASSIGN_STAGE]).toMatchObject({
+      claimed: 2,
+      done: 2,
+      deferred: 0,
+      details: { assigned: 2 },
+    });
+    expect(
+      await DB.prepare(
+        "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='leased-a'",
+      ).first(),
+    ).toEqual({
+      cluster_id: `${SHADOW_CLUSTER_ID_PREFIX}leased-a`,
+      assigned_by: "singleton",
+    });
+    expect(
+      await DB.prepare(
+        "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='leased-b'",
+      ).first(),
+    ).toEqual({
+      cluster_id: `${SHADOW_CLUSTER_ID_PREFIX}leased-a`,
+      assigned_by: "event",
+    });
+  });
+
+  it("stops and defers the suffix on a retryable assignment failure", async () => {
+    const now = Date.now();
+    await seedCard({
+      id: "sfx-base",
+      sourceId: "s1",
+      publishedAt: now - 40_000,
+      headline: "Evento base publicado",
+      facts: ["Hecho base."],
+      withVector: 29,
+    });
+    const noopAI = {
+      async run() {
+        throw new Error("unexpected AI call");
+      },
+    } as unknown as Ai;
+    await dispatchStages(
+      { DB, AI: noopAI },
+      { stages: [CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE], nowMs: now },
+    );
+
+    await seedCard({
+      id: "sfx-a",
+      sourceId: "s2",
+      publishedAt: now - 30_000,
+      headline: "Evento base actualización A",
+      facts: ["Hecho base A."],
+      withVector: 29,
+    });
+    await seedCard({
+      id: "sfx-b",
+      sourceId: "s1",
+      publishedAt: now - 20_000,
+      headline: "Evento base actualización B",
+      facts: ["Hecho base B."],
+      withVector: 29,
+    });
+    await seedCard({
+      id: "sfx-c",
+      sourceId: "s2",
+      publishedAt: now - 10_000,
+      headline: "Evento base actualización C",
+      facts: ["Hecho base C."],
+      withVector: 29,
+    });
+
+    // Throw once during loadClusterFactVectors for sfx-a (inside per-card try/catch).
+    let injected = false;
+    const flakyDB = new Proxy(DB, {
+      get(target, prop) {
+        if (prop === "prepare") {
+          return (sql: string) => {
+            const stmt = target.prepare(sql);
+            if (
+              !injected &&
+              sql.includes("SELECT article_id, fact_vectors, fact_count")
+            ) {
+              return new Proxy(stmt, {
+                get(sTarget, sProp) {
+                  if (sProp === "bind") {
+                    return (...args: unknown[]) => {
+                      const bound = sTarget.bind(...args);
+                      return new Proxy(bound, {
+                        get(bTarget, bProp) {
+                          if (bProp === "all") {
+                            return async () => {
+                              injected = true;
+                              throw new Error("transient fact_vectors failure");
+                            };
+                          }
+                          const v = bTarget[bProp as keyof D1PreparedStatement];
+                          return typeof v === "function" ? v.bind(bTarget) : v;
+                        },
+                      });
+                    };
+                  }
+                  const v = sTarget[sProp as keyof D1PreparedStatement];
+                  return typeof v === "function" ? v.bind(sTarget) : v;
+                },
+              });
+            }
+            return stmt;
+          };
+        }
+        const value = target[prop as keyof D1Database];
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+
+    const first = await dispatchStages(
+      { DB: flakyDB, AI: noopAI },
+      { stages: [CLUSTER_ASSIGN_STAGE], nowMs: now },
+    );
+    expect(injected).toBe(true);
+    expect(first.byStage[CLUSTER_ASSIGN_STAGE]).toMatchObject({
+      claimed: 3,
+      done: 0,
+      failed: 1,
+      deferred: 2,
+      details: { assigned: 0 },
+    });
+    expect(
+      await DB.prepare(
+        "SELECT 1 FROM shadow_cluster_members WHERE article_id IN ('sfx-a', 'sfx-b', 'sfx-c')",
+      ).first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts FROM stage_jobs WHERE stage=? AND subject_id='sfx-a'",
+      )
+        .bind(CLUSTER_ASSIGN_STAGE)
+        .first(),
+    ).toEqual({ status: "pending", attempts: 1 });
+    expect(
+      await DB.prepare(
+        "SELECT subject_id, status, attempts, claim_token FROM stage_jobs WHERE stage=? AND subject_id IN ('sfx-b', 'sfx-c') ORDER BY subject_id",
+      )
+        .bind(CLUSTER_ASSIGN_STAGE)
+        .all(),
+    ).toMatchObject({
+      results: [
+        { subject_id: "sfx-b", status: "pending", attempts: 0, claim_token: null },
+        { subject_id: "sfx-c", status: "pending", attempts: 0, claim_token: null },
+      ],
+    });
+
+    // After backoff expires, all three assign cleanly in order.
+    const second = await dispatchStages(
+      { DB, AI: noopAI },
+      { stages: [CLUSTER_ASSIGN_STAGE], nowMs: now + 60_000 },
+    );
+    expect(second.byStage[CLUSTER_ASSIGN_STAGE]).toMatchObject({
+      done: 3,
+      deferred: 0,
+      failed: 0,
+      details: { assigned: 3 },
+    });
+  });
+
+  it("skips queued embed and cluster_assign jobs that aged past the 36h window before AI or membership writes", async () => {
+    const seededAt = Date.now();
+    await seedCard({
+      id: "win-old",
+      sourceId: "s1",
+      publishedAt: seededAt - 20_000,
+      headline: "Anuncio que vence antes de procesarse",
+      facts: ["Hecho vencido."],
+    });
+    await seedCard({
+      id: "win-new",
+      sourceId: "s2",
+      publishedAt: seededAt - 10_000,
+      headline: "Anuncio que sigue dentro de ventana",
+      facts: ["Hecho vigente."],
+    });
+    await seedCard({
+      id: "win-vec-expired",
+      sourceId: "s1",
+      publishedAt: seededAt - 20_000,
+      headline: "Tarjeta vieja pre-vectorizada con embed pendiente",
+      facts: ["Hecho viejo con vector."],
+      withVector: 41,
+    });
+    await seedCard({
+      id: "win-assign-expired",
+      sourceId: "s2",
+      publishedAt: seededAt - 20_000,
+      headline: "Tarjeta vieja con cluster_assign pendiente",
+      facts: ["Hecho viejo sin asignar."],
+      withVector: 42,
+    });
+    await seedCard({
+      id: "win-pack-tail-expired",
+      sourceId: "s1",
+      publishedAt: seededAt - 20_000,
+      headline: "Tarjeta vieja con sort_key posterior para probar el empaquetado",
+      facts: ["Hecho viejo en cola del chunk."],
+    });
+
+    await seedEmbedJobs(DB, "live", seededAt, 50);
+    await seedClusterJobs(DB, "live", seededAt, 50);
+    // Insert an embed job for an already-vectorized card that will be expired at consumption time.
+    await DB.prepare(
+      "INSERT INTO stage_jobs(namespace,stage,subject_id,input_revision,algo_version,status,sort_key,created_at,updated_at) VALUES('live',?,'win-vec-expired','v4',?,'pending',?,?,?)",
+    )
+      .bind(EMBED_STAGE, EMBED_ALGO_VERSION, seededAt - 20_000, seededAt, seededAt)
+      .run();
+    // Place win-pack-tail-expired after win-new in sort_key order so the chunk-packing
+    // loop itself sees the expired card right after packing win-new.
+    await DB.prepare(
+      "UPDATE stage_jobs SET sort_key=? WHERE stage=? AND subject_id='win-pack-tail-expired'",
+    )
+      .bind(seededAt - 5_000, EMBED_STAGE)
+      .run();
+
+    const embeddedTexts: string[] = [];
+    const vec = makeUnitVec(40);
+    const mockAI = {
+      async run(model: string, input: { text?: string[] }) {
+        if (model === EMBEDDING_MODEL) {
+          embeddedTexts.push(...(input.text ?? []));
+          return { data: (input.text ?? []).map(() => vec) };
+        }
+        return { response: '{"same_event": false, "reason": "mock"}' };
+      },
+    } as unknown as Ai;
+
+    // 5 seconds past the 36h cutoff for seededAt - 20_000; 5 seconds inside for seededAt - 10_000.
+    const consumeAt = seededAt + SHADOW_WINDOW_MS - 15_000;
+    const res = await dispatchStages(
+      { DB, AI: mockAI },
+      { stages: PIPELINE_STAGES, nowMs: consumeAt },
+    );
+
+    expect(res.byStage[EMBED_STAGE]).toMatchObject({
+      done: 1,
+      failed: 0,
+      details: { embedded: 1, embed_requests: 1 },
+    });
+    expect(res.byStage[CLUSTER_ASSIGN_STAGE]).toMatchObject({
+      done: 1,
+      failed: 0,
+      details: { assigned: 1, singletons: 1 },
+    });
+    // Only win-new's 4 texts (title+facts, neutral title, orig+summary, 1 fact) hit bge-m3.
+    expect(embeddedTexts).toHaveLength(4);
+    expect(embeddedTexts.join(" ")).toContain("vigente");
+    expect(embeddedTexts.join(" ")).not.toContain("vencido");
+    expect(embeddedTexts.join(" ")).not.toContain("cola del chunk");
+
+    expect(
+      await DB.prepare(
+        "SELECT subject_id, status, output_ref FROM stage_jobs WHERE stage=? ORDER BY subject_id",
+      )
+        .bind(EMBED_STAGE)
+        .all(),
+    ).toMatchObject({
+      results: [
+        { subject_id: "win-new", status: "done" },
+        { subject_id: "win-old", status: "skipped", output_ref: "expired" },
+        { subject_id: "win-pack-tail-expired", status: "skipped", output_ref: "expired" },
+        { subject_id: "win-vec-expired", status: "skipped", output_ref: "expired" },
+      ],
+    });
+    expect(
+      await DB.prepare(
+        "SELECT subject_id, status, output_ref FROM stage_jobs WHERE stage=? ORDER BY subject_id",
+      )
+        .bind(CLUSTER_ASSIGN_STAGE)
+        .all(),
+    ).toMatchObject({
+      results: [
+        { subject_id: "win-assign-expired", status: "skipped", output_ref: "expired" },
+        { subject_id: "win-new", status: "done" },
+        { subject_id: "win-vec-expired", status: "skipped", output_ref: "expired" },
+      ],
+    });
+    expect(
+      await DB.prepare(
+        "SELECT 1 FROM shadow_card_vectors WHERE article_id IN ('win-old', 'win-pack-tail-expired')",
+      ).first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare(
+        "SELECT article_id FROM shadow_cluster_members ORDER BY article_id",
+      ).all(),
+    ).toMatchObject({
+      results: [{ article_id: "win-new" }],
+    });
+    expect(
+      await DB.prepare(
+        "SELECT id, card_count, independent_outlet_count FROM shadow_clusters WHERE status='active'",
+      ).all(),
+    ).toMatchObject({
+      results: [
+        {
+          id: `${SHADOW_CLUSTER_ID_PREFIX}win-new`,
+          card_count: 1,
+          independent_outlet_count: 1,
+        },
+      ],
+    });
   });
 });

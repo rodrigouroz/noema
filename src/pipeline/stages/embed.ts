@@ -448,9 +448,10 @@ export async function drainEmbedJobs(
   let chunksCompleted = 0;
   let embedUsed = options.embedRequestsUsed ?? 0;
   let totalAiUsed = options.totalAiRequestsUsed ?? 0;
+  const currentWindowCutoff = () => (ctx.nowMs ?? Date.now()) - SHADOW_WINDOW_MS;
 
   while (idx < claimedJobs.length) {
-    // Handle any already-embedded, missing, superseded, or ineligible jobs first.
+    // Handle any already-embedded, missing, superseded, expired, or ineligible jobs first.
     let handledInline = false;
     while (idx < claimedJobs.length) {
       const job = claimedJobs[idx];
@@ -461,6 +462,17 @@ export async function drainEmbedJobs(
           claimToken: job.claim_token!,
           nowMs: ctx.nowMs,
           outputRef: !row ? "missing" : "superseded",
+        });
+        idx++;
+        handledInline = true;
+        continue;
+      }
+      if (row.published_at < currentWindowCutoff()) {
+        await skipJob(ctx.db, {
+          key: keyFromRow(job),
+          claimToken: job.claim_token!,
+          nowMs: ctx.nowMs,
+          outputRef: "expired",
         });
         idx++;
         handledInline = true;
@@ -532,12 +544,18 @@ export async function drainEmbedJobs(
     }
 
     // Pack consecutive cards needing embeddings up to MAX_EMBED_CHUNK = 80 texts.
+    const chunkWindowCutoff = currentWindowCutoff();
     const chunkItems: EmbedJobCard[] = [];
     let currentTextCount = 0;
     while (idx < claimedJobs.length) {
       const job = claimedJobs[idx];
       const row = rowsById.get(job.subject_id);
-      if (!row || row.card_version !== job.input_revision || row.has_vectors === 1) {
+      if (
+        !row ||
+        row.card_version !== job.input_revision ||
+        row.published_at < chunkWindowCutoff ||
+        row.has_vectors === 1
+      ) {
         break;
       }
       const card = parseShadowCard(row);
@@ -804,6 +822,16 @@ async function runSingleEmbedJob(
     });
     return { status: "handled" };
   }
+  const dataNowMs = ctx.nowMs ?? Date.now();
+  if (row.published_at < dataNowMs - SHADOW_WINDOW_MS) {
+    await skipJob(ctx.db, {
+      key,
+      claimToken: job.claim_token!,
+      nowMs: ctx.nowMs,
+      outputRef: "expired",
+    });
+    return { status: "handled" };
+  }
   const card = parseShadowCard(row);
   if (!isEligibleCard(card, row.card_status)) {
     await skipJob(ctx.db, {
@@ -842,7 +870,6 @@ async function runSingleEmbedJob(
     buildOriginalTitleSummaryText(card.original_title, card.summary),
     ...card.facts.map((f) => buildFactText(f)),
   ];
-  const dataNowMs = ctx.nowMs ?? Date.now();
   try {
     const embeddings = await embedTexts(ctx.env.AI, texts, ctx.deadlineMs);
     const vecTf = quantizeInt8(embeddings[0]);

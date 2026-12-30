@@ -13,6 +13,7 @@ import {
   enqueueStatements,
   failJob,
   guardrailStatement,
+  isGuardrailError,
   skipJob,
   type JobKey,
   type NewJob,
@@ -349,18 +350,80 @@ export async function seedClusterJobs(
   return res.meta.changes ?? 0;
 }
 
+interface CardOrderRef {
+  published_at: number;
+  article_id: string;
+}
+
+function isAfterCardOrder(
+  publishedAt: number,
+  articleId: string,
+  earlier: CardOrderRef,
+): boolean {
+  return (
+    publishedAt > earlier.published_at ||
+    (publishedAt === earlier.published_at && articleId > earlier.article_id)
+  );
+}
+
+function blockingCardJoinsAndWhere(
+  namespace: string,
+  includeBeforeClause: boolean,
+): { fromAndWhere: string; params: (string | number)[] } {
+  const { members, scoped } = clusterTablesFor(namespace);
+  const beforeClause = includeBeforeClause
+    ? `AND (a.published_at < ? OR (a.published_at = ? AND c.article_id < ?))`
+    : "";
+  return {
+    fromAndWhere: `FROM article_cards c
+       JOIN articles a ON a.id = c.article_id
+       LEFT JOIN shadow_card_vectors v ON v.article_id = c.article_id
+       LEFT JOIN ${members} m ON m.article_id = c.article_id ${scoped ? "AND m.namespace = ?" : ""}
+       LEFT JOIN stage_jobs ej
+         ON ej.namespace = ?
+        AND ej.stage = ?
+        AND ej.subject_id = c.article_id
+        AND ej.input_revision = c.version
+        AND ej.algo_version = ?
+       LEFT JOIN stage_jobs cj
+         ON cj.namespace = ?
+        AND cj.stage = ?
+        AND cj.subject_id = c.article_id
+        AND cj.input_revision = c.version
+        AND cj.algo_version = ?
+       WHERE c.status = 'ready'
+         AND COALESCE(json_extract(c.card, '$.content_type'), 'news') != 'evergreen'
+         AND COALESCE(json_array_length(c.card, '$.facts'), 0) > 0
+         AND a.published_at >= ?
+         AND m.article_id IS NULL
+         ${beforeClause}
+         AND (
+           (v.article_id IS NULL AND (ej.status IS NULL OR ej.status NOT IN ('dlq', 'done', 'skipped')))
+           OR (v.article_id IS NOT NULL AND (cj.status IS NULL OR cj.status NOT IN ('dlq', 'done', 'skipped')))
+         )`,
+    params: [
+      ...(scoped ? [namespace] : []),
+      namespace,
+      EMBED_STAGE,
+      EMBED_ALGO_VERSION,
+      namespace,
+      CLUSTER_ASSIGN_STAGE,
+      CLUSTER_ALGO_VERSION,
+    ],
+  };
+}
+
 /**
  * Find the earliest in-window eligible card that still has no vectors and
- * whose `embed` job is unseeded, `leased`, rate-limit/deadline-deferred
- * (`attempts = 0`), or currently due (`next_retry_at <= nowMs`). Cards backing
- * off after a failed attempt (`attempts > 0` and `next_retry_at > nowMs`) or in
- * `dlq` / `skipped` do not stall the live pipeline.
+ * whose `embed` job is unseeded, `pending`, or `leased` regardless of
+ * `attempts` or `next_retry_at`. Only terminal `dlq`, `done`, or `skipped`
+ * jobs are excluded so retrying embeds never let later cards jump ahead.
  */
 export async function findEarliestPendingEmbed(
   db: D1Database,
   namespace: string,
   nowMs: number,
-): Promise<{ published_at: number; article_id: string } | null> {
+): Promise<CardOrderRef | null> {
   const { members, scoped } = clusterTablesFor(namespace);
   return db
     .prepare(
@@ -383,8 +446,7 @@ export async function findEarliestPendingEmbed(
          AND m.article_id IS NULL
          AND (
            ej.status IS NULL
-           OR ej.status = 'leased'
-           OR (ej.status = 'pending' AND (ej.attempts = 0 OR ej.next_retry_at <= ?))
+           OR ej.status NOT IN ('dlq', 'done', 'skipped')
          )
        ORDER BY a.published_at ASC, c.article_id ASC
        LIMIT 1`,
@@ -395,9 +457,67 @@ export async function findEarliestPendingEmbed(
       EMBED_STAGE,
       EMBED_ALGO_VERSION,
       nowMs - SHADOW_WINDOW_MS,
-      nowMs,
     )
-    .first<{ published_at: number; article_id: string }>();
+    .first<CardOrderRef>();
+}
+
+/**
+ * Find the earliest in-window eligible unassigned card (either unembedded
+ * with an unseeded/pending/leased `embed` job, OR already embedded with an
+ * unseeded/pending/leased `cluster_assign` job, including jobs leased outside
+ * the current batch). Cards in `excludeArticleIds` (already queued earlier in
+ * the same atomic transaction) are skipped without inflating bound parameters.
+ */
+export async function findEarliestBlockingCard(
+  db: D1Database,
+  namespace: string,
+  nowMs: number,
+  excludeArticleIds?: ReadonlySet<string>,
+): Promise<CardOrderRef | null> {
+  const { fromAndWhere, params } = blockingCardJoinsAndWhere(namespace, false);
+  const excludeCount = excludeArticleIds?.size ?? 0;
+  const { results } = await db
+    .prepare(
+      `SELECT a.published_at AS published_at, c.article_id AS article_id
+       ${fromAndWhere}
+       ORDER BY a.published_at ASC, c.article_id ASC
+       LIMIT ?`,
+    )
+    .bind(...params, nowMs - SHADOW_WINDOW_MS, excludeCount + 1)
+    .all<CardOrderRef>();
+  for (const row of results) {
+    if (!excludeArticleIds?.has(row.article_id)) {
+      return row;
+    }
+  }
+  return null;
+}
+
+function noBlockingCardBeforeStatement(
+  db: D1Database,
+  namespace: string,
+  nowMs: number,
+  publishedAt: number,
+  articleId: string,
+): D1PreparedStatement {
+  const { fromAndWhere, params } = blockingCardJoinsAndWhere(namespace, true);
+  return db
+    .prepare(
+      `INSERT INTO guardrail(id, v)
+       SELECT 1, NULL
+       WHERE EXISTS (
+         SELECT 1
+         ${fromAndWhere}
+         LIMIT 1
+       )`,
+    )
+    .bind(
+      ...params,
+      nowMs - SHADOW_WINDOW_MS,
+      publishedAt,
+      publishedAt,
+      articleId,
+    );
 }
 
 async function loadClusterFactVectors(
@@ -1050,12 +1170,14 @@ export interface DrainClusterOptions {
 }
 
 /**
- * Drain due `cluster_assign` jobs in strict `sort_key ASC, subject_id ASC` order
- * under the single-writer `SHADOW_LEASE_NAME` lease. Stops at the first
- * in-window eligible card whose `embed` job is still unseeded/pending/leased
- * with earlier `published_at`. Marks each `cluster_assign` job `done` inside
- * the guarded membership batch that bumps `cluster_ver`, sets `story_dirty = 1`,
- * and enqueues `story_materialize`.
+ * Drain due `cluster_assign` jobs in strict `(published_at ASC, article_id ASC)`
+ * contiguous prefix order under the single-writer `SHADOW_LEASE_NAME` lease.
+ * Stops before any earlier in-window eligible unassigned card whose `embed` or
+ * `cluster_assign` job is unseeded, `pending` (regardless of retry backoff), or
+ * `leased` outside the current batch, and stops and defers the suffix on any
+ * assignment failure. Marks each `cluster_assign` job `done` inside the guarded
+ * membership batch that verifies the ordering barrier, bumps `cluster_ver`,
+ * sets `story_dirty = 1`, and enqueues `story_materialize`.
  */
 export async function drainClusterJobs(
   ctx: StageContext,
@@ -1232,11 +1354,6 @@ export async function drainClusterJobs(
     }
 
     if (claimedJobs.length > 0) {
-      const barrier = await findEarliestPendingEmbed(
-        ctx.db,
-        ctx.namespace,
-        dataNowMs,
-      );
       const { rowsById, vectorsById } = await loadAssignRowsAndVectors(
         ctx.db,
         claimedJobs.map((j) => j.subject_id),
@@ -1247,14 +1364,29 @@ export async function drainClusterJobs(
         }
       }
 
+      // Order by authoritative (published_at ASC, article_id ASC) so even
+      // unsorted preClaimedJobs or stale sort_keys only process a contiguous prefix.
+      claimedJobs.sort((a, b) => {
+        const pubA = rowsById.get(a.subject_id)?.published_at ?? a.sort_key;
+        const pubB = rowsById.get(b.subject_id)?.published_at ?? b.sort_key;
+        if (pubA !== pubB) return pubA - pubB;
+        return a.subject_id < b.subject_id
+          ? -1
+          : a.subject_id > b.subject_id
+            ? 1
+            : 0;
+      });
+
       let pendingAssignStmts: D1PreparedStatement[] = [];
       let pendingAssignCards: Array<{
         job: StageJobRow;
         key: JobKey;
         article_id: string;
+        published_at: number;
         attempts: number;
         assignedBy: AssignedBy;
       }> = [];
+      const pendingAssignIds = new Set<string>();
       let pendingMemberMeta: Array<{
         article_id: string;
         meta: MemberPersistedMeta;
@@ -1267,6 +1399,7 @@ export async function drainClusterJobs(
         const metaUpdates = pendingMemberMeta;
         pendingAssignStmts = [];
         pendingAssignCards = [];
+        pendingAssignIds.clear();
         pendingMemberMeta = [];
         try {
           await lease.write(stmts);
@@ -1284,6 +1417,32 @@ export async function drainClusterJobs(
           }
           return true;
         } catch (err) {
+          if (isGuardrailError(err)) {
+            const latestCard = cards[cards.length - 1];
+            const cardIdSet = new Set(cards.map((c) => c.article_id));
+            const raceBlocker = await findEarliestBlockingCard(
+              ctx.db,
+              ctx.namespace,
+              dataNowMs,
+              cardIdSet,
+            );
+            if (
+              raceBlocker !== null &&
+              isAfterCardOrder(
+                latestCard.published_at,
+                latestCard.article_id,
+                raceBlocker,
+              )
+            ) {
+              result.deferred += await deferRemainingJobs(
+                ctx.db,
+                cards.map((c) => c.job),
+                ctx.nowMs,
+              );
+              result.aborted = true;
+              return false;
+            }
+          }
           for (const c of cards) {
             result.failed++;
             await failJob(ctx.db, {
@@ -1332,13 +1491,61 @@ export async function drainClusterJobs(
           break;
         }
 
-        // Strict sort_key ASC barrier: never assign card 2 while an earlier
-        // in-window eligible card is still unembedded / pending / leased.
+        const row = rowsById.get(job.subject_id);
+        if (!row || row.card_version !== job.input_revision) {
+          await skipJob(ctx.db, {
+            key: jobKey,
+            claimToken: job.claim_token!,
+            nowMs: ctx.nowMs,
+            outputRef: !row ? "missing" : "superseded",
+          });
+          continue;
+        }
+        if (row.published_at < dataNowMs - SHADOW_WINDOW_MS) {
+          await skipJob(ctx.db, {
+            key: jobKey,
+            claimToken: job.claim_token!,
+            nowMs: ctx.nowMs,
+            outputRef: "expired",
+          });
+          continue;
+        }
+        const card = parseShadowCard(row);
+        if (!isEligibleCard(card, row.card_status)) {
+          await skipJob(ctx.db, {
+            key: jobKey,
+            claimToken: job.claim_token!,
+            nowMs: ctx.nowMs,
+            outputRef: "ineligible",
+          });
+          continue;
+        }
+
+        // Skip cleanly if another path already created a membership row.
+        if (row.existing_cluster_id) {
+          await skipJob(ctx.db, {
+            key: jobKey,
+            claimToken: job.claim_token!,
+            nowMs: ctx.nowMs,
+            outputRef: `already_assigned:${row.existing_cluster_id}`,
+          });
+          continue;
+        }
+
+        // Strict (published_at ASC, article_id ASC) contiguous-prefix barrier:
+        // never assign this card while an earlier in-window eligible unassigned
+        // card is unembedded (any non-terminal embed status, regardless of retry
+        // backoff) or already embedded but unassigned outside this batch (including
+        // pending or leased cluster_assign jobs).
+        const barrier = await findEarliestBlockingCard(
+          ctx.db,
+          ctx.namespace,
+          dataNowMs,
+          pendingAssignIds,
+        );
         const blockedByBarrier =
           barrier !== null &&
-          (job.sort_key > barrier.published_at ||
-            (job.sort_key === barrier.published_at &&
-              job.subject_id > barrier.article_id));
+          isAfterCardOrder(row.published_at, row.article_id, barrier);
         if (blockedByBarrier) {
           if (!(await flushAssignBatch())) {
             result.deferred += await deferRemainingJobs(
@@ -1356,44 +1563,31 @@ export async function drainClusterJobs(
           break;
         }
 
-        const row = rowsById.get(job.subject_id);
-        if (!row || row.card_version !== job.input_revision) {
-          await skipJob(ctx.db, {
-            key: jobKey,
-            claimToken: job.claim_token!,
-            nowMs: ctx.nowMs,
-            outputRef: !row ? "missing" : "superseded",
-          });
-          continue;
-        }
-        const card = parseShadowCard(row);
-        if (!isEligibleCard(card, row.card_status)) {
-          await skipJob(ctx.db, {
-            key: jobKey,
-            claimToken: job.claim_token!,
-            nowMs: ctx.nowMs,
-            outputRef: "ineligible",
-          });
-          continue;
-        }
         const vectors = vectorsById.get(card.article_id);
         if (!vectors) {
+          // Only skip as no_vectors if this card's own embed job is terminal;
+          // if its embed is still unseeded/pending/leased, defer the suffix.
+          if (barrier !== null && barrier.article_id === row.article_id) {
+            if (!(await flushAssignBatch())) {
+              result.deferred += await deferRemainingJobs(
+                ctx.db,
+                claimedJobs.slice(i),
+                ctx.nowMs,
+              );
+              return result;
+            }
+            result.deferred += await deferRemainingJobs(
+              ctx.db,
+              claimedJobs.slice(i),
+              ctx.nowMs,
+            );
+            break;
+          }
           await skipJob(ctx.db, {
             key: jobKey,
             claimToken: job.claim_token!,
             nowMs: ctx.nowMs,
             outputRef: "no_vectors",
-          });
-          continue;
-        }
-
-        // Skip cleanly if another path already created a membership row.
-        if (row.existing_cluster_id) {
-          await skipJob(ctx.db, {
-            key: jobKey,
-            claimToken: job.claim_token!,
-            nowMs: ctx.nowMs,
-            outputRef: `already_assigned:${row.existing_cluster_id}`,
           });
           continue;
         }
@@ -1638,9 +1832,10 @@ export async function drainClusterJobs(
                 return computeClusterMetrics(nextMembers, dataNowMs);
               })();
 
-          // Guarded membership batch: claim fence + cluster_ver fence +
-          // membership write + cluster_ver bump + story_dirty=1 + legacy state +
-          // cluster_assign done (changes() = 1) + enqueue story_materialize.
+          // Guarded membership batch: claim fence + ordering barrier fence +
+          // cluster_ver fence + membership write + cluster_ver bump +
+          // story_dirty=1 + legacy state + cluster_assign done (changes() = 1) +
+          // enqueue story_materialize.
           pendingAssignStmts.push(
             guardrailStatement(
               ctx.db,
@@ -1656,6 +1851,13 @@ export async function drainClusterJobs(
               jobKey.algoVersion,
               job.claim_token!,
               ...(ctx.nowMs === undefined ? [] : [ctx.nowMs]),
+            ),
+            noBlockingCardBeforeStatement(
+              ctx.db,
+              ctx.namespace,
+              dataNowMs,
+              row.published_at,
+              row.article_id,
             ),
           );
 
@@ -1829,9 +2031,11 @@ export async function drainClusterJobs(
             job,
             key: jobKey,
             article_id: card.article_id,
+            published_at: row.published_at,
             attempts: row.attempts ?? 0,
             assignedBy,
           });
+          pendingAssignIds.add(card.article_id);
 
           clusters.set(clusterId, {
             id: clusterId,
@@ -1880,6 +2084,13 @@ export async function drainClusterJobs(
             dataNowMs,
             lease,
           );
+          // Stop and defer the suffix so later cards never jump over a failed assignment.
+          result.deferred += await deferRemainingJobs(
+            ctx.db,
+            claimedJobs.slice(i + 1),
+            ctx.nowMs,
+          );
+          break;
         }
       }
 

@@ -910,21 +910,32 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       },
     } as unknown as Ai;
 
-    const res = await shadowCluster({ DB, AI: failingAI }, { nowMs: now });
-    expect(res.failed).toBe(1);
+    try {
+      const res = await shadowCluster({ DB, AI: failingAI }, { nowMs: now });
+      expect(res.failed).toBe(1);
 
-    const state = await DB.prepare(
-      "SELECT status, attempts, next_retry_at, last_error FROM shadow_cluster_state WHERE article_id='art-fail'",
-    ).first<{ status: string; attempts: number; next_retry_at: number; last_error: string }>();
-    expect(state?.status).toBe("failed");
-    expect(state?.attempts).toBe(1);
-    expect(state?.next_retry_at).toBe(now + 60_000);
-    expect(state?.last_error).toContain("503");
+      const state = await DB.prepare(
+        "SELECT status, attempts, next_retry_at, last_error FROM shadow_cluster_state WHERE article_id='art-fail'",
+      ).first<{ status: string; attempts: number; next_retry_at: number; last_error: string }>();
+      expect(state?.status).toBe("failed");
+      expect(state?.attempts).toBe(1);
+      expect(state?.next_retry_at).toBe(now + 60_000);
+      expect(state?.last_error).toContain("503");
 
-    // Immediate retry should skip due to backoff
-    const skip = await shadowCluster({ DB, AI: failingAI }, { nowMs: now + 10_000 });
-    expect(skip.failed).toBe(0);
-    expect(skip.attempted).toBe(0);
+      // Immediate retry should skip due to backoff
+      const skip = await shadowCluster({ DB, AI: failingAI }, { nowMs: now + 10_000 });
+      expect(skip.failed).toBe(0);
+      expect(skip.attempted).toBe(0);
+    } finally {
+      // Remove the backing-off embed row so later tests in this shared DB are
+      // not legitimately held behind art-fail by the strict ordering barrier.
+      await DB.batch([
+        DB.prepare("DELETE FROM stage_jobs WHERE subject_id='art-fail'"),
+        DB.prepare("DELETE FROM shadow_cluster_state WHERE article_id='art-fail'"),
+        DB.prepare("DELETE FROM article_cards WHERE article_id='art-fail'"),
+        DB.prepare("DELETE FROM articles WHERE id='art-fail'"),
+      ]);
+    }
   });
 
   it("handles D1-shaped number[] BLOBs and multi-page active member reads", async () => {
