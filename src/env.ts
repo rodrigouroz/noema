@@ -14,4 +14,6 @@ export interface Env {
   TURNSTILE_SECRET_KEY?: string;
   VOTER_HASH_SALT?: string;
   REFRESH_TOKEN?: string;
+  POSTHOG_KEY?: string;
+  POSTHOG_HOST?: string;
 }
