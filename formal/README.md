@@ -231,3 +231,19 @@ In `on`, the decision, membership and version 4 embedding commit in one fenced b
 The judge receives the original headline and description only. Set `CLUSTER_JUDGE_MODEL` to override `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, and `CLUSTER_JUDGE_BUDGET` to limit calls per invocation (default 20, maximum 80, zero disables calls). A 4-second timeout, invalid response, provider failure or exhausted budget results in a separate fact. The decision row records the reason.
 
 Run `npx everystate -workers 2 formal/TwoStage.tla`. The model checks three articles, up to two invocations and a one-call budget. It verifies that shadow publication follows the legacy baseline, on-mode publication matches decisions, only joins reuse a group, committed decisions persist and the call count stays bounded. A restart discards a pending call. It models queue loss after publication, independent expiry of simulated and published groups at restart, and switching from `on` to `shadow` or unset. It assumes fenced commits and abstracts away individual article expiry, cleanup and synthesis. It abstracts vector search and judge quality as nondeterministic choices. PipelineSync covers lease ownership separately.
+
+## ShadowClustering
+
+Run `npx everystate -deadlock -workers 2 formal/ShadowClustering.tla -config formal/ShadowClustering.cfg`.
+
+Bounded model scope: `N = 2` cards/clusters, `Workers = {1, 2}`, `MaxAttempts = 3` (matching `MAX_RETRY_ATTEMPTS = 3`), `shadowEpoch <= 2`. Models concurrent shadow clustering workers competing over the independent `shadow_cluster` lease (acquire, expiry without immediate takeover, epoch-fenced takeover, release, stale-write rejection) alongside independent card generation holding the `pipeline` lease. Also models vector persistence across retries, ambiguous D1 commits followed by guarded failure updates, and atomic consolidation merges that zero absorbed cluster counts.
+
+Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, not a single-valued function) and historical assignments are tracked in `everAssigned \subseteq Cards`. Everystate 0.4.14 checks seven invariants across all 45,277 generated / 10,056 distinct states (depth 20) with 0 errors:
+
+- `AtMostOneCluster`: `\A c \in Cards : Cardinality({cl \in Clusters : <<c, cl>> \in members}) <= 1`.
+- `ConsolidationNoCardLoss`: `\A c \in everAssigned : \E cl \in activeClusters : <<c, cl>> \in members`.
+- `NoDoubleAssign`: concurrent runs, ambiguous commits, and lease takeovers never double-assign a card.
+- `CardGenIsolated`: shadow clustering failures and retries leave card generation (`cardGenState`) completely unaffected.
+- `ActiveMembershipOnly`: no cluster member references a merged or nonexistent cluster.
+- `AggregateConsistent`: every cluster's persisted `card_count` equals the exact cardinality of its members in `members`.
+- `CommittedMembershipAssigned`: every card with a membership row in `members` has `cardState[c] = "assigned"`.
