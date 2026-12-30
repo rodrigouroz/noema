@@ -99,7 +99,7 @@ INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at
 VALUES ('lab-early','perfil','https://example.org/lab','https://example.org/lab','h-lab','Laboratorios',1798200000000,1798200001000);
 INSERT INTO article_cards(article_id,version,status,card)
 VALUES ('lab-early','e2e','ready','{"neutral_headline":"Anuncian laboratorios","facts":["El edificio cuenta con cuatro laboratorios de alta complejidad.","Participa el instituto de genómica."],"attributions":["El equipo anticipó otra etapa."],"canonical_event_date":null,"date_precision":"unknown","category":"Internacionales","scope":"argentina","entities":[]}');
-INSERT INTO shadow_clusters VALUES ('lab','active',NULL,'lab-early',1798200000000,1798304400000,1798304400000,4,2,9,0,0);
+INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at) VALUES ('lab','active',NULL,'lab-early',1798200000000,1798304400000,1798304400000,4,2,9,0,0);
 INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,new_fact_count,assigned_at) VALUES
  ('lab-early','lab','singleton',2,0),('e2e-15','lab','event',1,0),
  ('e2e-ev1','lab','event',1,0),('e2e-zf1','lab','event',0,0);
