@@ -42,9 +42,14 @@ function hasSharedShingle(a: Set<string>, b: Set<string>): boolean {
  * - 'na' in sources and cos(orig_title_summary) >= 0.87
  * - shared 10-word summary shingle
  */
+type SyndicationInput = {
+  card: Pick<MemberVectorData["card"], "source_id" | "summary">;
+  vectors: Pick<MemberVectorData["vectors"], "vec_orig_title_summary">;
+};
+
 export function isSyndicated(
-  a: MemberVectorData,
-  b: MemberVectorData,
+  a: SyndicationInput,
+  b: SyndicationInput,
   shinglesA?: Set<string>,
   shinglesB?: Set<string>,
 ): boolean {
@@ -104,37 +109,11 @@ export function computeClusterMetrics(
     return a.card.article_id.localeCompare(b.card.article_id);
   });
 
-  // Union-Find for syndication connected components -> independent outlet count K
-  const parent = ordered.map((_, idx) => idx);
-  const find = (x: number): number => {
-    while (parent[x] !== x) {
-      parent[x] = parent[parent[x]];
-      x = parent[x];
-    }
-    return x;
-  };
-  const union = (a: number, b: number) => {
-    const ra = find(a);
-    const rb = find(b);
-    if (ra === rb) return;
-    // Always keep the earlier member as component root.
-    if (ra < rb) parent[rb] = ra;
-    else parent[ra] = rb;
-  };
-
-  const shingles = ordered.map((m) => summaryShingles(m.card.summary));
-  for (let i = 0; i < ordered.length; i++) {
-    for (let j = i + 1; j < ordered.length; j++) {
-      if (isSyndicated(ordered[i], ordered[j], shingles[i], shingles[j])) {
-        union(i, j);
-      }
-    }
-  }
-
+  const components = syndicationRoots(ordered);
   const roots = new Set<number>();
   const isCopy: boolean[] = [];
   for (let i = 0; i < ordered.length; i++) {
-    const r = find(i);
+    const r = components[i];
     roots.add(r);
     isCopy.push(r !== i);
   }
@@ -198,4 +177,36 @@ export function computeClusterMetrics(
     rank_score: rankScore,
     members: memberMetrics,
   };
+}
+
+// Input must be in publication order, with article ID breaking ties.
+export function syndicationRoots(ordered: SyndicationInput[]) {
+  // Union-Find for syndication connected components -> independent outlet count K
+  const parent = ordered.map((_, idx) => idx);
+  const find = (x: number): number => {
+    while (parent[x] !== x) {
+      parent[x] = parent[parent[x]];
+      x = parent[x];
+    }
+    return x;
+  };
+  const union = (a: number, b: number) => {
+    const ra = find(a);
+    const rb = find(b);
+    if (ra === rb) return;
+    // Always keep the earlier member as component root.
+    if (ra < rb) parent[rb] = ra;
+    else parent[ra] = rb;
+  };
+
+  const shingles = ordered.map((m) => summaryShingles(m.card.summary));
+  for (let i = 0; i < ordered.length; i++) {
+    for (let j = i + 1; j < ordered.length; j++) {
+      if (isSyndicated(ordered[i], ordered[j], shingles[i], shingles[j])) {
+        union(i, j);
+      }
+    }
+  }
+
+  return parent.map((_, i) => find(i));
 }

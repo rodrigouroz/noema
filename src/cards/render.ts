@@ -1,3 +1,4 @@
+import type { Fact, Story } from "./story";
 import { escapeUTF8 as escape } from "entities";
 import css from "../../client/phase1/reader.css";
 import { zone as timeZone, type ArticleCard } from "./card";
@@ -97,6 +98,66 @@ ${c.attributions.length ? `<aside><strong>Declaraciones</strong>${c.attributions
 </div></article>`;
 }
 
+function grouped(s: Story, terms: string[]) {
+  const h = (text: string) => highlight(text, terms);
+  const link = (url: string, name: string) =>
+    `<a href="${/^https?:\/\//i.test(url) ? escape(url) : "#"}" target="_blank" rel="noopener noreferrer">${h(name)} <span aria-hidden="true">↗</span></a>`;
+  const c = s.primary,
+    id = escape(s.id),
+    count = s.outlets.length;
+  const names =
+    s.outlets
+      .slice(0, 3)
+      .map((o) => h(o.name))
+      .join(", ") + (count > 3 ? ` y ${count - 3} más` : "");
+  const common = s.confirmed.length > 0;
+  const singles = s.single.filter((f) => common || !f.primary);
+  const more = s.confirmed.slice(3);
+  const parts = [];
+  if (more.length)
+    parts.push(
+      more.length === 1
+        ? "1 dato confirmado más"
+        : more.length + " datos confirmados más",
+    );
+  if (singles.length)
+    parts.push(
+      (singles.length === 1 ? "1 dato" : singles.length + " datos") +
+        (common ? " de un solo medio" : " más de otros medios"),
+    );
+  const label = parts.length ? "Ver " + parts.join(" y ") : "Ver los medios";
+  function list(facts: Fact[], cls = "") {
+    return facts.length
+      ? `<ul class="facts ${cls}">${facts
+          .map((f) => {
+            const solo = f.outlets.length === 1;
+            return `<li data-at="${f.first_seen_at}"${solo ? ' class="solo"' : ""}>${h(f.text)}<span class="n"> · ${solo ? "solo según " + h(f.outlets[0]) : f.outlets.length + " medios"}</span></li>`;
+          })
+          .join("")}</ul>`
+      : "";
+  }
+  const primary = `<div class="meta src-line">${link(c.source_url, "Hechos según " + c.outlet)}</div><ul>${c.facts.map((text) => `<li data-at="${s.single.find((f) => f.primary && f.text === text)?.first_seen_at ?? s.published_at}">${h(text)}</li>`).join("")}</ul>`;
+  return `<article class="story" data-story="${id}">
+ <div class="byline"><time datetime="${new Date(s.published_at).toISOString()}">${time.format(s.published_at)}</time><span>${escape(c.category)}</span></div>
+ <div><h3>${h(c.neutral_headline)}</h3>
+ <div class="story-meta"><span class="cnt">${count} medios</span><span class="outs">${names}</span></div>
+ ${common ? list(s.confirmed.slice(0, 3)) : primary}
+ <div class="detail" id="d-${id}" hidden>
+ ${list(more, "cont")}
+ ${
+   singles.length
+     ? `<div class="solo-list"><p class="subh">${common ? "De un solo medio" : "Lo que suma cada medio"} <span class="c">· ${singles.length}</span></p>
+ ${common ? "" : '<p class="note">No hay datos que coincidan entre los medios; pueden ser los mismos dichos de otra forma.</p>'}
+ ${list(singles)}</div>`
+     : ""
+ }
+ <div class="medios"><p class="subh">Medios <span class="c">· ${count}</span></p><ol>${s.outlets.map((o, i) => `<li data-at="${o.first_seen_at}"><time>${time.format(o.first_seen_at)}</time><span>${link(o.url, o.name)}<span class="rep">${i ? "" : " · primero"}${o.copies.map((name) => " · " + h(name) + " publicó la misma nota").join("")}</span></span></li>`).join("")}</ol></div>
+ ${s.statements.length ? `<aside class="decl"><strong>Declaraciones</strong>${s.statements.map((a) => `<p>${h(a.text)}<span class="src"> · ${h(a.outlet)}</span></p>`).join("")}</aside>` : ""}
+ </div>
+ <div class="story-actions"><button type="button" class="tbtn" aria-expanded="false" aria-controls="d-${id}"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg><span class="lbl">${label}</span><span class="less">Mostrar menos</span></button></div>
+ </div></article>`;
+}
+
 function endText(
   n: number,
   days: number,
@@ -127,7 +188,7 @@ ${category ? `<button class="primary" name="q" value="${q}">Buscar “${q}” en
 }
 
 type Page = {
-  cards: ArticleCard[];
+  cards: (ArticleCard | Story)[];
   q: string;
   category: string;
   total: number;
@@ -162,7 +223,7 @@ export function renderFeed(
       lastDay = day;
       days++;
     }
-    html += story(card, terms);
+    html += "kind" in card ? grouped(card, terms) : story(card, terms);
   }
   if (opened) html += "</section>";
   if (!next && cards.length) {
@@ -203,6 +264,8 @@ export function documentHtml(
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Noema · Noticias de Argentina</title>
+<link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style><script defer src="/app.js"></script></head>
 <body><main>
 <header><h1>Noema</h1><span>Argentina · Hora local</span></header>
