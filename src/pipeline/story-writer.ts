@@ -373,6 +373,53 @@ export async function materializeStory(
   db: D1Database,
   options: CommitStoryOptions & { namespace: string; clusterId: string },
 ): Promise<MaterializeStoryResult> {
+  if (options.job) {
+    const { key, claimToken } = options.job;
+    if (
+      key.namespace !== options.namespace ||
+      key.stage !== STORY_MATERIALIZE_STAGE ||
+      key.subjectId !== options.clusterId ||
+      key.algoVersion !== STORY_ALGO_VERSION
+    ) {
+      return { ok: false, reason: "mismatch" };
+    }
+    const jobRevision = parseCanonicalRevision(key.inputRevision);
+    if (jobRevision === null) {
+      return { ok: false, reason: "mismatch" };
+    }
+    // Fast-path superseded jobs before loading member cards and fact_vectors BLOBs.
+    const tables = clusterTablesFor(options.namespace);
+    const clusterWhere = tables.scoped ? "namespace = ? AND id = ?" : "id = ?";
+    const clusterKeyParams = tables.scoped
+      ? [options.namespace, options.clusterId]
+      : [options.clusterId];
+    const header = await db
+      .prepare(
+        `SELECT cluster_ver FROM ${tables.clusters} WHERE ${clusterWhere}`,
+      )
+      .bind(...clusterKeyParams)
+      .first<{ cluster_ver: number }>();
+    if (!header) return { ok: false, reason: "missing" };
+    if (header.cluster_ver > jobRevision) {
+      const skipped = await skipJob(db, {
+        key,
+        claimToken,
+        nowMs: options.nowMs,
+        outputRef: `superseded:story:${options.namespace}:${options.clusterId}:v${header.cluster_ver}`,
+        extraGuards: [
+          guardrailStatement(
+            db,
+            `SELECT 1 FROM ${tables.clusters} WHERE ${clusterWhere} AND cluster_ver > ?`,
+            ...clusterKeyParams,
+            jobRevision,
+          ),
+        ],
+      });
+      return skipped
+        ? { ok: false, reason: "superseded" }
+        : { ok: false, reason: "stale" };
+    }
+  }
   const snapshot = await readStorySnapshot(
     db,
     options.namespace,

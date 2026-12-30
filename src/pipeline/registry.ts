@@ -1,9 +1,6 @@
-import {
-  materializeStory,
-  STORY_ALGO_VERSION,
-  STORY_MATERIALIZE_STAGE,
-} from "./story-writer";
-import { skipJob } from "./ledger";
+import { clusterAssignStage } from "./stages/cluster";
+import { embedStage } from "./stages/embed";
+import { storyStage } from "./stages/stories";
 import type { Env } from "../env";
 import type { AiLane } from "./ai-limiter";
 import type { JobKey, NewJob, StageJobRow } from "./ledger";
@@ -15,6 +12,17 @@ export interface StageContext {
   // Omit in production so ledger fences use the database clock at commit.
   nowMs?: number;
   deadlineMs: number;
+}
+
+export interface StageDispatchSummary {
+  stage: string;
+  skipped?: string;
+  seeded: number;
+  claimed: number;
+  done: number;
+  deferred: number;
+  failed: number;
+  details?: Record<string, unknown>;
 }
 
 export type StageOutcome =
@@ -38,7 +46,9 @@ export interface StageDefinition {
   batchSize: number;
   aiModel?: string;
   aiLane?: AiLane;
+  seed?(ctx: StageContext): Promise<number>;
   run(job: StageJobRow, ctx: StageContext): Promise<StageOutcome>;
+  drain?(ctx: StageContext): Promise<StageDispatchSummary>;
 }
 
 export type StageRegistry = ReadonlyMap<string, StageDefinition>;
@@ -66,34 +76,10 @@ export function jobKeyFromRow(row: StageJobRow): JobKey {
   };
 }
 
-export const storyStage: StageDefinition = {
-  stage: STORY_MATERIALIZE_STAGE,
-  algoVersion: STORY_ALGO_VERSION,
-  leaseTtlMs: 60_000,
-  maxRetries: 3,
-  baseBackoffMs: 60_000,
-  batchSize: 40,
-  async run(row, { db, namespace, nowMs }) {
-    const job = { key: jobKeyFromRow(row), claimToken: row.claim_token! };
-    const result = await materializeStory(db, {
-      namespace,
-      clusterId: row.subject_id,
-      job,
-      nowMs,
-    });
-    if (!result.ok) {
-      if (result.reason === "missing") {
-        await skipJob(db, { ...job, nowMs, outputRef: "missing" });
-      } else if (result.reason === "mismatch") {
-        return {
-          status: "fail",
-          error: "Story job revision or algorithm mismatch",
-        };
-      }
-    }
-    // Phase B owns completion, including supersession. A stale token cannot write.
-    return { status: "handled" };
-  },
-};
+export { embedStage, clusterAssignStage, storyStage };
 
-export const stageRegistry = createStageRegistry([storyStage]);
+export const stageRegistry = createStageRegistry([
+  embedStage,
+  clusterAssignStage,
+  storyStage,
+]);

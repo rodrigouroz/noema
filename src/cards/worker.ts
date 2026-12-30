@@ -13,7 +13,10 @@ import { generate, inputFor, model as cardModel, version } from "./model";
 import { documentHtml, renderFeed } from "./render";
 import { FIRST_LIMIT, period, selectedCategories, searchTerms } from "./search";
 import { cardStore, type Cursor } from "./store";
-import { shadowCluster } from "../shadow-cluster/runner";
+import { dispatchStages } from "../pipeline/dispatcher";
+import { CLUSTER_ASSIGN_STAGE } from "../pipeline/stages/cluster";
+import { EMBED_STAGE } from "../pipeline/stages/embed";
+import { STORY_MATERIALIZE_STAGE } from "../pipeline/story-writer";
 
 export async function refresh({ DB, AI, TAVILY_API_KEY, AI_LIMIT_MODE }: Env) {
   const lease = pipelineLease(DB, crypto.randomUUID());
@@ -329,7 +332,17 @@ async function handle(request: Request, env: Env, production: boolean) {
         headers: { "Cache-Control": "no-store" },
       });
     if (pathname === "/api/refresh") return Response.json(await refresh(env));
-    return Response.json(await shadowCluster(env));
+    try {
+      const result = await dispatchStages(env, {
+        stages: [EMBED_STAGE, CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE],
+      });
+      const skipped =
+        result.byStage[CLUSTER_ASSIGN_STAGE]?.skipped ??
+        result.byStage[EMBED_STAGE]?.skipped;
+      return Response.json(skipped ? { skipped, ...result } : result);
+    } finally {
+      await logStage(env.DB, "shadow");
+    }
   }
   if (env.ASSETS) return env.ASSETS.fetch(request);
   return new Response(null, { status: 404 });
@@ -351,11 +364,15 @@ export default {
   async scheduled(event: ScheduledController, env: Env) {
     if (SHADOW_CLUSTER_CRONS.has(event.cron)) {
       try {
-        await shadowCluster(env);
+        await dispatchStages(env, {
+          stages: [EMBED_STAGE, CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE],
+        });
       } catch (error) {
         console.error("Shadow clustering failed", {
           error: error instanceof Error ? error.message : String(error),
         });
+      } finally {
+        await logStage(env.DB, "shadow");
       }
       return;
     }
