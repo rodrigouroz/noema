@@ -50,7 +50,7 @@ function keyParams(key: JobKey): string[] {
   ];
 }
 
-function nowClause(nowMs?: number): { expr: string; params: number[] } {
+export function nowClause(nowMs?: number): { expr: string; params: number[] } {
   return nowMs === undefined
     ? { expr: `(${sqliteNow})`, params: [] }
     : { expr: "?", params: [nowMs] };
@@ -314,11 +314,13 @@ export interface SkipJobOptions {
   nowMs?: number;
   outputRef?: string | null;
   extraGuards?: readonly D1PreparedStatement[];
+  writes?: readonly D1PreparedStatement[];
 }
 
 /**
  * Mark a leased job `skipped` atomically (for example, when a newer revision
- * superseded it). Rolls back on stale/expired claim or failed extra guards.
+ * superseded it or a card was invalid). Rolls back on stale/expired claim or
+ * failed extra guards.
  */
 export async function skipJob(
   db: D1Database,
@@ -328,6 +330,7 @@ export async function skipJob(
   const stmts: D1PreparedStatement[] = [
     jobClaimGuardStatement(db, options.key, options.claimToken, options.nowMs),
     ...(options.extraGuards ?? []),
+    ...(options.writes ?? []),
     db
       .prepare(
         `UPDATE stage_jobs
@@ -368,11 +371,15 @@ export interface FailJobOptions {
   error: string;
   maxRetries?: number;
   baseBackoffMs?: number;
+  backoffFactor?: 2 | 3;
+  writes?: readonly D1PreparedStatement[];
 }
 
 /**
- * Record a guarded failure on a leased job: increments `attempts` and either
- * transitions to `dlq` at `maxRetries` or reschedules with exponential backoff.
+ * Record a guarded failure on a leased job atomically alongside any domain
+ * writes: increments `attempts` and either transitions to `dlq` at `maxRetries`
+ * or reschedules with exponential backoff. Rolls back on stale/expired claim
+ * or failed write guards.
  */
 export async function failJob(
   db: D1Database,
@@ -380,9 +387,14 @@ export async function failJob(
 ): Promise<boolean> {
   const maxRetries = options.maxRetries ?? 3;
   const baseBackoffMs = options.baseBackoffMs ?? 60_000;
+  const backoffExpr =
+    options.backoffFactor === 3
+      ? "CASE attempts WHEN 0 THEN 1 WHEN 1 THEN 3 ELSE 9 END"
+      : "(1 << MIN(attempts, 10))";
   const now = nowClause(options.nowMs);
   const stmts: D1PreparedStatement[] = [
     jobClaimGuardStatement(db, options.key, options.claimToken, options.nowMs),
+    ...(options.writes ?? []),
     db
       .prepare(
         `UPDATE stage_jobs
@@ -390,7 +402,7 @@ export async function failJob(
              attempts = attempts + 1,
              next_retry_at = CASE
                WHEN attempts + 1 >= ? THEN 0
-               ELSE ${now.expr} + ? * (1 << MIN(attempts, 10))
+               ELSE ${now.expr} + ? * ${backoffExpr}
              END,
              claim_token = NULL,
              lease_until = 0,

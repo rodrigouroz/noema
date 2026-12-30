@@ -21,6 +21,7 @@ import {
   deferJob,
   enqueueJob,
   failJob,
+  requireChangedRowStatement,
   skipJob,
   type JobKey,
 } from "../src/pipeline/ledger";
@@ -432,6 +433,77 @@ describe("stage_jobs ledger and guardrail", () => {
         });
       }
     }
+  });
+
+  it("commits failJob writes atomically and rolls back stage_jobs when a write guard fails", async () => {
+    const key = {
+      namespace: "live",
+      stage: "card_gen",
+      subjectId: "x-writes",
+      inputRevision: "1",
+      algoVersion: "v1",
+    };
+    await enqueueJob(DB, { ...key, sortKey: 1 }, BASE_NOW);
+    const [claimed] = await claimDueJobs(DB, {
+      namespace: "live",
+      stage: "card_gen",
+      limit: 1,
+      leaseTtlMs: 10_000,
+      nowMs: BASE_NOW,
+    });
+    expect(
+      await failJob(DB, {
+        key,
+        claimToken: claimed.claim_token!,
+        nowMs: BASE_NOW,
+        error: "guard-fail",
+        writes: [
+          DB.prepare(
+            "UPDATE pipeline_namespaces SET built_count = built_count + 1 WHERE namespace = 'missing'",
+          ),
+          requireChangedRowStatement(DB),
+        ],
+      }),
+    ).toBe(false);
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at, claim_token, last_error FROM stage_jobs WHERE subject_id='x-writes'",
+      ).first(),
+    ).toEqual({
+      status: "leased",
+      attempts: 0,
+      next_retry_at: 0,
+      claim_token: claimed.claim_token,
+      last_error: null,
+    });
+    expect(
+      await failJob(DB, {
+        key,
+        claimToken: claimed.claim_token!,
+        nowMs: BASE_NOW,
+        error: "guard-ok",
+        writes: [
+          DB.prepare(
+            "UPDATE pipeline_namespaces SET built_count = built_count + 1 WHERE namespace = 'live'",
+          ),
+          requireChangedRowStatement(DB),
+        ],
+      }),
+    ).toBe(true);
+    expect(
+      await DB.prepare(
+        "SELECT built_count FROM pipeline_namespaces WHERE namespace = 'live'",
+      ).first("built_count"),
+    ).toBe(1);
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, last_error FROM stage_jobs WHERE subject_id='x-writes'",
+      ).first(),
+    ).toEqual({
+      status: "pending",
+      attempts: 1,
+      last_error: "guard-ok",
+    });
   });
 
   it("rolls back completeJob, failJob, deferJob, and commitStorySnapshot when the lease expires mid-batch", async () => {

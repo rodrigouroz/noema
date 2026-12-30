@@ -1,3 +1,4 @@
+import { cardGenerateStage } from "./stages/cards";
 import { clusterAssignStage } from "./stages/cluster";
 import { embedStage } from "./stages/embed";
 import { storyStage } from "./stages/stories";
@@ -76,9 +77,10 @@ export function jobKeyFromRow(row: StageJobRow): JobKey {
   };
 }
 
-export { embedStage, clusterAssignStage, storyStage };
+export { cardGenerateStage, embedStage, clusterAssignStage, storyStage };
 
 export const stageRegistry = createStageRegistry([
+  cardGenerateStage,
   embedStage,
   clusterAssignStage,
   storyStage,

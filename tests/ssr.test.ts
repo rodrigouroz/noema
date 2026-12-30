@@ -32,12 +32,16 @@ const page = vi.fn(
     next: card,
   }),
 );
-vi.mock("../src/cards/store", () => ({
-  cardStore: () => ({
-    page,
-    categories: async () => ["Economía"],
-  }),
-}));
+vi.mock("../src/cards/store", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../src/cards/store")>();
+  return {
+    ...actual,
+    cardStore: () => ({
+      page,
+      categories: async () => ["Economía"],
+    }),
+  };
+});
 function get(path: string, headers: Record<string, string> = {}) {
   return worker.fetch(new Request("https://example.org" + path, { headers }), {
     DB: {} as D1Database,

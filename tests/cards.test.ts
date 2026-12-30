@@ -238,10 +238,13 @@ it("isolates articles through RSS, one attempt, D1 view and ordered feed", async
     );
     const run = vi.fn(
       async (
-        _model: string,
-        { messages }: { messages: { content: string }[] },
+        aiModel: string,
+        input: { messages?: { content: string }[]; text?: string[] },
       ) => {
-        const data = messages[1].content;
+        if (input.text) {
+          return { data: input.text.map(() => new Array(1024).fill(0)) };
+        }
+        const data = input.messages![1].content;
         if (data.includes("error")) throw Error("offline");
         return {
           response: data.includes("rechazo") ? "{}" : JSON.stringify(valid),
@@ -257,24 +260,27 @@ it("isolates articles through RSS, one attempt, D1 view and ordered feed", async
       invalid: 0,
       failed: 0,
     });
-    expect(await refresh(env)).toEqual({
+    expect(await refresh(env)).toMatchObject({
       fetched: 0,
       attempted: 4,
       ready: 2,
       invalid: 1,
       failed: 1,
+      dispatch: expect.objectContaining({ namespace: "live" }),
     });
-    expect(await refresh(env)).toEqual({
+    expect(await refresh(env)).toMatchObject({
       fetched: 0,
       attempted: 0,
       ready: 0,
       invalid: 0,
       failed: 0,
+      dispatch: expect.objectContaining({ namespace: "live" }),
     });
-    expect(run).toHaveBeenCalledTimes(4);
-    expect(run.mock.calls[0][0]).toBe(model);
-    expect(run.mock.calls[0][1].messages[1].content).toContain("cuatro horas");
-    expect(run.mock.calls[0][1].messages[1].content).not.toContain("vieja");
+    const cardCalls = run.mock.calls.filter(([m]) => m === model);
+    expect(cardCalls).toHaveLength(4);
+    expect(cardCalls[0][0]).toBe(model);
+    expect(cardCalls[0][1].messages![1].content).toContain("cuatro horas");
+    expect(cardCalls[0][1].messages![1].content).not.toContain("vieja");
     const response = await worker.fetch(
       new Request("http://localhost/api/cards"),
       env,
@@ -439,12 +445,13 @@ it("stops before reserving when less than 15s remain before deadline", async () 
     });
     const run = vi.fn();
     spy.mockImplementation(() => (fetched ? now + 80000 : now));
-    expect(await refresh({ DB, AI: { run } as unknown as Ai })).toEqual({
+    expect(await refresh({ DB, AI: { run } as unknown as Ai })).toMatchObject({
       fetched: 0,
       attempted: 0,
       ready: 0,
       invalid: 0,
       failed: 0,
+      dispatch: expect.objectContaining({ namespace: "live" }),
     });
     expect(run).not.toHaveBeenCalled();
     expect(

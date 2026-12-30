@@ -2,12 +2,26 @@ import { readFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { upgradeSchema } from "./migrations";
-import worker from "../src/cards/worker";
+import worker, { refresh } from "../src/cards/worker";
+import { model as CARD_MODEL, version as CARD_VERSION } from "../src/cards/model";
+import {
+  CARD_RETRY_BASE_MS,
+  CARD_STARTED_STALE_MS,
+  MAX_CARD_RETRY_ATTEMPTS,
+} from "../src/cards/store";
+import { reserveAiSlot } from "../src/pipeline/ai-limiter";
+import { WINDOW } from "../src/pipeline/cluster";
 import { dispatchStages } from "../src/pipeline/dispatcher";
+import { pollFeeds } from "../src/pipeline/feeds";
 import { pipelineLease } from "../src/pipeline/lease";
 import { claimDueJobs } from "../src/pipeline/ledger";
 import { pipelineMetrics } from "../src/pipeline/metrics";
 import { embedStage, stageRegistry } from "../src/pipeline/registry";
+import {
+  CARD_GENERATE_STAGE,
+  drainCardJobs,
+  seedCardJobs,
+} from "../src/pipeline/stages/cards";
 import {
   CLUSTER_ALGO_VERSION,
   CLUSTER_ASSIGN_STAGE,
@@ -28,6 +42,7 @@ import {
 import { SHADOW_WINDOW_MS } from "../src/shadow-cluster/pending";
 import { EMBEDDING_DIM, EMBEDDING_MODEL } from "../src/shadow-cluster/types";
 import { packFactVectors, quantizeInt8 } from "../src/shadow-cluster/vectors";
+import { SOURCES } from "../src/sources/catalog";
 
 let DB: D1Database;
 let dispose: () => Promise<void>;
@@ -161,6 +176,9 @@ beforeEach(async () => {
     DB.prepare("DELETE FROM shadow_ai_requests"),
     DB.prepare("DELETE FROM ai_rate_requests"),
     DB.prepare("DELETE FROM ai_rate_history"),
+    DB.prepare("DELETE FROM card_ai_requests"),
+    DB.prepare("DELETE FROM card_ai_history"),
+    DB.prepare("DELETE FROM feed_state"),
     DB.prepare("DELETE FROM pipeline_leases"),
     DB.prepare("DELETE FROM article_cards"),
     DB.prepare("DELETE FROM articles"),
@@ -168,12 +186,16 @@ beforeEach(async () => {
 });
 
 describe("unified stage dispatcher and embed/cluster migration", () => {
-  it("registers embed, cluster_assign, and story_materialize in stageRegistry", () => {
+  it("registers card_generate, embed, cluster_assign, and story_materialize in stageRegistry", () => {
     expect([...stageRegistry.keys()]).toEqual([
+      CARD_GENERATE_STAGE,
       EMBED_STAGE,
       CLUSTER_ASSIGN_STAGE,
       STORY_MATERIALIZE_STAGE,
     ]);
+    expect(stageRegistry.get(CARD_GENERATE_STAGE)?.algoVersion).toBe(
+      CARD_VERSION,
+    );
     expect(stageRegistry.get(EMBED_STAGE)?.algoVersion).toBe(EMBED_ALGO_VERSION);
     expect(stageRegistry.get(CLUSTER_ASSIGN_STAGE)?.algoVersion).toBe(
       CLUSTER_ALGO_VERSION,
@@ -339,6 +361,13 @@ describe("unified stage dispatcher and embed/cluster migration", () => {
 
     const metrics = await pipelineMetrics(DB, now);
     expect(metrics.stage_jobs).toEqual({
+      [CARD_GENERATE_STAGE]: {
+        pending: 0,
+        leased: 0,
+        done: 0,
+        dlq: 0,
+        oldest_pending_age_ms: 0,
+      },
       [EMBED_STAGE]: {
         pending: 0,
         leased: 0,
@@ -2228,5 +2257,844 @@ describe("unified stage dispatcher and embed/cluster migration", () => {
     } finally {
       nowSpy.mockRestore();
     }
+  });
+});
+
+describe("card_generate stage migration and unified cron routing", () => {
+  async function insertArticle(id: string, publishedAt: number, title = `Nota ${id}`) {
+    await DB.prepare(
+      "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES(?,'s1',?,?,?,?,?,?,?)",
+    )
+      .bind(
+        id,
+        `https://uno.example/${id}`,
+        `https://uno.example/${id}`,
+        `h-${id}`,
+        title,
+        `Resumen ${id}`,
+        publishedAt,
+        publishedAt + 1_000,
+      )
+      .run();
+  }
+
+  function validCardResponse(headline: string) {
+    return JSON.stringify({
+      neutral_headline: headline,
+      facts: [`Hecho principal de ${headline}.`],
+      attributions: [],
+      entities: ["Argentina"],
+      category: "Economía",
+      scope: "argentina",
+      canonical_event_date: null,
+      date_precision: "unknown",
+    });
+  }
+
+  function makeCardAi(
+    reply: (messages: { content: string }[]) => unknown | Promise<unknown>,
+  ) {
+    const vec = makeUnitVec(17);
+    return {
+      run: vi.fn(
+        async (
+          modelName: string,
+          input: { messages?: { content: string }[]; text?: string[] },
+        ) => {
+          if (modelName === EMBEDDING_MODEL) {
+            return { data: (input.text ?? []).map(() => vec) };
+          }
+          return reply(input.messages ?? []);
+        },
+      ),
+    };
+  }
+
+  it("enqueues card_generate jobs from pollFeeds atomically without double-counting stats.kept", async () => {
+    const now = Date.now();
+    const targetFeed = SOURCES[0].feedUrls[0];
+    const rssItem = (id: string) =>
+      `<item><title>Titular ${id}</title><link>https://www.clarin.com/${id}</link><description>Descripcion ${id}.</description><pubDate>${new Date(now - 60_000).toUTCString()}</pubDate></item>`;
+    vi.stubGlobal("fetch", async (url: string) =>
+      new Response(
+        `<rss><channel>${url === targetFeed ? rssItem("n1") + rssItem("n2") + rssItem("n1") : ""}</channel></rss>`,
+      ),
+    );
+    const lease = pipelineLease(DB, "poll-seed-test");
+    expect(await lease.acquire()).toBe(true);
+    const stats = { ok: 0, failed: 0, fetched: 0, kept: 0 };
+    try {
+      await pollFeeds(lease, () => true, stats, [], "AR");
+    } finally {
+      await lease.release();
+    }
+    expect(stats.fetched).toBe(3);
+    expect(stats.kept).toBe(2);
+    const jobs = (
+      await DB.prepare(
+        "SELECT namespace, stage, input_revision, algo_version, status, sort_key, attempts FROM stage_jobs WHERE stage=? ORDER BY subject_id",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .all<{
+          namespace: string;
+          stage: string;
+          input_revision: string;
+          algo_version: string;
+          status: string;
+          sort_key: number;
+          attempts: number;
+        }>()
+    ).results;
+    expect(jobs).toHaveLength(2);
+    for (const j of jobs) {
+      expect(j).toMatchObject({
+        namespace: "live",
+        stage: CARD_GENERATE_STAGE,
+        input_revision: CARD_VERSION,
+        algo_version: CARD_VERSION,
+        status: "pending",
+        attempts: 0,
+      });
+      expect(j.sort_key).toBeLessThan(0);
+    }
+
+    // Re-polling the same feed with an already-ready card must not create duplicates or bump stats.kept.
+    const articleId = (
+      await DB.prepare("SELECT id FROM articles ORDER BY id LIMIT 1").first<{
+        id: string;
+      }>()
+    )!.id;
+    await DB.prepare("DELETE FROM stage_jobs WHERE subject_id=?").bind(articleId).run();
+    await DB.prepare(
+      "INSERT INTO article_cards(article_id,version,status,card) VALUES(?,?,'ready',?)",
+    )
+      .bind(articleId, CARD_VERSION, validCardResponse("Ya lista"))
+      .run();
+    const lease2 = pipelineLease(DB, "poll-seed-test-2");
+    expect(await lease2.acquire()).toBe(true);
+    const stats2 = { ok: 0, failed: 0, fetched: 0, kept: 0 };
+    try {
+      await pollFeeds(lease2, () => true, stats2, [], "AR");
+    } finally {
+      await lease2.release();
+    }
+    expect(stats2.kept).toBe(0);
+    expect(
+      await DB.prepare(
+        "SELECT count(*) AS n FROM stage_jobs WHERE stage=? AND subject_id=?",
+      )
+        .bind(CARD_GENERATE_STAGE, articleId)
+        .first("n"),
+    ).toBe(0);
+  });
+
+  it("backfill-seeds only eligible in-window articles newest-first without consuming limit on existing jobs", async () => {
+    const now = Date.now();
+    await insertArticle("new-uncarded", now - 10_000);
+    await insertArticle("due-failed", now - 20_000);
+    await insertArticle("stale-started", now - 30_000);
+    await insertArticle("old-uncarded", now - 40_000);
+    await insertArticle("already-seeded", now - 5_000);
+    await insertArticle("expired", now - WINDOW - 1);
+    await insertArticle("ready", now - 1_000);
+    await insertArticle("invalid", now - 2_000);
+    await insertArticle("exhausted", now - 3_000);
+    await insertArticle("future-retry", now - 4_000);
+    await insertArticle("fresh-started", now - 6_000);
+
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO stage_jobs(namespace,stage,subject_id,input_revision,algo_version,status,sort_key,created_at,updated_at) VALUES('live',?,'already-seeded',?,?,'pending',?,?,?)",
+      ).bind(CARD_GENERATE_STAGE, CARD_VERSION, CARD_VERSION, -(now - 5_000), now, now),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,attempts,next_retry_at) VALUES('due-failed',?,'failed',1,?)",
+      ).bind(CARD_VERSION, now),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,started_at) VALUES('stale-started',?,'started',?)",
+      ).bind(CARD_VERSION, now - CARD_STARTED_STALE_MS),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('ready',?,'ready',?)",
+      ).bind(CARD_VERSION, validCardResponse("Lista")),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status) VALUES('invalid',?,'invalid')",
+      ).bind(CARD_VERSION),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,attempts,next_retry_at) VALUES('exhausted',?,'failed',?,0)",
+      ).bind(CARD_VERSION, MAX_CARD_RETRY_ATTEMPTS),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,attempts,next_retry_at) VALUES('future-retry',?,'failed',1,?)",
+      ).bind(CARD_VERSION, now + 10_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,started_at) VALUES('fresh-started',?,'started',?)",
+      ).bind(CARD_VERSION, now - CARD_STARTED_STALE_MS + 1_000),
+    ]);
+
+    expect(await seedCardJobs(DB, "live", now, 3)).toBe(3);
+    const seeded = (
+      await DB.prepare(
+        "SELECT subject_id, sort_key FROM stage_jobs WHERE stage=? ORDER BY sort_key ASC, subject_id ASC",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .all<{ subject_id: string; sort_key: number }>()
+    ).results;
+    expect(seeded.map((r) => r.subject_id)).toEqual([
+      "already-seeded",
+      "new-uncarded",
+      "due-failed",
+      "stale-started",
+    ]);
+
+    expect(await seedCardJobs(DB, "live", now, 3)).toBe(1);
+    expect(
+      await DB.prepare(
+        "SELECT subject_id FROM stage_jobs WHERE stage=? AND subject_id='old-uncarded'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first("subject_id"),
+    ).toBe("old-uncarded");
+    expect(await seedCardJobs(DB, "live", now, 10)).toBe(0);
+  });
+
+  it("atomically commits valid cards and emits embed jobs, and skips invalid cards without emitting or retrying", async () => {
+    const now = Date.now();
+    await insertArticle("c-valid", now - 10_000, "Nota valida");
+    await insertArticle("c-invalid", now - 20_000, "Nota invalida");
+
+    const ai = makeCardAi((messages) => ({
+      response: messages[1].content.includes("invalida")
+        ? "{}"
+        : validCardResponse("Ficha valida"),
+    }));
+    const first = await drainCardJobs({
+      env: { DB, AI: ai as unknown as Ai },
+      db: DB,
+      namespace: "live",
+      nowMs: now,
+      deadlineMs: Date.now() + 60_000,
+    });
+    expect(first).toMatchObject({
+      stage: CARD_GENERATE_STAGE,
+      seeded: 2,
+      claimed: 2,
+      done: 1,
+      deferred: 0,
+      failed: 0,
+      details: {
+        attempted: 2,
+        ready: 1,
+        invalid: 1,
+        failed: 0,
+        skippedExpired: 0,
+        rateLimited: 0,
+      },
+    });
+    expect(
+      await DB.prepare(
+        "SELECT status, claim_token, last_error FROM article_cards WHERE article_id='c-valid'",
+      ).first(),
+    ).toEqual({ status: "ready", claim_token: null, last_error: null });
+    expect(
+      await DB.prepare(
+        "SELECT status, output_ref, attempts FROM stage_jobs WHERE stage=? AND subject_id='c-valid'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first(),
+    ).toEqual({ status: "done", output_ref: "card:c-valid", attempts: 0 });
+    expect(
+      await DB.prepare(
+        "SELECT namespace, stage, subject_id, input_revision, algo_version, sort_key, status FROM stage_jobs WHERE stage=?",
+      )
+        .bind(EMBED_STAGE)
+        .all()
+        .then((r) => r.results),
+    ).toEqual([
+      {
+        namespace: "live",
+        stage: EMBED_STAGE,
+        subject_id: "c-valid",
+        input_revision: CARD_VERSION,
+        algo_version: EMBED_ALGO_VERSION,
+        sort_key: now - 10_000,
+        status: "pending",
+      },
+    ]);
+
+    expect(
+      await DB.prepare(
+        "SELECT status, card, claim_token FROM article_cards WHERE article_id='c-invalid'",
+      ).first(),
+    ).toEqual({ status: "invalid", card: null, claim_token: null });
+    expect(
+      await DB.prepare(
+        "SELECT status, output_ref, attempts FROM stage_jobs WHERE stage=? AND subject_id='c-invalid'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first(),
+    ).toEqual({ status: "skipped", output_ref: "invalid", attempts: 0 });
+
+    // Re-running later must never retry the invalid card or emit an embed job for it.
+    const second = await drainCardJobs({
+      env: { DB, AI: ai as unknown as Ai },
+      db: DB,
+      namespace: "live",
+      nowMs: now + 60 * 60_000,
+      deadlineMs: Date.now() + 60_000,
+    });
+    expect(second).toMatchObject({ seeded: 0, claimed: 0 });
+    expect(ai.run).toHaveBeenCalledTimes(2);
+  });
+
+  it("rolls back ready/invalid card writes and embed emission if the stage_jobs lease is lost mid-flight", async () => {
+    const now = Date.now();
+    await insertArticle("c-stale-valid", now - 5_000, "Nota stale valida");
+    await insertArticle("c-stale-invalid", now - 10_000, "Nota stale invalida");
+
+    const ai = makeCardAi(async (messages) => {
+      const id = messages[1].content.includes("invalida")
+        ? "c-stale-invalid"
+        : "c-stale-valid";
+      await DB.prepare(
+        "UPDATE stage_jobs SET claim_token='new-owner' WHERE stage=? AND subject_id=?",
+      )
+        .bind(CARD_GENERATE_STAGE, id)
+        .run();
+      return {
+        response: id === "c-stale-invalid" ? "{}" : validCardResponse("Late"),
+      };
+    });
+
+    const summary = await drainCardJobs({
+      env: { DB, AI: ai as unknown as Ai },
+      db: DB,
+      namespace: "live",
+      nowMs: now,
+      deadlineMs: Date.now() + 60_000,
+    });
+    expect(summary).toMatchObject({
+      claimed: 2,
+      done: 0,
+      details: { attempted: 2, ready: 0, invalid: 0 },
+    });
+    expect(
+      await DB.prepare(
+        "SELECT count(*) AS n FROM article_cards WHERE status IN ('ready','invalid')",
+      ).first("n"),
+    ).toBe(0);
+    expect(
+      await DB.prepare(
+        "SELECT count(*) AS n FROM stage_jobs WHERE stage=?",
+      )
+        .bind(EMBED_STAGE)
+        .first("n"),
+    ).toBe(0);
+    expect(
+      (
+        await DB.prepare(
+          "SELECT status, claim_token FROM stage_jobs WHERE stage=? ORDER BY subject_id",
+        )
+          .bind(CARD_GENERATE_STAGE)
+          .all()
+      ).results,
+    ).toEqual([
+      { status: "leased", claim_token: "new-owner" },
+      { status: "leased", claim_token: "new-owner" },
+    ]);
+  });
+
+  it("retries transient AI errors with 5m/15m/45m backoff and transitions to DLQ at 3 attempts", async () => {
+    const baseNow = Date.now();
+    await insertArticle("c-err", baseNow - 10_000);
+    const ai = makeCardAi(() => {
+      throw new Error("boom-" + "x".repeat(250));
+    });
+
+    const step1 = await drainCardJobs({
+      env: { DB, AI: ai as unknown as Ai },
+      db: DB,
+      namespace: "live",
+      nowMs: baseNow,
+      deadlineMs: Date.now() + 60_000,
+    });
+    expect(step1).toMatchObject({ failed: 1, details: { attempted: 1, failed: 1 } });
+    const t1 = baseNow + 5 * 60_000;
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at FROM stage_jobs WHERE stage=? AND subject_id='c-err'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first(),
+    ).toEqual({ status: "pending", attempts: 1, next_retry_at: t1 });
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at, claim_token, last_error FROM article_cards WHERE article_id='c-err'",
+      ).first(),
+    ).toEqual({
+      status: "failed",
+      attempts: 1,
+      next_retry_at: t1,
+      claim_token: null,
+      last_error: ("boom-" + "x".repeat(250)).slice(0, 200),
+    });
+
+    // Not due yet at t1 - 1.
+    expect(
+      await drainCardJobs({
+        env: { DB, AI: ai as unknown as Ai },
+        db: DB,
+        namespace: "live",
+        nowMs: t1 - 1,
+        deadlineMs: Date.now() + 60_000,
+      }),
+    ).toMatchObject({ claimed: 0 });
+
+    const step2 = await drainCardJobs({
+      env: { DB, AI: ai as unknown as Ai },
+      db: DB,
+      namespace: "live",
+      nowMs: t1,
+      deadlineMs: Date.now() + 60_000,
+    });
+    expect(step2).toMatchObject({ failed: 1, details: { attempted: 1, failed: 1 } });
+    const t2 = t1 + 15 * 60_000;
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at FROM stage_jobs WHERE stage=? AND subject_id='c-err'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first(),
+    ).toEqual({ status: "pending", attempts: 2, next_retry_at: t2 });
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at FROM article_cards WHERE article_id='c-err'",
+      ).first(),
+    ).toEqual({ status: "failed", attempts: 2, next_retry_at: t2 });
+
+    const step3 = await drainCardJobs({
+      env: { DB, AI: ai as unknown as Ai },
+      db: DB,
+      namespace: "live",
+      nowMs: t2,
+      deadlineMs: Date.now() + 60_000,
+    });
+    expect(step3).toMatchObject({ failed: 1, details: { attempted: 1, failed: 1 } });
+    const t3 = t2 + 45 * 60_000;
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at FROM stage_jobs WHERE stage=? AND subject_id='c-err'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first(),
+    ).toEqual({ status: "dlq", attempts: 3, next_retry_at: 0 });
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at FROM article_cards WHERE article_id='c-err'",
+      ).first(),
+    ).toEqual({ status: "failed", attempts: 3, next_retry_at: t3 });
+    expect(CARD_RETRY_BASE_MS).toBe(5 * 60_000);
+    expect(ai.run).toHaveBeenCalledTimes(3);
+
+    // Exhausted DLQ job is never claimed again even far past t3.
+    expect(
+      await drainCardJobs({
+        env: { DB, AI: ai as unknown as Ai },
+        db: DB,
+        namespace: "live",
+        nowMs: t3 + 60_000,
+        deadlineMs: Date.now() + 60_000,
+      }),
+    ).toMatchObject({ seeded: 0, claimed: 0 });
+    expect(ai.run).toHaveBeenCalledTimes(3);
+  });
+
+  it("commits transient card failure atomically with stage_jobs and rolls back on mismatched article_cards claim", async () => {
+    const baseNow = Date.now();
+    const errMsg = "transient-" + "z".repeat(250);
+    await insertArticle("c-atomic-ok", baseNow - 10_000, "Nota falla atomica");
+    const okAi = makeCardAi(() => {
+      throw new Error(errMsg);
+    });
+
+    const okSummary = await drainCardJobs({
+      env: { DB, AI: okAi as unknown as Ai },
+      db: DB,
+      namespace: "live",
+      nowMs: baseNow,
+      deadlineMs: Date.now() + 60_000,
+    });
+    expect(okSummary).toMatchObject({
+      claimed: 1,
+      done: 0,
+      failed: 1,
+      details: { attempted: 1, failed: 1 },
+    });
+    const expectedRetryAt = baseNow + 5 * 60_000;
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at, claim_token, lease_until, last_error, updated_at FROM stage_jobs WHERE stage=? AND subject_id='c-atomic-ok'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first(),
+    ).toEqual({
+      status: "pending",
+      attempts: 1,
+      next_retry_at: expectedRetryAt,
+      claim_token: null,
+      lease_until: 0,
+      last_error: errMsg.slice(0, 500),
+      updated_at: baseNow,
+    });
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at, claim_token, last_error, updated_at FROM article_cards WHERE article_id='c-atomic-ok'",
+      ).first(),
+    ).toEqual({
+      status: "failed",
+      attempts: 1,
+      next_retry_at: expectedRetryAt,
+      claim_token: null,
+      last_error: errMsg.slice(0, 200),
+      updated_at: baseNow,
+    });
+
+    // Mutate article_cards.claim_token mid-flight before throwing: failJob must
+    // abort the whole batch, leaving stage_jobs leased and unchanged.
+    await insertArticle(
+      "c-atomic-mismatch",
+      baseNow - 5_000,
+      "Nota claim distinto",
+    );
+    let preFailureJob: Record<string, unknown> | null = null;
+    const mismatchAi = makeCardAi(async () => {
+      preFailureJob = await DB.prepare(
+        "SELECT status, attempts, next_retry_at, claim_token, lease_until, last_error, updated_at FROM stage_jobs WHERE stage=? AND subject_id='c-atomic-mismatch'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first();
+      await DB.prepare(
+        "UPDATE article_cards SET claim_token='other-card-claim' WHERE article_id='c-atomic-mismatch'",
+      ).run();
+      throw new Error("should-roll-back");
+    });
+
+    const mismatchSummary = await drainCardJobs({
+      env: { DB, AI: mismatchAi as unknown as Ai },
+      db: DB,
+      namespace: "live",
+      nowMs: baseNow,
+      deadlineMs: Date.now() + 60_000,
+    });
+    expect(mismatchSummary).toMatchObject({
+      claimed: 1,
+      done: 0,
+      failed: 0,
+      details: { attempted: 1, failed: 0 },
+    });
+    expect(preFailureJob).toMatchObject({
+      status: "leased",
+      attempts: 0,
+      next_retry_at: 0,
+      last_error: null,
+    });
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at, claim_token, lease_until, last_error, updated_at FROM stage_jobs WHERE stage=? AND subject_id='c-atomic-mismatch'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first(),
+    ).toEqual(preFailureJob);
+    expect(
+      await DB.prepare(
+        "SELECT status, attempts, next_retry_at, claim_token, last_error FROM article_cards WHERE article_id='c-atomic-mismatch'",
+      ).first(),
+    ).toEqual({
+      status: "started",
+      attempts: 0,
+      next_retry_at: 0,
+      claim_token: "other-card-claim",
+      last_error: null,
+    });
+  });
+
+  it("defers claimed card jobs on AI rate-limit denial with no attempt increment", async () => {
+    const now = Date.now();
+    await insertArticle("rl-1", now - 10_000);
+    await insertArticle("rl-2", now - 20_000);
+    for (let i = 0; i < 18; i++) {
+      expect(
+        await reserveAiSlot(DB, { model: CARD_MODEL, lane: "live", nowMs: now }),
+      ).toBe(true);
+    }
+    const ai = makeCardAi(() => ({ response: validCardResponse("Should not run") }));
+    const summary = await drainCardJobs({
+      env: { DB, AI: ai as unknown as Ai },
+      db: DB,
+      namespace: "live",
+      nowMs: now,
+      deadlineMs: Date.now() + 60_000,
+    });
+    expect(summary).toMatchObject({
+      skipped: "rate_limit",
+      claimed: 2,
+      done: 0,
+      deferred: 2,
+      failed: 0,
+      details: { attempted: 0, rateLimited: 1 },
+    });
+    expect(ai.run).not.toHaveBeenCalled();
+    expect(
+      await DB.prepare("SELECT count(*) AS n FROM article_cards").first("n"),
+    ).toBe(0);
+    expect(
+      (
+        await DB.prepare(
+          "SELECT subject_id, status, attempts, next_retry_at FROM stage_jobs WHERE stage=? ORDER BY subject_id",
+        )
+          .bind(CARD_GENERATE_STAGE)
+          .all()
+      ).results,
+    ).toEqual([
+      {
+        subject_id: "rl-1",
+        status: "pending",
+        attempts: 0,
+        next_retry_at: now + 60_000,
+      },
+      {
+        subject_id: "rl-2",
+        status: "pending",
+        attempts: 0,
+        next_retry_at: now,
+      },
+    ]);
+  });
+
+  it("skips expired cards after claim and after reserveAiSlot while preserving exact WINDOW boundary", async () => {
+    const baseNow = Date.now();
+    let clockNow = baseNow;
+    const nowSpy = vi.spyOn(Date, "now").mockImplementation(() => clockNow);
+    try {
+      await insertArticle("exp-pre", baseNow - WINDOW - 1);
+      await insertArticle("exp-post-slot", baseNow - WINDOW + 1_000);
+      // Force-seed exp-pre so it enters claimDueJobs despite being expired.
+      await DB.prepare(
+        "INSERT INTO stage_jobs(namespace,stage,subject_id,input_revision,algo_version,status,sort_key,created_at,updated_at) VALUES('live',?,'exp-pre',?,?,'pending',?,?,?)",
+      )
+        .bind(
+          CARD_GENERATE_STAGE,
+          CARD_VERSION,
+          CARD_VERSION,
+          -(baseNow - WINDOW - 1),
+          baseNow,
+          baseNow,
+        )
+        .run();
+      await seedCardJobs(DB, "live", baseNow, 10);
+
+      let slotInserts = 0;
+      const advancingDb = new Proxy(DB, {
+        get(target, prop, receiver) {
+          if (prop === "prepare") {
+            return (sql: string) => {
+              const stmt = target.prepare(sql);
+              if (!sql.includes("INSERT INTO ai_rate_requests")) return stmt;
+              return new Proxy(stmt, {
+                get(sTarget, sProp, sReceiver) {
+                  if (sProp === "bind") {
+                    return (...args: unknown[]) => {
+                      const bound = sTarget.bind(...args);
+                      return new Proxy(bound, {
+                        get(bTarget, bProp, bReceiver) {
+                          if (bProp === "run") {
+                            return async () => {
+                              const res = await bTarget.run();
+                              slotInserts++;
+                              if (slotInserts === 1) {
+                                // Advance 2s: exp-post-slot becomes < now - WINDOW after reserveAiSlot.
+                                clockNow = baseNow + 2_000;
+                              }
+                              return res;
+                            };
+                          }
+                          const val = Reflect.get(bTarget, bProp, bReceiver);
+                          return typeof val === "function"
+                            ? val.bind(bTarget)
+                            : val;
+                        },
+                      });
+                    };
+                  }
+                  const val = Reflect.get(sTarget, sProp, sReceiver);
+                  return typeof val === "function" ? val.bind(sTarget) : val;
+                },
+              });
+            };
+          }
+          const val = Reflect.get(target, prop, receiver);
+          return typeof val === "function" ? val.bind(target) : val;
+        },
+      });
+
+      const ai = makeCardAi(() => ({
+        response: validCardResponse("Exact boundary ok"),
+      }));
+      const expiredSummary = await drainCardJobs({
+        env: { DB: advancingDb, AI: ai as unknown as Ai },
+        db: advancingDb,
+        namespace: "live",
+        deadlineMs: baseNow + 120_000,
+      });
+      expect(slotInserts).toBe(1);
+      expect(expiredSummary).toMatchObject({
+        claimed: 2,
+        done: 0,
+        details: { attempted: 0, ready: 0, skippedExpired: 2 },
+      });
+      expect(ai.run).not.toHaveBeenCalled();
+
+      // Verify exact published_at === now - WINDOW boundary is NOT expired (`<`).
+      await insertArticle("exact-window", clockNow - WINDOW);
+      const exactSummary = await drainCardJobs({
+        env: { DB, AI: ai as unknown as Ai },
+        db: DB,
+        namespace: "live",
+        deadlineMs: clockNow + 120_000,
+      });
+      expect(exactSummary).toMatchObject({
+        seeded: 1,
+        claimed: 1,
+        done: 1,
+        details: { attempted: 1, ready: 1, skippedExpired: 0 },
+      });
+      expect(ai.run).toHaveBeenCalledTimes(1);
+      expect(
+        (
+          await DB.prepare(
+            "SELECT subject_id, status, output_ref FROM stage_jobs WHERE stage=? ORDER BY subject_id",
+          )
+            .bind(CARD_GENERATE_STAGE)
+            .all()
+        ).results,
+      ).toEqual([
+        { subject_id: "exact-window", status: "done", output_ref: "card:exact-window" },
+        { subject_id: "exp-post-slot", status: "skipped", output_ref: "expired" },
+        { subject_id: "exp-pre", status: "skipped", output_ref: "expired" },
+      ]);
+    } finally {
+      nowSpy.mockRestore();
+    }
+  });
+
+  it("releases pipelineLease before AI generation in refresh() and routes all 3 crons through all 4 stages", async () => {
+    const now = Date.now();
+    vi.stubGlobal("fetch", async () => new Response("<rss><channel></channel></rss>"));
+
+    // 1. */3 * * * * -> refresh(): pipelineLease must be released before AI runs.
+    await insertArticle("sched-refresh", now - 10_000, "Nota refresh");
+    let leaseDuringAi: unknown = "unset";
+    const refreshAi = makeCardAi(async () => {
+      leaseDuringAi = await DB.prepare(
+        "SELECT owner_id FROM pipeline_leases WHERE name='pipeline'",
+      ).first("owner_id");
+      return { response: validCardResponse("Refresh card") };
+    });
+    await worker.scheduled(
+      { cron: "*/3 * * * *" } as ScheduledController,
+      { DB, AI: refreshAi as unknown as Ai },
+    );
+    expect(leaseDuringAi).toBeNull();
+    expect(
+      await DB.prepare(
+        "SELECT status FROM stage_jobs WHERE stage=? AND subject_id='sched-refresh'",
+      )
+        .bind(CARD_GENERATE_STAGE)
+        .first("status"),
+    ).toBe("done");
+    expect(
+      await DB.prepare(
+        "SELECT status FROM stage_jobs WHERE stage=? AND subject_id='sched-refresh'",
+      )
+        .bind(EMBED_STAGE)
+        .first("status"),
+    ).toBe("done");
+    expect(
+      await DB.prepare(
+        "SELECT status FROM stage_jobs WHERE stage=? AND subject_id='sched-refresh'",
+      )
+        .bind(CLUSTER_ASSIGN_STAGE)
+        .first("status"),
+    ).toBe("done");
+
+    // 2. 1-59/3 * * * * and 2-59/3 * * * * both run all 4 stages including card_generate.
+    for (const [idx, cron] of [
+      "1-59/3 * * * *",
+      "2-59/3 * * * *",
+    ].entries()) {
+      const id = `sched-shadow-${idx}`;
+      await insertArticle(id, now - 5_000 + idx * 1000, `Nota ${id}`);
+      const ai = makeCardAi(() => ({
+        response: validCardResponse(`Shadow card ${idx}`),
+      }));
+      await worker.scheduled(
+        { cron } as ScheduledController,
+        { DB, AI: ai as unknown as Ai },
+      );
+      expect(
+        await DB.prepare(
+          "SELECT status FROM stage_jobs WHERE stage=? AND subject_id=?",
+        )
+          .bind(CARD_GENERATE_STAGE, id)
+          .first("status"),
+      ).toBe("done");
+      expect(
+        await DB.prepare(
+          "SELECT status FROM stage_jobs WHERE stage=? AND subject_id=?",
+        )
+          .bind(CLUSTER_ASSIGN_STAGE, id)
+          .first("status"),
+      ).toBe("done");
+    }
+
+    // 3. POST /api/shadow-cluster keeps dispatching only the 3 post-card stages.
+    await insertArticle("post-shadow-only", now - 1_000, "No generar card");
+    const postAi = makeCardAi(() => ({
+      response: validCardResponse("Should not run"),
+    }));
+    const postRes = await worker.fetch(
+      new Request("https://noema.rodrigouroz.com/api/shadow-cluster", {
+        method: "POST",
+        headers: { Authorization: "Bearer tok" },
+      }),
+      { DB, AI: postAi as unknown as Ai, REFRESH_TOKEN: "tok" },
+    );
+    expect(postRes.status).toBe(200);
+    const body = (await postRes.json()) as { byStage: Record<string, unknown> };
+    expect(Object.keys(body.byStage)).toEqual([
+      EMBED_STAGE,
+      CLUSTER_ASSIGN_STAGE,
+      STORY_MATERIALIZE_STAGE,
+    ]);
+    expect(postAi.run).not.toHaveBeenCalled();
+
+    // 4. Direct refresh() returns backward-compatible counts plus dispatch summary
+    // (and picks up both post-shadow-only and direct-refresh).
+    await insertArticle("direct-refresh", now - 500, "Direct refresh");
+    const directAi = makeCardAi(() => ({
+      response: validCardResponse("Direct card"),
+    }));
+    const directRes = await refresh({ DB, AI: directAi as unknown as Ai });
+    expect(directRes).toMatchObject({
+      fetched: 0,
+      attempted: 2,
+      ready: 2,
+      invalid: 0,
+      failed: 0,
+      dispatch: expect.objectContaining({
+        byStage: expect.objectContaining({
+          [CARD_GENERATE_STAGE]: expect.objectContaining({ done: 2 }),
+          [EMBED_STAGE]: expect.objectContaining({ done: 2 }),
+          [CLUSTER_ASSIGN_STAGE]: expect.objectContaining({ done: 2 }),
+        }),
+      }),
+    });
   });
 });

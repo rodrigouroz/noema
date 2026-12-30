@@ -49,6 +49,7 @@ afterAll(async () => dispose());
 beforeEach(async () => {
   await DB.batch(
     [
+      "stage_jobs",
       "article_cards",
       "articles",
       "card_ai_requests",
@@ -144,11 +145,14 @@ it("stops refresh at the unified DeepSeek cap without claiming or failing anothe
   expect(await refresh(env)).toMatchObject({ attempted: 0, failed: 0 });
   expect(run).not.toHaveBeenCalled();
   expect(await row()).toBeNull();
-  await DB.prepare(
-    "UPDATE ai_rate_requests SET created_at=created_at-61000 WHERE id=(SELECT min(id) FROM ai_rate_requests WHERE model=?)",
-  )
-    .bind(cardModel)
-    .run();
+  await DB.batch([
+    DB.prepare(
+      "UPDATE ai_rate_requests SET created_at=created_at-61000 WHERE id=(SELECT min(id) FROM ai_rate_requests WHERE model=?)",
+    ).bind(cardModel),
+    DB.prepare(
+      "UPDATE stage_jobs SET next_retry_at=next_retry_at-61000 WHERE stage='card_generate'",
+    ),
+  ]);
   expect(await refresh(env)).toMatchObject({ attempted: 1, invalid: 1 });
   expect(run).toHaveBeenCalledTimes(1);
   expect(await store.pending(now + 600000)).toHaveLength(0);
@@ -187,6 +191,7 @@ it("authenticates metrics and preserves hourly counts through pruning", async ()
   expect(await res.json()).toEqual({
     stories: { pending_jobs: 0, dirty_clusters: 0, materialized_live: 0, dlq_jobs: 0 },
     stage_jobs: {
+      card_generate: { pending: 0, leased: 0, done: 0, dlq: 0, oldest_pending_age_ms: 0 },
       embed: { pending: 0, leased: 0, done: 0, dlq: 0, oldest_pending_age_ms: 0 },
       cluster_assign: { pending: 0, leased: 0, done: 0, dlq: 0, oldest_pending_age_ms: 0 },
       story_materialize: { pending: 0, leased: 0, done: 0, dlq: 0, oldest_pending_age_ms: 0 },
