@@ -30,11 +30,14 @@ import {
 
 export const SHADOW_LEASE_NAME = "shadow_cluster";
 export const SHADOW_WINDOW_MS = 36 * 3_600_000;
-export const ACTIVE_WINDOW_MS = 24 * 3_600_000;
+/** Aligned with SHADOW_WINDOW_MS so every selected card sees matching in-window candidates. */
+export const ACTIVE_WINDOW_MS = SHADOW_WINDOW_MS;
+export const LIVE_CARD_AGE_MS = 6 * 3_600_000;
+export const BACKLOG_JUDGE_BUDGET_SHARE = 0.5;
 export const VECTOR_RETENTION_MS = 72 * 3_600_000;
 export const TABLE_RETENTION_MS = 7 * 24 * 3_600_000;
 export const RANK_REFRESH_INTERVAL_MS = 15 * 60_000;
-export const MAX_CARDS_PER_RUN = 10;
+export const MAX_CARDS_PER_RUN = 100;
 export const MAX_EMBED_CHUNK = 80;
 export const MAX_JUDGE_CALLS_PER_RUN = 3;
 export const MAX_RETRY_ATTEMPTS = 3;
@@ -43,6 +46,7 @@ export const MAX_CONSOLIDATION_CLUSTERS = 120;
 export const MAX_CONSOLIDATION_MERGES = 20;
 export const MAX_RANK_REFRESH_PER_RUN = 50;
 export const MAX_RETENTION_BATCH = 200;
+export const MAX_OUT_OF_WINDOW_CLEANUP = 200;
 export const MAX_RETENTION_ID_CHUNK = 40;
 export const RUN_DEADLINE_MS = 45_000;
 const JUDGE_TIMEOUT_MS = 12_000;
@@ -110,6 +114,7 @@ export interface ShadowClusterSummary {
   judge_calls: number;
   consolidated: number;
   ranks_refreshed: number;
+  out_of_window_cleaned: number;
   retention_deleted: number;
   failed: number;
 }
@@ -480,6 +485,81 @@ async function refreshStaleClusterRanks(
 }
 
 /**
+ * Bounded, idempotent, lease-protected cleanup of active singleton clusters
+ * whose cards are strictly outside the matching window (published_at < now - SHADOW_WINDOW_MS).
+ * Preserves shadow_judge_decisions (judge accounting) and shadow_card_vectors.
+ */
+export async function cleanupOutOfWindowSingletons(
+  lease: ReturnType<typeof pipelineLease>,
+  db: D1Database,
+  nowMs: number,
+  deadline: number,
+): Promise<number> {
+  if (Date.now() >= deadline - 1500) return 0;
+
+  const cutoff = nowMs - SHADOW_WINDOW_MS;
+  const { results: staleSingletons } = await db
+    .prepare(
+      `SELECT cl.id AS cluster_id, m.article_id AS article_id
+       FROM shadow_clusters cl
+       JOIN shadow_cluster_members m ON m.cluster_id = cl.id
+       JOIN articles a ON a.id = m.article_id
+       WHERE cl.status = 'active'
+         AND cl.card_count = 1
+         AND cl.last_published_at < ?
+         AND m.assigned_by = 'singleton'
+         AND a.published_at < ?
+         AND NOT EXISTS (
+           SELECT 1 FROM shadow_cluster_members m2
+           WHERE m2.cluster_id = cl.id AND m2.article_id != m.article_id
+         )
+         AND NOT EXISTS (
+           SELECT 1 FROM shadow_clusters other
+           WHERE other.merged_into = cl.id
+         )
+       ORDER BY cl.last_published_at ASC, cl.id ASC
+       LIMIT ?`,
+    )
+    .bind(cutoff, cutoff, MAX_OUT_OF_WINDOW_CLEANUP)
+    .all<{ cluster_id: string; article_id: string }>();
+
+  if (staleSingletons.length === 0) return 0;
+
+  let cleaned = 0;
+  for (let i = 0; i < staleSingletons.length; i += MAX_RETENTION_ID_CHUNK) {
+    if (Date.now() >= deadline - 1500) break;
+    const chunk = staleSingletons.slice(i, i + MAX_RETENTION_ID_CHUNK);
+    const clusterIds = chunk.map((r) => r.cluster_id);
+    const articleIds = chunk.map((r) => r.article_id);
+    const cPlaceholders = clusterIds.map(() => "?").join(",");
+    const aPlaceholders = articleIds.map(() => "?").join(",");
+    const res = await lease.write([
+      lease.sql(
+        `DELETE FROM shadow_cluster_members
+         WHERE cluster_id IN (${cPlaceholders})`,
+        ...clusterIds,
+      ),
+      lease.sql(
+        `DELETE FROM shadow_clusters
+         WHERE id IN (${cPlaceholders})
+           AND status = 'active'
+           AND card_count = 1`,
+        ...clusterIds,
+      ),
+      lease.sql(
+        `DELETE FROM shadow_cluster_state
+         WHERE article_id IN (${aPlaceholders})
+           AND status = 'assigned'`,
+        ...articleIds,
+      ),
+    ]);
+    cleaned += res[1]?.meta.changes ?? 0;
+  }
+
+  return cleaned;
+}
+
+/**
  * Bounded, lease-protected cleanup of expired shadow rows:
  * - shadow_card_vectors older than 72h
  * - shadow_judge_decisions older than 7d
@@ -601,6 +681,7 @@ export async function shadowCluster(
     judge_calls: 0,
     consolidated: 0,
     ranks_refreshed: 0,
+    out_of_window_cleaned: 0,
     retention_deleted: 0,
     failed: 0,
   };
@@ -624,7 +705,9 @@ export async function shadowCluster(
   const activePageSize = options.activePageSize ?? ACTIVE_MEMBER_PAGE_SIZE;
 
   try {
-    // 1. Load up to 10 pending visible ready cards in the 36h window.
+    // 1. Load up to MAX_CARDS_PER_RUN pending visible ready cards in the 36h window,
+    // ordered oldest-to-newest by published_at (tie-broken by article id) so online
+    // assignment builds clusters in publication order.
     const { results: pendingRows } = await env.DB.prepare(
       `SELECT a.id AS article_id,
               a.source_id AS source_id,
@@ -648,7 +731,7 @@ export async function shadowCluster(
          AND (st.article_id IS NULL
               OR st.status IN ('pending', 'embedded')
               OR (st.status = 'failed' AND st.attempts < ? AND st.next_retry_at <= ?))
-       ORDER BY a.fetched_at ASC, a.id ASC
+       ORDER BY a.published_at ASC, a.id ASC
        LIMIT ?`,
     )
       .bind(
@@ -662,6 +745,12 @@ export async function shadowCluster(
     // Early exit on idle runs: do NOT load active vectors when there are no pending cards
     // and consolidation was not explicitly requested.
     if (pendingRows.length === 0 && options.runConsolidation !== true) {
+      summary.out_of_window_cleaned = await cleanupOutOfWindowSingletons(
+        lease,
+        env.DB,
+        nowMs,
+        deadline,
+      );
       summary.ranks_refreshed = await refreshStaleClusterRanks(
         lease,
         env.DB,
@@ -676,13 +765,18 @@ export async function shadowCluster(
           deadline,
         );
       }
-      if (summary.ranks_refreshed === 0 && summary.retention_deleted === 0) {
+      if (
+        summary.out_of_window_cleaned === 0 &&
+        summary.ranks_refreshed === 0 &&
+        summary.retention_deleted === 0
+      ) {
         return { ...summary, skipped: "idle" };
       }
       return summary;
     }
 
-    // 2. Embed any pending cards missing vectors in a single batched bge-m3 call (chunked <= 80).
+    // 2. Embed any pending cards missing vectors, packing whole cards into batched bge-m3
+    // calls (<= MAX_EMBED_CHUNK texts per request) and persisting each chunk immediately.
     const needEmbedRows = pendingRows.filter((r) => r.has_vectors === 0);
     const pendingCards = pendingRows.map((row) => ({
       row,
@@ -690,19 +784,20 @@ export async function shadowCluster(
     }));
     const vectorsById = new Map<string, CardVectors>();
 
-    // Load already-stored vectors for cards resuming from 'embedded' or retry.
+    // Load already-stored vectors in chunks <= 80 to stay under D1's 100 bound-param limit.
     const haveVecIds = pendingRows
       .filter((r) => r.has_vectors === 1)
       .map((r) => r.article_id);
-    if (haveVecIds.length > 0) {
-      const placeholders = haveVecIds.map(() => "?").join(",");
+    for (let i = 0; i < haveVecIds.length; i += 80) {
+      const chunk = haveVecIds.slice(i, i + 80);
+      const placeholders = chunk.map(() => "?").join(",");
       const { results: vecRows } = await env.DB.prepare(
         `SELECT article_id, embedding_model, vec_title_facts, vec_neutral_title,
                 vec_orig_title_summary, fact_vectors, fact_count
          FROM shadow_card_vectors
          WHERE article_id IN (${placeholders})`,
       )
-        .bind(...haveVecIds)
+        .bind(...chunk)
         .all<VectorRow>();
       for (const vr of vecRows) {
         vectorsById.set(vr.article_id, parseVectorRow(vr));
@@ -711,102 +806,125 @@ export async function shadowCluster(
 
     if (needEmbedRows.length > 0 && Date.now() < deadline - 5000) {
       const needEmbed = pendingCards.filter((p) => p.row.has_vectors === 0);
-      const texts: string[] = [];
-      const offsets: {
-        id: string;
-        tf: number;
-        nt: number;
-        ots: number;
-        factsStart: number;
-        factCount: number;
-      }[] = [];
-
-      for (const { card } of needEmbed) {
-        const tf = texts.length;
-        texts.push(buildTitleFactsText(card.neutral_headline, card.facts));
-        const nt = texts.length;
-        texts.push(buildNeutralTitleText(card.neutral_headline));
-        const ots = texts.length;
-        texts.push(
+      type EmbedCardItem = {
+        row: PendingCardRow;
+        card: ShadowCard;
+        texts: string[];
+      };
+      const items: EmbedCardItem[] = needEmbed.map(({ row, card }) => ({
+        row,
+        card,
+        texts: [
+          buildTitleFactsText(card.neutral_headline, card.facts),
+          buildNeutralTitleText(card.neutral_headline),
           buildOriginalTitleSummaryText(card.original_title, card.summary),
-        );
-        const factsStart = texts.length;
-        for (const f of card.facts) {
-          texts.push(buildFactText(f));
-        }
-        offsets.push({
-          id: card.article_id,
-          tf,
-          nt,
-          ots,
-          factsStart,
-          factCount: card.facts.length,
-        });
-      }
+          ...card.facts.map((f) => buildFactText(f)),
+        ],
+      }));
 
-      try {
-        const embeddings = await embedTexts(env.AI, texts, deadline);
-        const writeStmts: D1PreparedStatement[] = [];
-        for (const off of offsets) {
-          const vecTf = quantizeInt8(embeddings[off.tf]);
-          const vecNt = quantizeInt8(embeddings[off.nt]);
-          const vecOts = quantizeInt8(embeddings[off.ots]);
-          const qFacts = [];
-          for (let k = 0; k < off.factCount; k++) {
-            qFacts.push(quantizeInt8(embeddings[off.factsStart + k]));
-          }
-          const packedFacts = packFactVectors(qFacts, EMBEDDING_DIM);
-          vectorsById.set(off.id, {
-            article_id: off.id,
-            embedding_model: EMBEDDING_MODEL,
-            vec_title_facts: vecTf,
-            vec_neutral_title: vecNt,
-            vec_orig_title_summary: vecOts,
-            fact_vectors: packedFacts,
-            fact_count: off.factCount,
+      // Greedily pack whole cards into chunks of at most MAX_EMBED_CHUNK texts.
+      const chunks: EmbedCardItem[][] = [];
+      let currentChunk: EmbedCardItem[] = [];
+      let currentTextCount = 0;
+      for (const item of items) {
+        if (
+          currentChunk.length > 0 &&
+          currentTextCount + item.texts.length > MAX_EMBED_CHUNK
+        ) {
+          chunks.push(currentChunk);
+          currentChunk = [];
+          currentTextCount = 0;
+        }
+        currentChunk.push(item);
+        currentTextCount += item.texts.length;
+      }
+      if (currentChunk.length > 0) chunks.push(currentChunk);
+
+      for (const chunkItems of chunks) {
+        if (Date.now() >= deadline - 5000) break;
+
+        const texts: string[] = [];
+        const offsets: {
+          item: EmbedCardItem;
+          start: number;
+          factCount: number;
+        }[] = [];
+        for (const item of chunkItems) {
+          offsets.push({
+            item,
+            start: texts.length,
+            factCount: item.card.facts.length,
           });
-          writeStmts.push(
-            lease.sql(
-              `INSERT INTO shadow_card_vectors(
-                 article_id, embedding_model, vec_title_facts, vec_neutral_title,
-                 vec_orig_title_summary, fact_vectors, fact_count, created_at
-               ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-               ON CONFLICT(article_id) DO NOTHING`,
-              off.id,
-              EMBEDDING_MODEL,
-              vecTf,
-              vecNt,
-              vecOts,
-              packedFacts,
-              off.factCount,
-              nowMs,
-            ),
-            lease.sql(
-              `INSERT INTO shadow_cluster_state(
-                 article_id, status, attempts, next_retry_at, last_error, updated_at
-               ) VALUES (?, 'embedded', 0, 0, NULL, ?)
-               ON CONFLICT(article_id) DO UPDATE SET
-                 status='embedded', next_retry_at=0, last_error=NULL, updated_at=excluded.updated_at
-                 WHERE shadow_cluster_state.status != 'assigned'`,
-              off.id,
-              nowMs,
-            ),
-          );
+          texts.push(...item.texts);
         }
-        await lease.write(writeStmts);
-        summary.embedded += offsets.length;
-      } catch (err) {
-        for (const { row } of needEmbed) {
-          summary.failed++;
-          await recordFailure(
-            lease,
-            row.article_id,
-            row.attempts ?? 0,
-            err,
-            nowMs,
-          );
+
+        try {
+          const embeddings = await embedTexts(env.AI, texts, deadline);
+          const writeStmts: D1PreparedStatement[] = [];
+          for (const off of offsets) {
+            const id = off.item.card.article_id;
+            const vecTf = quantizeInt8(embeddings[off.start]);
+            const vecNt = quantizeInt8(embeddings[off.start + 1]);
+            const vecOts = quantizeInt8(embeddings[off.start + 2]);
+            const qFacts = [];
+            for (let k = 0; k < off.factCount; k++) {
+              qFacts.push(quantizeInt8(embeddings[off.start + 3 + k]));
+            }
+            const packedFacts = packFactVectors(qFacts, EMBEDDING_DIM);
+            vectorsById.set(id, {
+              article_id: id,
+              embedding_model: EMBEDDING_MODEL,
+              vec_title_facts: vecTf,
+              vec_neutral_title: vecNt,
+              vec_orig_title_summary: vecOts,
+              fact_vectors: packedFacts,
+              fact_count: off.factCount,
+            });
+            writeStmts.push(
+              lease.sql(
+                `INSERT INTO shadow_card_vectors(
+                   article_id, embedding_model, vec_title_facts, vec_neutral_title,
+                   vec_orig_title_summary, fact_vectors, fact_count, created_at
+                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                 ON CONFLICT(article_id) DO NOTHING`,
+                id,
+                EMBEDDING_MODEL,
+                vecTf,
+                vecNt,
+                vecOts,
+                packedFacts,
+                off.factCount,
+                nowMs,
+              ),
+              lease.sql(
+                `INSERT INTO shadow_cluster_state(
+                   article_id, status, attempts, next_retry_at, last_error, updated_at
+                 ) VALUES (?, 'embedded', 0, 0, NULL, ?)
+                 ON CONFLICT(article_id) DO UPDATE SET
+                   status='embedded', next_retry_at=0, last_error=NULL, updated_at=excluded.updated_at
+                   WHERE shadow_cluster_state.status != 'assigned'`,
+                id,
+                nowMs,
+              ),
+            );
+          }
+          await lease.write(writeStmts);
+          summary.embedded += offsets.length;
+        } catch (err) {
+          for (const item of chunkItems) {
+            summary.failed++;
+            await recordFailure(
+              lease,
+              item.row.article_id,
+              item.row.attempts ?? 0,
+              err,
+              nowMs,
+            );
+          }
+          // Stop embedding additional chunks on AI/D1 error to avoid tripping rate limits,
+          // while still assigning any cards from earlier chunks whose vectors succeeded.
+          break;
         }
-        return summary;
       }
     }
 
@@ -881,6 +999,13 @@ export async function shadowCluster(
                   .bind(card.article_id, gray.best_article_id)
                   .first<{ same_event: number; reason: string }>();
 
+                // Reserve half of the daily judge budget for live cards (published within 6h)
+                // so an initial backfill cannot exhaust the day's judge budget.
+                const isLiveCard = nowMs - card.published_at <= LIVE_CARD_AGE_MS;
+                const cardJudgeBudget = isLiveCard
+                  ? judgeBudget
+                  : Math.floor(judgeBudget * BACKLOG_JUDGE_BUDGET_SHARE);
+
                 if (existing) {
                   if (existing.reason !== "pending" && existing.same_event === 1) {
                     assignedClusterId = gray.cluster_id;
@@ -889,7 +1014,7 @@ export async function shadowCluster(
                   }
                 } else if (
                   summary.judge_calls < MAX_JUDGE_CALLS_PER_RUN &&
-                  judgeUsed24h < judgeBudget &&
+                  judgeUsed24h < cardJudgeBudget &&
                   Date.now() < deadline - JUDGE_TIMEOUT_MS
                 ) {
                   // Durably reserve the judge budget slot BEFORE calling Workers AI so
@@ -1220,7 +1345,15 @@ export async function shadowCluster(
       }
     }
 
-    // 7. Refresh stale rank_score values for untouched active clusters so they decay over time.
+    // 7. Automatically clean up out-of-window singleton clusters (preserving judge decisions).
+    summary.out_of_window_cleaned = await cleanupOutOfWindowSingletons(
+      lease,
+      env.DB,
+      nowMs,
+      deadline,
+    );
+
+    // 8. Refresh stale rank_score values for untouched active clusters so they decay over time.
     summary.ranks_refreshed = await refreshStaleClusterRanks(
       lease,
       env.DB,
@@ -1228,7 +1361,7 @@ export async function shadowCluster(
       deadline,
     );
 
-    // 8. Bounded, lease-protected retention cleanup.
+    // 9. Bounded, lease-protected retention cleanup.
     if (options.runRetention !== false) {
       summary.retention_deleted = await runRetentionCleanup(
         lease,
