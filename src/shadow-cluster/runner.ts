@@ -1,5 +1,9 @@
 import type { Env } from "../env";
-import { within } from "../pipeline/deadline";
+import {
+  ProviderTimeout,
+  TimeBudgetExhausted,
+  within,
+} from "../pipeline/deadline";
 import { pipelineLease, sqliteNow } from "../pipeline/lease";
 import { planConsolidationMerges, type ActiveCluster } from "./consolidate";
 import { callWorkersAiJudge, selectGrayBandCandidate } from "./judge";
@@ -60,6 +64,8 @@ export const MAX_RETENTION_ID_CHUNK = 40;
 export const ASSIGN_BATCH_SIZE = 10;
 export const ASSIGN_BATCH_MAX_STATEMENTS = 30;
 export const RUN_DEADLINE_MS = 45_000;
+export const EMBED_TIMEOUT_MS = 20_000;
+export const EMBED_MIN_REMAINING_MS = EMBED_TIMEOUT_MS + 5_000;
 const JUDGE_TIMEOUT_MS = 12_000;
 const EMPTY_BYTES = new Uint8Array(0);
 
@@ -281,7 +287,7 @@ async function embedTexts(
   const out: number[][] = [];
   for (let i = 0; i < texts.length; i += MAX_EMBED_CHUNK) {
     const chunk = texts.slice(i, i + MAX_EMBED_CHUNK);
-    const result = await within(deadline, 20_000, (signal) =>
+    const result = await within(deadline, EMBED_TIMEOUT_MS, (signal) =>
       ai.run(
         EMBEDDING_MODEL as Parameters<Ai["run"]>[0],
         { text: chunk } as Parameters<Ai["run"]>[1],
@@ -578,6 +584,35 @@ async function refreshStaleClusterRanks(
   return staleRows.length;
 }
 
+const LEGACY_SINGLETON_WHERE = `
+  cl.status = 'active'
+  AND cl.card_count = 1
+  AND cl.id LIKE 'sc\\_%' ESCAPE '\\'
+  AND m.assigned_by = 'singleton'
+  AND NOT EXISTS (
+    SELECT 1 FROM shadow_cluster_members m2
+    WHERE m2.cluster_id = cl.id AND m2.article_id != m.article_id
+  )
+  AND NOT EXISTS (
+    SELECT 1 FROM shadow_clusters other
+    WHERE other.merged_into = cl.id
+  )`;
+
+export async function hasRemainingLegacySingletons(
+  db: D1Database,
+): Promise<boolean> {
+  const row = await db
+    .prepare(
+      `SELECT 1
+       FROM shadow_clusters cl
+       JOIN shadow_cluster_members m ON m.cluster_id = cl.id
+       WHERE ${LEGACY_SINGLETON_WHERE}
+       LIMIT 1`,
+    )
+    .first();
+  return row !== null;
+}
+
 /**
  * Bounded, atomic, idempotent, lease-protected cleanup of legacy singleton clusters
  * created before the fixed version (cluster id prefix "sc_" instead of "sc2_").
@@ -598,18 +633,7 @@ export async function cleanupLegacySingletons(
       `SELECT cl.id AS cluster_id, m.article_id AS article_id
        FROM shadow_clusters cl
        JOIN shadow_cluster_members m ON m.cluster_id = cl.id
-       WHERE cl.status = 'active'
-         AND cl.card_count = 1
-         AND cl.id LIKE 'sc\\_%' ESCAPE '\\'
-         AND m.assigned_by = 'singleton'
-         AND NOT EXISTS (
-           SELECT 1 FROM shadow_cluster_members m2
-           WHERE m2.cluster_id = cl.id AND m2.article_id != m.article_id
-         )
-         AND NOT EXISTS (
-           SELECT 1 FROM shadow_clusters other
-           WHERE other.merged_into = cl.id
-         )
+       WHERE ${LEGACY_SINGLETON_WHERE}
        ORDER BY cl.last_published_at ASC, cl.id ASC
        LIMIT ?`,
     )
@@ -894,6 +918,9 @@ export async function shadowCluster(
         env.DB,
         deadline,
       );
+      if (await hasRemainingLegacySingletons(env.DB)) {
+        return summary;
+      }
     }
 
     // 1. Load up to MAX_CARDS_PER_RUN pending visible ready cards in the 36h window,
@@ -1495,7 +1522,7 @@ export async function shadowCluster(
       // Stop at the first unprocessable card on deadline/budget/pipeline deferral
       // so later cards with persisted vectors are not assigned out of publication order.
       if (
-        Date.now() >= deadline - 5000 ||
+        Date.now() >= deadline - EMBED_MIN_REMAINING_MS ||
         embedRequests >= MAX_EMBED_REQUESTS_PER_RUN ||
         totalShadowAiRequests >= MAX_SHADOW_AI_REQUESTS_PER_RUN ||
         (await isPipelineLeaseActive(env.DB))
@@ -1609,6 +1636,13 @@ export async function shadowCluster(
         }
         summary.embedded += offsets.length;
       } catch (err) {
+        const isDeadlineDeferral =
+          err instanceof TimeBudgetExhausted ||
+          (err instanceof ProviderTimeout && Date.now() >= deadline - 1000);
+        if (isDeadlineDeferral) {
+          // Run deadline interrupted embedding: defer without consuming retry attempts.
+          break;
+        }
         for (const item of chunkItems) {
           summary.failed++;
           await recordFailure(

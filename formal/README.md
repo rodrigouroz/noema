@@ -244,7 +244,7 @@ Bounded model scope: `N = 2` cards/clusters, `Workers = {1, 2}`, `MaxAttempts = 
 - explicit temporary reset of in-window legacy singletons (`ShadowResetLegacyInWindow`, preserving `hasVectors[c]`, never removing multi-card or `merged_into`-referenced clusters, advancing generation `gen[c]` so new singletons are never repeatedly deleted) distinct from permanent retirement of out-of-window singletons (`ShadowRetireOutOfWindow`, the only transition that may permanently remove a card from active memberships), and
 - atomic consolidation merges that zero absorbed cluster counts.
 
-Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, not a single-valued function) and historical assignments are tracked in `everAssigned \subseteq Cards`. Everystate 0.4.14 checks eleven invariants and one action property across all 326,551 generated / 70,536 distinct states (depth 26) with 0 errors:
+Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, not a single-valued function) and historical assignments are tracked in `everAssigned \subseteq Cards`. Everystate 0.4.14 checks eleven invariants and one action property across all 526,931 generated / 109,308 distinct states (depth 28) with 0 errors:
 
 - `AtMostOneCluster`: `\A c \in Cards : Cardinality({cl \in Clusters : <<c, cl>> \in members}) <= 1`.
 - `ConsolidationNoCardLoss`: `\A c \in everAssigned : (c \notin retiredCards /\ c \notin resetCards) => (\E cl \in activeClusters : <<c, cl>> \in members)` — consolidation, retries, and failures never lose assigned cards; only explicitly retired out-of-window cards (`retiredCards`) may permanently leave active memberships, and temporarily reset in-window cards (`resetCards`) return to active clusters upon reassignment.
