@@ -1,3 +1,4 @@
+import { version as CARD_VERSION } from "../cards/model";
 import { articleCountry, inScope } from "../sources/scope";
 import { SOURCES } from "../sources/catalog";
 import { fetchFeed, feedReason, sha256 } from "./rss";
@@ -5,6 +6,7 @@ import { fetchTavilyFeeds, parseTavilyFeed } from "./tavily";
 import { filterNoise } from "./noise-filter";
 import { WINDOW } from "./cluster";
 import type { pipelineLease } from "./lease";
+import { CARD_GENERATE_STAGE } from "./stages/cards";
 
 const TAVILY_MIN_INTERVAL_MS = 60 * 60 * 1000;
 const FEED_CONCURRENCY = 4;
@@ -120,7 +122,10 @@ VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,domain=excl
     }
     const now = Date.now();
     stats.fetched += items.length;
-    const inserts = [];
+    const pending: {
+      insert: ReturnType<typeof sql>;
+      enqueue: ReturnType<typeof sql>;
+    }[] = [];
     for (const a of items) {
       const published = a.publishedAt
         ? Math.min(now, Date.parse(a.publishedAt))
@@ -132,8 +137,8 @@ VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,domain=excl
       )
         continue;
       const hash = await sha256(a.normalizedUrl);
-      inserts.push(
-        sql(
+      pending.push({
+        insert: sql(
           `INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,excerpt,published_at,fetched_at,section)
 VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
           hash,
@@ -148,12 +153,38 @@ VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(url_hash) DO NOTHING`,
           now,
           a.section,
         ),
-      );
+        enqueue: sql(
+          `INSERT OR IGNORE INTO stage_jobs(
+             namespace, stage, subject_id, input_revision, algo_version,
+             status, sort_key, priority, attempts, next_retry_at,
+             claim_token, lease_until, last_error, output_ref,
+             created_at, updated_at
+           )
+           SELECT 'live', ?, a.id, ?, ?, 'pending', -a.published_at, 0, 0, 0, NULL, 0, NULL, NULL, ?, ?
+           FROM articles a
+           WHERE a.id = ?
+             AND NOT EXISTS (
+               SELECT 1 FROM article_cards c
+               WHERE c.article_id = a.id AND c.status IN ('ready', 'invalid')
+             )`,
+          CARD_GENERATE_STAGE,
+          CARD_VERSION,
+          CARD_VERSION,
+          now,
+          now,
+          hash,
+        ),
+      });
     }
-    while (inserts.length) {
-      const results = await write(inserts.splice(0, 50));
+    while (pending.length) {
+      const chunk = pending.splice(0, 25);
+      const results = await write(
+        chunk.flatMap((entry) => [entry.insert, entry.enqueue]),
+      );
       // D1 meta.changes includes the track_article_insert trigger update on pipeline_log_head.
-      for (const r of results) if (r.meta.changes > 0) stats.kept++;
+      for (let i = 0; i < chunk.length; i++) {
+        if (results[i * 2].meta.changes > 0) stats.kept++;
+      }
     }
 
     const end = Date.now();

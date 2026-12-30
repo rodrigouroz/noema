@@ -1,83 +1,59 @@
 import { pipelineMetrics, logStage } from "../pipeline/metrics";
-import {
-  pruneAiRateRequests,
-  reserveAiSlot,
-  resolveAiLimitMode,
-} from "../pipeline/ai-limiter";
 import type { Env } from "../env";
-import { within } from "../pipeline/deadline";
 import { pollFeeds } from "../pipeline/feeds";
 import { pipelineLease } from "../pipeline/lease";
-import { parseCard } from "./card";
-import { generate, inputFor, model as cardModel, version } from "./model";
 import { documentHtml, renderFeed } from "./render";
 import { FIRST_LIMIT, period, selectedCategories, searchTerms } from "./search";
 import { cardStore, type Cursor } from "./store";
 import { dispatchStages } from "../pipeline/dispatcher";
+import { CARD_GENERATE_STAGE } from "../pipeline/stages/cards";
 import { CLUSTER_ASSIGN_STAGE } from "../pipeline/stages/cluster";
 import { EMBED_STAGE } from "../pipeline/stages/embed";
 import { STORY_MATERIALIZE_STAGE } from "../pipeline/story-writer";
 
-export async function refresh({ DB, AI, TAVILY_API_KEY, AI_LIMIT_MODE }: Env) {
+export async function refresh(env: Env) {
+  const { DB, AI, TAVILY_API_KEY } = env;
   const lease = pipelineLease(DB, crypto.randomUUID());
   if (!(await lease.acquire())) return { skipped: "lease" as const };
   try {
     const deadline = Date.now() + 90000;
     const stats = { ok: 0, failed: 0, fetched: 0, kept: 0 };
-    await pollFeeds(
-      lease,
-      () => Date.now() < deadline,
-      stats,
-      [],
-      "AR",
-      TAVILY_API_KEY,
-    );
+    try {
+      await pollFeeds(
+        lease,
+        () => Date.now() < deadline,
+        stats,
+        [],
+        "AR",
+        TAVILY_API_KEY,
+      );
+    } finally {
+      await lease.release();
+    }
     const counts = { attempted: 0, ready: 0, invalid: 0, failed: 0 };
     if (!AI) {
       console.warn("RSS only: AI unavailable", stats);
       return { ai: "unavailable" as const, fetched: stats.fetched, ...counts };
     }
-    const store = cardStore(DB);
-    const aiLimitMode = resolveAiLimitMode(AI_LIMIT_MODE);
-    await store.pruneRequests();
-    await pruneAiRateRequests(DB);
-    for (const article of await store.pending()) {
-      if (deadline - Date.now() < 15000) break;
-      const input = inputFor(article);
-      if (
-        !(await reserveAiSlot(DB, {
-          model: cardModel,
-          lane: "live",
-          mode: aiLimitMode,
-        }))
-      )
-        break;
-      const token = crypto.randomUUID();
-      if (!(await store.reserve(article.id, version, token))) continue;
-      counts.attempted++;
-      let output;
-      try {
-        output = await within(deadline, 15000, (signal) =>
-          generate(AI, input, signal),
-        );
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        console.error("Card inference failed", {
-          article_id: article.id,
-          error: message.slice(0, 200),
-        });
-        await store.finish(article.id, "failed", token, Date.now(), message);
-        counts.failed++;
-        continue;
-      }
-      const card = parseCard(output);
-      await store.finish(article.id, card ?? "invalid", token);
-      if (card) counts.ready++;
-      else counts.invalid++;
-    }
-    return { fetched: stats.fetched, ...counts };
+    const dispatch = await dispatchStages(env, {
+      stages: [
+        CARD_GENERATE_STAGE,
+        EMBED_STAGE,
+        CLUSTER_ASSIGN_STAGE,
+        STORY_MATERIALIZE_STAGE,
+      ],
+      deadlineMs: deadline,
+    });
+    const details = dispatch.byStage[CARD_GENERATE_STAGE]?.details ?? {};
+    return {
+      fetched: stats.fetched,
+      attempted: Number(details.attempted ?? 0),
+      ready: Number(details.ready ?? 0),
+      invalid: Number(details.invalid ?? 0),
+      failed: Number(details.failed ?? 0),
+      dispatch,
+    };
   } finally {
-    await lease.release();
     await logStage(DB, "card");
   }
 }
@@ -365,7 +341,12 @@ export default {
     if (SHADOW_CLUSTER_CRONS.has(event.cron)) {
       try {
         await dispatchStages(env, {
-          stages: [EMBED_STAGE, CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE],
+          stages: [
+            CARD_GENERATE_STAGE,
+            EMBED_STAGE,
+            CLUSTER_ASSIGN_STAGE,
+            STORY_MATERIALIZE_STAGE,
+          ],
         });
       } catch (error) {
         console.error("Shadow clustering failed", {

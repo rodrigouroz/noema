@@ -1,4 +1,5 @@
 import { STORY_MATERIALIZE_STAGE } from "./story-writer";
+import { CARD_GENERATE_STAGE } from "./stages/cards";
 import { EMBED_STAGE } from "./stages/embed";
 import { CLUSTER_ASSIGN_STAGE } from "./stages/cluster";
 import {
@@ -107,12 +108,14 @@ function shadowMetrics(db: D1Database, now: number) {
 }
 
 const TRACKED_STAGE_JOBS = [
+  CARD_GENERATE_STAGE,
   EMBED_STAGE,
   CLUSTER_ASSIGN_STAGE,
   STORY_MATERIALIZE_STAGE,
 ] as const;
 
 async function stageJobMetrics(db: D1Database, now: number) {
+  const placeholders = TRACKED_STAGE_JOBS.map(() => "?").join(",");
   const { results } = await db
     .prepare(
       `
@@ -123,7 +126,7 @@ async function stageJobMetrics(db: D1Database, now: number) {
         count(*) FILTER (WHERE status='dlq') AS dlq,
         max(0,coalesce(? - min(created_at) FILTER (WHERE status='pending'),0)) AS oldest_pending_age_ms
       FROM stage_jobs
-      WHERE namespace='live' AND stage IN (?,?,?)
+      WHERE namespace='live' AND stage IN (${placeholders})
       GROUP BY stage
     `,
     )
@@ -148,6 +151,7 @@ async function stageJobMetrics(db: D1Database, now: number) {
     };
   };
   return {
+    [CARD_GENERATE_STAGE]: pick(CARD_GENERATE_STAGE),
     [EMBED_STAGE]: pick(EMBED_STAGE),
     [CLUSTER_ASSIGN_STAGE]: pick(CLUSTER_ASSIGN_STAGE),
     [STORY_MATERIALIZE_STAGE]: pick(STORY_MATERIALIZE_STAGE),
