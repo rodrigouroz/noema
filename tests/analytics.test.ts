@@ -128,6 +128,137 @@ describe("analytics config and helpers", () => {
       environment: "production",
     });
   });
+
+  it("scrubs real PostHog SDK session-entry, initial, keyword, tracking, and nested $set/$set_once properties", () => {
+    const scrubbed = scrubEvent(
+      {
+        event: "$pageview",
+        properties: {
+          $lib_version: "1.467.18",
+          $current_url:
+            "https://noema-preview.rodrigouroz.workers.dev/?q=juan+perez&cat=economia&utm_source=google&utm_term=juan+perez&gclid=abc123&fbclid=fb1",
+          $referrer: "https://www.google.com/search?q=juan+perez",
+          $referring_domain: "www.google.com",
+          $session_entry_referrer:
+            "https://example.org/private?x=referrermarker987",
+          $session_entry_referring_domain: "example.org",
+          $session_entry_url:
+            "https://noema-preview.rodrigouroz.workers.dev/?q=juan+perez&periodo=hoy&gbraid=gb1&wbraid=wb1",
+          $session_entry_pathname: "/",
+          $initial_referrer: "https://example.org/init?q=secret",
+          $initial_current_url:
+            "https://noema-preview.rodrigouroz.workers.dev/?q=secret&utm_campaign=launch",
+          ph_keyword: "juan perez",
+          $session_entry_ph_keyword: "juan perez",
+          $initial_ph_keyword: "juan perez",
+          $search_engine: "google",
+          utm_source: "google",
+          utm_medium: "cpc",
+          utm_campaign: "launch",
+          utm_term: "juan perez",
+          utm_content: "ad-1",
+          $session_entry_utm_source: "google",
+          $session_entry_utm_medium: "cpc",
+          $session_entry_utm_campaign: "launch",
+          $session_entry_utm_term: "juan perez",
+          $session_entry_utm_content: "ad-1",
+          gclid: "abc123",
+          gbraid: "gb1",
+          wbraid: "wb1",
+          dclid: "dc1",
+          fbclid: "fb1",
+          msclkid: "ms1",
+          ScCid: "sc1",
+          $session_entry_gclid: "abc123",
+          $session_entry_fbclid: "fb1",
+          $initial_msclkid: "ms1",
+          $set: {
+            $referrer: "https://example.org/nested?secret=1",
+            ph_keyword: "nested secret",
+            utm_term: "nested term",
+            utm_source: "google",
+          },
+          $set_once: {
+            $initial_referrer: "https://example.org/once?secret=2",
+            $initial_current_url:
+              "https://noema-preview.rodrigouroz.workers.dev/?q=once&cat=sociedad",
+            gclid: "once-gclid",
+            utm_medium: "cpc",
+          },
+          nested: {
+            link: "https://example.org/article?q=leak&cat=politica",
+          },
+        },
+        $set_once: {
+          $initial_referrer: "https://example.org/top?secret=3",
+          fbclid: "top-fbclid",
+        },
+      },
+      "https://noema-preview.rodrigouroz.workers.dev",
+      "staging",
+    );
+
+    expect(scrubbed.properties).toEqual({
+      $lib_version: "1.467.18",
+      $current_url:
+        "https://noema-preview.rodrigouroz.workers.dev/?cat=economia&utm_source=google",
+      $referrer: "https://www.google.com",
+      $referring_domain: "www.google.com",
+      $session_entry_referrer: "https://example.org",
+      $session_entry_referring_domain: "example.org",
+      $session_entry_url:
+        "https://noema-preview.rodrigouroz.workers.dev/?periodo=hoy",
+      $session_entry_pathname: "/",
+      $initial_referrer: "https://example.org",
+      $initial_current_url:
+        "https://noema-preview.rodrigouroz.workers.dev/?utm_campaign=launch",
+      utm_source: "google",
+      utm_medium: "cpc",
+      utm_campaign: "launch",
+      $session_entry_utm_source: "google",
+      $session_entry_utm_medium: "cpc",
+      $session_entry_utm_campaign: "launch",
+      $set: {
+        $referrer: "https://example.org",
+        utm_source: "google",
+      },
+      $set_once: {
+        $initial_referrer: "https://example.org",
+        $initial_current_url:
+          "https://noema-preview.rodrigouroz.workers.dev/?cat=sociedad",
+        utm_medium: "cpc",
+      },
+      nested: {
+        link: "https://example.org/article?cat=politica",
+      },
+      environment: "staging",
+    });
+    expect(scrubbed.$set_once).toEqual({
+      $initial_referrer: "https://example.org",
+    });
+    const serialized = JSON.stringify(scrubbed);
+    for (const leaked of [
+      "referrermarker987",
+      "juan",
+      "perez",
+      "secret",
+      "abc123",
+      "gb1",
+      "wb1",
+      "dc1",
+      "fb1",
+      "ms1",
+      "sc1",
+      "ad-1",
+      "ph_keyword",
+      "utm_term",
+      "utm_content",
+      "gclid",
+      "fbclid",
+    ]) {
+      expect(serialized).not.toContain(leaked);
+    }
+  });
 });
 
 describe("createAnalytics", () => {
@@ -198,6 +329,7 @@ describe("createAnalytics", () => {
     expect(key).toBe(config.key);
     expect(initOptions).toMatchObject({
       api_host: config.host,
+      debug: false,
       persistence: "memory",
       autocapture: false,
       capture_pageview: false,

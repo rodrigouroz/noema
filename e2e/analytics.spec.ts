@@ -14,16 +14,52 @@ test("tracks reader interactions with mocked PostHog without leaking search quer
     const inits: Array<[string, Record<string, unknown>]> = [];
     (window as unknown as Record<string, unknown>).__phCalls = calls;
     (window as unknown as Record<string, unknown>).__phInits = inits;
+    let beforeSend:
+      | ((event: { event: string; properties: Record<string, unknown> }) => {
+          event: string;
+          properties: Record<string, unknown>;
+        } | null)
+      | undefined;
     (window as unknown as Record<string, unknown>).posthog = {
       init(key: string, config: Record<string, unknown>) {
         inits.push([key, config]);
+        beforeSend = config.before_send as typeof beforeSend;
       },
       capture(
         event: string,
         properties: Record<string, unknown>,
         options?: { transport?: string },
       ) {
-        calls.push({ event, properties, options });
+        // Simulate PostHog SDK enriching payloads before invoking before_send.
+        const enriched = {
+          event,
+          properties: {
+            ...properties,
+            $current_url: window.location.href,
+            $session_entry_referrer:
+              "https://example.org/private?x=referrermarker987",
+            $session_entry_url: window.location.href,
+            ph_keyword: "sdk-search-secret",
+            $session_entry_ph_keyword: "sdk-search-secret",
+            utm_term: "sdk-utm-term",
+            $session_entry_utm_term: "sdk-utm-term",
+            gclid: "sdk-gclid",
+            $session_entry_gclid: "sdk-gclid",
+            fbclid: "sdk-fbclid",
+            $set_once: {
+              $initial_referrer: "https://example.org/init?q=initsecret",
+              utm_term: "nested-utm-term",
+            },
+          },
+        };
+        const finalEvent = beforeSend ? beforeSend(enriched) : enriched;
+        if (finalEvent) {
+          calls.push({
+            event: finalEvent.event,
+            properties: finalEvent.properties,
+            options,
+          });
+        }
       },
     };
   });
@@ -48,13 +84,34 @@ test("tracks reader interactions with mocked PostHog without leaking search quer
       () => (window as unknown as { __phCalls: CapturedCall[] }).__phCalls,
     );
 
-  // Pageview fires once and carries staging environment.
+  // Pageview fires once, carries staging environment, and scrubs SDK-added props.
   await expect
     .poll(async () => (await getCalls()).map((c) => c.event))
     .toEqual(["$pageview"]);
-  expect((await getCalls())[0].properties).toEqual({
-    environment: "staging",
+  const pageviewProps = (await getCalls())[0].properties;
+  expect(pageviewProps.environment).toBe("staging");
+  expect(pageviewProps.$session_entry_referrer).toBe("https://example.org");
+  expect(pageviewProps.$current_url).toMatch(/\/\?cat=sociedad$/);
+  expect(pageviewProps.$session_entry_url).toMatch(/\/\?cat=sociedad$/);
+  expect(pageviewProps.$set_once).toEqual({
+    $initial_referrer: "https://example.org",
   });
+  const pvSerialized = JSON.stringify(pageviewProps);
+  for (const leaked of [
+    "genomica",
+    "referrermarker987",
+    "sdk-search-secret",
+    "sdk-utm-term",
+    "sdk-gclid",
+    "sdk-fbclid",
+    "initsecret",
+    "ph_keyword",
+    "utm_term",
+    "gclid",
+    "fbclid",
+  ]) {
+    expect(pvSerialized).not.toContain(leaked);
+  }
 
   // Open story (only on opening, not closing).
   const story = page.locator('[data-story="lab"]');
@@ -73,7 +130,7 @@ test("tracks reader interactions with mocked PostHog without leaking search quer
     .toHaveLength(2);
   expect(
     (await getCalls()).find((c) => c.event === "story_opened")?.properties,
-  ).toEqual({
+  ).toMatchObject({
     story_id: "lab",
     category: "Sociedad",
     environment: "staging",
@@ -97,7 +154,7 @@ test("tracks reader interactions with mocked PostHog without leaking search quer
   const outboundCalls = (await getCalls()).filter(
     (c) => c.event === "outbound_click",
   );
-  expect(outboundCalls[0]).toEqual({
+  expect(outboundCalls[0]).toMatchObject({
     event: "outbound_click",
     properties: {
       outlet: expectedOutlet,
@@ -151,6 +208,7 @@ test("tracks reader interactions with mocked PostHog without leaking search quer
   );
   expect(inits).toHaveLength(1);
   expect(inits[0][1]).toMatchObject({
+    debug: false,
     persistence: "memory",
     autocapture: false,
     capture_pageview: false,

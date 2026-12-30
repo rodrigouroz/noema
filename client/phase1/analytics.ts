@@ -65,23 +65,120 @@ type QueuedEvent = {
 };
 
 const MAX_QUEUE = 50;
-const SAFE_PARAMS = new Set([
-  "cat",
-  "periodo",
+const SAFE_CAMPAIGN_PARAMS = new Set([
   "utm_source",
   "utm_medium",
   "utm_campaign",
 ]);
-const URL_KEYS = new Set(["$current_url", "$initial_current_url"]);
-const REFERRER_KEYS = new Set(["$referrer", "$initial_referrer"]);
+const SAFE_PARAMS = new Set(["cat", "periodo", ...SAFE_CAMPAIGN_PARAMS]);
 const DROP_KEYS = new Set([
   "$search",
-  "$initial_search",
-  "$prev_pageview_search",
-  "$prev_pageview_query",
+  "$search_engine",
+  "search",
+  "search_engine",
+  "ph_keyword",
   "q",
   "query",
+  "utm_term",
+  "utm_content",
+  "gad_source",
+  "mc_cid",
+  "mc_eid",
+  "gclid",
+  "gclsrc",
+  "dclid",
+  "gbraid",
+  "wbraid",
+  "fbclid",
+  "msclkid",
+  "twclid",
+  "li_fat_id",
+  "igshid",
+  "ttclid",
+  "rdt_cid",
+  "epik",
+  "qclid",
+  "sccid",
+  "sscid",
+  "oppref",
+  "bfcid",
+  "irclid",
+  "_kx",
 ]);
+const ENTRY_PREFIX_RE = /^\$(?:session_entry|initial|prev_pageview)_/;
+
+function shouldDropKey(key: string): boolean {
+  const lower = key.toLowerCase();
+  if (DROP_KEYS.has(lower)) return true;
+  const base = lower.replace(ENTRY_PREFIX_RE, "");
+  if (DROP_KEYS.has(base)) return true;
+  if (base.startsWith("utm_") && !SAFE_CAMPAIGN_PARAMS.has(base)) return true;
+  return false;
+}
+
+function isReferrerKey(key: string): boolean {
+  const lower = key.toLowerCase();
+  return (
+    lower === "$referrer" || lower === "referrer" || lower.endsWith("_referrer")
+  );
+}
+
+function isUrlLike(key: string, value: string): boolean {
+  const lower = key.toLowerCase();
+  if (lower === "$current_url" || lower === "url" || lower.endsWith("_url")) {
+    return true;
+  }
+  return /^https?:\/\//i.test(value);
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function scrubString(
+  key: string,
+  value: string,
+  currentOrigin: string,
+): string {
+  if (isReferrerKey(key)) return sanitizeReferrer(value, currentOrigin);
+  if (isUrlLike(key, value)) return sanitizeUrl(value, currentOrigin);
+  return value;
+}
+
+function scrubRecord(
+  record: Record<string, unknown>,
+  currentOrigin: string,
+  seen: WeakSet<object>,
+): Record<string, unknown> {
+  if (seen.has(record)) return {};
+  seen.add(record);
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(record)) {
+    if (shouldDropKey(key)) continue;
+    out[key] = scrubValue(key, value, currentOrigin, seen);
+  }
+  return out;
+}
+
+function scrubValue(
+  key: string,
+  value: unknown,
+  currentOrigin: string,
+  seen: WeakSet<object>,
+): unknown {
+  if (typeof value === "string") {
+    return scrubString(key, value, currentOrigin);
+  }
+  if (Array.isArray(value)) {
+    if (seen.has(value)) return [];
+    seen.add(value);
+    return value.map((item) => scrubValue(key, item, currentOrigin, seen));
+  }
+  if (isPlainObject(value)) {
+    return scrubRecord(value, currentOrigin, seen);
+  }
+  return value;
+}
 
 function isDntValue(value: unknown): boolean {
   if (typeof value !== "string") return false;
@@ -141,20 +238,16 @@ export function scrubEvent<T extends PostHogEvent>(
   currentOrigin: string,
   environment: AnalyticsEnvironment,
 ): T {
-  const properties: Record<string, unknown> = { ...(event.properties ?? {}) };
-  for (const key of DROP_KEYS) delete properties[key];
-  for (const [key, value] of Object.entries(properties)) {
-    if (typeof value !== "string") continue;
-    if (URL_KEYS.has(key)) {
-      properties[key] = sanitizeUrl(value, currentOrigin);
-    } else if (REFERRER_KEYS.has(key)) {
-      properties[key] = sanitizeReferrer(value, currentOrigin);
-    } else if (key.endsWith("_url") && /^https?:\/\//i.test(value)) {
-      properties[key] = sanitizeUrl(value, currentOrigin);
+  const seen = new WeakSet<object>();
+  const properties = scrubRecord(event.properties ?? {}, currentOrigin, seen);
+  properties.environment = environment;
+  const result: PostHogEvent = { ...event, properties };
+  for (const key of ["$set", "$set_once"] as const) {
+    if (isPlainObject(event[key])) {
+      result[key] = scrubRecord(event[key], currentOrigin, seen);
     }
   }
-  properties.environment = environment;
-  return { ...event, properties };
+  return result as T;
 }
 
 export function readAnalyticsConfig(doc: Document): AnalyticsConfig | null {
@@ -268,6 +361,7 @@ export function createAnalytics(
     try {
       sdk.init(config.key, {
         api_host: config.host,
+        debug: false,
         persistence: "memory",
         autocapture: false,
         capture_pageview: false,
