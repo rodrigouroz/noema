@@ -236,14 +236,26 @@ Run `npx everystate -workers 2 formal/TwoStage.tla`. The model checks three arti
 
 Run `npx everystate -deadlock -workers 2 formal/ShadowClustering.tla -config formal/ShadowClustering.cfg`.
 
-Bounded model scope: `N = 2` cards/clusters, `Workers = {1, 2}`, `MaxAttempts = 3` (matching `MAX_RETRY_ATTEMPTS = 3`), `shadowEpoch <= 2`. Models concurrent shadow clustering workers competing over the independent `shadow_cluster` lease (acquire, expiry without immediate takeover, epoch-fenced takeover, release, stale-write rejection) alongside independent card generation holding the `pipeline` lease. Also models vector persistence across retries, ambiguous D1 commits followed by guarded failure updates, and atomic consolidation merges that zero absorbed cluster counts.
+Bounded model scope: `N = 2` cards/clusters, `Workers = {1, 2}`, `MaxAttempts = 3` (matching `MAX_RETRY_ATTEMPTS = 3`), `shadowEpoch <= 2`, `gen \in 0..1`. Models concurrent shadow clustering workers competing over the independent `shadow_cluster` lease (acquire, expiry without immediate takeover, epoch-fenced takeover, release, stale-write rejection) alongside independent card generation holding the `pipeline` lease. Also models:
 
-Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, not a single-valued function) and historical assignments are tracked in `everAssigned \subseteq Cards`. Everystate 0.4.14 checks seven invariants across all 45,277 generated / 10,056 distinct states (depth 20) with 0 errors:
+- read-only `pipeline` lease checking before shadow AI calls (`ShadowEmbed`, `ShadowEmbedWriteFail`),
+- vector persistence across retries and embedding chunk D1 write failure (`ShadowEmbedWriteFail` leaves `hasVectors[c] = FALSE` so cards cannot be assigned without persisted vectors),
+- ambiguous D1 commits followed by guarded failure updates and immediate run abort,
+- explicit window expiration (`CardWindowExpire`, adding published cards monotonically to `expiredCards`) and explicit temporary reset of in-window legacy singletons (`ShadowResetLegacyInWindow`, guarded by `c \notin expiredCards`, preserving `hasVectors[c]`, never removing multi-card or `merged_into`-referenced clusters, advancing generation `gen[c]` so new singletons are never repeatedly deleted) distinct from permanent retirement of out-of-window singletons (`ShadowRetireOutOfWindow`, guarded by `c \in expiredCards`, the only transition that may permanently remove a card from active memberships), and
+- atomic consolidation merges that zero absorbed cluster counts.
+
+Memberships are modeled as a relation (`members \subseteq Cards \X Clusters`, not a single-valued function) and historical assignments are tracked in `everAssigned \subseteq Cards`. Everystate 0.4.14 checks twelve invariants and one action property across all 2,049,181 generated / 360,639 distinct states (depth 30) with 0 errors:
 
 - `AtMostOneCluster`: `\A c \in Cards : Cardinality({cl \in Clusters : <<c, cl>> \in members}) <= 1`.
-- `ConsolidationNoCardLoss`: `\A c \in everAssigned : \E cl \in activeClusters : <<c, cl>> \in members`.
-- `NoDoubleAssign`: concurrent runs, ambiguous commits, and lease takeovers never double-assign a card.
+- `ConsolidationNoCardLoss`: `\A c \in everAssigned : (c \notin retiredCards /\ c \notin resetCards) => (\E cl \in activeClusters : <<c, cl>> \in members)` — consolidation, retries, and failures never lose assigned cards; only explicitly retired out-of-window cards (`retiredCards`) may permanently leave active memberships, and temporarily reset in-window cards (`resetCards`) return to active clusters upon reassignment.
+- `ResetCardsReprocessable`: `\A c \in resetCards : c \notin retiredCards /\ hasVectors[c] /\ cardPublished[c] /\ cardGenState[c] = "ready" /\ cardState[c] \in {"pending", "embedded", "assigned", "failed"}` — in-window legacy cards reset for reprocessing retain their vectors, are never retired, and remain in a non-lost state (retryable if a transient failure occurs before reassignment).
+- `RetiredDisjointFromReset`: `retiredCards \cap resetCards = {}` — permanent retirement and temporary reset are disjoint.
+- `RetiredCardsExpired`: `retiredCards \subseteq expiredCards` — every permanently retired card must have already expired out of the matching window.
+- `NoDoubleAssign`: `\A c \in Cards : genAssignCount[c] <= 1 /\ (gen[c] = 0 => assignCount[c] <= 1)` — concurrent runs never double-assign within a generation or without an explicit legacy reset.
+- `AssignBoundedByGeneration`: `\A c \in Cards : assignCount[c] <= gen[c] + 1`.
+- `MembershipHasVectors`: `\A c \in Cards : CardHasMembership(c) => hasVectors[c]` — cards are never assigned without persisted vectors.
 - `CardGenIsolated`: shadow clustering failures and retries leave card generation (`cardGenState`) completely unaffected.
 - `ActiveMembershipOnly`: no cluster member references a merged or nonexistent cluster.
 - `AggregateConsistent`: every cluster's persisted `card_count` equals the exact cardinality of its members in `members`.
 - `CommittedMembershipAssigned`: every card with a membership row in `members` has `cardState[c] = "assigned"`.
+- `ConsolidationActionPreservesCards` (action property): every consolidation step itself preserves the exact set of cards belonging to active clusters.

@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { getPlatformProxy } from "wrangler";
-import worker from "../src/cards/worker";
+import worker, {
+  CARD_REFRESH_CRONS,
+  SHADOW_CLUSTER_CRONS,
+} from "../src/cards/worker";
 import { pipelineLease } from "../src/pipeline/lease";
 import {
   averageLinkageScore,
@@ -27,10 +30,30 @@ import {
   scorePair,
 } from "../src/shadow-cluster/rules";
 import {
+  ACTIVE_WINDOW_MS,
+  BACKLOG_JUDGE_BUDGET_SHARE,
+  cleanupLegacySingletons,
+  cleanupOutOfWindowSingletons,
+  countRecentShadowAiRequests,
+  EMBED_MIN_REMAINING_MS,
+  isPipelineLeaseActive,
+  LIVE_CARD_AGE_MS,
+  MAX_CARDS_PER_RUN,
+  MAX_EMBED_CHUNK,
+  MAX_EMBED_REQUESTS_PER_RUN,
+  MAX_JUDGE_CALLS_PER_RUN,
+  MAX_LEGACY_CLEANUP,
+  MAX_SHADOW_AI_REQUESTS_PER_MINUTE,
+  MAX_SHADOW_AI_REQUESTS_PER_RUN,
   parseJudgeBudget,
+  reserveShadowAiRequest,
+  RUN_DEADLINE_MS,
   runRetentionCleanup,
+  SHADOW_AI_RATE_LIMIT_WINDOW_MS,
+  SHADOW_CLUSTER_ID_PREFIX,
   shadowCluster,
   SHADOW_LEASE_NAME,
+  SHADOW_WINDOW_MS,
   TABLE_RETENTION_MS,
   VECTOR_RETENTION_MS,
 } from "../src/shadow-cluster/runner";
@@ -1013,16 +1036,16 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_card_vectors VALUES('c-b',?,?,?,?,?,1,?)",
       ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc_ca','active',NULL,'c-a',?,?,?,1,1,1.0,?,?)",
+        "INSERT INTO shadow_clusters VALUES('sc2_ca','active',NULL,'c-a',?,?,?,1,1,1.0,?,?)",
       ).bind(now - 20_000, now - 20_000, now - 20_000, now, now),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc_cb','active',NULL,'c-b',?,?,?,1,1,1.0,?,?)",
+        "INSERT INTO shadow_clusters VALUES('sc2_cb','active',NULL,'c-b',?,?,?,1,1,1.0,?,?)",
       ).bind(now - 10_000, now - 10_000, now - 10_000, now, now),
       DB.prepare(
-        "INSERT INTO shadow_cluster_members VALUES('c-a','sc_ca','singleton',NULL,0,'[]',1,?)",
+        "INSERT INTO shadow_cluster_members VALUES('c-a','sc2_ca','singleton',NULL,0,'[]',1,?)",
       ).bind(now),
       DB.prepare(
-        "INSERT INTO shadow_cluster_members VALUES('c-b','sc_cb','singleton',NULL,0,'[]',1,?)",
+        "INSERT INTO shadow_cluster_members VALUES('c-b','sc2_cb','singleton',NULL,0,'[]',1,?)",
       ).bind(now),
     ]);
 
@@ -1039,7 +1062,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
     expect(res.consolidated).toBeGreaterThanOrEqual(1);
 
     const absorbed = await DB.prepare(
-      "SELECT status, merged_into, card_count, independent_outlet_count, rank_score FROM shadow_clusters WHERE id='sc_cb'",
+      "SELECT status, merged_into, card_count, independent_outlet_count, rank_score FROM shadow_clusters WHERE id='sc2_cb'",
     ).first<{
       status: string;
       merged_into: string;
@@ -1048,13 +1071,13 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       rank_score: number;
     }>();
     expect(absorbed?.status).toBe("merged");
-    expect(absorbed?.merged_into).toBe("sc_ca");
+    expect(absorbed?.merged_into).toBe("sc2_ca");
     expect(absorbed?.card_count).toBe(0);
     expect(absorbed?.independent_outlet_count).toBe(0);
     expect(absorbed?.rank_score).toBe(0);
 
     const survivor = await DB.prepare(
-      "SELECT status, card_count FROM shadow_clusters WHERE id='sc_ca'",
+      "SELECT status, card_count FROM shadow_clusters WHERE id='sc2_ca'",
     ).first<{ status: string; card_count: number }>();
     expect(survivor?.status).toBe("active");
     expect(survivor?.card_count).toBe(2);
@@ -1141,10 +1164,11 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       { nowMs: now, runConsolidation: true, runRetention: false },
     );
     expect(threw).toBe(true);
-    // Run MUST return immediately after the ambiguous commit failure: amb-2 is NOT
-    // attempted and consolidation MUST NOT run on stale in-memory state.
-    expect(res.attempted).toBe(1);
-    expect(res.failed).toBe(1);
+    // Run MUST return immediately after the ambiguous batch commit failure: both
+    // cards in the uncommitted batch are marked via guarded recordFailure() and
+    // consolidation MUST NOT run on stale in-memory state.
+    expect(res.attempted).toBe(2);
+    expect(res.failed).toBe(2);
     expect(res.consolidated).toBe(0);
 
     // Guarded recordFailure() MUST NOT overwrite committed 'assigned' state of amb-1!
@@ -1211,10 +1235,10 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_card_vectors VALUES('jb-base',?,?,?,?,?,1,?)",
       ).bind(EMBEDDING_MODEL, uQ, uQ, uQ, factBlob, now),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc_jb_base','active',NULL,'jb-base',?,?,?,1,1,1.0,?,?)",
+        "INSERT INTO shadow_clusters VALUES('sc2_jb_base','active',NULL,'jb-base',?,?,?,1,1,1.0,?,?)",
       ).bind(now - 5_000, now - 5_000, now - 5_000, now, now),
       DB.prepare(
-        "INSERT INTO shadow_cluster_members VALUES('jb-base','sc_jb_base','singleton',NULL,0,'[]',1,?)",
+        "INSERT INTO shadow_cluster_members VALUES('jb-base','sc2_jb_base','singleton',NULL,0,'[]',1,?)",
       ).bind(now),
       DB.prepare(
         "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('jb-cand','infobae','https://infobae.com/jbc','https://infobae.com/jbc','hjbc','Cand judge','Res cand',?,?)",
@@ -1326,10 +1350,10 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
         "INSERT INTO shadow_card_vectors VALUES('jr-base',?,?,?,?,?,1,?)",
       ).bind(EMBEDDING_MODEL, uQ, uQ, uQ, factBlob, now),
       DB.prepare(
-        "INSERT INTO shadow_clusters VALUES('sc_jr_base','active',NULL,'jr-base',?,?,?,1,1,1.0,?,?)",
+        "INSERT INTO shadow_clusters VALUES('sc2_jr_base','active',NULL,'jr-base',?,?,?,1,1,1.0,?,?)",
       ).bind(now - 5_000, now - 5_000, now - 5_000, now, now),
       DB.prepare(
-        "INSERT INTO shadow_cluster_members VALUES('jr-base','sc_jr_base','singleton',NULL,0,'[]',1,?)",
+        "INSERT INTO shadow_cluster_members VALUES('jr-base','sc2_jr_base','singleton',NULL,0,'[]',1,?)",
       ).bind(now),
       DB.prepare(
         "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('jr-cand','infobae','https://infobae.com/jrc','https://infobae.com/jrc','hjrc','Cand reuse','Res cand',?,?)",
@@ -1402,7 +1426,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
     const mem = await DB.prepare(
       "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='jr-cand'",
     ).first<{ cluster_id: string; assigned_by: string }>();
-    expect(mem?.cluster_id).toBe("sc_jr_base");
+    expect(mem?.cluster_id).toBe("sc2_jr_base");
     expect(mem?.assigned_by).toBe("llm_judge");
   });
 
@@ -1545,5 +1569,1648 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       "SELECT COUNT(*) AS count FROM shadow_clusters WHERE status='active'",
     ).first<{ count: number }>();
     expect(activeCount!.count).toBeGreaterThan(0);
+  });
+
+  it("aligns selection and candidate windows at 36h, preserves 24h pairwise gap, and skips >36h cards", async () => {
+    expect(ACTIVE_WINDOW_MS).toBe(SHADOW_WINDOW_MS);
+    expect(SHADOW_WINDOW_MS).toBe(36 * 3_600_000);
+    expect(MAX_CARDS_PER_RUN).toBe(50);
+    expect(MAX_EMBED_REQUESTS_PER_RUN + MAX_JUDGE_CALLS_PER_RUN).toBeLessThanOrEqual(
+      MAX_SHADOW_AI_REQUESTS_PER_RUN,
+    );
+    expect(MAX_SHADOW_AI_REQUESTS_PER_RUN + 10).toBeLessThanOrEqual(20);
+
+    const now = Date.parse("2026-12-30T12:00:00-03:00");
+    const pub30h = now - 30 * 3_600_000;
+    const pub30hPlus = pub30h + 5 * 60_000;
+    const pub5h = now - 5 * 3_600_000; // 25h after pub30h -> violates 24h pairwise gap
+    const pub37h = now - 37 * 3_600_000; // outside 36h window -> must be skipped
+
+    const cardJson = (headline: string) =>
+      JSON.stringify({
+        content_type: "news",
+        neutral_headline: headline,
+        facts: ["El banco central anunció cambios en encajes"],
+        entities: ["BCRA"],
+        category: "Economía",
+        scope: "argentina",
+        canonical_event_date: "2026-12-29",
+        date_precision: "day",
+      });
+
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('win-a','clarin','https://clarin.com/wa','https://clarin.com/wa','hwa','Cambios en encajes del BCRA','Res A',?,?)",
+      ).bind(pub30h, pub30h + 10_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('win-a','v4','ready',?)",
+      ).bind(cardJson("El BCRA anunció cambios en encajes bancarios")),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('win-b','infobae','https://infobae.com/wb','https://infobae.com/wb','hwb','BCRA modifica encajes bancarios','Res B distinto',?,?)",
+      ).bind(pub30hPlus, pub30hPlus + 10_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('win-b','v4','ready',?)",
+      ).bind(cardJson("El BCRA anunció cambios en encajes bancarios")),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('win-gap','clarin','https://clarin.com/wg','https://clarin.com/wg','hwg','BCRA encajes 25h despues','Res C distinto',?,?)",
+      ).bind(pub5h, pub5h + 10_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('win-gap','v4','ready',?)",
+      ).bind(cardJson("El BCRA anunció cambios en encajes bancarios")),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('win-old','infobae','https://infobae.com/wo','https://infobae.com/wo','hwo','Nota vieja fuera de ventana','Res old',?,?)",
+      ).bind(pub37h, pub37h + 10_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('win-old','v4','ready',?)",
+      ).bind(cardJson("Nota vieja fuera de la ventana de 36 horas")),
+    ]);
+
+    const sharedVec = makeDeterministicVec(321);
+    const mockAI = {
+      run: async (_model: string, input: { text?: string[] }) => ({
+        data: (input.text ?? []).map(() => [...sharedVec]),
+      }),
+    } as unknown as Ai;
+
+    const res = await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false },
+    );
+    expect(res.skipped).toBeUndefined();
+
+    const winAMem = await DB.prepare(
+      "SELECT cluster_id FROM shadow_cluster_members WHERE article_id='win-a'",
+    ).first<{ cluster_id: string }>();
+    const winBMem = await DB.prepare(
+      "SELECT cluster_id FROM shadow_cluster_members WHERE article_id='win-b'",
+    ).first<{ cluster_id: string }>();
+    const winGapMem = await DB.prepare(
+      "SELECT cluster_id FROM shadow_cluster_members WHERE article_id='win-gap'",
+    ).first<{ cluster_id: string }>();
+    const winOldMem = await DB.prepare(
+      "SELECT cluster_id FROM shadow_cluster_members WHERE article_id='win-old'",
+    ).first<{ cluster_id: string }>();
+
+    // Two 30h-old matching cards MUST cluster together (candidate window aligned to 36h)
+    expect(winAMem?.cluster_id).toBeTruthy();
+    expect(winBMem?.cluster_id).toBe(winAMem?.cluster_id);
+    // Card published 25h later MUST NOT merge (24h pairwise gap rule preserved)
+    expect(winGapMem?.cluster_id).toBeTruthy();
+    expect(winGapMem?.cluster_id).not.toBe(winAMem?.cluster_id);
+    // Card 37h old MUST be skipped entirely
+    expect(winOldMem).toBeNull();
+
+    // Remove win-old from pending pool so subsequent tests using Date.now() don't pick it up.
+    await DB.prepare("DELETE FROM article_cards WHERE article_id='win-old'").run();
+  });
+
+  it("assigns pending cards in published_at ASC order even when fetched_at is reversed", async () => {
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+    const now = Date.parse("2026-12-30T12:00:00-03:00");
+    const earlierPub = now - 2 * 3_600_000;
+    const laterPub = now - 1 * 3_600_000;
+    // Reversed fetched_at: laterPub arrived earlier, earlierPub arrived late!
+    const cardJson = (headline: string) =>
+      JSON.stringify({
+        content_type: "news",
+        neutral_headline: headline,
+        facts: ["El gobierno publicó el decreto oficial"],
+        entities: ["Boletín Oficial"],
+        category: "Política",
+        scope: "argentina",
+        canonical_event_date: "2026-12-30",
+        date_precision: "day",
+      });
+
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('ord-early','clarin','https://clarin.com/oe','https://clarin.com/oe','hoe','Decreto oficial temprano','Res early',?,?)",
+      ).bind(earlierPub, now - 5 * 60_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('ord-early','v4','ready',?)",
+      ).bind(cardJson("Publican decreto oficial sobre aranceles")),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('ord-late','infobae','https://infobae.com/ol','https://infobae.com/ol','hol','Decreto oficial tarde','Res late',?,?)",
+      ).bind(laterPub, now - 50 * 60_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('ord-late','v4','ready',?)",
+      ).bind(cardJson("Publican decreto oficial sobre aranceles")),
+    ]);
+
+    const sharedVec = makeDeterministicVec(654);
+    const mockAI = {
+      run: async (_model: string, input: { text?: string[] }) => ({
+        data: (input.text ?? []).map(() => [...sharedVec]),
+      }),
+    } as unknown as Ai;
+
+    await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false },
+    );
+
+    const earlyMem = await DB.prepare(
+      "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='ord-early'",
+    ).first<{ cluster_id: string; assigned_by: string }>();
+    const lateMem = await DB.prepare(
+      "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='ord-late'",
+    ).first<{ cluster_id: string; assigned_by: string }>();
+    const clusterRow = await DB.prepare(
+      "SELECT lead_article_id FROM shadow_clusters WHERE id=?",
+    )
+      .bind(earlyMem!.cluster_id)
+      .first<{ lead_article_id: string }>();
+
+    expect(earlyMem?.assigned_by).toBe("singleton");
+    expect(lateMem?.assigned_by).toBe("event");
+    expect(lateMem?.cluster_id).toBe(earlyMem?.cluster_id);
+    expect(clusterRow?.lead_article_id).toBe("ord-early");
+  });
+
+  it("reserves part of the daily judge budget for live cards so backfill cannot exhaust it", async () => {
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+    expect(BACKLOG_JUDGE_BUDGET_SHARE).toBe(0.5);
+    expect(LIVE_CARD_AGE_MS).toBe(6 * 3_600_000);
+
+    const now = Date.now();
+    const baseVec = makeDeterministicVec(777);
+    const rawV = makeDeterministicVec(778);
+    const dot = cosineF32(baseVec, rawV);
+    const orth = l2Normalize(rawV.map((x, i) => x - dot * baseVec[i]));
+    const targetCos = 0.74;
+    const sin = Math.sqrt(1 - targetCos * targetCos);
+    const candVec = l2Normalize(
+      baseVec.map((x, i) => targetCos * x + sin * orth[i]),
+    );
+    const qBase = quantizeInt8(baseVec);
+
+    // Seed 2 existing judge decisions within last 24h (= 50% of judgeBudget=4).
+    const basePub = now - 10 * 3_600_000;
+    const backfillPub = now - 9 * 3_600_000; // >6h old -> backfill
+    const livePub = now - 1 * 3_600_000; // <=6h old -> live
+
+    const makeCard = (headline: string, fact: string, entity: string) =>
+      JSON.stringify({
+        content_type: "news",
+        neutral_headline: headline,
+        facts: [fact],
+        entities: [entity],
+        category: "Política",
+        scope: "argentina",
+        canonical_event_date: formatPublishedDay(now),
+        date_precision: "day",
+      });
+
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO shadow_judge_decisions(article_id,candidate_cluster_id,candidate_article_id,pair_score,model,same_event,reason,created_at) VALUES('res-prev-1','sc_prev','p1',0.68,'m',0,'no',?)",
+      ).bind(now - 60_000),
+      DB.prepare(
+        "INSERT INTO shadow_judge_decisions(article_id,candidate_cluster_id,candidate_article_id,pair_score,model,same_event,reason,created_at) VALUES('res-prev-2','sc_prev','p2',0.68,'m',0,'no',?)",
+      ).bind(now - 30_000),
+      // Existing active cluster inside both backfill & live 24h pairwise windows
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('res-base','clarin','https://clarin.com/rb','https://clarin.com/rb','hrb','Base reserva','Res base',?,?)",
+      ).bind(basePub, basePub),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('res-base','v4','ready',?)",
+      ).bind(makeCard("Alfa beta gamma delta", "Hecho uno base", "EntidadUno")),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('res-base',?,?,?,?,?,0,?)",
+      ).bind(EMBEDDING_MODEL, qBase, qBase, qBase, new Uint8Array(0), basePub),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc2_res_base','active',NULL,'res-base',?,?,?,1,1,0,?,?)",
+      ).bind(basePub, basePub, basePub, basePub, basePub),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('res-base','sc2_res_base','singleton',NULL,0,'[]',0,?)",
+      ).bind(basePub),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_state VALUES('res-base','assigned',0,0,NULL,?)",
+      ).bind(basePub),
+      // Backfill card (>6h old): should NOT spend reserved live budget
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('res-backfill','infobae','https://infobae.com/rbf','https://infobae.com/rbf','hrbf','Backfill reserva','Res bf',?,?)",
+      ).bind(backfillPub, backfillPub),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('res-backfill','v4','ready',?)",
+      ).bind(makeCard("Epsilon zeta theta iota", "Otro dato distinto", "EntidadDos")),
+    ]);
+
+    let judgeCalls = 0;
+    const mockAI = {
+      run: async (_model: string, input: { text?: string[]; messages?: unknown }) => {
+        if (input.messages) {
+          judgeCalls++;
+          return { response: JSON.stringify({ same_event: true, reason: "mismo" }) };
+        }
+        return { data: (input.text ?? []).map(() => [...candVec]) };
+      },
+    } as unknown as Ai;
+
+    const existingJudge = await DB.prepare(
+      "SELECT COUNT(*) AS count FROM shadow_judge_decisions WHERE created_at >= ?",
+    )
+      .bind(now - 24 * 3_600_000)
+      .first<{ count: number }>();
+    const existingCount = existingJudge?.count ?? 0;
+    // existingCount already includes res-prev-1 and res-prev-2.
+    // Set budget = existingCount * 2 so backfill cap = existingCount (exhausted for backfill, open for live).
+    const effectiveBudget = existingCount * 2;
+
+    await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, judgeBudget: effectiveBudget, runConsolidation: false, runRetention: false },
+    );
+    expect(judgeCalls).toBe(0);
+    const bfMem = await DB.prepare(
+      "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='res-backfill'",
+    ).first<{ cluster_id: string; assigned_by: string }>();
+    expect(bfMem).toMatchObject({ assigned_by: "singleton" });
+
+    // Mark res-backfill out of the pending pool and remove its cluster so res-live
+    // (using the same gray-band vector) is tested strictly against sc_res_base.
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members WHERE article_id='res-backfill'"),
+      DB.prepare("DELETE FROM shadow_clusters WHERE id=?").bind(bfMem!.cluster_id),
+      DB.prepare("DELETE FROM shadow_cluster_state WHERE article_id='res-backfill'"),
+      DB.prepare("DELETE FROM article_cards WHERE article_id='res-backfill'"),
+    ]);
+
+    // Now add a live card (<=6h old): it IS allowed to use the reserved half of the budget.
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('res-live','clarin','https://clarin.com/rl','https://clarin.com/rl','hrl','Live reserva','Res live',?,?)",
+      ).bind(livePub, livePub),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('res-live','v4','ready',?)",
+      ).bind(makeCard("Kappa lambda mu nu", "Tercer dato aparte", "EntidadTres")),
+    ]);
+
+    await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, judgeBudget: effectiveBudget, runConsolidation: false, runRetention: false },
+    );
+    expect(judgeCalls).toBe(1);
+    const liveMem = await DB.prepare(
+      "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='res-live'",
+    ).first<{ cluster_id: string; assigned_by: string }>();
+    expect(liveMem?.assigned_by).toBe("llm_judge");
+    expect(liveMem?.cluster_id).toBe("sc2_res_base");
+  });
+
+  it("cleans up out-of-window singleton clusters idempotently while preserving judge decisions", async () => {
+    const now = Date.now();
+    const outOfWindowTs = now - SHADOW_WINDOW_MS - 3_600_000;
+    const inWindowTs = now - 2 * 3_600_000;
+
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('oow-sing','clarin','https://clarin.com/oow','https://clarin.com/oow','hoow','OOW singleton','Res',?,?)",
+      ).bind(outOfWindowTs, outOfWindowTs),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('oow-sing','v4','ready','{\"content_type\":\"news\",\"facts\":[\"x\"]}')",
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc_oow_sing','active',NULL,'oow-sing',?,?,?,1,1,0,?,?)",
+      ).bind(outOfWindowTs, outOfWindowTs, outOfWindowTs, outOfWindowTs, outOfWindowTs),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('oow-sing','sc_oow_sing','singleton',NULL,0,'[]',0,?)",
+      ).bind(outOfWindowTs),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_state VALUES('oow-sing','assigned',0,0,NULL,?)",
+      ).bind(outOfWindowTs),
+      DB.prepare(
+        "INSERT INTO shadow_judge_decisions(article_id,candidate_cluster_id,candidate_article_id,pair_score,model,same_event,reason,created_at) VALUES('oow-sing','sc_other','x',0.68,'m',0,'no',?)",
+      ).bind(now - 60_000),
+      // In-window singleton must NOT be touched
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('iw-sing','infobae','https://infobae.com/iw','https://infobae.com/iw','hiw','IW singleton','Res',?,?)",
+      ).bind(inWindowTs, inWindowTs),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('iw-sing','v4','ready','{\"content_type\":\"news\",\"facts\":[\"y\"]}')",
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc2_iw_sing','active',NULL,'iw-sing',?,?,?,1,1,0,?,?)",
+      ).bind(inWindowTs, inWindowTs, inWindowTs, inWindowTs, inWindowTs),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('iw-sing','sc2_iw_sing','singleton',NULL,0,'[]',0,?)",
+      ).bind(inWindowTs),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_state VALUES('iw-sing','assigned',0,0,NULL,?)",
+      ).bind(inWindowTs),
+    ]);
+
+    const lease = pipelineLease(DB, "oow-cleanup-test", SHADOW_LEASE_NAME);
+    expect(await lease.acquire()).toBe(true);
+    try {
+      const first = await cleanupOutOfWindowSingletons(lease, DB, now, Date.now() + 10_000);
+      expect(first).toBeGreaterThanOrEqual(1);
+      // Idempotent second call removes 0 rows
+      const second = await cleanupOutOfWindowSingletons(lease, DB, now, Date.now() + 10_000);
+      expect(second).toBe(0);
+    } finally {
+      await lease.release();
+    }
+
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_clusters WHERE id='sc_oow_sing'").first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_cluster_members WHERE article_id='oow-sing'").first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_cluster_state WHERE article_id='oow-sing'").first(),
+    ).toBeNull();
+    // Judge accounting preserved!
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_judge_decisions WHERE article_id='oow-sing'").first(),
+    ).not.toBeNull();
+    // In-window singleton untouched!
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_clusters WHERE id='sc2_iw_sing'").first(),
+    ).not.toBeNull();
+  });
+
+  it("packs whole cards into bge-m3 chunks <= MAX_EMBED_CHUNK and preserves partial progress on later chunk failure", async () => {
+    const now = Date.now();
+    // Each card has 2 facts -> 5 texts/card. 17 cards * 5 = 85 texts -> 2 chunks (16 cards = 80, 1 card = 5).
+    const basePub = now - 3 * 3_600_000;
+    const stmts: D1PreparedStatement[] = [];
+    for (let i = 0; i < 17; i++) {
+      const id = `chk-${String(i).padStart(2, "0")}`;
+      const pub = basePub + i * 1000;
+      const card = JSON.stringify({
+        content_type: "news",
+        neutral_headline: `Evento único chunk ${i}`,
+        facts: [`Hecho uno ${i}`, `Hecho dos ${i}`],
+        entities: [`Entidad ${i}`],
+        category: "Sociedad",
+        scope: "argentina",
+        canonical_event_date: formatPublishedDay(now),
+        date_precision: "day",
+      });
+      stmts.push(
+        DB.prepare(
+          "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES(?,'clarin',?,?,?,?,'Res',?,?)",
+        ).bind(id, `https://clarin.com/${id}`, `https://clarin.com/${id}`, `h${id}`, `Titulo ${i}`, pub, pub),
+        DB.prepare(
+          "INSERT INTO article_cards(article_id,version,status,card) VALUES(?,'v4','ready',?)",
+        ).bind(id, card),
+      );
+    }
+    await DB.batch(stmts);
+
+    const chunkSizes: number[] = [];
+    let callNum = 0;
+    const mockAI = {
+      run: async (_model: string, input: { text?: string[] }) => {
+        const len = input.text?.length ?? 0;
+        chunkSizes.push(len);
+        callNum++;
+        if (callNum === 2) {
+          throw new Error("Simulated rate limit on chunk 2");
+        }
+        return {
+          data: (input.text ?? []).map((_, idx) => [
+            ...makeDeterministicVec(900 + idx),
+          ]),
+        };
+      },
+    } as unknown as Ai;
+
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+    const res = await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false },
+    );
+
+    expect(chunkSizes).toEqual([80, 5]);
+    expect(Math.max(...chunkSizes)).toBeLessThanOrEqual(MAX_EMBED_CHUNK);
+    expect(res.embedded).toBe(16);
+    expect(res.failed).toBe(1);
+    expect(res.assigned).toBe(16);
+
+    const failedState = await DB.prepare(
+      "SELECT status FROM shadow_cluster_state WHERE article_id='chk-16'",
+    ).first<{ status: string }>();
+    expect(failedState?.status).toBe("failed");
+  });
+
+  it("never assigns cards from an embedding chunk whose D1 write failed", async () => {
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+    const now = Date.now();
+    const pub = now - 2 * 3_600_000;
+    const cardJson = (i: number) =>
+      JSON.stringify({
+        content_type: "news",
+        neutral_headline: `Falla escritura D1 embedding ${i}`,
+        facts: [`Hecho embedding fail ${i}`],
+        entities: [`EntidadEF ${i}`],
+        category: "Sociedad",
+        scope: "argentina",
+        canonical_event_date: formatPublishedDay(now),
+        date_precision: "day",
+      });
+
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('ef-1','clarin','https://clarin.com/ef1','https://clarin.com/ef1','hef1','EF 1','Res',?,?)",
+      ).bind(pub, pub),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('ef-1','v4','ready',?)",
+      ).bind(cardJson(1)),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('ef-2','infobae','https://infobae.com/ef2','https://infobae.com/ef2','hef2','EF 2','Res',?,?)",
+      ).bind(pub + 1000, pub + 1000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('ef-2','v4','ready',?)",
+      ).bind(cardJson(2)),
+    ]);
+
+    const mockAI = {
+      run: async (_model: string, input: { text?: string[] }) => ({
+        data: (input.text ?? []).map((_, idx) => [...makeDeterministicVec(1200 + idx)]),
+      }),
+    } as unknown as Ai;
+
+    // Intercept the D1 batch write that attempts to persist shadow_card_vectors.
+    let failedOnce = false;
+    const failEmbedWriteDB = new Proxy(DB, {
+      get(target, prop) {
+        if (prop === "batch") {
+          return async (stmts: D1PreparedStatement[]) => {
+            if (!failedOnce && stmts.length >= 5) {
+              failedOnce = true;
+              throw new Error("Simulated D1 write failure on embedding chunk");
+            }
+            return target.batch(stmts);
+          };
+        }
+        const value = target[prop as keyof D1Database];
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+
+    const res = await shadowCluster(
+      { DB: failEmbedWriteDB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
+    );
+
+    expect(failedOnce).toBe(true);
+    expect(res.embedded).toBe(0);
+    expect(res.assigned).toBe(0);
+    expect(res.failed).toBe(2);
+
+    // Neither card may have a membership row without persisted vectors.
+    const mem1 = await DB.prepare(
+      "SELECT 1 FROM shadow_cluster_members WHERE article_id='ef-1'",
+    ).first();
+    const mem2 = await DB.prepare(
+      "SELECT 1 FROM shadow_cluster_members WHERE article_id='ef-2'",
+    ).first();
+    expect(mem1).toBeNull();
+    expect(mem2).toBeNull();
+
+    const vec1 = await DB.prepare(
+      "SELECT 1 FROM shadow_card_vectors WHERE article_id='ef-1'",
+    ).first();
+    const vec2 = await DB.prepare(
+      "SELECT 1 FROM shadow_card_vectors WHERE article_id='ef-2'",
+    ).first();
+    expect(vec1).toBeNull();
+    expect(vec2).toBeNull();
+
+    const st1 = await DB.prepare(
+      "SELECT status FROM shadow_cluster_state WHERE article_id='ef-1'",
+    ).first<{ status: string }>();
+    const st2 = await DB.prepare(
+      "SELECT status FROM shadow_cluster_state WHERE article_id='ef-2'",
+    ).first<{ status: string }>();
+    expect(st1?.status).toBe("failed");
+    expect(st2?.status).toBe("failed");
+
+    // Clean up failed test rows so subsequent tests stay isolated.
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_state WHERE article_id IN ('ef-1','ef-2')"),
+      DB.prepare("DELETE FROM article_cards WHERE article_id IN ('ef-1','ef-2')"),
+    ]);
+  });
+
+  it("cleans up legacy sc_ singletons atomically, preserves vectors/judge/multi-card/sc2_, and reassigns in publication order", async () => {
+    const now = Date.now();
+    const earlyPub = now - 4 * 3_600_000;
+    const latePub = now - 3 * 3_600_000;
+    const sharedVec = quantizeInt8(makeDeterministicVec(1337));
+    const cardJson = (headline: string) =>
+      JSON.stringify({
+        content_type: "news",
+        neutral_headline: headline,
+        facts: ["El Congreso sancionó la ley de reforma"],
+        entities: ["Congreso"],
+        category: "Política",
+        scope: "argentina",
+        canonical_event_date: formatPublishedDay(now),
+        date_precision: "day",
+      });
+
+    await DB.batch([
+      // Two legacy sc_ singletons inside 36h with existing shadow_card_vectors (matching event).
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('leg-early','clarin','https://clarin.com/le','https://clarin.com/le','hle','Ley reforma temprano','Res le',?,?)",
+      ).bind(earlyPub, latePub + 60_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('leg-early','v4','ready',?)",
+      ).bind(cardJson("El Congreso sancionó la ley de reforma")),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('leg-early',?,?,?,?,?,0,?)",
+      ).bind(EMBEDDING_MODEL, sharedVec, sharedVec, sharedVec, new Uint8Array(0), now),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc_leg_early','active',NULL,'leg-early',?,?,?,1,1,0,?,?)",
+      ).bind(earlyPub, earlyPub, earlyPub, now, now),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('leg-early','sc_leg_early','singleton',NULL,0,'[]',0,?)",
+      ).bind(now),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_state VALUES('leg-early','assigned',0,0,NULL,?)",
+      ).bind(now),
+      DB.prepare(
+        "INSERT INTO shadow_judge_decisions(article_id,candidate_cluster_id,candidate_article_id,pair_score,model,same_event,reason,created_at) VALUES('leg-early','sc_other','x',0.68,'m',0,'no',?)",
+      ).bind(now - 60_000),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('leg-late','infobae','https://infobae.com/ll','https://infobae.com/ll','hll','Ley reforma tarde','Res ll distinto',?,?)",
+      ).bind(latePub, earlyPub),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('leg-late','v4','ready',?)",
+      ).bind(cardJson("El Congreso sancionó la ley de reforma")),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('leg-late',?,?,?,?,?,0,?)",
+      ).bind(EMBEDDING_MODEL, sharedVec, sharedVec, sharedVec, new Uint8Array(0), now),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc_leg_late','active',NULL,'leg-late',?,?,?,1,1,0,?,?)",
+      ).bind(latePub, latePub, latePub, now, now),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('leg-late','sc_leg_late','singleton',NULL,0,'[]',0,?)",
+      ).bind(now),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_state VALUES('leg-late','assigned',0,0,NULL,?)",
+      ).bind(now),
+      // Multi-card legacy cluster MUST NOT be harmed.
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('leg-mc-1','clarin','https://clarin.com/mc1','https://clarin.com/mc1','hmc1','MC1','Res',?,?)",
+      ).bind(earlyPub, earlyPub),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('leg-mc-1','v4','ready',?)",
+      ).bind(cardJson("Evento multi-card legacy")),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('leg-mc-2','infobae','https://infobae.com/mc2','https://infobae.com/mc2','hmc2','MC2','Res',?,?)",
+      ).bind(latePub, latePub),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('leg-mc-2','v4','ready',?)",
+      ).bind(cardJson("Evento multi-card legacy")),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc_leg_multi','active',NULL,'leg-mc-1',?,?,?,2,2,0,?,?)",
+      ).bind(earlyPub, latePub, latePub, now, now),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('leg-mc-1','sc_leg_multi','singleton',NULL,0,'[]',0,?)",
+      ).bind(now),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('leg-mc-2','sc_leg_multi','event',0.9,0,'[]',0,?)",
+      ).bind(now),
+      // New-version sc2_ singleton MUST NOT be deleted.
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('new-sc2','clarin','https://clarin.com/sc2','https://clarin.com/sc2','hsc2','New sc2','Res',?,?)",
+      ).bind(earlyPub, earlyPub),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('new-sc2','v4','ready',?)",
+      ).bind(cardJson("Nuevo singleton v2")),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc2_new_keep','active',NULL,'new-sc2',?,?,?,1,1,0,?,?)",
+      ).bind(earlyPub, earlyPub, earlyPub, now, now),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('new-sc2','sc2_new_keep','singleton',NULL,0,'[]',0,?)",
+      ).bind(now),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_state VALUES('new-sc2','assigned',0,0,NULL,?)",
+      ).bind(now),
+    ]);
+
+    let embedCalls = 0;
+    const mockAI = {
+      run: async (_model: string, input: { text?: string[] }) => {
+        embedCalls++;
+        return {
+          data: (input.text ?? []).map(() => [...makeDeterministicVec(9999)]),
+        };
+      },
+    } as unknown as Ai;
+
+    const res = await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false },
+    );
+    expect(res.legacy_cleaned).toBeGreaterThanOrEqual(2);
+    // Existing vectors reused: zero embedding calls for leg-early & leg-late!
+    expect(embedCalls).toBe(0);
+
+    // Reassigned together under a new sc2_ cluster in publication order.
+    const earlyMem = await DB.prepare(
+      "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='leg-early'",
+    ).first<{ cluster_id: string; assigned_by: string }>();
+    const lateMem = await DB.prepare(
+      "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='leg-late'",
+    ).first<{ cluster_id: string; assigned_by: string }>();
+    expect(earlyMem?.cluster_id.startsWith(SHADOW_CLUSTER_ID_PREFIX)).toBe(true);
+    expect(earlyMem?.assigned_by).toBe("singleton");
+    expect(lateMem?.cluster_id).toBe(earlyMem?.cluster_id);
+    expect(lateMem?.assigned_by).toBe("event");
+
+    // Judge accounting preserved!
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_judge_decisions WHERE article_id='leg-early'").first(),
+    ).not.toBeNull();
+    // Multi-card legacy cluster untouched!
+    expect(
+      await DB.prepare("SELECT card_count FROM shadow_clusters WHERE id='sc_leg_multi'").first<{
+        card_count: number;
+      }>(),
+    ).toMatchObject({ card_count: 2 });
+    // New-version sc2_ singleton untouched!
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_clusters WHERE id='sc2_new_keep'").first(),
+    ).not.toBeNull();
+
+    // Idempotent second cleanup removes 0 rows.
+    const lease = pipelineLease(DB, "leg-idemp", SHADOW_LEASE_NAME);
+    expect(await lease.acquire()).toBe(true);
+    try {
+      expect(await cleanupLegacySingletons(lease, DB, Date.now() + 10_000)).toBe(0);
+    } finally {
+      await lease.release();
+    }
+  });
+
+  it("defers shadow AI when the card-generation pipeline lease is active (read-only) and matches production crons", async () => {
+    expect([...SHADOW_CLUSTER_CRONS].sort()).toEqual([
+      "1-59/3 * * * *",
+      "2-59/3 * * * *",
+    ]);
+    const prodToml = readFileSync("wrangler.production.toml", "utf8");
+    expect(prodToml).toContain('"*/3 * * * *"');
+    expect(prodToml).toContain('"1-59/3 * * * *"');
+    expect(prodToml).toContain('"2-59/3 * * * *"');
+
+    const pipe = pipelineLease(DB, "pipe-active-test", "pipeline");
+    expect(await pipe.acquire()).toBe(true);
+    let aiCalls = 0;
+    const mockAI = {
+      run: async () => {
+        aiCalls++;
+        return { data: [] };
+      },
+    } as unknown as Ai;
+    try {
+      expect(await isPipelineLeaseActive(DB)).toBe(true);
+      const res = await shadowCluster({ DB, AI: mockAI });
+      expect(res.skipped).toBe("pipeline_active");
+      expect(aiCalls).toBe(0);
+      // Pipeline lease must still be held by the exact same owner (read-only check).
+      const row = await DB.prepare(
+        "SELECT owner_id FROM pipeline_leases WHERE name='pipeline'",
+      ).first<{ owner_id: string }>();
+      expect(row?.owner_id).toBe("pipe-active-test");
+    } finally {
+      await pipe.release();
+    }
+    expect(await isPipelineLeaseActive(DB)).toBe(false);
+  });
+
+  it("ignores obsolete or unknown cron triggers instead of calling refresh()", async () => {
+    expect([...CARD_REFRESH_CRONS]).toEqual(["*/3 * * * *"]);
+    expect([...SHADOW_CLUSTER_CRONS].sort()).toEqual([
+      "1-59/3 * * * *",
+      "2-59/3 * * * *",
+    ]);
+
+    let dbTouched = false;
+    const guardDB = {
+      prepare: () => {
+        dbTouched = true;
+        throw new Error("DB should not be touched for unknown cron");
+      },
+    } as unknown as D1Database;
+    let aiTouched = false;
+    const guardAI = {
+      run: async () => {
+        aiTouched = true;
+        throw new Error("AI should not be touched for unknown cron");
+      },
+    } as unknown as Ai;
+
+    // Obsolete shadow cron from before migration must be a no-op during cron propagation.
+    await worker.scheduled(
+      { cron: "1-59/6 * * * *" } as ScheduledController,
+      { DB: guardDB, AI: guardAI },
+    );
+    await worker.scheduled(
+      { cron: "0 * * * *" } as ScheduledController,
+      { DB: guardDB, AI: guardAI },
+    );
+    expect(dbTouched).toBe(false);
+    expect(aiTouched).toBe(false);
+  });
+
+  it("enforces a durable rolling 60-second AI budget of 10 requests across invocations", async () => {
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+    const nowWall = Date.now();
+    // Seed 9 recent requests within the rolling 60-second window (plus 1 expired row).
+    const seedStmts: D1PreparedStatement[] = [];
+    for (let i = 0; i < 9; i++) {
+      seedStmts.push(
+        DB.prepare(
+          "INSERT INTO shadow_ai_requests(kind, created_at) VALUES(?, ?)",
+        ).bind(i % 2 === 0 ? "embed" : "judge", nowWall - 10_000 - i * 1_000),
+      );
+    }
+    seedStmts.push(
+      DB.prepare(
+        "INSERT INTO shadow_ai_requests(kind, created_at) VALUES('embed', ?)",
+      ).bind(nowWall - SHADOW_AI_RATE_LIMIT_WINDOW_MS - 5_000),
+    );
+    await DB.batch(seedStmts);
+
+    expect(MAX_SHADOW_AI_REQUESTS_PER_MINUTE).toBe(10);
+    expect(await countRecentShadowAiRequests(DB)).toBe(9);
+
+    const lease = pipelineLease(DB, "ai-budget-test", SHADOW_LEASE_NAME);
+    expect(await lease.acquire()).toBe(true);
+    try {
+      // 10th request in rolling 60s succeeds; 11th is durably rejected.
+      expect(await reserveShadowAiRequest(lease, "embed")).toBe(true);
+      expect(await reserveShadowAiRequest(lease, "judge")).toBe(false);
+      expect(await countRecentShadowAiRequests(DB)).toBe(10);
+    } finally {
+      await lease.release();
+    }
+
+    // Now test through shadowCluster(): with 10 requests already used in the rolling
+    // 60s window, shadowCluster() must make 0 AI calls while still assigning any
+    // cards that already have persisted vectors.
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM article_cards"),
+    ]);
+    const now = nowWall;
+    const baseVec = quantizeInt8(makeDeterministicVec(1));
+    const factBlob = packFactVectors([baseVec], EMBEDDING_DIM);
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('rl-vec','infobae','https://infobae.com/rlv','https://infobae.com/rlv','hrlv','Has vec','Summary',?,?)",
+      ).bind(now - 2_000, now - 2_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('rl-vec','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Noticia con vector",
+          facts: ["Hecho con vector"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('rl-vec',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now - 2_000),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('rl-new','infobae','https://infobae.com/rln','https://infobae.com/rln','hrln','Needs embed','Summary',?,?)",
+      ).bind(now - 1_000, now - 1_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('rl-new','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Noticia sin vector",
+          facts: ["Hecho nuevo"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+    ]);
+
+    let aiCalls = 0;
+    const mockAI = {
+      run: async () => {
+        aiCalls++;
+        return { data: [] };
+      },
+    } as unknown as Ai;
+
+    const res = await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
+    );
+    expect(aiCalls).toBe(0);
+    expect(res.embedded).toBe(0);
+    expect(res.assigned).toBe(1);
+    const assignedRow = await DB.prepare(
+      "SELECT article_id FROM shadow_cluster_members WHERE article_id='rl-vec'",
+    ).first();
+    expect(assignedRow).not.toBeNull();
+    const unembeddedRow = await DB.prepare(
+      "SELECT article_id FROM shadow_cluster_members WHERE article_id='rl-new'",
+    ).first();
+    expect(unembeddedRow).toBeNull();
+
+    // Clean up so subsequent tests aren't affected.
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+  });
+
+  it("interleaves embedding and assignment so chunk 1 is assigned before chunk 2 is embedded", async () => {
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM article_cards"),
+    ]);
+    const now = Date.now();
+
+    // Insert 25 cards with 1 fact each (4 texts/card = 100 texts total -> 2 chunks of <= 80 texts).
+    const stmts: D1PreparedStatement[] = [];
+    for (let i = 0; i < 25; i++) {
+      const id = `il-${String(i).padStart(2, "0")}`;
+      stmts.push(
+        DB.prepare(
+          "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES(?,'infobae',?,?,?,?,'Summary',?,?)",
+        ).bind(
+          id,
+          `https://infobae.com/${id}`,
+          `https://infobae.com/${id}`,
+          `h_${id}`,
+          `Title ${i}`,
+          now - 100_000 + i * 1_000,
+          now - 100_000 + i * 1_000,
+        ),
+        DB.prepare(
+          "INSERT INTO article_cards(article_id,version,status,card) VALUES(?,'v4','ready',?)",
+        ).bind(
+          id,
+          JSON.stringify({
+            content_type: "news",
+            neutral_headline: `Interleaved ${i}`,
+            facts: [`Unique fact ${i}`],
+            entities: [`Entity${i}`],
+            category: "Economía",
+            scope: "argentina",
+            canonical_event_date: null,
+            date_precision: "unknown",
+          }),
+        ),
+      );
+    }
+    await DB.batch(stmts);
+
+    let embedCalls = 0;
+    let assignedBeforeSecondEmbed = -1;
+    const mockAI = {
+      run: async (_model: string, input: { text: string[] }) => {
+        embedCalls++;
+        if (embedCalls === 2) {
+          const row = await DB.prepare(
+            "SELECT COUNT(*) AS count FROM shadow_cluster_members WHERE article_id LIKE 'il-%'",
+          ).first<{ count: number }>();
+          assignedBeforeSecondEmbed = row?.count ?? 0;
+        }
+        return {
+          data: input.text.map((_, idx) => {
+            const v = new Array<number>(EMBEDDING_DIM).fill(0);
+            v[(embedCalls * 100 + idx) % EMBEDDING_DIM] = 1;
+            return v;
+          }),
+        };
+      },
+    } as unknown as Ai;
+
+    const res = await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
+    );
+    expect(embedCalls).toBe(2);
+    expect(res.embedded).toBe(25);
+    expect(res.assigned).toBe(25);
+    // Chunk 1 (20 cards = 80 texts) MUST already be committed in shadow_cluster_members
+    // before the second embedding call starts.
+    expect(assignedBeforeSecondEmbed).toBe(20);
+  });
+
+  it("skips redundant member UPDATE statements when joining an existing cluster", async () => {
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM article_cards"),
+    ]);
+    const now = Date.now();
+    const baseVec = quantizeInt8(makeDeterministicVec(2));
+    const factBlob = packFactVectors([baseVec], EMBEDDING_DIM);
+
+    // Seed an existing 2-member cluster with accurate metadata already persisted.
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('rw-1','infobae','https://infobae.com/rw1','https://infobae.com/rw1','hrw1','Evento económico','Resumen 1',?,?)",
+      ).bind(now - 30_000, now - 30_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('rw-1','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Evento económico",
+          facts: ["F1"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('rw-1',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now - 30_000),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('rw-2','clarin','https://clarin.com/rw2','https://clarin.com/rw2','hrw2','Evento económico','Resumen 2',?,?)",
+      ).bind(now - 20_000, now - 20_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('rw-2','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Evento económico",
+          facts: ["F1"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('rw-2',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now - 20_000),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc2_rw','active',NULL,'rw-1',?,?,?,2,2,1.0,?,?)",
+      ).bind(now - 30_000, now - 20_000, now - 30_000, now - 20_000, now - 20_000),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('rw-1','sc2_rw','singleton',NULL,0,'[\"F1\"]',1,?)",
+      ).bind(now - 30_000),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('rw-2','sc2_rw','event',0.99,1,'[]',0,?)",
+      ).bind(now - 20_000),
+      // New 3rd member that joins sc2_rw without changing rw-1 or rw-2 metadata.
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('rw-3','infobae','https://infobae.com/rw3','https://infobae.com/rw3','hrw3','Evento económico','Resumen 3',?,?)",
+      ).bind(now - 10_000, now - 10_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('rw-3','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Evento económico",
+          facts: ["F1"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('rw-3',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, baseVec, baseVec, baseVec, factBlob, now - 10_000),
+    ]);
+
+    const memberUpdateSql: string[] = [];
+    const spyingDB = {
+      prepare(sql: string) {
+        if (/UPDATE\s+shadow_cluster_members/i.test(sql)) {
+          memberUpdateSql.push(sql);
+        }
+        return DB.prepare(sql);
+      },
+      batch: (stmts: D1PreparedStatement[]) => DB.batch(stmts),
+      exec: (sql: string) => DB.exec(sql),
+      dump: () => DB.dump(),
+    } as unknown as D1Database;
+
+    const mockAI = {
+      run: async () => ({ data: [] }),
+    } as unknown as Ai;
+
+    const res = await shadowCluster(
+      { DB: spyingDB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
+    );
+    expect(res.assigned).toBe(1);
+    expect(res.merged_event).toBe(1);
+    expect(memberUpdateSql.length).toBe(0);
+  });
+
+  it("keeps reset cards with persisted vectors retry-eligible after exhausted assignment retries", async () => {
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM article_cards"),
+    ]);
+
+    const now = Date.now();
+    const pub = now - 2 * 3_600_000;
+    const vec = quantizeInt8(makeDeterministicVec(4242));
+    const factBlob = packFactVectors([vec], EMBEDDING_DIM);
+
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('rst-retry','clarin','https://clarin.com/rst','https://clarin.com/rst','hrst','Reset retry card','Summary',?,?)",
+      ).bind(pub, pub),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('rst-retry','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Noticia reseteada con reintentos",
+          facts: ["Hecho reseteado"],
+          entities: ["Argentina"],
+          category: "Política",
+          scope: "argentina",
+          canonical_event_date: formatPublishedDay(now),
+          date_precision: "day",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('rst-retry',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, vec, vec, vec, factBlob, pub),
+      DB.prepare(
+        "INSERT INTO shadow_clusters VALUES('sc_rst_retry','active',NULL,'rst-retry',?,?,?,1,1,0,?,?)",
+      ).bind(pub, pub, pub, pub, pub),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_members VALUES('rst-retry','sc_rst_retry','singleton',NULL,0,'[]',0,?)",
+      ).bind(pub),
+      DB.prepare(
+        "INSERT INTO shadow_cluster_state VALUES('rst-retry','assigned',0,0,NULL,?)",
+      ).bind(pub),
+    ]);
+
+    const lease = pipelineLease(DB, "rst-cleanup", SHADOW_LEASE_NAME);
+    expect(await lease.acquire()).toBe(true);
+    try {
+      expect(await cleanupLegacySingletons(lease, DB, Date.now() + 10_000)).toBe(1);
+    } finally {
+      await lease.release();
+    }
+
+    // Simulate 3 prior failed assignment attempts with next_retry_at now due.
+    await DB.prepare(
+      "INSERT INTO shadow_cluster_state(article_id,status,attempts,next_retry_at,last_error,updated_at) VALUES('rst-retry','failed',3,?,'simulated failure',?)",
+    )
+      .bind(now - 1_000, now - 60_000)
+      .run();
+
+    let aiCalls = 0;
+    const mockAI = {
+      run: async () => {
+        aiCalls++;
+        return { data: [] };
+      },
+    } as unknown as Ai;
+
+    // First verify that when a 4th assignment write fails, the card stays failed with
+    // capped backoff (900_000ms) instead of becoming permanently unrecoverable.
+    let failBatch = true;
+    const failAssignDB = new Proxy(DB, {
+      get(target, prop) {
+        if (prop === "batch") {
+          return async (stmts: D1PreparedStatement[]) => {
+            if (failBatch && stmts.length >= 2) {
+              failBatch = false;
+              throw new Error("Simulated transient assignment failure");
+            }
+            return target.batch(stmts);
+          };
+        }
+        const value = target[prop as keyof D1Database];
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+
+    const failRes = await shadowCluster(
+      { DB: failAssignDB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
+    );
+    expect(failRes.failed).toBe(1);
+    expect(failRes.assigned).toBe(0);
+    expect(aiCalls).toBe(0);
+
+    const afterFail = await DB.prepare(
+      "SELECT status, attempts, next_retry_at FROM shadow_cluster_state WHERE article_id='rst-retry'",
+    ).first<{ status: string; attempts: number; next_retry_at: number }>();
+    expect(afterFail).toMatchObject({
+      status: "failed",
+      attempts: 4,
+      next_retry_at: now + 900_000,
+    });
+
+    // Once backoff elapses, the card is retried and assigned using its persisted vectors.
+    const retryRes = await shadowCluster(
+      { DB, AI: mockAI },
+      {
+        nowMs: now + 900_000,
+        runConsolidation: false,
+        runRetention: false,
+        runLegacyCleanup: false,
+      },
+    );
+    expect(retryRes.assigned).toBe(1);
+    expect(aiCalls).toBe(0);
+
+    const mem = await DB.prepare(
+      "SELECT cluster_id, assigned_by FROM shadow_cluster_members WHERE article_id='rst-retry'",
+    ).first<{ cluster_id: string; assigned_by: string }>();
+    expect(mem?.cluster_id.startsWith(SHADOW_CLUSTER_ID_PREFIX)).toBe(true);
+    expect(mem?.assigned_by).toBe("singleton");
+  });
+
+  it("stops at the first unembedded card when AI budget is exhausted to preserve publication order", async () => {
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM article_cards"),
+    ]);
+
+    const now = Date.now();
+    // Exhaust the rolling 60s AI budget.
+    const budgetStmts: D1PreparedStatement[] = [];
+    for (let i = 0; i < MAX_SHADOW_AI_REQUESTS_PER_MINUTE; i++) {
+      budgetStmts.push(
+        DB.prepare(
+          "INSERT INTO shadow_ai_requests(kind, created_at) VALUES('embed', ?)",
+        ).bind(now - 5_000 - i * 100),
+      );
+    }
+    await DB.batch(budgetStmts);
+
+    const vec = quantizeInt8(makeDeterministicVec(5151));
+    const factBlob = packFactVectors([vec], EMBEDDING_DIM);
+
+    // Earlier card has NO vectors; later card ALREADY has persisted vectors.
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('ord-b-early','clarin','https://clarin.com/obe','https://clarin.com/obe','hobe','Early unembedded','Res',?,?)",
+      ).bind(now - 10_000, now - 10_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('ord-b-early','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Temprana sin vector",
+          facts: ["Hecho temprano"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('ord-b-late','infobae','https://infobae.com/obl','https://infobae.com/obl','hobl','Late with vector','Res',?,?)",
+      ).bind(now - 5_000, now - 5_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('ord-b-late','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Tardia con vector",
+          facts: ["Hecho tardio"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('ord-b-late',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, vec, vec, vec, factBlob, now - 5_000),
+    ]);
+
+    let aiCalls = 0;
+    const mockAI = {
+      run: async () => {
+        aiCalls++;
+        return { data: [] };
+      },
+    } as unknown as Ai;
+
+    const res = await shadowCluster(
+      { DB, AI: mockAI },
+      { nowMs: now, runConsolidation: false, runRetention: false, runLegacyCleanup: false },
+    );
+
+    expect(aiCalls).toBe(0);
+    expect(res.embedded).toBe(0);
+    expect(res.assigned).toBe(0);
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_cluster_members WHERE article_id='ord-b-early'").first(),
+    ).toBeNull();
+    expect(
+      await DB.prepare("SELECT 1 FROM shadow_cluster_members WHERE article_id='ord-b-late'").first(),
+    ).toBeNull();
+
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+  });
+
+  it("skips starting embeddings when insufficient deadline remains and defers deadline interruptions without consuming retries", async () => {
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM article_cards"),
+      DB.prepare("DELETE FROM articles WHERE id LIKE 'dl-%'"),
+    ]);
+
+    const baseNow = Date.now();
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('dl-card-1','clarin','https://clarin.com/dl1','https://clarin.com/dl1','hdl1','Deadline test card','Resumen',?,?)",
+      ).bind(baseNow - 10_000, baseNow - 10_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('dl-card-1','v4','ready',?)",
+      ).bind(
+        JSON.stringify({
+          content_type: "news",
+          neutral_headline: "Prueba de vencimiento de deadline",
+          facts: ["Un hecho de prueba"],
+          entities: ["Argentina"],
+          category: "Economía",
+          scope: "argentina",
+          canonical_event_date: null,
+          date_precision: "unknown",
+        }),
+      ),
+    ]);
+
+    // Part A: With less than EMBED_MIN_REMAINING_MS left before embedding starts, do not call AI.
+    let aiCalls = 0;
+    let fakeNow = baseNow;
+    const origDateNow = Date.now;
+    const nowSpy = vi.spyOn(Date, "now").mockImplementation(() => fakeNow);
+    try {
+      const gatedAI = {
+        run: async () => {
+          aiCalls++;
+          return { data: [] };
+        },
+      } as unknown as Ai;
+
+      // Advance clock right after loading pending cards (before the embed gate is evaluated).
+      const wrappedDB = new Proxy(DB, {
+        get(target, prop) {
+          if (prop === "prepare") {
+            return (sql: string) => {
+              if (sql.includes("FROM article_cards c")) {
+                fakeNow = baseNow + RUN_DEADLINE_MS - (EMBED_MIN_REMAINING_MS - 1_000);
+              }
+              return target.prepare(sql);
+            };
+          }
+          return Reflect.get(target, prop, target);
+        },
+      });
+
+      const gateRes = await shadowCluster(
+        { DB: wrappedDB, AI: gatedAI },
+        {
+          nowMs: baseNow,
+          runConsolidation: false,
+          runRetention: false,
+          runLegacyCleanup: false,
+        },
+      );
+      expect(aiCalls).toBe(0);
+      expect(gateRes.embedded).toBe(0);
+      expect(gateRes.failed).toBe(0);
+      expect(
+        await DB.prepare(
+          "SELECT attempts, status FROM shadow_cluster_state WHERE article_id='dl-card-1'",
+        ).first(),
+      ).toBeNull();
+    } finally {
+      nowSpy.mockRestore();
+    }
+
+    // Part B: If the overall run deadline expires while embedding is in flight, defer without recording failure.
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+    const { TimeBudgetExhausted } = await import("../src/pipeline/deadline");
+    let deadlineAiCalls = 0;
+    const deadlineAI = {
+      run: async () => {
+        deadlineAiCalls++;
+        throw new TimeBudgetExhausted();
+      },
+    } as unknown as Ai;
+
+    const dlRes = await shadowCluster(
+      { DB, AI: deadlineAI },
+      {
+        nowMs: origDateNow(),
+        runConsolidation: false,
+        runRetention: false,
+        runLegacyCleanup: false,
+      },
+    );
+    expect(deadlineAiCalls).toBe(1);
+    expect(dlRes.embedded).toBe(0);
+    expect(dlRes.failed).toBe(0);
+    expect(
+      await DB.prepare(
+        "SELECT attempts, status FROM shadow_cluster_state WHERE article_id='dl-card-1'",
+      ).first(),
+    ).toBeNull();
+
+    // Part C: Real provider errors still record failures and consume retry attempts.
+    await DB.prepare("DELETE FROM shadow_ai_requests").run();
+    const failingAI = {
+      run: async () => {
+        throw new Error("bge-m3 upstream 500");
+      },
+    } as unknown as Ai;
+
+    const failRes = await shadowCluster(
+      { DB, AI: failingAI },
+      {
+        nowMs: origDateNow(),
+        runConsolidation: false,
+        runRetention: false,
+        runLegacyCleanup: false,
+      },
+    );
+    expect(failRes.embedded).toBe(0);
+    expect(failRes.failed).toBe(1);
+    const failedState = await DB.prepare(
+      "SELECT attempts, status, last_error FROM shadow_cluster_state WHERE article_id='dl-card-1'",
+    ).first<{ attempts: number; status: string; last_error: string }>();
+    expect(failedState?.status).toBe("failed");
+    expect(failedState?.attempts).toBe(1);
+    expect(failedState?.last_error).toContain("bge-m3 upstream 500");
+  });
+
+  it("defers assignment until all legacy sc_ singletons are cleaned when more than MAX_LEGACY_CLEANUP remain", async () => {
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM article_cards"),
+      DB.prepare("DELETE FROM articles WHERE id LIKE 'leg201-%'"),
+    ]);
+
+    const now = Date.now();
+    const total = MAX_LEGACY_CLEANUP + 1;
+    const vec = quantizeInt8(makeDeterministicVec(9191));
+    const factBlob = packFactVectors([vec], EMBEDDING_DIM);
+
+    // Insert all rows in one batch using recursive CTEs to avoid serializing
+    // 1,200+ individual statements and 200+ copies of the vector blobs over D1 RPC.
+    const seqCte = `WITH RECURSIVE seq(n) AS (SELECT 0 UNION ALL SELECT n + 1 FROM seq WHERE n < ?)`;
+    const lastIdx = total - 1;
+    await DB.batch([
+      DB.prepare(
+        `${seqCte}
+         INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at)
+         SELECT 'leg201-' || n, 'clarin',
+                'https://clarin.com/leg201-' || n, 'https://clarin.com/leg201-' || n,
+                'hleg201-' || n, 'Legacy', 'Desc',
+                ? - (? - n) * 1000, ? - (? - n) * 1000
+         FROM seq`,
+      ).bind(lastIdx, now, total, now, total),
+      DB.prepare(
+        `${seqCte}
+         INSERT INTO article_cards(article_id,version,status,card)
+         SELECT 'leg201-' || n, 'v4', 'ready',
+                json_object(
+                  'content_type', 'news',
+                  'neutral_headline', 'Evento legacy ' || n,
+                  'facts', json_array('Hecho legacy ' || n),
+                  'entities', json_array('Argentina'),
+                  'category', 'Economía',
+                  'scope', 'argentina',
+                  'canonical_event_date', NULL,
+                  'date_precision', 'unknown'
+                )
+         FROM seq`,
+      ).bind(lastIdx),
+      DB.prepare(
+        `${seqCte}
+         INSERT INTO shadow_card_vectors
+         SELECT 'leg201-' || n, ?, ?, ?, ?, ?, 1, ? - (? - n) * 1000
+         FROM seq`,
+      ).bind(lastIdx, EMBEDDING_MODEL, vec, vec, vec, factBlob, now, total),
+      DB.prepare(
+        `${seqCte}
+         INSERT INTO shadow_clusters(id,status,merged_into,lead_article_id,first_published_at,last_published_at,last_new_fact_at,card_count,independent_outlet_count,rank_score,created_at,updated_at)
+         SELECT 'sc_leg201-' || n, 'active', NULL, 'leg201-' || n,
+                ? - (? - n) * 1000, ? - (? - n) * 1000, ? - (? - n) * 1000,
+                1, 1, 1.0, ? - (? - n) * 1000, ? - (? - n) * 1000
+         FROM seq`,
+      ).bind(lastIdx, now, total, now, total, now, total, now, total, now, total),
+      DB.prepare(
+        `${seqCte}
+         INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,assign_score,is_syndicated_copy,new_facts_json,new_fact_count,assigned_at)
+         SELECT 'leg201-' || n, 'sc_leg201-' || n, 'singleton', NULL, 0, '[]', 1,
+                ? - (? - n) * 1000
+         FROM seq`,
+      ).bind(lastIdx, now, total),
+      DB.prepare(
+        `${seqCte}
+         INSERT INTO shadow_cluster_state(article_id,status,attempts,next_retry_at,last_error,updated_at)
+         SELECT 'leg201-' || n, 'assigned', 0, 0, NULL, ? - (? - n) * 1000
+         FROM seq`,
+      ).bind(lastIdx, now, total),
+    ]);
+
+    const noopAI = {
+      run: async () => {
+        throw new Error("unexpected AI call");
+      },
+    } as unknown as Ai;
+
+    // Run 1: cleans MAX_LEGACY_CLEANUP (200) and returns BEFORE assignment because 1 legacy singleton remains.
+    const res1 = await shadowCluster(
+      { DB, AI: noopAI },
+      { nowMs: now, runConsolidation: false, runRetention: false },
+    );
+    expect(res1.legacy_cleaned).toBe(MAX_LEGACY_CLEANUP);
+    expect(res1.attempted).toBe(0);
+    expect(res1.assigned).toBe(0);
+    const remainingAfter1 = await DB.prepare(
+      "SELECT COUNT(*) AS n FROM shadow_clusters WHERE id LIKE 'sc\\_%' ESCAPE '\\'",
+    ).first<{ n: number }>();
+    expect(remainingAfter1?.n).toBe(1);
+    const sc2After1 = await DB.prepare(
+      "SELECT COUNT(*) AS n FROM shadow_clusters WHERE id LIKE 'sc2\\_%' ESCAPE '\\'",
+    ).first<{ n: number }>();
+    expect(sc2After1?.n).toBe(0);
+
+    // Run 2: cleans the final legacy singleton and proceeds to assign.
+    const res2 = await shadowCluster(
+      { DB, AI: noopAI },
+      { nowMs: now, runConsolidation: false, runRetention: false },
+    );
+    expect(res2.legacy_cleaned).toBe(1);
+    expect(res2.assigned).toBeGreaterThan(0);
+    const remainingAfter2 = await DB.prepare(
+      "SELECT COUNT(*) AS n FROM shadow_clusters WHERE id LIKE 'sc\\_%' ESCAPE '\\'",
+    ).first<{ n: number }>();
+    expect(remainingAfter2?.n).toBe(0);
+  });
+
+  it("rechecks EMBED_MIN_REMAINING_MS after reservation and preserves publication order", async () => {
+    await DB.batch([
+      DB.prepare("DELETE FROM shadow_cluster_members"),
+      DB.prepare("DELETE FROM shadow_clusters"),
+      DB.prepare("DELETE FROM shadow_cluster_state"),
+      DB.prepare("DELETE FROM shadow_card_vectors"),
+      DB.prepare("DELETE FROM shadow_ai_requests"),
+      DB.prepare("DELETE FROM article_cards"),
+      DB.prepare("DELETE FROM articles WHERE id LIKE 'dl-res-%'"),
+    ]);
+
+    const baseNow = Date.now();
+    const vec = quantizeInt8(makeDeterministicVec(4242));
+    const factBlob = packFactVectors([vec], EMBEDDING_DIM);
+    const cardJson = (headline: string) =>
+      JSON.stringify({
+        content_type: "news",
+        neutral_headline: headline,
+        facts: ["Un hecho de prueba"],
+        entities: ["Argentina"],
+        category: "Economía",
+        scope: "argentina",
+        canonical_event_date: null,
+        date_precision: "unknown",
+      });
+
+    // Card 1 is older and missing vectors; Card 2 is newer and already has vectors.
+    await DB.batch([
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('dl-res-1','clarin','https://clarin.com/dl-res-1','https://clarin.com/dl-res-1','hdl-res-1','Old','Desc',?,?)",
+      ).bind(baseNow - 60_000, baseNow - 60_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('dl-res-1','v4','ready',?)",
+      ).bind(cardJson("Primera tarjeta sin vector")),
+      DB.prepare(
+        "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at) VALUES('dl-res-2','clarin','https://clarin.com/dl-res-2','https://clarin.com/dl-res-2','hdl-res-2','New','Desc',?,?)",
+      ).bind(baseNow - 30_000, baseNow - 30_000),
+      DB.prepare(
+        "INSERT INTO article_cards(article_id,version,status,card) VALUES('dl-res-2','v4','ready',?)",
+      ).bind(cardJson("Segunda tarjeta con vector")),
+      DB.prepare(
+        "INSERT INTO shadow_card_vectors VALUES('dl-res-2',?,?,?,?,?,1,?)",
+      ).bind(EMBEDDING_MODEL, vec, vec, vec, factBlob, baseNow - 30_000),
+    ]);
+
+    let aiCalls = 0;
+    let fakeNow = baseNow;
+    const nowSpy = vi.spyOn(Date, "now").mockImplementation(() => fakeNow);
+    try {
+      const guardedAI = {
+        run: async () => {
+          aiCalls++;
+          return { data: [] };
+        },
+      } as unknown as Ai;
+
+      // Advance clock during the async reservation write so only 5.1s remain before embedTexts().
+      const reservationStmts = new WeakSet<object>();
+      const trackingDB = new Proxy(DB, {
+        get(target, prop) {
+          if (prop === "prepare") {
+            return (sql: string) => {
+              const stmt = target.prepare(sql);
+              if (sql.includes("shadow_ai_requests")) {
+                return new Proxy(stmt, {
+                  get(stmtTarget, stmtProp) {
+                    if (stmtProp === "bind") {
+                      return (...args: unknown[]) => {
+                        const bound = stmtTarget.bind(...args);
+                        reservationStmts.add(bound);
+                        return bound;
+                      };
+                    }
+                    return Reflect.get(stmtTarget, stmtProp, stmtTarget);
+                  },
+                });
+              }
+              return stmt;
+            };
+          }
+          if (prop === "batch") {
+            return async (stmts: D1PreparedStatement[]) => {
+              const res = await target.batch(stmts);
+              if (stmts.some((s) => reservationStmts.has(s))) {
+                fakeNow = baseNow + RUN_DEADLINE_MS - 5_100;
+              }
+              return res;
+            };
+          }
+          return Reflect.get(target, prop, target);
+        },
+      });
+
+      const res = await shadowCluster(
+        { DB: trackingDB, AI: guardedAI },
+        {
+          nowMs: baseNow,
+          runConsolidation: false,
+          runRetention: false,
+          runLegacyCleanup: false,
+        },
+      );
+      expect(aiCalls).toBe(0);
+      expect(res.embedded).toBe(0);
+      expect(res.assigned).toBe(0);
+      expect(res.failed).toBe(0);
+
+      // No retry attempts consumed on card 1.
+      expect(
+        await DB.prepare(
+          "SELECT attempts, status FROM shadow_cluster_state WHERE article_id='dl-res-1'",
+        ).first(),
+      ).toBeNull();
+      // Card 2 (with vectors) was NOT assigned out of publication order.
+      expect(
+        await DB.prepare(
+          "SELECT cluster_id FROM shadow_cluster_members WHERE article_id='dl-res-2'",
+        ).first(),
+      ).toBeNull();
+    } finally {
+      nowSpy.mockRestore();
+    }
   });
 });

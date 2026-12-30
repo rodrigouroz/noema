@@ -287,6 +287,13 @@ async function handle(request: Request, env: Env, production: boolean) {
   return new Response(null, { status: 404 });
 }
 
+export const CARD_REFRESH_CRONS = new Set(["*/3 * * * *"]);
+
+export const SHADOW_CLUSTER_CRONS = new Set([
+  "1-59/3 * * * *",
+  "2-59/3 * * * *",
+]);
+
 export default {
   async fetch(request: Request, env: Env) {
     const production = isProductionHost(request);
@@ -294,7 +301,7 @@ export default {
     return production ? response : withNoindex(response);
   },
   async scheduled(event: ScheduledController, env: Env) {
-    if (event.cron === "1-59/6 * * * *") {
+    if (SHADOW_CLUSTER_CRONS.has(event.cron)) {
       try {
         await shadowCluster(env);
       } catch (error) {
@@ -304,6 +311,10 @@ export default {
       }
       return;
     }
-    await refresh(env);
+    if (CARD_REFRESH_CRONS.has(event.cron)) {
+      await refresh(env);
+      return;
+    }
+    console.warn("Ignoring unknown cron trigger", { cron: event.cron });
   },
 };
