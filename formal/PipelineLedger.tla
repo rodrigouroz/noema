@@ -42,9 +42,20 @@ VARIABLES
   flippedLog,
   flippedBuilt,
   flippedChecked,
-  flippedWatermark
+  flippedWatermark,
+  embedStatus,
+  embedOwner,
+  embedToken,
+  embedAttempts,
+  assignStatus,
+  assignOwner,
+  assignToken,
+  assignCount,
+  clusterAssigned,
+  storyJobStatus,
+  chainNextToken
 
-vars == <<
+baseVars == <<
   now, liveReqs, bgReqs, migPhase, legacyClaimAfterCutover,
   nextToken, jobStatus, jobToken, jobLeaseUntil, jobAttempts, jobNextRetry,
   worker, zombieWrite,
@@ -53,7 +64,26 @@ vars == <<
   flippedLog, flippedBuilt, flippedChecked, flippedWatermark
 >>
 
+chainVars == <<
+  embedStatus, embedOwner, embedToken, embedAttempts,
+  assignStatus, assignOwner, assignToken, assignCount,
+  clusterAssigned, storyJobStatus, chainNextToken
+>>
+
+vars == <<
+  now, liveReqs, bgReqs, migPhase, legacyClaimAfterCutover,
+  nextToken, jobStatus, jobToken, jobLeaseUntil, jobAttempts, jobNextRetry,
+  worker, zombieWrite,
+  clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
+  nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
+  flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+  embedStatus, embedOwner, embedToken, embedAttempts,
+  assignStatus, assignOwner, assignToken, assignCount,
+  clusterAssigned, storyJobStatus, chainNextToken
+>>
+
 Items == {1, 2}
+Cards == {1, 2}
 IdleWorker == [kind |-> "none", token |-> 0, phase |-> "idle", readVer |-> 0, readMembers |-> {}]
 
 Recent(log) == Cardinality({i \in 1..Len(log) : log[i] + Window > now})
@@ -75,7 +105,7 @@ PreStateClaimHeld(w) ==
   /\ jobToken = worker[w].token
   /\ now < jobLeaseUntil
 
-Init ==
+BaseInit ==
   /\ now = 0
   /\ liveReqs = <<>>
   /\ bgReqs = <<>>
@@ -105,6 +135,23 @@ Init ==
   /\ flippedChecked = 0
   /\ flippedWatermark = 0
 
+ChainDefaultInit ==
+  /\ embedStatus = [c \in Cards |-> "pending"]
+  /\ embedOwner = [c \in Cards |-> 0]
+  /\ embedToken = [c \in Cards |-> 0]
+  /\ embedAttempts = [c \in Cards |-> 0]
+  /\ assignStatus = [c \in Cards |-> "absent"]
+  /\ assignOwner = [c \in Cards |-> 0]
+  /\ assignToken = [c \in Cards |-> 0]
+  /\ assignCount = [c \in Cards |-> 0]
+  /\ clusterAssigned = [c \in Cards |-> FALSE]
+  /\ storyJobStatus = [c \in Cards |-> "absent"]
+  /\ chainNextToken = 0
+
+Init ==
+  /\ BaseInit
+  /\ ChainDefaultInit
+
 \* 1. Rolling-window AI rate limit with discrete timestamps.
 ReserveLive ==
   /\ Recent(liveReqs) + Recent(bgReqs) < TotalCap
@@ -115,7 +162,8 @@ ReserveLive ==
        worker, zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
        nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 ReserveBg ==
@@ -128,7 +176,8 @@ ReserveBg ==
        worker, zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
        nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 \* 2. Migration cutover: non-inert transition disabling new legacy claims while
@@ -142,7 +191,8 @@ Cutover ==
        worker, zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
        nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 \* 3. Multi-worker ledger claims, expiry/reclamation, defer, and retry/DLQ.
@@ -168,7 +218,8 @@ ClaimJob(w, kind) ==
        now, liveReqs, bgReqs, migPhase, jobAttempts, jobNextRetry, zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
        nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 \* 4. Non-atomic 2-phase story materialization (Phase A: read, Phase B: fenced write).
@@ -184,7 +235,8 @@ StoryRead(w) ==
        zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
        nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 EnqueueDirty ==
@@ -196,7 +248,8 @@ EnqueueDirty ==
        nextToken, jobToken, jobLeaseUntil, jobAttempts, jobNextRetry, worker, zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
        nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 MutateCluster ==
@@ -215,7 +268,8 @@ MutateCluster ==
        nextToken, worker, zombieWrite,
        storyStatus, storyVer, storyMembers,
        nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 StoryCommit(w) ==
@@ -246,7 +300,8 @@ StoryCommit(w) ==
        nextToken, jobAttempts, jobNextRetry,
        clusterVer, members,
        nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 DeferJob(w) ==
@@ -264,7 +319,8 @@ DeferJob(w) ==
        nextToken, jobAttempts, zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
        nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 FailJob(w) ==
@@ -286,7 +342,8 @@ FailJob(w) ==
        nextToken, zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
        nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 \* 5. Namespace replay build/check/flip guard (blocks partial switch on late arrivals).
@@ -299,7 +356,8 @@ ArriveLog ==
        worker, zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
        nsStatus, nsBuilt, nsChecked, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 BuildNs ==
@@ -313,7 +371,8 @@ BuildNs ==
        worker, zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
        nsStatus, logCount, nsChecked,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 CheckNs ==
@@ -326,7 +385,8 @@ CheckNs ==
        worker, zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
        nsStatus, logCount, nsBuilt, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 FlipNs ==
@@ -344,7 +404,8 @@ FlipNs ==
        nextToken, jobStatus, jobToken, jobLeaseUntil, jobAttempts, jobNextRetry,
        worker, zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
-       logCount, nsBuilt, nsChecked, nsWatermark
+       logCount, nsBuilt, nsChecked, nsWatermark,
+       chainVars
      >>
 
 Tick ==
@@ -358,7 +419,8 @@ Tick ==
        worker, zombieWrite,
        clusterVer, members, storyDirty, storyStatus, storyVer, storyMembers,
        nsStatus, logCount, nsBuilt, nsChecked, nsWatermark,
-       flippedLog, flippedBuilt, flippedChecked, flippedWatermark
+       flippedLog, flippedBuilt, flippedChecked, flippedWatermark,
+       chainVars
      >>
 
 Next ==
@@ -380,6 +442,164 @@ Next ==
   \/ (now = Horizon /\ UNCHANGED vars)
 
 Spec == Init /\ [][Next]_vars
+
+\* 6. Stage-chain sub-spec: embed -> cluster_assign -> story_materialize
+\*    with strict sort_key ASC barrier (card 1 < card 2), single-writer
+\*    SHADOW_LEASE_NAME serialization, claim-token fencing, and no double
+\*    assignment across concurrent workers.
+StageChainInit ==
+  /\ BaseInit
+  /\ \/ ChainDefaultInit
+     \/ /\ embedStatus = [c \in Cards |-> IF c = 1 THEN "pending" ELSE "done"]
+        /\ embedOwner = [c \in Cards |-> 0]
+        /\ embedToken = [c \in Cards |-> 0]
+        /\ embedAttempts = [c \in Cards |-> 0]
+        /\ assignStatus = [c \in Cards |-> IF c = 1 THEN "absent" ELSE "pending"]
+        /\ assignOwner = [c \in Cards |-> 0]
+        /\ assignToken = [c \in Cards |-> 0]
+        /\ assignCount = [c \in Cards |-> 0]
+        /\ clusterAssigned = [c \in Cards |-> FALSE]
+        /\ storyJobStatus = [c \in Cards |-> "absent"]
+        /\ chainNextToken = 0
+
+ChainClaimEmbed(w, c) ==
+  /\ embedStatus[c] = "pending"
+  /\ \A c2 \in Cards : embedOwner[c2] # w
+  /\ chainNextToken < MaxTokens
+  /\ chainNextToken' = chainNextToken + 1
+  /\ embedStatus' = [embedStatus EXCEPT ![c] = "leased"]
+  /\ embedOwner' = [embedOwner EXCEPT ![c] = w]
+  /\ embedToken' = [embedToken EXCEPT ![c] = chainNextToken + 1]
+  /\ UNCHANGED <<
+       embedAttempts, assignStatus, assignOwner, assignToken, assignCount,
+       clusterAssigned, storyJobStatus, baseVars
+     >>
+
+ChainEmbedExpire(c) ==
+  /\ embedStatus[c] = "leased"
+  /\ embedStatus' = [embedStatus EXCEPT ![c] = "pending"]
+  /\ embedOwner' = [embedOwner EXCEPT ![c] = 0]
+  /\ embedToken' = [embedToken EXCEPT ![c] = 0]
+  /\ UNCHANGED <<
+       embedAttempts, assignStatus, assignOwner, assignToken, assignCount,
+       clusterAssigned, storyJobStatus, chainNextToken, baseVars
+     >>
+
+ChainEmbedDefer(w, c) ==
+  /\ embedStatus[c] = "leased"
+  /\ embedOwner[c] = w
+  /\ embedToken[c] > 0
+  /\ embedStatus' = [embedStatus EXCEPT ![c] = "pending"]
+  /\ embedOwner' = [embedOwner EXCEPT ![c] = 0]
+  /\ embedToken' = [embedToken EXCEPT ![c] = 0]
+  /\ UNCHANGED <<
+       embedAttempts, assignStatus, assignOwner, assignToken, assignCount,
+       clusterAssigned, storyJobStatus, chainNextToken, baseVars
+     >>
+
+ChainEmbedFail(w, c) ==
+  /\ embedStatus[c] = "leased"
+  /\ embedOwner[c] = w
+  /\ embedToken[c] > 0
+  /\ embedAttempts' = [embedAttempts EXCEPT ![c] = embedAttempts[c] + 1]
+  /\ embedStatus' = [embedStatus EXCEPT ![c] =
+       IF embedAttempts[c] + 1 >= MaxAttempts THEN "dlq" ELSE "pending"]
+  /\ embedOwner' = [embedOwner EXCEPT ![c] = 0]
+  /\ embedToken' = [embedToken EXCEPT ![c] = 0]
+  /\ UNCHANGED <<
+       assignStatus, assignOwner, assignToken, assignCount,
+       clusterAssigned, storyJobStatus, chainNextToken, baseVars
+     >>
+
+ChainEmbedComplete(w, c) ==
+  /\ embedStatus[c] = "leased"
+  /\ embedOwner[c] = w
+  /\ embedToken[c] > 0
+  /\ embedStatus' = [embedStatus EXCEPT ![c] = "done"]
+  /\ embedOwner' = [embedOwner EXCEPT ![c] = 0]
+  /\ embedToken' = [embedToken EXCEPT ![c] = 0]
+  /\ assignStatus' = [assignStatus EXCEPT ![c] =
+       IF assignStatus[c] = "absent" THEN "pending" ELSE assignStatus[c]]
+  /\ UNCHANGED <<
+       embedAttempts, assignOwner, assignToken, assignCount,
+       clusterAssigned, storyJobStatus, chainNextToken, baseVars
+     >>
+
+ChainClaimAssign(w, c) ==
+  /\ assignStatus[c] = "pending"
+  /\ \A c2 \in Cards : assignStatus[c2] # "leased"
+  /\ chainNextToken < MaxTokens
+  /\ chainNextToken' = chainNextToken + 1
+  /\ assignStatus' = [assignStatus EXCEPT ![c] = "leased"]
+  /\ assignOwner' = [assignOwner EXCEPT ![c] = w]
+  /\ assignToken' = [assignToken EXCEPT ![c] = chainNextToken + 1]
+  /\ UNCHANGED <<
+       embedStatus, embedOwner, embedToken, embedAttempts,
+       assignCount, clusterAssigned, storyJobStatus, baseVars
+     >>
+
+ChainAssignDefer(w, c) ==
+  /\ assignStatus[c] = "leased"
+  /\ assignOwner[c] = w
+  /\ assignToken[c] > 0
+  /\ assignStatus' = [assignStatus EXCEPT ![c] = "pending"]
+  /\ assignOwner' = [assignOwner EXCEPT ![c] = 0]
+  /\ assignToken' = [assignToken EXCEPT ![c] = 0]
+  /\ UNCHANGED <<
+       embedStatus, embedOwner, embedToken, embedAttempts,
+       assignCount, clusterAssigned, storyJobStatus, chainNextToken, baseVars
+     >>
+
+ChainAssignComplete(w, c) ==
+  /\ assignStatus[c] = "leased"
+  /\ assignOwner[c] = w
+  /\ assignToken[c] > 0
+  /\ ~clusterAssigned[c]
+  /\ \A earlier \in Cards :
+       earlier < c => (embedStatus[earlier] = "dlq" \/ clusterAssigned[earlier])
+  /\ assignStatus' = [assignStatus EXCEPT ![c] = "done"]
+  /\ assignOwner' = [assignOwner EXCEPT ![c] = 0]
+  /\ assignToken' = [assignToken EXCEPT ![c] = 0]
+  /\ assignCount' = [assignCount EXCEPT ![c] = assignCount[c] + 1]
+  /\ clusterAssigned' = [clusterAssigned EXCEPT ![c] = TRUE]
+  /\ storyJobStatus' = [storyJobStatus EXCEPT ![c] =
+       IF storyJobStatus[c] = "absent" THEN "pending" ELSE storyJobStatus[c]]
+  /\ UNCHANGED <<
+       embedStatus, embedOwner, embedToken, embedAttempts,
+       chainNextToken, baseVars
+     >>
+
+ChainStoryComplete(c) ==
+  /\ storyJobStatus[c] = "pending"
+  /\ clusterAssigned[c]
+  /\ storyJobStatus' = [storyJobStatus EXCEPT ![c] = "done"]
+  /\ UNCHANGED <<
+       embedStatus, embedOwner, embedToken, embedAttempts,
+       assignStatus, assignOwner, assignToken, assignCount,
+       clusterAssigned, chainNextToken, baseVars
+     >>
+
+ChainDone ==
+  /\ \/ (\A c \in Cards : embedStatus[c] = "dlq" \/ storyJobStatus[c] = "done")
+     \/ (/\ chainNextToken = MaxTokens
+         /\ \A c \in Cards : embedStatus[c] # "leased"
+         /\ \A c \in Cards : assignStatus[c] # "leased"
+         /\ \A c \in Cards : storyJobStatus[c] # "pending")
+  /\ UNCHANGED vars
+
+StageChainNext ==
+  \/ (\E w \in Workers, c \in Cards : ChainClaimEmbed(w, c))
+  \/ (\E c \in Cards : ChainEmbedExpire(c))
+  \/ (\E w \in Workers, c \in Cards : ChainEmbedDefer(w, c))
+  \/ (\E w \in Workers, c \in Cards : ChainEmbedFail(w, c))
+  \/ (\E w \in Workers, c \in Cards : ChainEmbedComplete(w, c))
+  \/ (\E w \in Workers, c \in Cards : ChainClaimAssign(w, c))
+  \/ (\E w \in Workers, c \in Cards : ChainAssignDefer(w, c))
+  \/ (\E w \in Workers, c \in Cards : ChainAssignComplete(w, c))
+  \/ (\E c \in Cards : ChainStoryComplete(c))
+  \/ ChainDone
+
+StageChainSpec == StageChainInit /\ [][StageChainNext]_vars
 
 TypeOK ==
   /\ now \in 0..Horizon
@@ -437,5 +657,45 @@ FlipGuardSound ==
 
 DeferDoesNotBumpAttempts ==
   [][(\E w \in Workers : DeferJob(w)) => jobAttempts' = jobAttempts]_vars
+
+StageChainTypeOK ==
+  /\ embedStatus \in [Cards -> {"pending", "leased", "done", "dlq"}]
+  /\ embedOwner \in [Cards -> {0} \cup Workers]
+  /\ embedToken \in [Cards -> 0..MaxTokens]
+  /\ embedAttempts \in [Cards -> 0..MaxAttempts]
+  /\ assignStatus \in [Cards -> {"absent", "pending", "leased", "done"}]
+  /\ assignOwner \in [Cards -> {0} \cup Workers]
+  /\ assignToken \in [Cards -> 0..MaxTokens]
+  /\ assignCount \in [Cards -> 0..2]
+  /\ clusterAssigned \in [Cards -> BOOLEAN]
+  /\ storyJobStatus \in [Cards -> {"absent", "pending", "done"}]
+  /\ chainNextToken \in 0..MaxTokens
+
+StageChainSound ==
+  /\ \A c \in Cards :
+       (assignStatus[c] \in {"pending", "leased", "done"}) => embedStatus[c] = "done"
+  /\ \A c \in Cards :
+       clusterAssigned[c] => assignStatus[c] = "done"
+  /\ \A c \in Cards :
+       (storyJobStatus[c] \in {"pending", "done"}) => clusterAssigned[c]
+
+StrictAssignOrder ==
+  clusterAssigned[2] => (embedStatus[1] = "dlq" \/ clusterAssigned[1])
+
+NoDoubleAssign ==
+  /\ \A c \in Cards : assignCount[c] <= 1
+  /\ \A c \in Cards : (assignCount[c] = 1) <=> clusterAssigned[c]
+
+SingleClusterWriter ==
+  Cardinality({c \in Cards : assignStatus[c] = "leased"}) <= 1
+
+ChainTokenExclusive ==
+  /\ \A c \in Cards :
+       (embedStatus[c] = "leased") => (embedOwner[c] \in Workers /\ embedToken[c] > 0)
+  /\ \A c \in Cards :
+       (assignStatus[c] = "leased") => (assignOwner[c] \in Workers /\ assignToken[c] > 0)
+
+EmbedDeferDoesNotBumpAttempts ==
+  [][(\E w \in Workers, c \in Cards : ChainEmbedDefer(w, c)) => embedAttempts' = embedAttempts]_chainVars
 
 =============================================================================

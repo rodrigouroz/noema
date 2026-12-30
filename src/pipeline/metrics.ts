@@ -1,4 +1,6 @@
 import { STORY_MATERIALIZE_STAGE } from "./story-writer";
+import { EMBED_STAGE } from "./stages/embed";
+import { CLUSTER_ASSIGN_STAGE } from "./stages/cluster";
 import {
   cardDue,
   retryParams,
@@ -104,8 +106,56 @@ function shadowMetrics(db: D1Database, now: number) {
     .first();
 }
 
+const TRACKED_STAGE_JOBS = [
+  EMBED_STAGE,
+  CLUSTER_ASSIGN_STAGE,
+  STORY_MATERIALIZE_STAGE,
+] as const;
+
+async function stageJobMetrics(db: D1Database, now: number) {
+  const { results } = await db
+    .prepare(
+      `
+      SELECT stage,
+        count(*) FILTER (WHERE status='pending') AS pending,
+        count(*) FILTER (WHERE status='leased') AS leased,
+        count(*) FILTER (WHERE status='done') AS done,
+        count(*) FILTER (WHERE status='dlq') AS dlq,
+        max(0,coalesce(? - min(created_at) FILTER (WHERE status='pending'),0)) AS oldest_pending_age_ms
+      FROM stage_jobs
+      WHERE namespace='live' AND stage IN (?,?,?)
+      GROUP BY stage
+    `,
+    )
+    .bind(now, ...TRACKED_STAGE_JOBS)
+    .all<{
+      stage: string;
+      pending: number;
+      leased: number;
+      done: number;
+      dlq: number;
+      oldest_pending_age_ms: number;
+    }>();
+  const byStage = new Map(results.map((row) => [row.stage, row]));
+  const pick = (stage: string) => {
+    const row = byStage.get(stage);
+    return {
+      pending: row?.pending ?? 0,
+      leased: row?.leased ?? 0,
+      done: row?.done ?? 0,
+      dlq: row?.dlq ?? 0,
+      oldest_pending_age_ms: row?.oldest_pending_age_ms ?? 0,
+    };
+  };
+  return {
+    [EMBED_STAGE]: pick(EMBED_STAGE),
+    [CLUSTER_ASSIGN_STAGE]: pick(CLUSTER_ASSIGN_STAGE),
+    [STORY_MATERIALIZE_STAGE]: pick(STORY_MATERIALIZE_STAGE),
+  };
+}
+
 export async function pipelineMetrics(db: D1Database, now = Date.now()) {
-  const [card, shadow, stories] = await Promise.all([
+  const [card, shadow, stories, stage_jobs] = await Promise.all([
     cardMetrics(db, now),
     shadowMetrics(db, now),
     db
@@ -120,8 +170,9 @@ export async function pipelineMetrics(db: D1Database, now = Date.now()) {
       )
       .bind(STORY_MATERIALIZE_STAGE)
       .first(),
+    stageJobMetrics(db, now),
   ]);
-  return { card, shadow, stories };
+  return { card, shadow, stories, stage_jobs };
 }
 
 export async function logStage(

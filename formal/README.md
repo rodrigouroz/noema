@@ -282,12 +282,15 @@ Run from the repository root with Everystate cached locally:
 
 ```bash
 npx --offline everystate -workers 2 -config formal/PipelineLedger.cfg formal/PipelineLedger.tla
+npx --offline everystate -workers 2 -config formal/PipelineLedgerStageChain.cfg formal/PipelineLedger.tla
 npx --offline everystate -workers 2 -config formal/PipelineLedgerUnfencedLegacy.cfg formal/PipelineLedger.tla
 ```
 
 Everystate 0.4.14 checked `PipelineLedger.cfg` with fencing and deadlock checking enabled. It generated 58,624,553 states, found 6,906,176 distinct states at depth 26, and finished with an empty queue and zero errors.
 
-The negative control `PipelineLedgerUnfencedLegacy.cfg` failed as expected with `NoZombieWrite` at depth 6 after 4,155 generated and 1,668 distinct states. A legacy worker claimed a job, lost ownership when the cluster changed, then read and committed without fencing. The independent `PreStateClaimHeld` predicate checks ownership at commit. The first counterexample and its counts can vary with worker scheduling.
+Everystate 0.4.14 checked `PipelineLedgerStageChain.cfg` (`StageChainSpec`, 2 cards with `sort_key(1) < sort_key(2)`, `Workers = {1, 2}`, `MaxAttempts = 2`, `MaxTokens = 5`, including both cold-start and pre-embedded-card-2 initial states). It generated 6,676 states, found 1,559 distinct states at depth 13, and finished with an empty queue and zero errors, verifying `StageChainSound` (`embed -> cluster_assign -> story_materialize`), `StrictAssignOrder` (card 2 never assigned while card 1 is pending/unassigned unless card 1 reached `dlq`), `NoDoubleAssign`, `SingleClusterWriter`, `ChainTokenExclusive`, and `EmbedDeferDoesNotBumpAttempts`.
+
+The negative control `PipelineLedgerUnfencedLegacy.cfg` failed as expected with `NoZombieWrite` at depth 6 after 4,155 generated and 1,668 distinct states (exit 12). A legacy worker claimed a job, lost ownership when the cluster changed, then read and committed without fencing. The independent `PreStateClaimHeld` predicate checks ownership at commit. The first counterexample and its counts can vary with worker scheduling.
 
 The model tracks one cluster and the job for its current revision. Initial dirty rows and new revisions start without a job. `EnqueueDirty` models a backfill selection separately from mutation and claim. A revision change invalidates old claims for publication while older workers can still attempt a commit. The model abstracts queue ordering, batch limits, and terminal bookkeeping for superseded revisions.
 

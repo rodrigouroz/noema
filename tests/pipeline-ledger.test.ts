@@ -1666,7 +1666,7 @@ describe("live story migration", () => {
     expect(
       (
         await DB.prepare(
-          "SELECT input_revision,status FROM stage_jobs ORDER BY input_revision",
+          "SELECT input_revision,status FROM stage_jobs WHERE stage='story_materialize' ORDER BY input_revision",
         ).all()
       ).results,
     ).toEqual([

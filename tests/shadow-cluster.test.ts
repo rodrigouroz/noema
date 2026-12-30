@@ -1277,7 +1277,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       get(target, prop) {
         if (prop === "batch") {
           return async (stmts: D1PreparedStatement[]) => {
-            if (failCount === 0 && stmts.length >= 4) {
+            if (failCount === 0 && judgeInvocations > 0 && stmts.length >= 4) {
               failCount++;
               throw new Error("Simulated failure after judge reservation");
             }
@@ -1391,7 +1391,7 @@ describe("D1 integration, lease isolation, and byte-identical feed", () => {
       get(target, prop) {
         if (prop === "batch") {
           return async (stmts: D1PreparedStatement[]) => {
-            if (failCount === 0 && stmts.length >= 4) {
+            if (failCount === 0 && judgeInvocations > 0 && stmts.length >= 4) {
               failCount++;
               throw new Error("Simulated failure after positive judge decision");
             }
