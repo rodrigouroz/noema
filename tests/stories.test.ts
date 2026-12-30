@@ -32,21 +32,21 @@ function member(
     original: new Uint8Array(),
   };
 }
-it("corroborates paraphrases below .80 with shared terms, vetoing conflicting numbers", () => {
+it("corroborates paraphrases below .80 with shared terms, vetoing conflicting quantitative figures", () => {
   const items = [
     {
       id: "A",
-      text: "El tren llegó con 42 pasajeros.",
+      text: "La empresa invirtió $42 millones en la planta.",
       vector: quantizeInt8([1, 0]),
     },
     {
       id: "B",
-      text: "El tren llegó con 42 pasajeros a la terminal.",
+      text: "La empresa invirtió $42 millones en la planta de Zárate.",
       vector: quantizeInt8([0.75, 0.66]),
     },
     {
       id: "C",
-      text: "El tren llegó con 40 pasajeros.",
+      text: "La empresa invirtió $30 millones en la planta.",
       vector: quantizeInt8([1, 0]),
     },
   ];
@@ -59,6 +59,49 @@ it("corroborates paraphrases below .80 with shared terms, vetoing conflicting nu
   expect(coverageNoise("La medida fue informada por el medio PERFIL.")).toBe(
     true,
   );
+});
+it("groups scheduled events across tense and minor age mismatches, but vetoes incompatible stages", () => {
+  const meeting = groupFacts([
+    {
+      id: "A",
+      text: "La ministra recibirá este martes a la conducción de la CGT.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "La ministra se reunió este martes con la conducción de la CGT.",
+      vector: quantizeInt8([0.9, 0.43]),
+    },
+  ]);
+  expect(meeting).toHaveLength(1);
+
+  const age = groupFacts([
+    {
+      id: "A",
+      text: "Carlos Migliaccio, de 55 años, fue asesinado en Mar del Plata.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "Carlos Migliaccio, de 58 años, fue asesinado en Mar del Plata.",
+      vector: quantizeInt8([0.92, 0.39]),
+    },
+  ]);
+  expect(age).toHaveLength(1);
+
+  const stages = groupFacts([
+    {
+      id: "A",
+      text: "El consejo votará el martes la reforma académica.",
+      vector: quantizeInt8([1, 0]),
+    },
+    {
+      id: "B",
+      text: "El consejo aprobó el martes la reforma académica.",
+      vector: quantizeInt8([0.95, 0.31]),
+    },
+  ]);
+  expect(stages).toHaveLength(2);
 });
 it("counts each court order separately even when one bullet covers both", () => {
   const groups = groupFacts([
