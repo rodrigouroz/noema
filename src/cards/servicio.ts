@@ -46,13 +46,25 @@ export function isServicio(title: string): boolean {
       t,
     ) ||
     (/\banses\b/.test(t) &&
-      /\b(calendario|fechas? de cobro|quienes cobran)\b/.test(t)) ||
+      (/\b(calendario|fechas? de cobro|quienes cobran|quienes faltan cobrar)\b/.test(
+        t,
+      ) ||
+        (/\bfechas? de pago\b/.test(t) &&
+          /\b(?:cuando cobran|segun (?:su |el )?dni)\b/.test(t)) ||
+        /\b(?:cobraran|pagara) el (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo) \d{1,2}\b.*\b(?:dni|documento) terminado en \d\b/.test(
+          t,
+        ))) ||
     /\bquienes cobran (?:hoy|este|jubilaciones|pensiones)\b/.test(t) ||
     /\b(es feriado|se decreto feriado|cuando es el (?:proximo )?feriado|feriados? \d{4})\b|^(?:el )?feriado\b/.test(
       t,
     ) ||
     (/\b(quiniela|loteria)\b/.test(t) &&
       /\b(resultados?|sorteos?|numeros ganadores)\b/.test(t)) ||
+    /^cronograma de (?:los )?bancos y sus servicios\b/.test(t) ||
+    (/^a que hora (?:sale|pasa) el (?:ultimo |primer )?(?:tren|subte|colectivo)\b/.test(
+      t,
+    ) &&
+      /\bcronograma especial\b/.test(t)) ||
     /\b(cronograma de servicios|como funcionan (?:los servicios|trenes|subtes|colectivos)|horarios? de atencion)\b/.test(
       t,
     ) ||

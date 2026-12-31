@@ -31,12 +31,21 @@ it.each([
   "Un meteorólogo detalló el pronóstico del tiempo para el brindis de fin de año",
   "Súper Niño en Argentina, EN VIVO: las inundaciones y el pronóstico del tiempo",
   "Incidentes en la ruta durante el feriado largo",
+  "ANSES investiga una estafa con las fechas de pago",
+  "El Gobierno anunció un cronograma especial de obras",
+  "ANSES pagará el lunes 28 una deuda con las provincias",
   "Allanaron una quiniela clandestina",
 ])("keeps news in the feed: %s", (title) =>
   expect(isServicio(title)).toBe(false),
 );
 it.each([
   "¿Es feriado mañana, jueves 31 de diciembre, en la Argentina?",
+  "ANSES anticipó las fechas de pago de enero 2027: cuándo cobran jubilados y pensionados según su DNI",
+  "Últimos pagos de ANSES en diciembre: quiénes faltan cobrar antes de fin de año",
+  "ANSES: cobrarán el lunes 28 y martes 29 de diciembre los que tengan DNI terminado en 4, 5, 6 y 7",
+  "ANSES pagará el miércoles 30 de diciembre a los desempleados que tengan documento terminado en 8 y 9",
+  "Cronograma de los bancos y sus servicios durante Año Nuevo",
+  "A qué hora sale el último tren en Fin de Año: cronograma especial",
   "Quiniela hoy: resultados del sorteo",
   "Dólar blue: a cuánto cotiza",
   "Pronóstico del tiempo en el AMBA",

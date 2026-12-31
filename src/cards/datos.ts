@@ -21,12 +21,13 @@ export type Dato = {
 
 const pesos = new Intl.NumberFormat("es-AR");
 const amount = String.raw`(\d{1,3}(?:\.\d{3})+|\d+)(,\d{1,2})?(?!\d|[.,]\d)`;
-const pair = new RegExp(
-  String.raw`^\s*(?:(?:para la |de )?\(?compra\)?\s*)?(?:y\s*\$|[-–—/]\s*\$?)\s*` +
-    amount,
-);
-const bidOrIncompletePair =
-  /^\s*(?:\(?\s*(?:para (?:la )?|de |a la )?compra|[-–—/]|y\s*\$)/;
+const side = String.raw`\s*,?\s*\(?\s*(?:(?:para|en|de|a) (?:la |el )?|al )?(?:tipo |punta |valor )?`;
+const bid = new RegExp("^" + side + String.raw`compra(?:dora?)?\b\)?`);
+const ask = new RegExp("^" + side + String.raw`(?:venta|vendedora?)\b`);
+const pair = new RegExp(String.raw`^\s*(?:y\s*\$|[-–—/]\s*\$?)\s*` + amount);
+const incompletePair = /^\s*(?:[-–—/]|y\s*\$)/;
+const anotherCurrency =
+  /^\s*(?:del |(?:para |en |de )?(?:el |la )?)(?:dolar |divisa )?(?:blue|paralelo|oficial|mep|ccl|cripto|mayorista|tarjeta|euro|real)\b/;
 
 function price(lines: string[], kind: "oficial" | "blue") {
   const label =
@@ -41,12 +42,22 @@ function price(lines: string[], kind: "oficial" | "blue") {
     const first = quote.exec(line);
     if (!first) continue;
     const tail = line.slice(first.index + first[0].length);
-    // Locally paired prices follow compra/venta order. Never cross into
-    // another currency label or treat a lone compra as a quote.
-    const second = pair.exec(tail);
-    if (bidOrIncompletePair.test(second ? tail.slice(second[0].length) : tail))
-      continue;
-    const match = second ?? first;
+    const buyer = bid.exec(tail);
+    const rest = tail.slice(buyer?.[0].length ?? 0);
+    const second = pair.exec(rest);
+    let match = first;
+    if (second) {
+      const after = rest.slice(second[0].length);
+      // A conjunction can introduce a different currency. Only an explicit
+      // sale label disambiguates it as the ask of this quote.
+      if (anotherCurrency.test(after.replace(ask, ""))) {
+        if (buyer) continue;
+      } else {
+        if (/^\s*y/.test(rest) && !ask.test(after)) continue;
+        if (bid.test(after) || incompletePair.test(after)) continue;
+        match = second;
+      }
+    } else if (buyer || incompletePair.test(rest)) continue;
     const value = Number(
       match[1].replaceAll(".", "") + (match[2] ?? "").replace(",", "."),
     );
@@ -66,12 +77,14 @@ const weekdays = [
   "jueves",
   "viernes",
   "sabado",
-];
+].map((name) => new RegExp(`\\b${name}\\b`));
 function otherDay(text: string, published: number) {
   const day = new Date(published - 3 * 3600000);
   return (
     /\b(manana|ayer|extendido|fin de semana)\b/.test(text) ||
-    weekdays.some((name, i) => i !== day.getUTCDay() && text.includes(name)) ||
+    weekdays.some(
+      (weekday, i) => i !== day.getUTCDay() && weekday.test(text),
+    ) ||
     [
       ...text.matchAll(
         /\b(\d{1,2})°? de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b/g,
@@ -114,41 +127,84 @@ const warning =
   /\balerta ((?:amarilla|naranja|roja)(?: y (?:amarilla|naranja|roja))?) por ((?:tormentas?|lluvias?|vientos?|nevadas?|calor|frio)\b(?: y (?:tormentas?|lluvias?|vientos?|nevadas?|calor|frio)\b)?)(.*)/;
 const inactive = /\b(levanto|ceso|finalizo|sin alerta)\b/;
 
+function alertPlaces(rest: string) {
+  const scope = rest.split(/[.:]/)[0].trimEnd();
+  const places = scope.match(
+    /^(?: fuertes?)?(?: para (?:este |el )?[^,]+? de [a-z]+)? (?:en|para) (?:sectores de )?(.+)$/,
+  )?.[1];
+  if (!places) return [];
+  const names = places.split(/,\s*| y (?:en )?/).map((name) => {
+    if (name === "la ciudad de buenos aires") return "CABA";
+    return provinces.get(name.replace(/^la (?:provincia|ciudad) de /, ""));
+  });
+  // A city followed by its explicit province (e.g. Posadas, Misiones).
+  if (names.length === 2 && !names[0] && names[1] && /^[a-z ]+,/.test(places))
+    return [names[1]];
+  return names.every((name): name is string => !!name) ? names : [];
+}
+
 function alertSummary(bulletins: RegExpMatchArray[]) {
-  // A null scope means we can't reliably enumerate the affected provinces.
-  const groups = new Map<string, Set<string> | null>();
+  const groups = new Map<
+    string,
+    { places: Set<string>; incomplete: boolean }
+  >();
+  const levels = new Set<string>();
+  const events = new Set<string>();
   for (const [, level, event, rest] of bulletins) {
-    const phenomenon = event
-      .replace(/\bvientos\b/g, "viento")
-      .replace(/\bfrio\b/g, "frío");
-    const key = level[0].toUpperCase() + level.slice(1) + " por " + phenomenon;
-    const scope = rest.split(":")[0].replace(/\.$/, "");
-    const places = scope.match(
-      /^(?: para (?:este |el )?[^,]+? de [a-z]+)? (?:en|para) (?:la provincia de )?(.+)$/,
-    )?.[1];
-    const group = groups.get(key);
-    if (group === null) continue;
-    const names = places
-      ?.split(/, | y (?:en )?/)
-      .map((name) => provinces.get(name));
-    if (
-      !names ||
-      !names.every((name): name is string => !!name) ||
-      level.includes(" y ")
-    ) {
-      groups.set(key, null);
-    } else {
-      groups.set(key, new Set([...(group ?? []), ...names]));
-    }
+    const colors = [...new Set(level.split(" y "))].sort();
+    const phenomena = [
+      ...new Set(
+        event
+          .replace(/\bvientos\b/g, "viento")
+          .replace(/\bfrio\b/g, "frío")
+          .split(" y "),
+      ),
+    ].sort();
+    for (const color of colors) levels.add(color);
+    for (const item of phenomena) events.add(item);
+    const key = list.format(colors) + " por " + list.format(phenomena);
+    const group = groups.get(key) ?? {
+      places: new Set<string>(),
+      incomplete: false,
+    };
+    // A combined warning need not assign both levels to each province.
+    const names = colors.length === 1 ? alertPlaces(rest) : [];
+    if (!names.length) group.incomplete = true;
+    for (const name of names) group.places.add(name);
+    groups.set(key, group);
   }
-  const parts = [...groups]
-    .sort(([a], [b]) => a.localeCompare(b, "es"))
-    .map(
-      ([key, group]) =>
-        key + (group ? " en " + list.format([...group].sort()) : "") + ".",
-    );
-  const result = parts.join(" ");
-  return result.length <= 200 ? result : [...groups.keys()].join(". ") + ".";
+  const sorted = [...groups].sort(([a], [b]) => a.localeCompare(b, "es"));
+  const result = sorted
+    .map(([key, group]) => {
+      const where = group.incomplete
+        ? ""
+        : " en " + list.format([...group.places].sort());
+      return key[0].toUpperCase() + key.slice(1) + where + ".";
+    })
+    .join(" ");
+  if (groups.size <= 3 && result.length <= 200) return result;
+
+  // Summarize the day's reports and give a scoped, non-exhaustive example.
+  const colors = [...levels].sort();
+  const label =
+    colors.length === 1
+      ? "Alerta " + colors[0]
+      : "Alertas " + list.format(colors.map((color) => color + "s"));
+  const summary = label + " por " + list.format([...events].sort()) + ".";
+  const example = sorted
+    .filter(([, group]) => group.places.size)
+    .sort(([, a], [, b]) => b.places.size - a.places.size)[0];
+  if (!example) return summary;
+  const [key, group] = example;
+  const where = list.format([...group.places].sort().slice(0, 4));
+  const detail =
+    summary +
+    " Por ejemplo, se emitió una alerta " +
+    key +
+    " en zonas de " +
+    where +
+    ".";
+  return detail.length <= 200 ? detail : summary;
 }
 
 export function extractDatos(notes: Source[]) {
@@ -205,14 +261,26 @@ export function extractDatos(notes: Source[]) {
       !otherDay(title, note.published_at) &&
       !inactive.test(title)
     ) {
+      let selected: RegExpMatchArray | undefined;
       for (const line of lines) {
         const t = fold(line);
         const bulletin = t.match(warning);
         if (!bulletin || inactive.test(t) || otherDay(t, note.published_at))
           continue;
-        alerts.push(bulletin);
+        // A fact may locate the same warning more precisely than the headline.
+        selected ??= bulletin;
+        if (
+          selected[1] === bulletin[1] &&
+          selected[2] === bulletin[2] &&
+          alertPlaces(bulletin[3]).length
+        ) {
+          selected = bulletin;
+          break;
+        }
+      }
+      if (selected) {
+        alerts.push(selected);
         add("alerta", "Alertas", "", "alertas");
-        break;
       }
     }
     for (const line of lines) {
