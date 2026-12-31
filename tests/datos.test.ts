@@ -84,7 +84,7 @@ it("doesn't imply that one named province is the whole warning", () => {
     ]),
   ).toMatchObject([{ valor: "Amarilla por viento." }]);
 });
-it("rejects forecasts from servicio notes and benefit-specific payment windows", () => {
+it("rejects forecasts from servicio notes", () => {
   expect(
     extractDatos([
       note(
@@ -93,10 +93,6 @@ it("rejects forecasts from servicio notes and benefit-specific payment windows",
       ),
       note("Pronóstico AMBA", "Máxima de 27 grados."),
       note("Pronóstico AMBA", "El viernes se espera una máxima de 30 grados."),
-      note(
-        "Calendario ANSES",
-        "El calendario de pagos de AUH va del 10 al 18 de enero.",
-      ),
     ]),
   ).toEqual([]);
 });
@@ -168,16 +164,3 @@ it("summarizes busy days with a non-exhaustive example tied to its warning", () 
       },
     ]);
 });
-
-it.each(["marzo 2027", "marzo de 2027"])(
-  "keeps the ANSES year for %s",
-  (period) => {
-    const report = note(
-      "ANSES",
-      `El calendario de pagos va del 3 al 25 de ${period}.`,
-    );
-    expect(extractDatos([report])).toMatchObject([
-      { valor: "Calendario de marzo de 2027: del 3 al 25" },
-    ]);
-  },
-);

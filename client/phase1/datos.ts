@@ -20,15 +20,11 @@ export async function localizeDatos(grid: HTMLElement) {
   value.textContent = pronostico.valor;
   row.append(title, value);
   const dollar = grid.querySelector<HTMLElement>('[data-tipo="dolar"]');
-  const payments = grid.querySelector<HTMLElement>(
-    '[data-tipo="pagos"]:only-child',
-  );
   grid.insertBefore(row, dollar ? dollar.nextSibling : grid.firstChild);
   document.querySelector(".datos-sum")!.textContent = [
     dollar?.dataset.resumen,
     pronostico.resumen,
     alert?.parentElement?.dataset.resumen,
-    payments?.dataset.resumen,
   ]
     .filter(Boolean)
     .join(" · ");

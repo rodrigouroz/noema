@@ -355,10 +355,7 @@ export type HtmlAnalyticsConfig = {
 
 function renderDatos(datos: Dato[]) {
   if (!datos.length) return "";
-  const summary = datos
-    .filter((d) => d.tipo !== "pagos" || datos.length === 1)
-    .map((d) => d.resumen)
-    .join(" · ");
+  const summary = datos.map((d) => d.resumen).join(" · ");
   return `<section class="datos" aria-label="Datos de hoy">
 <button type="button" class="datos-toggle" aria-expanded="false" aria-controls="datos-panel">
 <span class="datos-k">Datos de hoy</span><span class="datos-sum">${escape(summary)}</span>

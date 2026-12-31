@@ -13,7 +13,7 @@ type Source = {
 
 export type Dato = {
   id: string;
-  tipo: "dolar" | "alerta" | "pagos";
+  tipo: "dolar" | "alerta";
   titulo: string;
   valor: string;
   actualizado: string;
@@ -257,39 +257,10 @@ export function extractDatos(notes: Source[]) {
         add("alerta", "Alertas", "", "alertas");
       }
     }
-    for (const line of lines) {
-      const t = fold(line);
-      if (
-        /\banses\b/.test(title) &&
-        /\b(calendario|cronograma|fechas) de (pagos?|cobro)\b/.test(t) &&
-        !/\b(auh|asignaciones|jubilados|jubilaciones|pensiones|pensionados|pnc)\b/.test(
-          t,
-        )
-      ) {
-        const range = line.match(
-          /\bdel (\d{1,2}) al (\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?: (?:de )?(\d{4}))?\b/i,
-        );
-        if (
-          range &&
-          +range[1] >= 1 &&
-          +range[1] <= +range[2] &&
-          +range[2] <= 31
-        ) {
-          const [, start, end, month, year] = range;
-          const period = month.toLowerCase() + (year ? ` de ${year}` : "");
-          add(
-            "pagos",
-            "Pagos ANSES",
-            `Calendario de ${period}: del ${start} al ${end}`,
-            "ANSES",
-          );
-        }
-      }
-    }
   }
   const alert = rows.get("alerta");
   if (alert) alert.valor = alertSummary(alerts);
-  return [rows.get("dolar"), rows.get("alerta"), rows.get("pagos")].filter(
+  return [rows.get("dolar"), rows.get("alerta")].filter(
     (r): r is Dato => !!r,
   );
 }
