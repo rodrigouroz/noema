@@ -364,7 +364,7 @@ function renderDatos(datos: Dato[]) {
 <span class="datos-k">Datos de hoy</span><span class="datos-sum">${escape(summary)}</span>
 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
 <div class="datos-panel" id="datos-panel" hidden><div class="datos-grid">
-${datos.map(d => `<div class="dato"><h3>${escape(d.titulo)} <time datetime="${d.actualizado}">· Publicado a las ${time.format(new Date(d.actualizado))}</time></h3><p>${escape(d.valor)}</p></div>`).join("")}
+${datos.map(d => `<div class="dato" data-tipo="${d.tipo}" data-resumen="${escape(d.resumen)}"><h3>${escape(d.titulo)} <time datetime="${d.actualizado}">· Publicado a las ${time.format(new Date(d.actualizado))}</time></h3><p>${escape(d.valor)}</p></div>`).join("")}
 </div></div></section>`;
 }
 

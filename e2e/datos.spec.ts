@@ -1,7 +1,49 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+
+const fixture = readFileSync("tests/fixtures/pron5d.zip").toString("base64");
+const headers = (region: string) => ({
+  "X-Test-Region": region,
+  "X-Test-SMN": fixture,
+  "X-Test-Day": "2026-12-31",
+});
+
+for (const [region, expected] of [
+  ["CABA", "CABA 26°"],
+  ["Mendoza", "Mendoza 30°"],
+  ["unknown", ""],
+]) {
+  test("Datos de hoy in " + region, async ({ page }) => {
+    await page.setExtraHTTPHeaders(headers(region));
+    const pending = page.waitForResponse((res) =>
+      res.url().endsWith("/api/datos-provincia"),
+    );
+    const home = await page.goto("/");
+    expect(await home!.text()).not.toContain("Fuente: SMN");
+    const response = await pending;
+    expect(response.headers()["cache-control"]).toBe("private, no-store");
+    if (!expected) expect(await response.json()).toEqual({});
+    await expect(page.locator(".datos-sum")).toHaveText(
+      ["Dólar $1.655", expected, "alertas"].filter(Boolean).join(" · "),
+    );
+    await page.locator(".datos-toggle").click();
+    await expect(page.getByText("Fuente: SMN", { exact: false })).toHaveCount(
+      expected ? 1 : 0,
+    );
+    if (expected)
+      await expect(page.locator(".dato h3").nth(1)).toContainText(
+        "Pronóstico " + region,
+      );
+    if (region === "Mendoza")
+      await expect(page.locator("#datos-panel")).toContainText(
+        "en Mendoza, Córdoba y Salta.",
+      );
+  });
+}
 
 for (const width of [320, 390, 1280]) {
   test(`Datos de hoy fits and resets at ${width}px`, async ({ page }) => {
+    await page.setExtraHTTPHeaders(headers("Cordoba"));
     await page.setViewportSize({ width, height: 720 });
     await page.goto("/");
     const toggle = page.getByRole("button", { name: /Datos de hoy/ });
@@ -10,7 +52,7 @@ for (const width of [320, 390, 1280]) {
       page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(toggle).toHaveCSS("height", "44px");
-    await expect(toggle).toContainText("Dólar $1.655 · AMBA 27° · alertas");
+    await expect(toggle).toContainText("Dólar $1.655 · Córdoba 25° · alertas");
     await expect(panel).toBeHidden();
     expect(await fits()).toBe(true);
     if (width === 320) {
@@ -33,8 +75,8 @@ for (const width of [320, 390, 1280]) {
     await expect(panel).toBeVisible();
     await expect(panel.locator("p")).toHaveText([
       "Oficial $1.655 · blue $1.720",
-      "Máxima 27°",
-      "Amarilla por tormentas en Salta.",
+      "Máxima 25°",
+      "Amarilla por tormentas en Córdoba, Mendoza y Salta.",
       "Calendario de enero: del 11 al 29",
     ]);
     expect(await fits()).toBe(true);

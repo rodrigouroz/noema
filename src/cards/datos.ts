@@ -1,3 +1,4 @@
+import { provinces as jurisdictions } from "./provincia";
 import { periodRange } from "./period";
 import { fold } from "./search";
 
@@ -12,7 +13,7 @@ type Source = {
 
 export type Dato = {
   id: string;
-  tipo: "dolar" | "pronostico" | "alerta" | "pagos";
+  tipo: "dolar" | "alerta" | "pagos";
   titulo: string;
   valor: string;
   actualizado: string;
@@ -93,34 +94,7 @@ function otherDay(text: string, published: number) {
   );
 }
 
-const provinces = new Map(
-  [
-    "Buenos Aires",
-    "CABA",
-    "Catamarca",
-    "Chaco",
-    "Chubut",
-    "Córdoba",
-    "Corrientes",
-    "Entre Ríos",
-    "Formosa",
-    "Jujuy",
-    "La Pampa",
-    "La Rioja",
-    "Mendoza",
-    "Misiones",
-    "Neuquén",
-    "Río Negro",
-    "Salta",
-    "San Juan",
-    "San Luis",
-    "Santa Cruz",
-    "Santa Fe",
-    "Santiago del Estero",
-    "Tierra del Fuego",
-    "Tucumán",
-  ].map((name) => [fold(name), name]),
-);
+const provinces = new Map(jurisdictions.map(([, name]) => [fold(name), name]));
 const list = new Intl.ListFormat("es");
 
 const warning =
@@ -286,23 +260,6 @@ export function extractDatos(notes: Source[]) {
     for (const line of lines) {
       const t = fold(line);
       if (
-        /\b(amba|area metropolitana de buenos aires)\b/.test(title) &&
-        /\b(pronostico|clima en)\b/.test(title) &&
-        !otherDay(title + " " + t, note.published_at)
-      ) {
-        const high =
-          t.match(
-            /\bmaxima(?: del \d{1,2} de [a-z]+)?(?: sera| seria| prevista)?(?: de|:)?\s*(-?\d{1,2})\s*(?:°|grados)/,
-          )?.[1] ?? t.match(/(-?\d{1,2})\s*(?:°|grados) de maxima/)?.[1];
-        if (high && Number(high) <= 55 && Number(high) >= -20)
-          add(
-            "pronostico",
-            "Pronóstico AMBA",
-            "Máxima " + high + "°",
-            "AMBA " + high + "°",
-          );
-      }
-      if (
         /\banses\b/.test(title) &&
         /\b(calendario|cronograma|fechas) de (pagos?|cobro)\b/.test(t) &&
         !/\b(auh|asignaciones|jubilados|jubilaciones|pensiones|pensionados|pnc)\b/.test(
@@ -332,12 +289,9 @@ export function extractDatos(notes: Source[]) {
   }
   const alert = rows.get("alerta");
   if (alert) alert.valor = alertSummary(alerts);
-  return [
-    rows.get("dolar"),
-    rows.get("pronostico"),
-    rows.get("alerta"),
-    rows.get("pagos"),
-  ].filter((r): r is Dato => !!r);
+  return [rows.get("dolar"), rows.get("alerta"), rows.get("pagos")].filter(
+    (r): r is Dato => !!r,
+  );
 }
 
 export async function datosHoy(db: D1Database, ids: string, now = Date.now()) {

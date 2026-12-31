@@ -84,13 +84,14 @@ it("doesn't imply that one named province is the whole warning", () => {
     ]),
   ).toMatchObject([{ valor: "Amarilla por viento." }]);
 });
-it("rejects another city's maximum, future forecasts and benefit-specific payment windows", () => {
+it("rejects forecasts from servicio notes and benefit-specific payment windows", () => {
   expect(
     extractDatos([
       note(
         "Pronóstico del tiempo en Córdoba",
         "Máxima de 30 grados. En el AMBA estará fresco.",
       ),
+      note("Pronóstico AMBA", "Máxima de 27 grados."),
       note("Pronóstico AMBA", "El viernes se espera una máxima de 30 grados."),
       note(
         "Calendario ANSES",

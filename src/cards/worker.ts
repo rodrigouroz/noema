@@ -1,3 +1,4 @@
+import { datosProvincia } from "./pronostico";
 import { datosHoy } from "./datos";
 import { pipelineMetrics, logStage } from "../pipeline/metrics";
 import type { Env } from "../env";
@@ -258,6 +259,8 @@ function withNoindex(response: Response) {
 
 async function handle(request: Request, env: Env, production: boolean) {
   const { pathname, searchParams } = new URL(request.url);
+  if (request.method === "GET" && pathname === "/api/datos-provincia")
+    return datosProvincia(request);
   if (
     (request.method === "GET" || request.method === "HEAD") &&
     pathname === "/robots.txt"

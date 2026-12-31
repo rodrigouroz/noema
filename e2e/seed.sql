@@ -116,7 +116,7 @@ UPDATE shadow_clusters SET card_count=5,last_published_at=1798478200000 WHERE id
 WITH reports(id,title,description) AS (VALUES
  ('svc-usd','Dólar hoy y dólar blue, EN VIVO','La divisa oficial opera a $1655 para la venta en el Banco Nación, mientras que el dólar blue se ubica en los $1720'),
  ('svc-high','Pronóstico del tiempo en el AMBA','Se espera una máxima de 27 grados.'),
- ('svc-warn','Alerta amarilla por tormentas en Salta',''),
+ ('svc-warn','Alerta amarilla por tormentas en Salta, Mendoza y Córdoba',''),
  ('svc-pay','Calendario de pagos ANSES','El cronograma de pagos se extenderá del 11 al 29 de enero.'))
 INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at)
 SELECT id,'lanacion','https://example.org/'||id,'https://example.org/'||id,id,title,description,unixepoch()*1000,unixepoch()*1000 FROM reports;
