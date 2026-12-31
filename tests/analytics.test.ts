@@ -18,7 +18,7 @@ const config: AnalyticsConfig = {
 
 function makeEnv(posthog?: PostHogClient) {
   const win = {
-    location: { origin: "https://noema.rodrigouroz.com" },
+    location: { origin: "https://noema.ar" },
     setTimeout: (cb: () => void) => {
       cb();
       return 0;
@@ -64,23 +64,32 @@ describe("analytics config and helpers", () => {
   });
 
   it("sanitizes URLs to keep only safe filter and utm parameters", () => {
-    const origin = "https://noema.rodrigouroz.com";
+    const origin = "https://noema.ar";
     expect(
       sanitizeUrl(
-        "https://noema.rodrigouroz.com/?q=juan+perez&cat=economia&periodo=hoy&token=secret&utm_source=hn&utm_medium=social&utm_campaign=launch&foo=bar",
+        "https://noema.ar/?q=juan+perez&cat=economia&periodo=hoy&token=secret&utm_source=hn&utm_medium=social&utm_campaign=launch&foo=bar",
         origin,
       ),
     ).toBe(
-      "https://noema.rodrigouroz.com/?cat=economia&periodo=hoy&utm_source=hn&utm_medium=social&utm_campaign=launch",
+      "https://noema.ar/?cat=economia&periodo=hoy&utm_source=hn&utm_medium=social&utm_campaign=launch",
     );
     expect(
-      sanitizeUrl("https://noema.rodrigouroz.com/?q=private", origin),
-    ).toBe("https://noema.rodrigouroz.com/");
+      sanitizeUrl("https://noema.ar/?q=private", origin),
+    ).toBe("https://noema.ar/");
     expect(sanitizeUrl("javascript:alert(1)", origin)).toBe("");
   });
 
+  it("removes search and sensitive parameters from relative production URLs", () => {
+    expect(
+      sanitizeUrl(
+        "/?q=privado&email=a%40example.com&token=secret&cat=economia#private",
+        "https://noema.ar",
+      ),
+    ).toBe("https://noema.ar/?cat=economia");
+  });
+
   it("keeps only the origin for external referrers and scrubs same-origin referrers", () => {
-    const origin = "https://noema.rodrigouroz.com";
+    const origin = "https://noema.ar";
     expect(
       sanitizeReferrer(
         "https://google.com/search?q=sensitive+person+name",
@@ -89,10 +98,10 @@ describe("analytics config and helpers", () => {
     ).toBe("https://google.com");
     expect(
       sanitizeReferrer(
-        "https://noema.rodrigouroz.com/?q=secret&cat=politica",
+        "https://noema.ar/?q=secret&cat=politica",
         origin,
       ),
-    ).toBe("https://noema.rodrigouroz.com/?cat=politica");
+    ).toBe("https://noema.ar/?cat=politica");
     expect(sanitizeReferrer("$direct", origin)).toBe("$direct");
   });
 
@@ -102,11 +111,11 @@ describe("analytics config and helpers", () => {
         event: "$pageview",
         properties: {
           $current_url:
-            "https://noema.rodrigouroz.com/?q=personal&cat=economia&secret=1",
+            "https://noema.ar/?q=personal&cat=economia&secret=1",
           $initial_current_url:
-            "https://noema.rodrigouroz.com/?q=initial&periodo=hoy",
+            "https://noema.ar/?q=initial&periodo=hoy",
           $referrer: "https://news.ycombinator.com/item?id=123&q=foo",
-          $initial_referrer: "https://noema.rodrigouroz.com/?q=old",
+          $initial_referrer: "https://noema.ar/?q=old",
           $search: "?q=personal",
           $initial_search: "?q=initial",
           $prev_pageview_search: "?q=prev",
@@ -115,15 +124,15 @@ describe("analytics config and helpers", () => {
           custom_url: "https://example.org/path?q=secret&cat=salud",
         },
       },
-      "https://noema.rodrigouroz.com",
+      "https://noema.ar",
       "production",
     );
 
     expect(scrubbed.properties).toEqual({
-      $current_url: "https://noema.rodrigouroz.com/?cat=economia",
-      $initial_current_url: "https://noema.rodrigouroz.com/?periodo=hoy",
+      $current_url: "https://noema.ar/?cat=economia",
+      $initial_current_url: "https://noema.ar/?periodo=hoy",
       $referrer: "https://news.ycombinator.com",
-      $initial_referrer: "https://noema.rodrigouroz.com/",
+      $initial_referrer: "https://noema.ar/",
       custom_url: "https://example.org/path?cat=salud",
       environment: "production",
     });
@@ -386,14 +395,14 @@ describe("createAnalytics", () => {
       beforeSend({
         event: "$pageview",
         properties: {
-          $current_url: "https://noema.rodrigouroz.com/?q=secret&cat=sociedad",
+          $current_url: "https://noema.ar/?q=secret&cat=sociedad",
           $referrer: "https://example.com/private?a=b",
         },
       }),
     ).toEqual({
       event: "$pageview",
       properties: {
-        $current_url: "https://noema.rodrigouroz.com/?cat=sociedad",
+        $current_url: "https://noema.ar/?cat=sociedad",
         $referrer: "https://example.com",
         environment: "staging",
       },

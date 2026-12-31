@@ -359,6 +359,7 @@ export function documentHtml(
   next: string,
   lastDay: string,
   analytics?: HtmlAnalyticsConfig,
+  canonicalUrl?: string,
 ) {
   const {
     full: active,
@@ -373,7 +374,8 @@ export function documentHtml(
   return `<!doctype html>
 <html lang="es-AR"${phAttrs}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Noema · Noticias de Argentina</title>
+<title>Noema · Noticias de Argentina</title>${canonicalUrl ? `
+<link rel="canonical" href="${escape(canonicalUrl)}">` : ""}
 <link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style><script defer src="/app.js"></script></head>

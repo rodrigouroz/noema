@@ -106,6 +106,7 @@ async function feed(
   request: Request,
   home: boolean,
   analytics?: HtmlAnalyticsConfig,
+  canonicalUrl?: string,
 ) {
   const fragment = !home && request.headers.get("X-Noema-Fragment") === "1";
   const headers = new Headers();
@@ -203,6 +204,7 @@ async function feed(
         nextCursor,
         result.lastDay,
         analytics,
+        canonicalUrl,
       ),
       { headers },
     );
@@ -212,7 +214,7 @@ async function feed(
   return new Response(result.html, { headers });
 }
 
-const PRODUCTION_HOST = "noema.rodrigouroz.com";
+const PRODUCTION_HOST = "noema.ar";
 const PRODUCTION_ROBOTS = `User-agent: *
 Allow: /
 
@@ -228,10 +230,6 @@ const PRODUCTION_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
   </url>
 </urlset>
 `;
-
-function isProductionHost(request: Request) {
-  return new URL(request.url).hostname.toLowerCase() === PRODUCTION_HOST;
-}
 
 function textResponse(body: string, contentType: string, head: boolean) {
   return new Response(head ? null : body, {
@@ -297,6 +295,7 @@ async function handle(request: Request, env: Env, production: boolean) {
       request,
       pathname === "/",
       analytics,
+      production ? `https://${PRODUCTION_HOST}/` : undefined,
     );
     return request.method === "HEAD"
       ? new Response(null, {
@@ -344,7 +343,18 @@ export const SHADOW_CLUSTER_CRONS = new Set([
 
 export default {
   async fetch(request: Request, env: Env) {
-    const production = isProductionHost(request);
+    const url = new URL(request.url);
+    const hostname = url.hostname.toLowerCase();
+    if (
+      hostname === "noema.rodrigouroz.com" &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      return Response.redirect(
+        `https://${PRODUCTION_HOST}${url.pathname}${url.search}`,
+        301,
+      );
+    }
+    const production = hostname === PRODUCTION_HOST;
     const response = await handle(request, env, production);
     return production ? response : withNoindex(response);
   },
