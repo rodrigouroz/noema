@@ -32,9 +32,12 @@ export async function readForecast(
   const today = `${date}/${months[+month - 1]}/${year}`;
   const highs: Maxima = {};
   let station = "";
+  let previous = "";
   for (const line of new TextDecoder().decode(bytes).split(/\r?\n/)) {
     const text = line.trim();
-    if (/^[A-Z_0-9]+$/.test(text)) station = text;
+    if (text.startsWith("====") && previous !== "(DIR | KM/H)")
+      station = previous;
+    previous = text;
     const row = text.match(/^(\S+)\s+\d{1,2}Hs\.\s+(-?\d+(?:\.\d+)?)\s/);
     if (station && row?.[1] === today)
       highs[station] = Math.max(highs[station] ?? -Infinity, Number(row[2]));

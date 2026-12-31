@@ -3,7 +3,7 @@ import { expect, it, vi } from "vitest";
 import { provinceFirst, provinceOf, provinces } from "../src/cards/provincia";
 import { datosProvincia, readForecast } from "../src/cards/pronostico";
 
-// SMN pron5d, 31 Dec 2026 (CC BY 2.5 AR), trimmed to three stations and two days.
+// SMN pron5d, 31 Dec 2026 (CC BY 2.5 AR), trimmed to six stations and two days.
 const zip = new Uint8Array(readFileSync("tests/fixtures/pron5d.zip")).buffer;
 const now = Date.parse("2027-01-01T02:59Z");
 
@@ -45,6 +45,9 @@ it("extracts the deflated SMN daily maxima and rejects stale and broken ZIPs", a
     BUENOS_AIRES: 26.2,
     CORDOBA_OBSERVATORIO: 25.3,
     MENDOZA_OBSERVATORIO: 29.7,
+    LA_PLATA_AERO: 26.9,
+    SAN_LUIS_AERO: 28.9,
+    "SAN_MARTIN_(MZA)": 31.5,
   });
   expect(await readForecast(zip, "2027-01-01")).toEqual({});
   await expect(readForecast(zip.slice(0, 100), "2026-12-31")).rejects.toThrow();

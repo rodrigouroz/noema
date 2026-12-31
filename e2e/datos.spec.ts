@@ -10,6 +10,7 @@ const headers = (region: string) => ({
 
 for (const [region, expected] of [
   ["CABA", "CABA 26°"],
+  ["Buenos Aires", "Buenos Aires 27°"],
   ["Mendoza", "Mendoza 30°"],
   ["unknown", ""],
 ]) {
