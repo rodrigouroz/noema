@@ -1,3 +1,4 @@
+import { localizeDatos } from "./datos";
 import { createAnalytics, readAnalyticsConfig } from "./analytics";
 import { initStories } from "./stories";
 import {
@@ -14,6 +15,22 @@ const PAGE_LIMIT = 10;
 const find = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 const results = find("#results");
+const grid = document.querySelector<HTMLElement>(".datos-grid");
+if (grid)
+  window.addEventListener(
+    "load",
+    () => {
+      void localizeDatos(grid).catch(() => {});
+    },
+    { once: true },
+  );
+document.querySelector(".datos-toggle")?.addEventListener("click", (event) => {
+  const panel = find("#datos-panel");
+  panel.hidden = !panel.hidden;
+  (event.currentTarget as HTMLButtonElement).ariaExpanded = String(
+    !panel.hidden,
+  );
+});
 const analytics = createAnalytics(readAnalyticsConfig(document));
 const onStoryOpen = (story_id: string, category: string) => {
   analytics.track("story_opened", { story_id, category });

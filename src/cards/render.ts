@@ -1,3 +1,4 @@
+import type { Dato } from "./datos";
 import type { Fact, Story } from "./story";
 import { escapeUTF8 as escape } from "entities";
 import css from "../../client/phase1/reader.css";
@@ -78,16 +79,18 @@ function highlight(text: string, terms: string[]) {
   }
   return html + escape(text.slice(pos));
 }
-function formatEventDate(c: ArticleCard) {
+function formatEventDate(c: ArticleCard, groupDay?: string) {
   if (!c.canonical_event_date || c.date_precision === "unknown") return null;
+  if (c.date_precision === "day" && c.canonical_event_date === groupDay)
+    return null;
   const [y, m, d] = c.canonical_event_date.split("-").map(Number);
   if (c.date_precision === "month")
     return eventMonth.format(new Date(Date.UTC(y, m - 1, 15, 12)));
   return eventDay.format(new Date(Date.UTC(y, m - 1, d, 12)));
 }
 
-function story(c: ArticleCard, terms: string[]) {
-  const event = formatEventDate(c);
+function story(c: ArticleCard, terms: string[], groupDay?: string) {
+  const event = formatEventDate(c, groupDay);
   const facts = c.facts.length > 0;
   // Keep separate text runs for the underlined outlet and adjacent spaces.
   const href = /^https?:\/\//i.test(c.source_url) ? escape(c.source_url) : "#";
@@ -280,7 +283,7 @@ export function renderFeed(page: Page, previous?: Headers) {
       opened = true;
       lastDay = day;
     }
-    html += "kind" in card ? grouped(card, terms) : story(card, terms);
+    html += "kind" in card ? grouped(card, terms) : story(card, terms, day);
   }
   if (opened) html += "</section>";
   if (!next && cards.length) {
@@ -350,6 +353,18 @@ export type HtmlAnalyticsConfig = {
   environment: "staging" | "production";
 };
 
+function renderDatos(datos: Dato[]) {
+  if (!datos.length) return "";
+  const summary = datos.map((d) => d.resumen).join(" · ");
+  return `<section class="datos" aria-label="Datos de hoy">
+<button type="button" class="datos-toggle" aria-expanded="false" aria-controls="datos-panel">
+<span class="datos-k">Datos de hoy</span><span class="datos-sum">${escape(summary)}</span>
+<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+<div class="datos-panel" id="datos-panel" hidden><div class="datos-grid">
+${datos.map(d => `<div class="dato" data-tipo="${d.tipo}" data-resumen="${escape(d.resumen)}"><h3>${escape(d.titulo)} <time datetime="${d.actualizado}">· Publicado a las ${time.format(new Date(d.actualizado))}</time></h3><p>${escape(d.valor)}</p></div>`).join("")}
+</div></div></section>`;
+}
+
 export function documentHtml(
   html: string,
   input: string,
@@ -360,6 +375,7 @@ export function documentHtml(
   lastDay: string,
   analytics?: HtmlAnalyticsConfig,
   canonicalUrl?: string,
+  datos: Dato[] = [],
 ) {
   const {
     full: active,
@@ -412,6 +428,7 @@ ${Object.entries(periods)
 <p class="filter-summary"${active ? "" : " hidden"}><span>Filtros: ${escape(active)}</span><button type="button" class="link-btn">Limpiar filtros</button></p>
 </div></div></div>
 <div class="filters-active"${active ? "" : " hidden"}><p class="filters-active-text" title="${escape(active)}"><span class="fa-cats" aria-hidden="true">${escape(selected.join(", "))}</span> <span aria-hidden="true" class="fa-period">${short}</span><span class="sr-only">Filtros activos: ${escape(active)}</span></p><button type="button" class="link-btn" aria-label="Limpiar filtros">Limpiar</button></div>
+${renderDatos(datos)}
 <div id="results" data-next="${escape(next)}" data-day="${escape(lastDay)}">${initialFilters}${html}</div>
 <div class="sentinel" aria-hidden="true"${next ? "" : " hidden"}></div>
 <div class="more" hidden><div class="sk-list" aria-hidden="true">

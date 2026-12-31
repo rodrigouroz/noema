@@ -50,6 +50,24 @@ test.describe("Noema reader E2E", () => {
     await expect(articles(page)).toHaveCount(FIRST_PAGE);
   });
 
+  test("only shows event dates that add to the day heading", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const day = page
+      .locator("section")
+      .filter({ hasText: "28 de diciembre de 2026" });
+    const same = day.getByRole("article").filter({ hasText: "energía solar" });
+    await expect(same).toBeVisible();
+    await expect(same.locator(".event-date")).toHaveCount(0);
+    const earlier = day
+      .getByRole("article")
+      .filter({ hasText: "educación técnica" });
+    await expect(earlier.locator(".event-date")).toHaveText(
+      "Hecho: 27 de diciembre de 2026",
+    );
+  });
+
   test("infinite scroll loads all pages without duplicates and shows end-of-list footer", async ({
     page,
   }) => {

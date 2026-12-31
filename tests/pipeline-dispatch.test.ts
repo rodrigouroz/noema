@@ -1,3 +1,4 @@
+import { datosHoy } from "../src/cards/datos";
 import { readFileSync } from "node:fs";
 import { getPlatformProxy } from "wrangler";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -5,6 +6,7 @@ import { upgradeSchema } from "./migrations";
 import worker, { refresh } from "../src/cards/worker";
 import { model as CARD_MODEL, version as CARD_VERSION } from "../src/cards/model";
 import {
+  servicioIds,
   CARD_RETRY_BASE_MS,
   CARD_STARTED_STALE_MS,
   MAX_CARD_RETRY_ATTEMPTS,
@@ -474,6 +476,90 @@ describe("unified stage dispatcher and embed/cluster migration", () => {
         status: "pending",
       },
     ]);
+  });
+
+  it("only shows recent, explicit values from servicio reports on the ART day", async () => {
+    const now = Date.parse("2026-12-31T04:00:00Z");
+    const seed = (id: string, offset: number, headline: string, fact: string) =>
+      seedCard({
+        id,
+        sourceId: "s1",
+        publishedAt: now + offset,
+        headline,
+        facts: [fact],
+      });
+    await seed("yesterday", -3600001, "Pronóstico AMBA", "Máxima de 29 grados");
+    await seed(
+      "future",
+      1000,
+      "Alerta amarilla por viento en Salta",
+      "Viento fuerte",
+    );
+    await seed(
+      "bid",
+      -1000,
+      "Dólar hoy",
+      "El dólar oficial opera a $1600 para la compra.",
+    );
+    await seed(
+      "news",
+      -2000,
+      "Análisis del dólar hoy",
+      "El dólar oficial opera a $1700.",
+    );
+    await seed("other", -3000, "Clima en Salta", "Máxima de 31 grados");
+    const read = async () => datosHoy(DB, await servicioIds(DB), now);
+    expect(await read()).toEqual([]);
+    await seed("older", -4000, "Dólar hoy", "El dólar oficial opera a $1650.");
+    await seed(
+      "latest",
+      -500,
+      "Dólar hoy",
+      "El dólar blue cotiza a $1.735,50.",
+    );
+    expect(await read()).toMatchObject([
+      { tipo: "dolar", valor: "blue $1.735,5", id: "latest" },
+    ]);
+  });
+
+  it("skips servicio before embedding or assigning legacy vectors without blocking news", async () => {
+    const now = Date.now();
+    for (const [i, headline] of [
+      "Dólar hoy",
+      "Pronóstico AMBA",
+      "Abrió el hospital",
+    ].entries()) {
+      await seedCard({
+        id: `item-${i}`,
+        sourceId: "s1",
+        publishedAt: now - 3000 + i,
+        headline,
+        facts: ["Hecho."],
+        withVector: i || undefined,
+      });
+    }
+    const AI = {
+      async run() {
+        throw new Error("unexpected AI call");
+      },
+    } as unknown as Ai;
+    await dispatchStages(
+      { DB, AI },
+      { stages: [EMBED_STAGE, CLUSTER_ASSIGN_STAGE], nowMs: now },
+    );
+    expect(
+      (await DB.prepare("SELECT article_id FROM shadow_cluster_members").all())
+        .results,
+    ).toEqual([{ article_id: "item-2" }]);
+    expect(
+      (
+        await DB.prepare(
+          "SELECT subject_id FROM stage_jobs WHERE status='skipped' AND output_ref='ineligible' ORDER BY subject_id",
+        ).all()
+      ).results,
+    ).toEqual([{ subject_id: "item-0" }, { subject_id: "item-1" }]);
+    expect(await seedEmbedJobs(DB, "live", now)).toBe(0);
+    expect(await seedClusterJobs(DB, "live", now)).toBe(0);
   });
 
   it("enforces strict sort_key ASC barrier until earlier card finishes embedding or enters DLQ", async () => {

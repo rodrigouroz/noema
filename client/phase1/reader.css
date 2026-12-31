@@ -1123,3 +1123,32 @@ mark {
     transition: none;
   }
 }
+
+.datos {
+  margin: 14px 0 6px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.datos-toggle {
+  width: 100%; min-height: 44px; padding: 8px 0;
+  display: flex; align-items: center; gap: 8px;
+  border: 0; background: none; color: var(--muted);
+  font: 14px/1.35 Inter, sans-serif; text-align: left; cursor: pointer;
+}
+.datos-toggle .datos-k { color: var(--ink); font-weight: 600; flex: none; }
+.datos-toggle .datos-sum { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.datos-toggle svg { width: 14px; height: 14px; margin-left: auto; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.datos-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.datos-panel[hidden] { display: none; }
+.datos-panel { padding: 0 0 12px; }
+.datos-grid { display: grid; gap: 12px 28px; }
+.dato h3 { font-family: Inter, sans-serif; font-size: 13px; font-weight: 650; letter-spacing: 0; color: var(--muted); margin: 0 0 2px; }
+.dato p { margin: 0; font-size: 15px; color: var(--ink); }
+.dato { overflow-wrap: anywhere; }
+.dato small, .dato time { font-weight: 400; font-size: 12px; }
+@media (min-width: 1180px) {
+  .datos-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 359px) {
+  .datos-toggle { gap: 6px; }
+}

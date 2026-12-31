@@ -4,6 +4,7 @@ import { EMBED_STAGE } from "./stages/embed";
 import { CLUSTER_ASSIGN_STAGE } from "./stages/cluster";
 import {
   cardDue,
+  servicioIds,
   retryParams,
   MAX_CARD_RETRY_ATTEMPTS,
   CARD_STARTED_STALE_MS,
@@ -60,7 +61,7 @@ function cardMetrics(db: D1Database, now: number) {
     .first();
 }
 
-function shadowMetrics(db: D1Database, now: number) {
+async function shadowMetrics(db: D1Database, now: number) {
   // Persisted vectors allow assignment retries even after embedding attempts run out.
   return db
     .prepare(
@@ -70,6 +71,7 @@ function shadowMetrics(db: D1Database, now: number) {
         m.article_id IS NOT NULL AS assigned,(${shadowDue}) AS due,
         (st.attempts>=? AND v.article_id IS NULL) AS exhausted
       ${shadowWindow}
+      AND a.id NOT IN (SELECT value FROM json_each(?))
     )
     SELECT count(*) FILTER (WHERE due) AS pending_count,
       max(0,coalesce(? - min(published_at) FILTER (WHERE due),0)) AS oldest_pending_age_ms,
@@ -92,6 +94,7 @@ function shadowMetrics(db: D1Database, now: number) {
       MAX_RETRY_ATTEMPTS,
       MAX_RETRY_ATTEMPTS,
       now - SHADOW_WINDOW_MS,
+      await servicioIds(db, now - SHADOW_WINDOW_MS),
       now,
       now - 60000,
       EMBEDDING_MODEL,

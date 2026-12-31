@@ -1,3 +1,4 @@
+import { isServicio } from "../cards/servicio";
 import { visible } from "../cards/visibility";
 import { assemble, type Member, type Story } from "../cards/story";
 import type { ArticleCard } from "../cards/card";
@@ -122,10 +123,10 @@ export async function readStorySnapshot(
     };
   }
 
-  const { results: rows } = await db
+  const { results } = await db
     .prepare(
       tables.scoped
-        ? `SELECT f.id, f.published_at, f.outlet, f.source_url, f.card,
+        ? `SELECT a.title, f.id, f.published_at, f.outlet, f.source_url, f.card,
                   m.is_syndicated_copy, m.new_fact_count,
                   a.source_id, COALESCE(a.description, a.excerpt, '') AS summary,
                   v.fact_vectors, v.vec_orig_title_summary
@@ -135,7 +136,7 @@ export async function readStorySnapshot(
            LEFT JOIN shadow_card_vectors v ON v.article_id = f.id
            WHERE m.namespace = ? AND m.cluster_id = ? AND ${visible}
            ORDER BY f.published_at, m.new_fact_count DESC, f.id`
-        : `SELECT f.id, f.published_at, f.outlet, f.source_url, f.card,
+        : `SELECT a.title, f.id, f.published_at, f.outlet, f.source_url, f.card,
                   m.is_syndicated_copy, m.new_fact_count,
                   a.source_id, COALESCE(a.description, a.excerpt, '') AS summary,
                   v.fact_vectors, v.vec_orig_title_summary
@@ -147,7 +148,8 @@ export async function readStorySnapshot(
            ORDER BY f.published_at, m.new_fact_count DESC, f.id`,
     )
     .bind(...(tables.scoped ? [namespace, clusterId] : [clusterId]))
-    .all<StoryMemberRow>();
+    .all<StoryMemberRow & { title: string }>();
+  const rows = results.filter((r) => !isServicio(r.title));
 
   if (rows.length === 0) {
     return {
