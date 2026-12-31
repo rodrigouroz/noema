@@ -1,3 +1,4 @@
+import { isServicio } from "../../cards/servicio";
 import {
   reserveAiSlot,
   resolveAiLimitMode,
@@ -153,6 +154,7 @@ function isEligibleCard(card: ShadowCard, status: string): boolean {
   return (
     status === "ready" &&
     card.content_type !== "evergreen" &&
+    !isServicio(card.original_title) &&
     card.facts.length > 0
   );
 }

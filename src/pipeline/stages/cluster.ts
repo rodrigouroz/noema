@@ -1,3 +1,4 @@
+import { isServicio } from "../../cards/servicio";
 import {
   buildAiCapacityClause,
   pruneAiRateStatements,
@@ -253,6 +254,7 @@ function isEligibleCard(card: ShadowCard, status: string): boolean {
   return (
     status === "ready" &&
     card.content_type !== "evergreen" &&
+    !isServicio(card.original_title) &&
     card.facts.length > 0
   );
 }
@@ -683,6 +685,7 @@ async function loadActiveClustersPaged(
     if (results.length === 0) break;
 
     for (const r of results) {
+      if (isServicio(r.original_title)) continue;
       const card = parseShadowCard(r);
       const member: MemberVectorData = {
         card,

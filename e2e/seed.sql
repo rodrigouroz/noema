@@ -111,3 +111,16 @@ SELECT 'lab-repeat',version,status,json_set(card,'$.neutral_headline','Repetici�
 INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,is_syndicated_copy,new_fact_count,assigned_at)
 VALUES ('lab-repeat','lab','event',1,0,0);
 UPDATE shadow_clusters SET card_count=5,last_published_at=1798478200000 WHERE id='lab';
+
+-- Current ART day, independent of the archived news dates. One legacy story member.
+WITH reports(id,title,description) AS (VALUES
+ ('svc-usd','Dólar hoy y dólar blue, EN VIVO','La divisa oficial opera a $1655 para la venta en el Banco Nación, mientras que el dólar blue se ubica en los $1720'),
+ ('svc-high','Pronóstico del tiempo en el AMBA','Se espera una máxima de 27 grados.'),
+ ('svc-warn','Alerta amarilla por tormentas en Salta',''),
+ ('svc-pay','Calendario de pagos ANSES','El cronograma de pagos se extenderá del 11 al 29 de enero.'))
+INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,description,published_at,fetched_at)
+SELECT id,'lanacion','https://example.org/'||id,'https://example.org/'||id,id,title,description,unixepoch()*1000,unixepoch()*1000 FROM reports;
+INSERT INTO article_cards(article_id,version,status,card)
+SELECT id,'e2e','ready',json_object('neutral_headline',title,'facts',json_array('XYZSERVICIO'),'category','Economía','entities',json_array(),'attributions',json_array()) FROM articles WHERE id LIKE 'svc-%';
+INSERT INTO shadow_cluster_members(article_id,cluster_id,assigned_by,new_fact_count,assigned_at)
+VALUES ('svc-pay','lab','event',1,0);

@@ -1,3 +1,4 @@
+import { isServicio } from "./servicio";
 import { visible } from "./visibility";
 import { assemble, type Member, type Story } from "./story";
 import { toUint8Array } from "../shadow-cluster/vectors";
@@ -24,7 +25,24 @@ export const retryParams = (now: number) => [
   now - CARD_STARTED_STALE_MS,
 ];
 
-export function cardStore(db: D1Database) {
+// D1 has no JS regex functions. Classify once per request, before grouping,
+// pagination and counts, including members of previously cached stories.
+export async function servicioIds(db: D1Database, since = 0) {
+  const { results } = await db
+    .prepare(
+      "SELECT a.id,a.title FROM article_cards c JOIN articles a ON a.id=c.article_id WHERE c.status='ready' AND a.published_at>=?",
+    )
+    .bind(since)
+    .all<{ id: string; title: string }>();
+  return JSON.stringify(
+    results.filter((r) => isServicio(r.title)).map((r) => r.id),
+  );
+}
+
+const feedVisible = `${visible} AND f.id NOT IN (SELECT value FROM json_each(?))`;
+
+export function cardStore(db: D1Database, excluded?: Promise<string>) {
+  const exclusions = () => excluded ?? servicioIds(db);
   return {
     async pruneRequests() {
       await db.batch([
@@ -122,22 +140,24 @@ export function cardStore(db: D1Database) {
       return (await update.run()).meta.changes === 1;
     },
     async latest() {
-      return (await page(db, { limit: 100 })).cards;
+      return (await page(db, { limit: 100 }, await exclusions())).cards;
     },
-    page: (options: PageOptions) => page(db, options),
+    page: async (options: PageOptions) => page(db, options, await exclusions()),
     async categories() {
       const { results } = await db
         .prepare(
-          `SELECT DISTINCT category FROM factual_cards f WHERE ${visible} AND category IS NOT NULL ORDER BY category`,
+          `SELECT DISTINCT category FROM factual_cards f WHERE ${feedVisible} AND category IS NOT NULL ORDER BY category`,
         )
+        .bind(await exclusions())
         .all<{ category: string }>();
       return results.map((row) => row.category);
     },
     async categoryCounts() {
       const { results } = await db
         .prepare(
-          `SELECT category, COUNT(*) AS count FROM factual_cards f WHERE ${visible} GROUP BY category ORDER BY category`,
+          `SELECT category, COUNT(*) AS count FROM factual_cards f WHERE ${feedVisible} GROUP BY category ORDER BY category`,
         )
+        .bind(await exclusions())
         .all<{ category: string | null; count: number }>();
       return results;
     },
@@ -173,13 +193,13 @@ function note({
 
 // Keep the Spanish accent folding of the original search. Only IDs go back
 // into SQL so an old match can select the entire story before pagination.
-async function matchingIds(db: D1Database, tokens: string[]) {
+async function matchingIds(db: D1Database, tokens: string[], excluded: string) {
   const rows = await db
     .prepare(
       `SELECT f.id,f.published_at,f.outlet,f.source_url,f.card,a.title FROM factual_cards f
- JOIN articles a ON a.id=f.id WHERE ${visible}`,
+ JOIN articles a ON a.id=f.id WHERE ${feedVisible}`,
     )
-
+    .bind(excluded)
     .all<Row & { title: string }>();
   return rows.results.flatMap((row) => {
     const c = note(row);
@@ -201,12 +221,13 @@ async function matchingIds(db: D1Database, tokens: string[]) {
 async function page(
   db: D1Database,
   { limit, cursor, categories = [], periodo = "todo", q = "" }: PageOptions,
+  excluded: string,
 ) {
   const tokens = searchTerms(q);
   const args: (string | number)[] = [];
   let match = "1";
   if (tokens.length) {
-    const ids = await matchingIds(db, tokens);
+    const ids = await matchingIds(db, tokens, excluded);
     if (!ids.length)
       return {
         cards: [],
@@ -219,6 +240,7 @@ async function page(
     match = "f.id IN (SELECT value FROM json_each(?))";
     args.push(JSON.stringify(ids));
   }
+  args.push(excluded);
   // Pick the category during grouping, without rescanning eligible per story.
   // Mirror updated: newest novelty, then last_fact, then earliest publication.
   // At that timestamp assemble takes the first member by added DESC, id.
@@ -246,7 +268,7 @@ async function page(
  FROM factual_cards f
  LEFT JOIN shadow_cluster_members m ON m.article_id=f.id
  LEFT JOIN shadow_clusters s ON s.id=m.cluster_id AND s.status='active' AND s.independent_outlet_count>=2
- WHERE ${visible}
+ WHERE ${feedVisible}
  ), grouped AS (
  SELECT key,cluster_id,min(id) AS first_id,${byCategory} AS in_cat,coalesce(max(published_at) FILTER (WHERE added>0),
    max(published_at) FILTER (WHERE published_at=last_fact),min(published_at)) AS updated,count(*) AS size

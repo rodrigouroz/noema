@@ -36,6 +36,7 @@ vi.mock("../src/cards/store", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../src/cards/store")>();
   return {
     ...actual,
+    servicioIds: async () => "[]",
     cardStore: () => ({
       page,
       categories: async () => ["Economía"],

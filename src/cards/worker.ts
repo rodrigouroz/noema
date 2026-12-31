@@ -1,10 +1,11 @@
+import { datosHoy } from "./datos";
 import { pipelineMetrics, logStage } from "../pipeline/metrics";
 import type { Env } from "../env";
 import { pollFeeds } from "../pipeline/feeds";
 import { pipelineLease } from "../pipeline/lease";
 import { documentHtml, renderFeed, type HtmlAnalyticsConfig } from "./render";
 import { FIRST_LIMIT, period, selectedCategories, searchTerms } from "./search";
-import { cardStore, type Cursor } from "./store";
+import { cardStore, servicioIds, type Cursor } from "./store";
 import { dispatchStages } from "../pipeline/dispatcher";
 import { CARD_GENERATE_STAGE } from "../pipeline/stages/cards";
 import { CLUSTER_ASSIGN_STAGE } from "../pipeline/stages/cluster";
@@ -118,7 +119,8 @@ async function feed(
     return Response.json({ error: "Invalid limit" }, { status: 400, headers });
   const input = params.get("q") ?? "";
   const q = input.trim();
-  const store = cardStore(db);
+  const excluded = servicioIds(db);
+  const store = cardStore(db, excluded);
   const available = store
     .categories()
     .then((cats) => cats.sort((a, b) => a.localeCompare(b, "es")));
@@ -159,9 +161,10 @@ async function feed(
       );
     if (raw === position + scope) cursor = decoded;
   }
-  const [page, categories] = await Promise.all([
+  const [page, categories, datos] = await Promise.all([
     store.page({ limit, cursor, categories: selected, periodo, q }),
     available,
+    home ? excluded.then((ids) => datosHoy(db, ids)) : [],
   ]);
   const { cards, next, total } = page;
   const nextCursor = next ? encodeCursor(next) + scope : "";
@@ -205,6 +208,7 @@ async function feed(
         result.lastDay,
         analytics,
         canonicalUrl,
+        datos,
       ),
       { headers },
     );

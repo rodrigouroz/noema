@@ -598,11 +598,11 @@ ChainEmbedExpire(c) ==
        clusterAssigned, storyJobStatus, chainNextToken, baseVars
      >>
 
-ChainEmbedDefer(w, c) ==
+ChainEmbedRelease(w, c, outcome) ==
   /\ embedStatus[c] = "leased"
   /\ embedOwner[c] = w
   /\ embedToken[c] > 0
-  /\ embedStatus' = [embedStatus EXCEPT ![c] = "pending"]
+  /\ embedStatus' = [embedStatus EXCEPT ![c] = outcome]
   /\ embedOwner' = [embedOwner EXCEPT ![c] = 0]
   /\ embedToken' = [embedToken EXCEPT ![c] = 0]
   /\ UNCHANGED <<
@@ -610,6 +610,10 @@ ChainEmbedDefer(w, c) ==
        embedAttempts, assignStatus, assignOwner, assignToken, assignCount,
        clusterAssigned, storyJobStatus, chainNextToken, baseVars
      >>
+
+\* A ready servicio card can be rejected at embed or legacy assignment.
+ChainEmbedDefer(w, c) == ChainEmbedRelease(w, c, "pending")
+ChainEmbedSkip(w, c) == ChainEmbedRelease(w, c, "skipped")
 
 ChainEmbedFail(w, c) ==
   /\ embedStatus[c] = "leased"
@@ -655,11 +659,11 @@ ChainClaimAssign(w, c) ==
        assignCount, clusterAssigned, storyJobStatus, baseVars
      >>
 
-ChainAssignDefer(w, c) ==
+ChainAssignRelease(w, c, outcome) ==
   /\ assignStatus[c] = "leased"
   /\ assignOwner[c] = w
   /\ assignToken[c] > 0
-  /\ assignStatus' = [assignStatus EXCEPT ![c] = "pending"]
+  /\ assignStatus' = [assignStatus EXCEPT ![c] = outcome]
   /\ assignOwner' = [assignOwner EXCEPT ![c] = 0]
   /\ assignToken' = [assignToken EXCEPT ![c] = 0]
   /\ UNCHANGED <<
@@ -667,6 +671,10 @@ ChainAssignDefer(w, c) ==
        embedStatus, embedOwner, embedToken, embedAttempts,
        assignCount, clusterAssigned, storyJobStatus, chainNextToken, baseVars
      >>
+
+\* A ready servicio card can be rejected at embed or legacy assignment.
+ChainAssignDefer(w, c) == ChainAssignRelease(w, c, "pending")
+ChainAssignSkip(w, c) == ChainAssignRelease(w, c, "skipped")
 
 ChainAssignComplete(w, c) ==
   /\ assignStatus[c] = "leased"
@@ -676,7 +684,7 @@ ChainAssignComplete(w, c) ==
   /\ \A earlier \in Cards :
        earlier < c =>
          (articleCardStatus[earlier] # "ready"
-          \/ embedStatus[earlier] = "dlq"
+          \/ embedStatus[earlier] \in {"dlq", "skipped"} \/ assignStatus[earlier] = "skipped"
           \/ clusterAssigned[earlier])
   /\ assignStatus' = [assignStatus EXCEPT ![c] = "done"]
   /\ assignOwner' = [assignOwner EXCEPT ![c] = 0]
@@ -705,7 +713,7 @@ ChainStoryComplete(c) ==
 ChainDone ==
   /\ \/ (\A c \in Cards :
            cardJobStatus[c] \in {"skipped", "dlq"}
-           \/ embedStatus[c] = "dlq"
+           \/ embedStatus[c] \in {"dlq", "skipped"} \/ assignStatus[c] = "skipped"
            \/ storyJobStatus[c] = "done")
      \/ (/\ chainNextToken = MaxTokens
          /\ \A c \in Cards : cardJobStatus[c] # "leased"
@@ -724,10 +732,12 @@ StageChainNext ==
   \/ (\E w \in Workers, c \in Cards : ChainClaimEmbed(w, c))
   \/ (\E c \in Cards : ChainEmbedExpire(c))
   \/ (\E w \in Workers, c \in Cards : ChainEmbedDefer(w, c))
+  \/ (\E w \in Workers, c \in Cards : ChainEmbedSkip(w, c))
   \/ (\E w \in Workers, c \in Cards : ChainEmbedFail(w, c))
   \/ (\E w \in Workers, c \in Cards : ChainEmbedComplete(w, c))
   \/ (\E w \in Workers, c \in Cards : ChainClaimAssign(w, c))
   \/ (\E w \in Workers, c \in Cards : ChainAssignDefer(w, c))
+  \/ (\E w \in Workers, c \in Cards : ChainAssignSkip(w, c))
   \/ (\E w \in Workers, c \in Cards : ChainAssignComplete(w, c))
   \/ (\E c \in Cards : ChainStoryComplete(c))
   \/ ChainDone
@@ -797,11 +807,11 @@ StageChainTypeOK ==
   /\ cardJobToken \in [Cards -> 0..MaxTokens]
   /\ cardJobAttempts \in [Cards -> 0..MaxAttempts]
   /\ articleCardStatus \in [Cards -> {"absent", "ready", "invalid", "failed"}]
-  /\ embedStatus \in [Cards -> {"absent", "pending", "leased", "done", "dlq"}]
+  /\ embedStatus \in [Cards -> {"absent", "pending", "leased", "done", "dlq", "skipped"}]
   /\ embedOwner \in [Cards -> {0} \cup Workers]
   /\ embedToken \in [Cards -> 0..MaxTokens]
   /\ embedAttempts \in [Cards -> 0..MaxAttempts]
-  /\ assignStatus \in [Cards -> {"absent", "pending", "leased", "done"}]
+  /\ assignStatus \in [Cards -> {"absent", "pending", "leased", "done", "skipped"}]
   /\ assignOwner \in [Cards -> {0} \cup Workers]
   /\ assignToken \in [Cards -> 0..MaxTokens]
   /\ assignCount \in [Cards -> 0..2]
@@ -820,13 +830,13 @@ StageChainSound ==
        (articleCardStatus[c] = "invalid") =>
          (cardJobStatus[c] = "skipped" /\ embedStatus[c] = "absent")
   /\ \A c \in Cards :
-       (embedStatus[c] \in {"pending", "leased", "done", "dlq"}) =>
+       (embedStatus[c] \in {"pending", "leased", "done", "dlq", "skipped"}) =>
          (cardJobStatus[c] = "done" /\ articleCardStatus[c] = "ready")
   /\ \A c \in Cards :
        (cardJobStatus[c] \in {"pending", "leased", "dlq"}) =>
          (embedStatus[c] = "absent")
   /\ \A c \in Cards :
-       (assignStatus[c] \in {"pending", "leased", "done"}) => embedStatus[c] = "done"
+       (assignStatus[c] \in {"pending", "leased", "done", "skipped"}) => embedStatus[c] = "done"
   /\ \A c \in Cards :
        clusterAssigned[c] => assignStatus[c] = "done"
   /\ \A c \in Cards :
@@ -844,7 +854,7 @@ InvalidNeverEmitsEmbed ==
 StrictAssignOrder ==
   [][(~clusterAssigned[2] /\ clusterAssigned'[2]) =>
        (articleCardStatus[1] # "ready"
-        \/ embedStatus[1] = "dlq"
+        \/ embedStatus[1] \in {"dlq", "skipped"} \/ assignStatus[1] = "skipped"
         \/ clusterAssigned[1])]_chainVars
 
 NoDoubleAssign ==
