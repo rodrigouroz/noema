@@ -35,7 +35,7 @@ for (const width of [320, 390, 1280]) {
       "Oficial $1.655 · blue $1.720",
       "Máxima 27°",
       "Amarilla por tormentas en Salta.",
-      "del 11 al 29 de enero",
+      "Calendario de enero: del 11 al 29",
     ]);
     expect(await fits()).toBe(true);
     const columns = await panel

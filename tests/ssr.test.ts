@@ -112,6 +112,30 @@ it("escapes input, story text and URLs and marks only editorial text", async () 
   ).not.toContain("javascript:");
 });
 
+it("compares declarations with the Argentina day continued by a search fragment", () => {
+  const declaration: ArticleCard = {
+    ...card,
+    facts: [],
+    date_precision: "day",
+  };
+  const { html } = renderFeed(
+    {
+      cards: ["2026-02-01", "2026-02-02"].map((canonical_event_date) => ({
+        ...declaration,
+        canonical_event_date,
+      })),
+      q: "economia",
+      selected: [],
+      total: 2,
+      next: "",
+    },
+    new Headers({ "X-Last-Day": "2026-02-01" }),
+  );
+  expect(html).not.toContain("<h2>");
+  expect(html.match(/class="event-date"/g)).toHaveLength(1);
+  expect(html).toContain("Fecha: 2 de febrero de 2026");
+});
+
 it("negotiates fragments without changing JSON or repeating the previous day", async () => {
   const path = "/api/cards?limit=1";
   const json = await get(path);

@@ -310,15 +310,23 @@ export function extractDatos(notes: Source[]) {
         )
       ) {
         const range = line.match(
-          /\bdel (\d{1,2}) al (\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?: (?:de )?\d{4})?\b/i,
+          /\bdel (\d{1,2}) al (\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?: (?:de )?(\d{4}))?\b/i,
         );
         if (
           range &&
           +range[1] >= 1 &&
           +range[1] <= +range[2] &&
           +range[2] <= 31
-        )
-          add("pagos", "Pagos ANSES", range[0], "ANSES");
+        ) {
+          const [, start, end, month, year] = range;
+          const period = month.toLowerCase() + (year ? ` de ${year}` : "");
+          add(
+            "pagos",
+            "Pagos ANSES",
+            `Calendario de ${period}: del ${start} al ${end}`,
+            "ANSES",
+          );
+        }
       }
     }
   }

@@ -79,16 +79,18 @@ function highlight(text: string, terms: string[]) {
   }
   return html + escape(text.slice(pos));
 }
-function formatEventDate(c: ArticleCard) {
+function formatEventDate(c: ArticleCard, groupDay?: string) {
   if (!c.canonical_event_date || c.date_precision === "unknown") return null;
+  if (c.date_precision === "day" && c.canonical_event_date === groupDay)
+    return null;
   const [y, m, d] = c.canonical_event_date.split("-").map(Number);
   if (c.date_precision === "month")
     return eventMonth.format(new Date(Date.UTC(y, m - 1, 15, 12)));
   return eventDay.format(new Date(Date.UTC(y, m - 1, d, 12)));
 }
 
-function story(c: ArticleCard, terms: string[]) {
-  const event = formatEventDate(c);
+function story(c: ArticleCard, terms: string[], groupDay?: string) {
+  const event = formatEventDate(c, groupDay);
   const facts = c.facts.length > 0;
   // Keep separate text runs for the underlined outlet and adjacent spaces.
   const href = /^https?:\/\//i.test(c.source_url) ? escape(c.source_url) : "#";
@@ -281,7 +283,7 @@ export function renderFeed(page: Page, previous?: Headers) {
       opened = true;
       lastDay = day;
     }
-    html += "kind" in card ? grouped(card, terms) : story(card, terms);
+    html += "kind" in card ? grouped(card, terms) : story(card, terms, day);
   }
   if (opened) html += "</section>";
   if (!next && cards.length) {

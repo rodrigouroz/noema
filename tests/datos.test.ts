@@ -167,3 +167,16 @@ it("summarizes busy days with a non-exhaustive example tied to its warning", () 
       },
     ]);
 });
+
+it.each(["marzo 2027", "marzo de 2027"])(
+  "keeps the ANSES year for %s",
+  (period) => {
+    const report = note(
+      "ANSES",
+      `El calendario de pagos va del 3 al 25 de ${period}.`,
+    );
+    expect(extractDatos([report])).toMatchObject([
+      { valor: "Calendario de marzo de 2027: del 3 al 25" },
+    ]);
+  },
+);
