@@ -20,21 +20,139 @@ export type Dato = {
 };
 
 const pesos = new Intl.NumberFormat("es-AR");
-function price(text: string, kind: "oficial" | "blue") {
-  // Require an explicit currency label in the same clause. Never use a bid.
-  const match = text.match(
-    new RegExp(
-      String.raw`\b(?:dolar|divisa) ${kind}\s*(?:(?:opera|cotiza|se ubica|se vende|esta)\s*)?(?:a|en|:)?\s*(?:los\s*)?\$\s*(\d{1,3}(?:\.\d{3})+|\d+)(,\d{1,2})?(?!\d|[.,]\d)(?!\s*(?:para la |de )?compra)`,
-    ),
+const amount = String.raw`(\d{1,3}(?:\.\d{3})+|\d+)(,\d{1,2})?(?!\d|[.,]\d)`;
+const pair = new RegExp(
+  String.raw`^\s*(?:(?:para la |de )?\(?compra\)?\s*)?(?:y\s*\$|[-–—/]\s*\$?)\s*` +
+    amount,
+);
+const bidOrIncompletePair =
+  /^\s*(?:\(?\s*(?:para (?:la )?|de |a la )?compra|[-–—/]|y\s*\$)/;
+
+function price(lines: string[], kind: "oficial" | "blue") {
+  const label =
+    kind === "blue" ? "(?:dolar |divisa |el )blue" : "(?:dolar|divisa) oficial";
+  const quote = new RegExp(
+    String.raw`\b` +
+      label +
+      String.raw`\s*(?:(?:opera|opero|cotiza|cotizo|cerro(?: la ronda cambiaria)?|lo hizo|se ofrecio|se ubica|se vende|esta)\s*)?(?:a|en|:)?\s*(?:los\s*)?\$\s*` +
+      amount,
   );
-  if (!match) return;
-  const amount = Number(
-    match[1].replaceAll(".", "") + (match[2] ?? "").replace(",", "."),
-  );
-  if (amount > 0 && Number.isFinite(amount)) return "$" + pesos.format(amount);
+  for (const line of lines) {
+    const first = quote.exec(line);
+    if (!first) continue;
+    const tail = line.slice(first.index + first[0].length);
+    // Locally paired prices follow compra/venta order. Never cross into
+    // another currency label or treat a lone compra as a quote.
+    const second = pair.exec(tail);
+    if (bidOrIncompletePair.test(second ? tail.slice(second[0].length) : tail))
+      continue;
+    const match = second ?? first;
+    const value = Number(
+      match[1].replaceAll(".", "") + (match[2] ?? "").replace(",", "."),
+    );
+    if (value > 0 && Number.isFinite(value)) return "$" + pesos.format(value);
+  }
 }
 
-function extractDatos(notes: Source[]) {
+const month = new Intl.DateTimeFormat("es-AR", {
+  month: "long",
+  timeZone: "UTC",
+});
+const weekdays = [
+  "domingo",
+  "lunes",
+  "martes",
+  "miercoles",
+  "jueves",
+  "viernes",
+  "sabado",
+];
+function otherDay(text: string, published: number) {
+  const day = new Date(published - 3 * 3600000);
+  return (
+    /\b(manana|ayer|extendido|fin de semana)\b/.test(text) ||
+    weekdays.some((name, i) => i !== day.getUTCDay() && text.includes(name)) ||
+    [
+      ...text.matchAll(
+        /\b(\d{1,2})°? de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b/g,
+      ),
+    ].some((m) => +m[1] !== day.getUTCDate() || m[2] !== month.format(day))
+  );
+}
+
+const provinces = new Map(
+  [
+    "Buenos Aires",
+    "CABA",
+    "Catamarca",
+    "Chaco",
+    "Chubut",
+    "Córdoba",
+    "Corrientes",
+    "Entre Ríos",
+    "Formosa",
+    "Jujuy",
+    "La Pampa",
+    "La Rioja",
+    "Mendoza",
+    "Misiones",
+    "Neuquén",
+    "Río Negro",
+    "Salta",
+    "San Juan",
+    "San Luis",
+    "Santa Cruz",
+    "Santa Fe",
+    "Santiago del Estero",
+    "Tierra del Fuego",
+    "Tucumán",
+  ].map((name) => [fold(name), name]),
+);
+const list = new Intl.ListFormat("es");
+
+const warning =
+  /\balerta ((?:amarilla|naranja|roja)(?: y (?:amarilla|naranja|roja))?) por ((?:tormentas?|lluvias?|vientos?|nevadas?|calor|frio)\b(?: y (?:tormentas?|lluvias?|vientos?|nevadas?|calor|frio)\b)?)(.*)/;
+const inactive = /\b(levanto|ceso|finalizo|sin alerta)\b/;
+
+function alertSummary(bulletins: RegExpMatchArray[]) {
+  // A null scope means we can't reliably enumerate the affected provinces.
+  const groups = new Map<string, Set<string> | null>();
+  for (const [, level, event, rest] of bulletins) {
+    const phenomenon = event
+      .replace(/\bvientos\b/g, "viento")
+      .replace(/\bfrio\b/g, "frío");
+    const key = level[0].toUpperCase() + level.slice(1) + " por " + phenomenon;
+    const scope = rest.split(":")[0].replace(/\.$/, "");
+    const places = scope.match(
+      /^(?: para (?:este |el )?[^,]+? de [a-z]+)? (?:en|para) (?:la provincia de )?(.+)$/,
+    )?.[1];
+    const group = groups.get(key);
+    if (group === null) continue;
+    const names = places
+      ?.split(/, | y (?:en )?/)
+      .map((name) => provinces.get(name));
+    if (
+      !names ||
+      !names.every((name): name is string => !!name) ||
+      level.includes(" y ")
+    ) {
+      groups.set(key, null);
+    } else {
+      groups.set(key, new Set([...(group ?? []), ...names]));
+    }
+  }
+  const parts = [...groups]
+    .sort(([a], [b]) => a.localeCompare(b, "es"))
+    .map(
+      ([key, group]) =>
+        key + (group ? " en " + list.format([...group].sort()) : "") + ".",
+    );
+  const result = parts.join(" ");
+  return result.length <= 200 ? result : [...groups.keys()].join(". ") + ".";
+}
+
+export function extractDatos(notes: Source[]) {
+  const alerts: RegExpMatchArray[] = [];
   const rows = new Map<Dato["tipo"], Dato>();
   // Input is newest first. Keep both dollar quotes from the same report.
   for (const note of notes) {
@@ -62,12 +180,16 @@ function extractDatos(notes: Source[]) {
         });
     };
     if (/\bdolar\b/.test(title)) {
-      const text = lines
+      const quotes = lines
         .map(fold)
-        .filter((line) => !/\b(ayer|previo|anterior|manana)\b/.test(line))
-        .join(" | ");
-      const official = price(text, "oficial");
-      const blue = price(text, "blue");
+        .filter(
+          (line) =>
+            !/\b(manana|previo|anterior|ayer)\b/.test(line) ||
+            (/\b(referencia|ultimo dia habil)\b/.test(line) &&
+              /\bcierres? de ayer\b/.test(line)),
+        );
+      const official = price(quotes, "oficial");
+      const blue = price(quotes, "blue");
       if (official || blue)
         add(
           "dolar",
@@ -78,12 +200,27 @@ function extractDatos(notes: Source[]) {
           official ? "Dólar " + official : "Blue " + blue,
         );
     }
+    if (
+      /\balerta\b/.test(title) &&
+      !otherDay(title, note.published_at) &&
+      !inactive.test(title)
+    ) {
+      for (const line of lines) {
+        const t = fold(line);
+        const bulletin = t.match(warning);
+        if (!bulletin || inactive.test(t) || otherDay(t, note.published_at))
+          continue;
+        alerts.push(bulletin);
+        add("alerta", "Alertas", "", "alertas");
+        break;
+      }
+    }
     for (const line of lines) {
       const t = fold(line);
       if (
-        /\b(amba|area metropolitana de buenos aires)\b/.test(title + " " + t) &&
+        /\b(amba|area metropolitana de buenos aires)\b/.test(title) &&
         /\b(pronostico|clima en)\b/.test(title) &&
-        !/\b(manana|ayer|extendido)\b/.test(title + " " + t)
+        !otherDay(title + " " + t, note.published_at)
       ) {
         const high =
           t.match(
@@ -98,16 +235,12 @@ function extractDatos(notes: Source[]) {
           );
       }
       if (
-        /\balerta (amarilla|naranja|roja) por (tormentas?|lluvias?|vientos?|nevadas?|calor|frio)/.test(
+        /\banses\b/.test(title) &&
+        /\b(calendario|cronograma|fechas) de (pagos?|cobro)\b/.test(t) &&
+        !/\b(auh|asignaciones|jubilados|jubilaciones|pensiones|pensionados|pnc)\b/.test(
           t,
-        ) &&
-        /\b(en|para) [a-z]/.test(t) &&
-        !/\b(levanto|ceso|finalizo|sin alerta|ayer)\b/.test(t) &&
-        line.length <= 200
+        )
       ) {
-        add("alerta", "Alertas", line, "alertas");
-      }
-      if (/\banses\b/.test(title) && /\b(pagos|cobro|cobran)\b/.test(t)) {
         const range = line.match(
           /\bdel (\d{1,2}) al (\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?: (?:de )?\d{4})?\b/i,
         );
@@ -121,6 +254,8 @@ function extractDatos(notes: Source[]) {
       }
     }
   }
+  const alert = rows.get("alerta");
+  if (alert) alert.valor = alertSummary(alerts);
   return [
     rows.get("dolar"),
     rows.get("pronostico"),

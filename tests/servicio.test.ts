@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { isServicio } from "../src/cards/servicio";
 
-it("matches clf_v2 on both adjudicated sets, including its one missed market index", () => {
+it("retains precision and recall on both adjudicated sets", () => {
   const gold = readFileSync(new URL("./servicio.tsv", import.meta.url), "utf8")
     .trim()
     .split("\n");
@@ -14,3 +14,32 @@ it("matches clf_v2 on both adjudicated sets, including its one missed market ind
   }
   expect(misses).toEqual(["B067"]);
 });
+
+it.each([
+  "Chile declaró alerta roja por incendio forestal en la región de Valparaíso",
+  "Brasil amplió la alerta roja por ola de calor",
+  "Inundaciones en Chaco: diez localidades están en alerta roja",
+  "Cae el libertario Nápoli por la causa de las maniobras con el dólar blue",
+  "BCRA no pudo sumar pero el dólar mantuvo la tendencia que solo se alteró en el mercado blue",
+  "El dólar blue cayó $50 tras el anuncio de Caputo",
+  "Fórmula 1: volvería a cambiar el calendario",
+  "Deuda 2027: el calendario de compromisos",
+  "La Junta Electoral reclama definiciones sobre el calendario electoral",
+  "Cuándo empieza el TC2000 en 2027: todas las fechas del calendario",
+  "Predicciones 2027: el alarmante pronóstico de Mhoni Vidente",
+  "Pronóstico de reconocido economista sobre el carry trade",
+  "Un meteorólogo detalló el pronóstico del tiempo para el brindis de fin de año",
+  "Súper Niño en Argentina, EN VIVO: las inundaciones y el pronóstico del tiempo",
+  "Incidentes en la ruta durante el feriado largo",
+  "Allanaron una quiniela clandestina",
+])("keeps news in the feed: %s", (title) =>
+  expect(isServicio(title)).toBe(false),
+);
+it.each([
+  "¿Es feriado mañana, jueves 31 de diciembre, en la Argentina?",
+  "Quiniela hoy: resultados del sorteo",
+  "Dólar blue: a cuánto cotiza",
+  "Pronóstico del tiempo en el AMBA",
+])("recognizes service formats: %s", (title) =>
+  expect(isServicio(title)).toBe(true),
+);

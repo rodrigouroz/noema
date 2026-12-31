@@ -20,13 +20,21 @@ for (const width of [320, 390, 1280]) {
         await summary.evaluate((el) => el.scrollWidth > el.clientWidth),
       ).toBe(true);
     }
+    await expect(
+      page.locator(".filters-active ~ .datos ~ #results h2").first(),
+    ).toBeVisible();
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    await expect(panel).toBeVisible();
+    await page.keyboard.press("Space");
+    await expect(panel).toBeHidden();
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(panel).toBeVisible();
     await expect(panel.locator("p")).toHaveText([
       "Oficial $1.655 · blue $1.720",
       "Máxima 27°",
-      "Alerta amarilla por tormentas en Salta",
+      "Amarilla por tormentas en Salta.",
       "del 11 al 29 de enero",
     ]);
     expect(await fits()).toBe(true);
@@ -48,8 +56,22 @@ test("servicio is absent from feed, story members and search", async ({
 }) => {
   await page.goto("/");
   await expect(page.locator("#results")).not.toContainText("XYZSERVICIO");
+  await page.goto("/?q=genomica");
   const response = await request.get("/api/cards");
   expect(await response.text()).not.toContain("svc-");
+  const story = page.locator('[data-story="lab"]');
+  await expect(story.locator(".cnt")).toHaveText("2 medios");
+  await expect(story.locator(".medios a")).toHaveCount(2);
+  const stories = await response.json();
+  const lab = stories.find((item: { id: string }) => item.id === "lab");
+  expect(lab.outlets).toHaveLength(2);
+  expect(lab).toMatchObject({
+    kind: "story",
+    outlets: expect.arrayContaining([
+      expect.objectContaining({ name: "Perfil" }),
+      expect.objectContaining({ name: "Infobae" }),
+    ]),
+  });
   const search = await request.get("/api/cards?q=XYZSERVICIO");
   expect(search.headers()["x-total-count"]).toBe("0");
   expect(await search.json()).toEqual([]);

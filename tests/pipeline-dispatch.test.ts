@@ -558,6 +558,8 @@ describe("unified stage dispatcher and embed/cluster migration", () => {
         ).all()
       ).results,
     ).toEqual([{ subject_id: "item-0" }, { subject_id: "item-1" }]);
+    expect(await seedEmbedJobs(DB, "live", now)).toBe(0);
+    expect(await seedClusterJobs(DB, "live", now)).toBe(0);
   });
 
   it("enforces strict sort_key ASC barrier until earlier card finishes embedding or enters DLQ", async () => {

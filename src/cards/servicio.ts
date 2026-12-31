@@ -1,21 +1,59 @@
 import { fold } from "./search";
 
-// round4/servicio/clf_v2.py. Match the original headline, never the AI rewrite.
+// Classify the format of the original headline, never the AI rewrite.
 export function isServicio(title: string): boolean {
-  const t = fold(title);
+  const t = fold(title).replace(/^[^a-z0-9]+/, "");
   if (/\b(lleva mas de|apunta a cerrar|por que|analisis)\b/.test(t))
     return false;
+
+  if (/\b(dolar|real|riesgo pais)\b/.test(t)) {
+    return (
+      /\ba cuanto (?:se vende|esta|cotizan?|cerro)\b/.test(t) ||
+      /^(?:en vivo\W+)?(?:precio del |cotizacion del |el )?(?:dolar(?: blue| oficial| tarjeta| mep)?|real|riesgo pais) hoy(?:$|,| y dolar| en vivo| (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)|: (?:precio|cotizacion|cuanto|a que valor))/.test(
+        t,
+      )
+    );
+  }
+
+  // Weather bulletins lead with the forecast or warning. Interviews and
+  // rolling coverage of an event often mention the forecast later on.
+  if (
+    /^(?:como estara el )?clima en\b|^(?:.*\? )?(?:el )?pronostico (?:del tiempo|meteorologico|amba|en el amba)\b/.test(
+      t,
+    )
+  )
+    return true;
+  if (
+    /\b(tormentas?|lluvias?|vientos?|nevadas?|calor|frio|granizo|rafagas|tiempo)\b/.test(
+      t,
+    ) &&
+    /\balerta (amarilla|naranja|roja|por)\b/.test(t)
+  ) {
+    return (
+      /^(?:hay |se activo una )?alerta\b|\bbajo alerta\b|\btormentas(?: electricas)? de alerta\b|^se aproxima/.test(
+        t,
+      ) &&
+      (!t.startsWith("alerta ") ||
+        !t.includes(":") ||
+        /: (?:las |los |que |cuales |como |cuando |a que hora|se esperan|pronostican)/.test(
+          t,
+        ))
+    );
+  }
   return (
-    (/\b(dolar|real|riesgo pais)\b/.test(t) &&
-      /\b(hoy|cotiza|cotizacion|a cuanto|blue|en vivo)\b/.test(t)) ||
-    /\b(clima en|alerta (amarilla|naranja|roja)|hay alerta|pronostico)\b/.test(
+    /^se aproximan (fuertes )?tormentas/.test(t) ||
+    /\bcalendario (?:escolar|lunar|(?:de )?(?:pagos?|cobros?|anses|feriados))\b/.test(
       t,
     ) ||
-    /se aproximan (fuertes )?tormentas/.test(t) ||
-    /\b(calendario|fechas de cobro|quienes cobran|feriado|quiniela|loteria)\b/.test(
+    (/\banses\b/.test(t) &&
+      /\b(calendario|fechas? de cobro|quienes cobran)\b/.test(t)) ||
+    /\bquienes cobran (?:hoy|este|jubilaciones|pensiones)\b/.test(t) ||
+    /\b(es feriado|se decreto feriado|cuando es el (?:proximo )?feriado|feriados? \d{4})\b|^(?:el )?feriado\b/.test(
       t,
     ) ||
-    /\b(cronograma de servicios|como funcionan los servicios|horarios? de atencion)\b/.test(
+    (/\b(quiniela|loteria)\b/.test(t) &&
+      /\b(resultados?|sorteos?|numeros ganadores)\b/.test(t)) ||
+    /\b(cronograma de servicios|como funcionan (?:los servicios|trenes|subtes|colectivos)|horarios? de atencion)\b/.test(
       t,
     ) ||
     (/\bhorarios?\b/.test(t) && /\b(atencion|turno|servicios)\b/.test(t)) ||
