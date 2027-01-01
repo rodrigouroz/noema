@@ -340,3 +340,15 @@ Negative controls (run in scratch copies outside the repo):
 - Changing `DrainSkipSuperseded` to allow `r <= clusterVer` (marking the current revision skipped) violated `SupersededPreClaimSkipSound` at depth 3 (19 generated, 16 distinct, exit 12).
 
 
+
+### Tema clustering
+
+Run `npx everystate formal/TemaClustering.tla` from the repository root.
+Everystate 0.4.14 checked 547,668 states (98,475 distinct, depth 15), with
+an empty queue and zero violations. Seven arrivals model two three-outlet
+events with two common outlets and a profile. Reports may also form smaller
+events. Every commit is a potential reader snapshot. The five invariants
+check membership, active parents, preservation of shown pairs at both levels,
+the dynamic F3b sibling veto and per-topic fact counts. The model abstracts
+similarity and positive model votes as choices, allows L2 at any step and
+checks F3b after the two trios arrive. It does not measure classifier quality.
