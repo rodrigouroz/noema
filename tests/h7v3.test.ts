@@ -1,0 +1,174 @@
+import { it, expect } from "vitest";
+import {
+  online,
+  reconcile,
+  summarize,
+  type Evento,
+} from "../src/clustering/h7v3";
+import {
+  features,
+  type Article,
+  type Client,
+} from "../src/clustering/features";
+import { SYS_ATTACH, SYS_TEMA, SYS_RECON } from "../src/clustering/prompts";
+import { rank } from "../src/clustering/storage";
+
+const ficha = {
+  hecho: "Inundación del litoral",
+  hecho_disparador: "temporal de Corrientes.",
+  lugar: "",
+  fecha_hecho: "",
+  protagonistas: [],
+};
+function note(id: string, title = id, source_id = id): Article {
+  return {
+    id,
+    title,
+    source_id,
+    ficha,
+    summary: "",
+    published_at: 1,
+    fetched_at: 1,
+    card: {
+      neutral_headline: title,
+      facts: [id],
+      entities: [],
+      attributions: [],
+      category: "Sociedad",
+      scope: "argentina",
+      content_type: "news",
+      canonical_event_date: null,
+      date_precision: "unknown",
+    },
+  };
+}
+function client(votes: object[], cos = 1) {
+  const calls: string[][] = [];
+  const ai: Client = async (_, input) => {
+    if (input.text)
+      return {
+        data: (input.text as string[]).map(() => [
+          cos,
+          Math.sqrt(1 - cos * cos),
+        ]),
+      };
+    calls.push((input.messages as { content: string }[]).map((m) => m.content));
+    return { response: votes.shift() };
+  };
+  return { ai, calls };
+}
+function group(id: string, outlets: string, tema = "t", v = [1, 0]): Evento {
+  const vector = new Float32Array(v);
+  return {
+    id,
+    tema: { id: tema, title: "Temporal" },
+    tipo: "hecho",
+    members: [...outlets].map((s) => ({
+      ...features(
+        note(id + s, "castillo quebrado", s),
+        ficha,
+        vector,
+        vector,
+        vector,
+        vector,
+      ),
+      assigned_by: "seed",
+      assigned_at: 1,
+      sim_score: null,
+    })),
+  };
+}
+it("skips servicio, orders arrivals, and seeds identical wire copy without classification", async () => {
+  const { ai, calls } = client([]);
+  const title = "Un temporal alcanzó la costa del litoral esta madrugada";
+  const gs = await online(ai, [
+    note("b", title),
+    note("a", title),
+    note("c", "Dólar hoy, lunes"),
+  ]);
+  expect(gs).toHaveLength(1);
+  expect(gs[0].members.map((m) => m.assigned_by)).toEqual(["seed", "wire"]);
+  expect(gs[0].med.id).toBe("a");
+  expect(calls).toHaveLength(0);
+});
+it("uses one Step 0 call, separates profile and retains the trigger title", async () => {
+  const { ai, calls } = client([{ evento: 1, tema: 1, tipo: "para_entender" }]);
+  const gs = await online(ai, [note("a"), note("b", "Quién era Diego Britos")]);
+  expect(calls).toHaveLength(1);
+  expect(calls[0][0]).toBe(SYS_ATTACH);
+  expect(gs.map((g) => g.tipo)).toEqual(["hecho", "para_entender"]);
+  expect(gs[1].tema).toEqual({ id: "h7t_a", title: "Temporal de Corrientes" });
+});
+it.each([
+  [0.85, "a", 2],
+  [0.89, "a", 1],
+  [0.7, "b", 2],
+  [0.75, "b", 1],
+])(
+  "enforces same-source and complete-link guards at %f",
+  async (cos, source, count) => {
+    const { ai, calls } = client([{ evento: 1, tipo: "hecho" }], cos);
+    const gs = await online(
+      ai,
+      [note("x", "Otra noticia", source)],
+      [group("e", "a")],
+    );
+    expect(gs).toHaveLength(count);
+    expect(gs.at(-1)?.tema.id).toBe("t");
+    expect(calls[0][1].includes("[MISMO MEDIO]")).toBe(source === "a");
+  },
+);
+it("limits candidates to six and expires them after 72h", async () => {
+  const { ai, calls } = client([{ evento: 0, tema: 0, tipo: "hecho" }]);
+  await online(
+    ai,
+    [note("x"), { ...note("y"), fetched_at: 73 * 3600000 }],
+    Array.from({ length: 8 }, (_, i) => group(String(i), "a")),
+  );
+  expect(calls).toHaveLength(1);
+  expect(calls[0][1].match(/\[#/g)).toHaveLength(6);
+});
+it("reanchors the medoid on a denser report", () => {
+  const g = group("e", "ab");
+  g.members[1].density += 2;
+  expect(summarize(g).med.id).toBe("eb");
+});
+it("merges whole events and their parent temas after H7 confirmation", async () => {
+  const { ai } = client([{ rel: "E" }]);
+  const r = await reconcile(ai, [group("e", "a"), group("f", "b", "other")]);
+  expect(r.groups[0].members).toHaveLength(2);
+  expect(r.mergedTemas.get("other")).toBe("t");
+  expect(r.mergedEvents.get("f")).toBe("e");
+});
+it("vetoes parallel siblings even with positive votes", async () => {
+  const { ai, calls } = client([{ rel: "E" }]);
+  const r = await reconcile(ai, [group("e", "abc"), group("f", "abd")]);
+  expect(r.groups).toHaveLength(2);
+  expect(calls).toHaveLength(0);
+});
+it.each(["E", "T"])(
+  "requires agreement from a second outlet for F3b, second vote %s",
+  async (rel) => {
+    const { ai, calls } = client([{ rel: "E" }, { rel }]);
+    const r = await reconcile(ai, [group("e", "ab"), group("f", "a")]);
+    expect(calls.map((c) => c[0])).toEqual([SYS_RECON, SYS_RECON]);
+    expect(calls[1][1]).toContain("Medio: b");
+    expect(r.groups.length).toBe(rel === "E" ? 1 : 2);
+  },
+);
+it("L2 uses rare lexical anchors, changes only tema and rejects common words", async () => {
+  const { ai, calls } = client([{ mismo_tema: true }]);
+  const r = await reconcile(ai, [
+    group("e", "abc"),
+    group("f", "d", "small", [0, 1]),
+  ]);
+  expect(calls[0][0]).toBe(SYS_TEMA);
+  expect(r.groups.map((g) => g.tema.id)).toEqual(["t", "t"]);
+  expect(r.mergedEvents.size).toBe(0);
+  await reconcile(ai, [
+    group("e", "abcdefgh"),
+    group("f", "z", "small", [0, 1]),
+  ]);
+  expect(calls).toHaveLength(1);
+});
+it("halves rank every 24 hours", () => expect(rank(8, 0, 86400000)).toBe(4));
