@@ -129,7 +129,7 @@ try {
   const result = await reconcile(ai, groups);
   // Seed only. Never reassign existing members or resurrect a merged ID on replay.
   console.log(
-    "-- noema-preview-db only. Seed after migration 0016, before enabling refresh.",
+    "-- noema-preview-db only. Seed after migration 0017, before enabling refresh.",
   );
   for (const { sql, values } of writes(result, to)) {
     if (!sql.startsWith("INSERT")) continue;

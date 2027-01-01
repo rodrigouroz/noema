@@ -10,7 +10,12 @@ import {
   type Article,
   type Client,
 } from "../src/clustering/features";
-import { SYS_ATTACH, SYS_TEMA, SYS_RECON } from "../src/clustering/prompts";
+import {
+  SYS_ATTACH,
+  SYS_TEMA,
+  SYS_RECON,
+  SYS_TITLE,
+} from "../src/clustering/prompts";
 import { rank } from "../src/clustering/storage";
 
 const ficha = {
@@ -44,6 +49,7 @@ function note(id: string, title = id, source_id = id): Article {
 }
 function client(votes: object[], cos = 1) {
   const calls: string[][] = [];
+  const titles: string[] = [];
   const ai: Client = async (_, input) => {
     if (input.text)
       return {
@@ -52,10 +58,15 @@ function client(votes: object[], cos = 1) {
           Math.sqrt(1 - cos * cos),
         ]),
       };
+    const [system, user] = input.messages as { content: string }[];
+    if (system.content === SYS_TITLE) {
+      titles.push(user.content);
+      return { response: { title: "Temporal en el litoral" } };
+    }
     calls.push((input.messages as { content: string }[]).map((m) => m.content));
     return { response: votes.shift() };
   };
-  return { ai, calls };
+  return { ai, calls, titles };
 }
 function group(id: string, outlets: string, tema = "t", v = [1, 0]): Evento {
   const vector = new Float32Array(v);
@@ -160,15 +171,100 @@ it("L2 uses rare lexical anchors, changes only tema and rejects common words", a
   const { ai, calls } = client([{ mismo_tema: true }]);
   const r = await reconcile(ai, [
     group("e", "abc"),
-    group("f", "d", "small", [0, 1]),
+    group("f", "d", "small", [0.6, 0.8]),
   ]);
   expect(calls[0][0]).toBe(SYS_TEMA);
   expect(r.groups.map((g) => g.tema.id)).toEqual(["t", "t"]);
   expect(r.mergedEvents.size).toBe(0);
   await reconcile(ai, [
     group("e", "abcdefgh"),
-    group("f", "z", "small", [0, 1]),
+    group("f", "z", "small", [0.6, 0.8]),
   ]);
   expect(calls).toHaveLength(1);
 });
 it("halves rank every 24 hours", () => expect(rank(8, 0, 86400000)).toBe(4));
+
+it("rejects an online tema pick supported only by a peripheral event", async () => {
+  const { ai } = client([{ tema: 1 }], 0);
+  const groups = await online(
+    ai,
+    [note("x")],
+    [group("e", "abc"), group("f", "z", "t", [0, 1])],
+  );
+  expect(groups.at(-1)?.tema.id).toBe("h7t_x");
+  expect(groups.at(-1)?.med.assigned_by).toBe("seed");
+});
+
+it("L2 rejects orthogonal seeds and cannot chain through absorbed words", async () => {
+  const { ai, calls } = client([{ mismo_tema: true }]);
+  const core = group("e", "abc", "t", [1, 0, 0]);
+  const bridge = group("f", "d", "a", [0.6, 0.8, 0]);
+  const other = group("g", "h", "b", [0.6, -0.8, 0]);
+  const distant = group("i", "j", "c", [0, 0, 1]);
+  const extra = ["montaña", "verde"];
+  bridge.members[0].tokens = new Set([...core.members[0].tokens, ...extra]);
+  other.members[0].tokens = new Set(extra);
+  const r = await reconcile(ai, [core, bridge, other, distant]);
+  expect(calls.filter(([s]) => s === SYS_TEMA)).toHaveLength(1);
+  expect(r.groups.map((g) => g.tema.id)).toEqual(["t", "t", "b", "c"]);
+});
+
+it("names by coverage, holds the title and refreshes at triple the event count", async () => {
+  const { ai, titles } = client([]);
+  const main = group("main", "abc");
+  main.members[0].card.neutral_headline = "Cobertura principal";
+  const side = group("side", "d", "t", [0, 1]);
+  const r = await reconcile(ai, [side, main]);
+  expect(JSON.parse(titles[0])[0]).toBe("Cobertura principal");
+  expect(r.groups[0].tema.title_source_events).toBe(2);
+  expect(main.tema.title).toBe("Temporal");
+  const extra = Array.from({ length: 4 }, (_, i) => ({
+    ...group("extra" + i, "abc"),
+    tema: r.groups[0].tema,
+  }));
+  await reconcile(ai, [...r.groups, ...extra.slice(0, 3)]);
+  expect(titles).toHaveLength(1);
+  const grown = await reconcile(ai, [...r.groups, ...extra]);
+  expect(grown.groups[0].tema.title_source_events).toBe(6);
+  expect(titles).toHaveLength(2);
+});
+
+it("names again when L2 merges two named stories below triple growth", async () => {
+  const { ai, titles, calls } = client([{ mismo_tema: true }]);
+  const events = [
+    group("a", "ab"),
+    group("b", "c", "t", [0, 1]),
+    group("c", "d", "small", [0.6, -0.8]),
+    group("d", "e", "small", [0.6, -0.8]),
+  ];
+  for (const e of events) e.tema.title_source_events = 2;
+  events[3].tipo = "para_entender";
+  const r = await reconcile(ai, events);
+  expect(calls[0][0]).toBe(SYS_TEMA);
+  expect(
+    calls[0][1].split("TEMA EXISTENTE (ejemplos):")[1].trimStart(),
+  ).toMatch(/^Medio: a /);
+  expect(titles).toHaveLength(1);
+  expect(r.groups.every((g) => g.tema.title_source_events === 4)).toBe(true);
+});
+
+it("retries an overlong name once with a different cache key", async () => {
+  const prompts: string[] = [];
+  const ai: Client = async (_, input) => {
+    prompts.push(JSON.stringify(input));
+    return {
+      response: {
+        title:
+          prompts.length === 1
+            ? "Un titular demasiado largo que supera el máximo permitido"
+            : "Temporal en Corrientes",
+      },
+    };
+  };
+  const result = await reconcile(ai, [
+    group("main", "abc"),
+    group("side", "d", "t", [0, 1]),
+  ]);
+  expect(new Set(prompts).size).toBe(2);
+  expect(result.groups[0].tema.title).toBe("Temporal en Corrientes");
+});

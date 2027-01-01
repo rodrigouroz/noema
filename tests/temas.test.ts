@@ -6,7 +6,7 @@ import worker from "../src/cards/worker";
 import { restore, writes } from "../src/clustering/storage";
 import { online, reconcile } from "../src/clustering/h7v3";
 import type { Article, Client } from "../src/clustering/features";
-import { SYS_ATTACH, SYSTEM } from "../src/clustering/prompts";
+import { SYS_ATTACH, SYSTEM, SYS_TITLE } from "../src/clustering/prompts";
 import { runH7 } from "../src/clustering/worker";
 
 let DB: D1Database, dispose: () => Promise<void>;
@@ -17,6 +17,8 @@ const now = Date.now() - 10000;
 const ai: Client = async (_, input) => {
   if (input.text) return { data: (input.text as string[]).map(() => [1, 0]) };
   const [s, u] = input.messages as { content: string }[];
+  if (s.content === SYS_TITLE)
+    return { response: { title: "Temporal en Corrientes" } };
   if (s.content === SYSTEM)
     return {
       response: {
@@ -24,7 +26,7 @@ const ai: Client = async (_, input) => {
         lugar: "",
         protagonistas: [],
         fecha_hecho: "",
-        hecho_disparador: "Temporal en Corrientes",
+        hecho_disparador: "Una tormenta afectó a familias del litoral",
       },
     };
   if (s.content === SYS_ATTACH)
@@ -118,6 +120,10 @@ beforeAll(async () => {
 afterAll(async () => dispose());
 it("persists a replayable hierarchy, rehydrates both models and excludes profiles from counts", async () => {
   const groups = await restore(DB, 0);
+  expect(groups.find((g) => g.id === "h7e_a")?.tema).toMatchObject({
+    title: "Temporal en Corrientes",
+    title_source_events: 3,
+  });
   expect(groups.find((g) => g.id === "h7e_a")?.members).toHaveLength(3);
   expect(
     await DB.prepare(

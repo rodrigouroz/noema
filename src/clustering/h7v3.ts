@@ -9,7 +9,7 @@ import {
   type Client,
   type Note,
 } from "./features";
-import { SYS_ATTACH, SYS_RECON, SYS_TEMA } from "./prompts";
+import { SYS_ATTACH, SYS_RECON, SYS_TEMA, SYS_TITLE } from "./prompts";
 
 const hour = 3600000;
 export type Tipo = "hecho" | "para_entender";
@@ -21,6 +21,7 @@ export interface Member extends Note {
 export interface Tema {
   id: string;
   title: string;
+  title_source_events?: number;
 }
 export interface Evento {
   id: string;
@@ -57,6 +58,25 @@ export function summarize(e: Evento) {
   };
 }
 type Group = ReturnType<typeof summarize>;
+// Order independently of restore order. Prefer the seed on equal coverage.
+function byCoverage(a: Group, b: Group) {
+  const seed = (g: Group) => g.id === g.tema.id.replace(/^h7t_/, "h7e_");
+  return (
+    b.sources.size - a.sources.size ||
+    Number(seed(b)) - Number(seed(a)) ||
+    a.first - b.first ||
+    a.id.localeCompare(b.id)
+  );
+}
+function byTema(groups: Group[]) {
+  const map = new Map<string, Group[]>();
+  for (const g of groups) {
+    const list = map.get(g.tema.id) ?? [];
+    list.push(g);
+    map.set(g.tema.id, list);
+  }
+  return map;
+}
 const asym = (a: Group, b: Group | Note) =>
   Math.max(dot(a.d, b.d), dot(a.h, b.d), dot(a.d, b.h));
 const overlap = (a: Group, b: Group) =>
@@ -195,6 +215,21 @@ export async function online(
         ) {
           target = g;
           method = "evento";
+        } else {
+          const core = groups
+            .filter((x) => x.tema.id === g.tema.id)
+            .sort(byCoverage)[0];
+          const similarity = dot(n.v, core.center);
+          const corroborated =
+            asym(core, n) >= 0.72 ||
+            shared(n.entities, core.entities).some(
+              (x) => !x.startsWith("loc:"),
+            );
+          if (similarity < 0.55 && !(similarity >= 0.45 && corroborated)) {
+            tema = undefined;
+            method = "seed";
+            sim = null;
+          }
         }
       }
     }
@@ -238,10 +273,19 @@ export async function reconcile(ai: Client, events: Evento[]) {
     while (mergedEvents.has(id)) id = mergedEvents.get(id)!;
     return active.get(id)!;
   }
+  const rename = new Set<string>();
   function joinTema(to: Tema, from: Tema) {
     if (to.id === from.id) return;
+    const gs = [...active.values()];
+    const dest = gs.filter((g) => g.tema.id === to.id);
+    const src = gs.filter((g) => g.tema.id === from.id);
+    if (rename.has(from.id) || (dest.length >= 2 && src.length >= 2))
+      rename.add(to.id);
+    // Read live metadata even when L2 holds a frozen snapshot.
+    const keep = dest.length === 1 && src.length >= 2 ? src[0] : dest[0];
+    const tema = { ...keep.tema, id: to.id };
     mergedTemas.set(from.id, to.id);
-    for (const g of active.values()) if (g.tema.id === from.id) g.tema = to;
+    for (const g of [...dest, ...src]) g.tema = tema;
   }
   function join(a: Group, b: Group) {
     joinTema(a.tema, b.tema);
@@ -333,7 +377,41 @@ export async function reconcile(ai: Client, events: Evento[]) {
     }
   }
   await lexical(ai, [...active.values()], joinTema);
-  return { groups: [...active.values()], mergedEvents, mergedTemas };
+  const groups = [...active.values()];
+  await nameStories(ai, groups, rename);
+  return { groups, mergedEvents, mergedTemas };
+}
+
+async function shortTitle(ai: Client, headlines: string[]) {
+  // Use a distinct cache key for the correction, so a bad cached response
+  // cannot repeatedly block naming. Preserve the current title on failure.
+  for (const instruction of [
+    SYS_TITLE,
+    SYS_TITLE + " Resumí solo el hecho principal en TRES palabras.",
+  ]) {
+    const answer = await ask(ai, instruction, JSON.stringify(headlines), 100);
+    if (typeof answer.title !== "string") continue;
+    const title = answer.title.trim().replace(/\s+/g, " ");
+    const length = title.split(" ").length;
+    if (length >= 3 && length <= 8 && title.length <= 120) return title;
+  }
+}
+
+async function nameStories(ai: Client, groups: Group[], rename: Set<string>) {
+  for (const [id, gs] of byTema(groups)) {
+    const tema = gs[0].tema;
+    const previous = tema.title_source_events ?? 0;
+    if (gs.length < 2 || (gs.length < 3 * previous && !rename.has(id)))
+      continue;
+    const headlines = gs
+      .sort(byCoverage)
+      .slice(0, 6)
+      .map((g) => g.med.card.neutral_headline);
+    const title = await shortTitle(ai, headlines);
+    if (!title) continue;
+    const named = { ...tema, title, title_source_events: gs.length };
+    for (const g of gs) g.tema = named;
+  }
 }
 
 async function lexical(
@@ -343,16 +421,32 @@ async function lexical(
 ) {
   const notes = groups.flatMap((g) => g.members),
     df = frequencies(notes.map((m) => m.tokens));
+  // Freeze target evidence for this pass. A target cannot later become a seed.
   const themes = new Map<
     string,
-    { tema: Tema; ms: Member[]; words: Set<string> }
+    {
+      tema: Tema;
+      core: Group;
+      ms: Member[];
+      words: Set<string>;
+      center: Float32Array;
+      absorbed: boolean;
+    }
   >();
-  for (const { tema, members } of groups) {
-    const t = themes.get(tema.id) ?? { tema, ms: [], words: new Set<string>() };
-    t.ms.push(...members);
-    for (const m of members)
-      for (const w of m.tokens) if (df.get(w)! <= 8) t.words.add(w);
-    themes.set(tema.id, t);
+  for (const [id, gs] of byTema(groups)) {
+    const core = gs.sort(byCoverage)[0];
+    const ms = gs.flatMap((g) => g.members).sort(byTime);
+    const words = new Set<string>();
+    for (const m of core.members)
+      for (const w of m.tokens) if (df.get(w)! <= 8) words.add(w);
+    themes.set(id, {
+      tema: core.tema,
+      core,
+      ms,
+      words,
+      center: blend(ms.map((m) => m.v)),
+      absorbed: false,
+    });
   }
   const small = [...themes.values()]
     .filter((t) => t.ms.length <= 3)
@@ -360,13 +454,14 @@ async function lexical(
       (a, b) => a.ms.length - b.ms.length || a.tema.id.localeCompare(b.tema.id),
     );
   for (const s of small) {
-    if (s.ms.length > 3) continue;
+    if (s.absorbed) continue;
     const matches = [];
     for (const t of themes.values()) {
       if (s === t || t.ms.length < 3) continue;
       const words = shared(s.words, t.words);
       if (
         words.length < 2 ||
+        dot(s.center, t.core.center) < 0.45 ||
         !s.ms.some((x) =>
           t.ms.some((y) => Math.abs(x.fetched_at - y.fetched_at) <= 72 * hour),
         )
@@ -387,14 +482,17 @@ async function lexical(
       )
       .slice(0, 2)) {
       const count = (m: Member) => words.filter((w) => m.tokens.has(w)).length;
-      const examples = [...t.ms]
-        .sort((a, b) => count(b) - count(a) || byTime(a, b))
-        .slice(0, 3);
-      const user = `NOTA:\n${brief(s.ms.sort(byTime)[0], true)}\n\nTEMA EXISTENTE (ejemplos):\n${examples.map((m) => brief(m, true)).join("\n\n")}`;
+      const examples = [
+        t.core.med,
+        ...t.ms
+          .filter((m) => m !== t.core.med)
+          .sort((a, b) => count(b) - count(a) || byTime(a, b))
+          .slice(0, 2),
+      ];
+      const user = `NOTA:\n${brief(s.ms[0], true)}\n\nTEMA EXISTENTE (ejemplos):\n${examples.map((m) => brief(m, true)).join("\n\n")}`;
       if ((await ask(ai, SYS_TEMA, user, 120)).mismo_tema === true) {
         join(t.tema, s.tema);
-        t.ms.push(...s.ms);
-        t.words = union([s.words, t.words]);
+        t.absorbed = true;
         themes.delete(s.tema.id);
         break;
       }

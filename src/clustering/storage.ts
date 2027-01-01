@@ -25,9 +25,7 @@ type Write = { sql: string; values: Value[] };
 
 function upsert(table: string, row: Record<string, Value>): Write {
   const [id, ...cols] = Object.keys(row);
-  const updates = cols.filter(
-    (c) => c !== "created_at" && !(table === "temas" && c === "title"),
-  );
+  const updates = cols.filter((c) => c !== "created_at");
   return {
     sql: `INSERT INTO ${table} (${[id, ...cols]}) VALUES (${Object.keys(row).map(() => "?")}) ON CONFLICT(${id}) DO UPDATE SET ${updates.map((c) => c + "=excluded." + c)}`,
     values: Object.values(row),
@@ -67,7 +65,9 @@ export function* writes(
     if (
       !old ||
       old.members.length !== g.members.length ||
-      old.tema.id !== g.tema.id
+      old.tema.id !== g.tema.id ||
+      old.tema.title !== g.tema.title ||
+      old.tema.title_source_events !== g.tema.title_source_events
     )
       changed.add(g.tema.id);
     const list = topics.get(g.tema.id) ?? [];
@@ -83,6 +83,7 @@ export function* writes(
     yield upsert("temas", {
       id,
       title: gs[0].tema.title,
+      title_source_events: gs[0].tema.title_source_events ?? 0,
       first_published_at: Math.min(...gs.map((g) => g.first)),
       last_published_at: Math.max(...gs.map((g) => g.last)),
       last_hecho_at,
@@ -147,6 +148,7 @@ type Stored = Row &
     evento_id: string;
     tema_id: string;
     name: string;
+    title_source_events: number;
     tipo: Evento["tipo"];
     json: string;
     bge: unknown;
@@ -163,7 +165,7 @@ export async function restore(db: D1Database, since: number) {
   for (;;) {
     const { results } = await db
       .prepare(
-        `SELECT ${columns},m.evento_id,m.tema_id,m.tipo,m.assigned_at,m.assigned_by,m.sim_score,t.title name,
+        `SELECT ${columns},m.evento_id,m.tema_id,m.tipo,m.assigned_at,m.assigned_by,m.sim_score,t.title name,t.title_source_events,
  v.ficha json,v.bge_vec bge,v.qwen_vec qwen FROM ${source}
  JOIN evento_members m ON m.article_id=a.id JOIN temas t ON m.tema_id=t.id
  JOIN article_h7_embeddings v ON v.article_id=a.id
@@ -176,7 +178,11 @@ export async function restore(db: D1Database, since: number) {
       cursor = r.id;
       const g = groups.get(r.evento_id) ?? {
         id: r.evento_id,
-        tema: { id: r.tema_id, title: r.name },
+        tema: {
+          id: r.tema_id,
+          title: r.name,
+          title_source_events: r.title_source_events,
+        },
         tipo: r.tipo,
         members: [] as Member[],
       };

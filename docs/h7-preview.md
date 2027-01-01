@@ -1,7 +1,7 @@
 # H7 story navigation on preview
 
 Only `wrangler.preview.toml` sets `H7_STAGE = "noema-preview-db"`.
-Migration 0016 is additive. Apply it to preview before enabling the new
+Migrations 0016 and 0017 are additive. Apply them to preview before enabling the new
 reader. An empty H7 feed falls back to the existing reader. The JSON cards
 contract stays unchanged. HTML fragments use the same ranking as the homepage.
 
@@ -36,7 +36,10 @@ reuses persisted decisions and resumes from committed groups.
 ## Benchmark choices
 
 - Existing cards lack the benchmark ficha. Extract it with the round 5
-  prompt before embedding. The normalized trigger supplies the stable name.
+  prompt before embedding. The normalized trigger supplies the initial name.
+  During reconciliation DeepSeek names topics with at least two events.
+  The stored name survives until the event count triples or two multi-event
+  topics merge. The most-covered event leads the naming and L2 prompts.
 - The Step 0 attachment prompt is from round 7 `h7v3_frozen_copy.py`.
   `engine.py` lacks its tipo field. Wire copies inherit tipo. With no
   candidates, the profile pattern and opinion metadata supply the fallback.
@@ -58,3 +61,25 @@ npx everystate formal/TemaClustering.tla
 
 The optional browser check uses Playwright Chromium and local D1 fixtures.
 It exercises the built client at 320, 390 and 1280 pixels with offline AI.
+
+## Replaying the Iteration 2 benchmark
+
+Run from the repository root with the local benchmark at
+`/workspace/noema-bench`, Python with NumPy and `CLOUDFLARE_WORKERS_AI_TOKEN`.
+The exporter verifies the 30/12 and 29/12 input IDs against the frozen
+neighborhoods. The runner imports the implementation beside it, so use a
+local archive of the baseline for BEFORE. Both runs share the same inputs
+and prompt cache under `.wrangler/bench`. Uncached prompts go to Workers AI.
+
+```sh
+python3 -B scripts/bench-input.py
+mkdir -p .wrangler/bench/base/scripts
+git archive 27b0fa5 src package.json | tar -x -C .wrangler/bench/base
+cp scripts/bench-h7v3.ts .wrangler/bench/base/scripts/
+npx tsx .wrangler/bench/base/scripts/bench-h7v3.ts BEFORE
+npx tsx scripts/bench-h7v3.ts AFTER
+```
+
+Round 9 reports logical DeepSeek requests, including cache hits and naming
+attempts. Fichas and embedding inputs are precomputed. The runner also
+reports cache misses as `remote`. Append `tune` to limit a run to 30/12.

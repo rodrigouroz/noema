@@ -6,6 +6,40 @@ export function isServicio(title: string): boolean {
   if (/\b(lleva mas de|apunta a cerrar|por que|analisis)\b/.test(t))
     return false;
 
+  // A report of actual harm takes precedence over any accompanying forecast.
+  if (
+    /\b(inundacion(?:es)?|inundad[oa]s?|crecidas?|superceldas?|evacua\w*|damnificad[oa]s?|danos?|destrozos?|destruccion|victimas?|muert[oa]s?|murio|murieron|herid[oa]s?|desaparecid[oa]s?|sin luz|cortes? de luz|voladura de techos|golpeo|azoto|arraso)\b/.test(
+      t,
+    )
+  )
+    return false;
+
+  if (
+    /^(?:como estara el )?clima (?:en|hoy|manana)\b|\bpronostico (?:del tiempo|meteorologico|amba|en el amba)\b/.test(
+      t,
+    ) ||
+    /\b(?:como|asi) (?:va a estar|estara|se presenta) (?:el )?(?:tiempo|clima)\b/.test(
+      t,
+    )
+  )
+    return true;
+
+  const weather =
+    /\b(tormentas?|lluvias?|vientos?|nevadas?|calor|frio|granizo|rafagas|diluvio|temperaturas?|heladas?)\b/.test(
+      t,
+    );
+  if (
+    weather &&
+    (/\b(se esperan|se preven|pronostican|cuando (?:suben|bajan|vuelven|llegan)|a que hora (?:llega|empieza|llueve)|hara (?:casi )?\d+ grados)\b/.test(
+      t,
+    ) ||
+      (/\balertas? (amarilla|naranja|roja|por|meteorologica|total)\b/.test(t) &&
+        /^(?:hay |se activo una )?alerta\b|\b(?:activan|emiten|rige|lanza|emitio|activo) (?:una |la )?alerta\b|\bbajo alerta\b|\btormentas(?: electricas)? de alerta\b|^se aproxima|\bsmn\b/.test(
+          t,
+        )))
+  )
+    return true;
+
   if (/\b(dolar|real|riesgo pais)\b/.test(t)) {
     return (
       /\ba cuanto (?:se vende|esta|cotizan?|cerro)\b/.test(t) ||
@@ -15,31 +49,6 @@ export function isServicio(title: string): boolean {
     );
   }
 
-  // Weather bulletins lead with the forecast or warning. Interviews and
-  // rolling coverage of an event often mention the forecast later on.
-  if (
-    /^(?:como estara el )?clima en\b|^(?:.*\? )?(?:el )?pronostico (?:del tiempo|meteorologico|amba|en el amba)\b/.test(
-      t,
-    )
-  )
-    return true;
-  if (
-    /\b(tormentas?|lluvias?|vientos?|nevadas?|calor|frio|granizo|rafagas|tiempo)\b/.test(
-      t,
-    ) &&
-    /\balerta (amarilla|naranja|roja|por)\b/.test(t)
-  ) {
-    return (
-      /^(?:hay |se activo una )?alerta\b|\bbajo alerta\b|\btormentas(?: electricas)? de alerta\b|^se aproxima/.test(
-        t,
-      ) &&
-      (!t.startsWith("alerta ") ||
-        !t.includes(":") ||
-        /: (?:las |los |que |cuales |como |cuando |a que hora|se esperan|pronostican)/.test(
-          t,
-        ))
-    );
-  }
   return (
     /^se aproximan (fuertes )?tormentas/.test(t) ||
     /\bcalendario (?:escolar|lunar|(?:de )?(?:pagos?|cobros?|anses|feriados))\b/.test(
