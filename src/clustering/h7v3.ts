@@ -165,8 +165,8 @@ function anchored(core: Group, n: Note) {
   );
 }
 
-// Overlapping outlets may publish updates. Require stronger agreement
-// between both centroids and medoids before seeking confirmation.
+// Overlapping outlets may publish updates. Judge that path on the medoids,
+// and keep a low centroid floor so a drifted cluster cannot merge.
 function paraphrase(a: Group, b: Group) {
   const smaller = Math.min(a.sources.size, b.sources.size);
   if (smaller >= 3) return false;
@@ -174,7 +174,8 @@ function paraphrase(a: Group, b: Group) {
   // A shared-outlet update can keep a representative medoid while an
   // outlier pulls the centroid down. Judge that path on the medoids.
   if (overlap(a, b) > 0) {
-    if (dot(a.med.v, b.med.v) < floor) return false;
+    if (dot(a.med.v, b.med.v) < floor || dot(a.center, b.center) < 0.45)
+      return false;
   } else if (dot(a.center, b.center) < floor || dot(a.med.v, b.med.v) < floor)
     return false;
   return asym(a, b) >= 0.78;
@@ -350,13 +351,16 @@ export async function online(
 function comparison(a: Group, b: Group, x = a.med, y = b.med) {
   return `EVENTO A (${a.members.length} notas):\n${brief(x)}\n\nEVENTO B (${b.members.length} notas):\n${brief(y)}`;
 }
-const alternate = (g: Group, other?: Group) =>
+const alternate = (g: Group) =>
   g.members
     .filter((m) => m.source_id !== g.med.source_id)
-    .sort((a, b) =>
-      other
-        ? dot(b.v, other.med.v) - dot(a.v, other.med.v) || b.density - a.density
-        : b.density - a.density,
+    .sort((a, b) => b.density - a.density)[0];
+const nearestAlternate = (g: Group, other: Group) =>
+  g.members
+    .filter((m) => m.source_id !== g.med.source_id)
+    .sort(
+      (a, b) =>
+        dot(b.v, other.med.v) - dot(a.v, other.med.v) || b.density - a.density,
     )[0];
 
 export async function reconcile(ai: Client, events: Evento[]) {
@@ -409,11 +413,17 @@ export async function reconcile(ai: Client, events: Evento[]) {
     if (!judged.has(a)) judged.set(a, new Set());
     judged.get(a)!.add(b);
     if ((await vote(comparison(a, b))) !== "E") return false;
-    const alt = alternate(a, b),
-      other = alt ? undefined : alternate(b, a);
-    return (
-      !(alt || other) || (await vote(comparison(a, b, alt, other))) === "E"
-    );
+    const alt = alternate(a),
+      other = alt ? undefined : alternate(b);
+    if (!(alt || other)) return true;
+    if ((await vote(comparison(a, b, alt, other))) === "E") return true;
+    // The densest other outlet can be a different angle of the same fact.
+    // Ask once more with the other-outlet member closest to the other event,
+    // and only when the medoids themselves are already highly similar.
+    if (overlap(a, b) > 0 || dot(a.med.v, b.med.v) < 0.8) return false;
+    const near = alt ? nearestAlternate(a, b) : nearestAlternate(b, a);
+    if (!near || near === (alt || other)) return false;
+    return (await vote(comparison(a, b, alt ? near : undefined, alt ? undefined : near))) === "E";
   }
   // Freeze candidate order per pass. Always re-check guards on live components.
   for (const intra of [false, true]) {
