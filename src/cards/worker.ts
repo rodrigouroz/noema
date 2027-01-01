@@ -285,6 +285,19 @@ function withNoindex(response: Response) {
 
 async function handle(request: Request, env: Env, production: boolean) {
   const { pathname, searchParams } = new URL(request.url);
+  if (
+    (request.method === "GET" || request.method === "HEAD") &&
+    (pathname === "/favicon.svg" || pathname === "/favicon.ico")
+  ) {
+    const icon =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="#f8f7f2"/><text x="16" y="25" text-anchor="middle" font-family="serif" font-size="27" font-weight="bold" fill="#096453">N</text></svg>';
+    return new Response(request.method === "HEAD" ? null : icon, {
+      headers: {
+        "content-type": "image/svg+xml",
+        "cache-control": "public, max-age=86400",
+      },
+    });
+  }
   const match = /^\/(historia|hecho)\/([^/]+)$/.exec(pathname);
   const preview = !production && env.H7_STAGE === "noema-preview-db";
   if (preview && match && request.method === "GET") {

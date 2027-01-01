@@ -53,6 +53,7 @@ export function summarize(e: Evento) {
     first: Math.min(...ms.map((m) => m.published_at)),
     last: Math.max(...ms.map((m) => m.published_at)),
     sources: new Set(ms.map((m) => m.source_id)),
+    cues: union(ms.map((m) => m.cues)),
     entities: union(ms.map((m) => m.entities)),
     profile: ms.filter((m) => m.profile).length >= ms.length / 2,
   };
@@ -86,6 +87,42 @@ export const veto = (a: Set<string>, b: Set<string>) =>
   a.size >= 3 && b.size >= 3 && shared(a, b).length >= 2;
 const complete = (a: Group, ms: Note[]) =>
   a.members.every((x) => ms.every((y) => dot(x.v, y.v) >= 0.72));
+
+// A cross-topic vote already has a strong event pair. Require evidence
+// from the two live cores as well, including their triggering events.
+function compatible(a: Group, b: Group) {
+  const similarity = dot(a.center, b.center);
+  const trigger = asym(a, b);
+  return (
+    similarity >= 0.4 ||
+    trigger >= 0.72 ||
+    (similarity >= 0.35 && trigger >= 0.55)
+  );
+}
+function anchored(core: Group, n: Note) {
+  const similarity = dot(core.center, n.v);
+  if (similarity < 0.45) return false;
+  const trigger = asym(core, n);
+  return (
+    similarity >= 0.58 ||
+    trigger >= 0.72 ||
+    shared(n.entities, core.entities).some((x) => !x.startsWith("loc:")) ||
+    (similarity >= 0.55 &&
+      (trigger >= 0.6 ||
+        shared(core.med.tokens, n.tokens).some((w) => w.length >= 6)))
+  );
+}
+
+// Only relax complete linkage when the smaller cluster contributes
+// independent reporting. Keep parallel broad coverage on the strict path.
+function paraphrase(a: Group, b: Group) {
+  const smaller = Math.min(a.sources.size, b.sources.size);
+  if (smaller >= 3 || overlap(a, b) > 0) return false;
+  const floor = smaller === 1 ? 0.72 : 0.66;
+  if (dot(a.center, b.center) < floor || dot(a.med.v, b.med.v) < floor)
+    return false;
+  return asym(a, b) >= 0.78;
+}
 
 function candidate(g: Group, i: number, n: Note) {
   const outlets = [...g.sources].sort().slice(0, 4).join(",");
@@ -125,7 +162,7 @@ export async function online(
   const groups = prior.map(summarize);
   const existing = prior.flatMap((e) => e.members);
   const seen = new Set(existing.map((m) => m.id));
-  const df = frequencies(existing.map((m) => m.entities));
+  const df = frequencies(existing.map((m) => m.cues));
   for (const a of [...articles].sort(byTime)) {
     if (
       seen.has(a.id) ||
@@ -135,7 +172,7 @@ export async function online(
       continue;
     const n = await prepare(ai, a);
     seen.add(n.id);
-    for (const x of n.entities) df.set(x, (df.get(x) ?? 0) + 1);
+    for (const x of n.cues) df.set(x, (df.get(x) ?? 0) + 1);
     const weight = (xs: string[]) =>
       xs.reduce(
         (sum, x) =>
@@ -169,9 +206,9 @@ export async function online(
         break;
       }
       const sa = asym(g, n);
-      const common = shared(n.entities, g.entities);
+      const common = shared(n.cues, g.cues);
       const se = common.length
-        ? weight(common) / weight([...union([n.entities, g.entities])]) || 0
+        ? weight(common) / weight([...union([n.cues, g.cues])]) || 0
         : 0;
       if (sm >= 0.63 || sa >= 0.72 || (se >= 0.3 && sm >= 0.55))
         candidates.push({
@@ -219,13 +256,7 @@ export async function online(
           const core = groups
             .filter((x) => x.tema.id === g.tema.id)
             .sort(byCoverage)[0];
-          const similarity = dot(n.v, core.center);
-          const corroborated =
-            asym(core, n) >= 0.72 ||
-            shared(n.entities, core.entities).some(
-              (x) => !x.startsWith("loc:"),
-            );
-          if (similarity < 0.55 && !(similarity >= 0.45 && corroborated)) {
+          if (!anchored(core, n)) {
             tema = undefined;
             method = "seed";
             sim = null;
@@ -287,6 +318,11 @@ export async function reconcile(ai: Client, events: Evento[]) {
     mergedTemas.set(from.id, to.id);
     for (const g of [...dest, ...src]) g.tema = tema;
   }
+  function core(tema: Tema) {
+    return [...active.values()]
+      .filter((g) => g.tema.id === tema.id)
+      .sort(byCoverage)[0];
+  }
   function join(a: Group, b: Group) {
     joinTema(a.tema, b.tema);
     active.set(a.id, summarize({ ...a, members: a.members.concat(b.members) }));
@@ -296,6 +332,19 @@ export async function reconcile(ai: Client, events: Evento[]) {
   async function vote(user: string) {
     const answer = await ask(ai, SYS_RECON, user, 150);
     return String(answer.rel).trim().toUpperCase();
+  }
+  // A rejected pair stays rejected until a merge replaces either summary.
+  const judged = new Map<Group, Set<Group>>();
+  async function confirmed(a: Group, b: Group) {
+    if (judged.get(a)?.has(b) || judged.get(b)?.has(a)) return false;
+    if (!judged.has(a)) judged.set(a, new Set());
+    judged.get(a)!.add(b);
+    if ((await vote(comparison(a, b))) !== "E") return false;
+    const alt = alternate(a),
+      other = alt ? undefined : alternate(b);
+    return (
+      !(alt || other) || (await vote(comparison(a, b, alt, other))) === "E"
+    );
   }
   // Freeze candidate order per pass. Always re-check guards on live components.
   for (const intra of [false, true]) {
@@ -348,17 +397,11 @@ export async function reconcile(ai: Client, events: Evento[]) {
       if (intra) {
         if (!eligible || veto(a.sources, b.sources) || a.profile !== b.profile)
           continue;
-        if ((await vote(comparison(a, b))) !== "E") continue;
-        const alt = alternate(a),
-          other = alt ? undefined : alternate(b);
-        if (
-          (alt || other) &&
-          (await vote(comparison(a, b, alt, other))) !== "E"
-        )
-          continue;
+        if (!(await confirmed(a, b))) continue;
         join(a, b);
       } else {
-        const want = eligible && overlap(a, b) < 0.35;
+        const want =
+          eligible && overlap(a, b) < 0.35 && !veto(a.sources, b.sources);
         if (!want) {
           const key = JSON.stringify([a.tema.id, b.tema.id].sort());
           if (a.tema.id === b.tema.id || checked.has(key)) continue;
@@ -372,11 +415,35 @@ export async function reconcile(ai: Client, events: Evento[]) {
               : ""),
         );
         if (rel === "E" && want) join(a, b);
-        else if (rel === "E" || rel === "T") joinTema(a.tema, b.tema);
+        else if (
+          rel === "E" ||
+          (rel === "T" && compatible(core(a.tema), core(b.tema)))
+        )
+          joinTema(a.tema, b.tema);
       }
     }
   }
   await lexical(ai, [...active.values()], joinTema);
+  // L2 can introduce new siblings. Compare live centroids so one noisy
+  // report cannot veto a paraphrase supported by independent votes.
+  for (const siblings of byTema([...active.values()]).values()) {
+    for (const [i, x] of siblings.entries()) {
+      if (!active.has(x.id)) continue;
+      for (let j = i + 1; j < siblings.length; j++) {
+        const a = active.get(x.id)!,
+          b = active.get(siblings[j].id);
+        if (
+          !b ||
+          a.tipo !== b.tipo ||
+          a.profile !== b.profile ||
+          Math.abs(a.latest - b.latest) > 36 * hour ||
+          veto(a.sources, b.sources)
+        )
+          continue;
+        if (paraphrase(a, b) && (await confirmed(a, b))) join(a, b);
+      }
+    }
+  }
   const groups = [...active.values()];
   await nameStories(ai, groups, rename);
   return { groups, mergedEvents, mergedTemas };

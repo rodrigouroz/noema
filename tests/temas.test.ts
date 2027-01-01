@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { beforeAll, afterAll, it, expect } from "vitest";
 import { getPlatformProxy } from "wrangler";
 import { upgradeSchema } from "./migrations";
+import { storyCard, storyPage, eventPage } from "../src/cards/temas";
 import worker from "../src/cards/worker";
 import { restore, writes } from "../src/clustering/storage";
 import { online, reconcile } from "../src/clustering/h7v3";
@@ -140,8 +141,11 @@ it("persists a replayable hierarchy, rehydrates both models and excludes profile
 it("serves ranked stories, tie-breaks by outlets and links original headlines safely", async () => {
   const feed = await (await get("/")).text();
   expect(feed).toContain("Temporal en Corrientes");
-  expect(feed.indexOf("Una crecida")).toBeLessThan(
-    feed.indexOf("Llegó asistencia"),
+  expect(feed).toContain("Una crecida");
+  expect(feed).not.toContain("Llegó asistencia");
+  expect(feed).toContain("2 hechos");
+  expect(feed).toContain(
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
   );
   expect(feed).not.toContain("Quién era");
   expect(feed).toContain('href="/hecho/h7e_s0"');
@@ -151,8 +155,21 @@ it("serves ranked stories, tie-breaks by outlets and links original headlines sa
   );
   expect(page.match(/data-seen=/g)).toHaveLength(2);
   expect(page).toContain("Quién era");
+  expect(page.indexOf("Una crecida")).toBeLessThan(
+    page.indexOf("Llegó asistencia"),
+  );
   const event = await (await get("/hecho/h7e_a")).text();
-  expect(event).toContain("3 medios lo cuentan igual");
+  expect(event).toContain("<h2>Titulares de cada medio</h2>");
+  expect(event).toContain(
+    '<details class="igual"><summary>Ver los titulares de 3 medios</summary>',
+  );
+  expect(event).not.toMatch(/lo cuentan igual|Cómo lo cuenta cada medio/);
+  expect(
+    event.match(/rel="noopener noreferrer"><span class="who">Medio/g),
+  ).toHaveLength(3);
+  const single = await (await get("/hecho/h7e_d")).text();
+  expect(single).toContain('<ul class="titulares">');
+  expect(single).not.toContain('<details class="igual">');
   expect(event.match(/&lt;original&gt;/g)).toHaveLength(3);
   expect(event).toContain('href="https://medio.test/b"');
   expect((await get("/hecho/missing")).status).toBe(404);
@@ -181,6 +198,9 @@ if (process.env.TEMAS_BROWSER)
     try {
       const page = await browser.newPage();
       const errors: string[] = [];
+      page.on("console", (msg) => {
+        if (msg.type() === "error") errors.push(msg.text());
+      });
       page.on("pageerror", (e) => errors.push(e.message));
       await page.route("**/*", async (route) => {
         const url = new URL(route.request().url());
@@ -189,7 +209,8 @@ if (process.env.TEMAS_BROWSER)
         const response = await get(url.pathname + url.search);
         await route.fulfill({
           body: await response.text(),
-          contentType: "text/html",
+          status: response.status,
+          contentType: response.headers.get("content-type") ?? "text/html",
         });
       });
       const storage = () => page.evaluate(() => ({ ...localStorage }));
@@ -247,3 +268,53 @@ if (process.env.TEMAS_BROWSER)
       await browser.close();
     }
   }, 60000);
+
+it.each(["/favicon.svg", "/favicon.ico"])(
+  "serves a cacheable icon at %s",
+  async (path) => {
+    const response = await get(path);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("image/svg+xml");
+    expect(response.headers.get("cache-control")).toBe("public, max-age=86400");
+    expect(await response.text()).toContain(">N</text>");
+  },
+);
+
+it("uses ART calendar days across New Year and falls back to three single-outlet rows", () => {
+  const at = Date.parse("2027-01-01T03:00:00Z");
+  const tema = {
+    id: "t",
+    title: "Historia",
+    outlet_count: 1,
+    last_hecho_at: at,
+    first_published_at: at,
+  };
+  const events = [0, 1, 1441, 2881].map((minutes, i) => ({
+    ...tema,
+    id: String(i),
+    tema_id: "t",
+    tipo: "hecho" as const,
+    title: "Nota " + i,
+    category: "Sociedad",
+    card: '{"facts":[]}',
+    first_published_at: at - minutes * 60000,
+  }));
+  const card = storyCard(tema, events, at);
+  expect(card).toContain("4 hechos");
+  expect(card).not.toContain("Nota 3");
+  const page = storyPage(tema, events, at);
+  expect(page).toContain("Nota 3");
+  for (const html of [card, page]) {
+    expect(html).toContain("Último hecho: hoy 00:00");
+    expect(html).toContain("ayer 23:59");
+    expect(html).toContain("30/12 23:59");
+  }
+  expect(eventPage({ ...events[1], outlet_count: 2 }, true, [], at)).toContain(
+    'datetime="2027-01-01T02:59:00.000Z">ayer 23:59',
+  );
+  events[2].outlet_count = 2;
+  const mixed = storyCard(tema, events, at);
+  expect(mixed).toContain("Nota 2");
+  expect(mixed).not.toContain("Nota 0");
+  expect(mixed).toContain("Último hecho: hoy 00:00");
+});

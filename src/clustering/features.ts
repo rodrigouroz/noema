@@ -128,12 +128,25 @@ const generic = new Set(
     "|",
   ),
 );
+const context = new Set(
+  "congreso nacional|presidente|oficialismo|estado nacional|poder ejecutivo|poder ejecutivo nacional|estados unidos|eeuu|ee uu|trump|donald trump".split(
+    "|",
+  ),
+);
 const norm = (s: string) =>
   fold(s)
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
+function ubiquitous(name: string) {
+  name = name.replace(/^(el|la|los) /, "");
+  return (
+    generic.has(name) ||
+    context.has(name) ||
+    /\b(gobierno de|presidente|milei|trump)\b/.test(name)
+  );
+}
 const stop = new Set(
-  "para como tras sobre entre desde este esta ante pero cuando donde quien cual esto estas estos".split(
+  "nacional javier donald casa rosada buenos aires poder ejecutivo estados unidos para como tras sobre entre desde este esta ante pero cuando donde quien cual esto estas estos".split(
     " ",
   ),
 );
@@ -150,15 +163,23 @@ export function features(
   combined.set(bge);
   combined.set(qwen, bge.length);
   const v = l2Normalize(combined);
-  const entities = new Set<string>();
+  // Broad retrieval cues can rank candidates but cannot corroborate a join.
+  const cues = new Set<string>(),
+    entities = new Set<string>();
   for (const p of f.protagonistas.map(norm)) {
     if (p.length < 3 || generic.has(p)) continue;
-    entities.add(p);
     const parts = p.split(" ").filter((x) => x.length >= 4);
-    if (parts.length >= 2) entities.add(parts.at(-1)!);
+    const names = parts.length >= 2 ? [p, parts.at(-1)!] : [p];
+    for (const name of names) {
+      cues.add(name);
+      if (!ubiquitous(p) && !ubiquitous(name)) entities.add(name);
+    }
   }
   const loc = norm(f.lugar);
-  if (loc.length >= 3 && !generic.has(loc)) entities.add("loc:" + loc);
+  if (loc.length >= 3 && !generic.has(loc)) {
+    cues.add("loc:" + loc);
+    if (!ubiquitous(loc)) entities.add("loc:" + loc);
+  }
   const words = norm([a.title, a.summary, ...a.card.facts].join(" ")).split(
     " ",
   );
@@ -177,7 +198,9 @@ export function features(
     .toLowerCase()
     .replace(/[áéíóúü]/g, (x) => fold(x));
   const tokens = new Set(
-    (raw.match(/[a-z0-9]{4,}/g) ?? []).filter((x) => !stop.has(x)),
+    (raw.match(/[a-z0-9]{4,}/g) ?? []).filter(
+      (x) => !stop.has(x) && !ubiquitous(x),
+    ),
   );
   const profile =
     /\b(qui[eé]n es|qui[eé]n era|las claves|los \w+ factores|por qu[eé]|c[oó]mo funciona|qu[eé] se sabe|qu[eé] es el|qu[eé] es la|perfil)\b/i.test(
@@ -191,6 +214,7 @@ export function features(
     v,
     h,
     d,
+    cues,
     entities,
     shingles,
     density,

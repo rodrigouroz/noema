@@ -31,10 +31,18 @@ const path = (type: string, id: string) =>
   "/" + type + "/" + encodeURIComponent(id);
 const plural = (n: number, word: string) =>
   n + " " + word + (n === 1 ? "" : "s");
-function time(at: number, last = false) {
+function time(at: number, last = false, now = Date.now()) {
   const iso = new Date(at).toISOString(),
     local = new Date(at - 10800000).toISOString();
-  return `<time datetime="${iso}">${last ? "Último hecho: " : ""}${local.slice(8, 10)}/${local.slice(5, 7)} ${local.slice(11, 16)}</time>`;
+  const day = (ms: number) => Math.floor((ms - 10800000) / 86400000);
+  const age = day(now) - day(at);
+  const label =
+    age === 0
+      ? "hoy"
+      : age === 1
+        ? "ayer"
+        : `${local.slice(8, 10)}/${local.slice(5, 7)}`;
+  return `<time datetime="${iso}">${last ? "Último hecho: " : ""}${label} ${local.slice(11, 16)}</time>`;
 }
 function facts(e: Event) {
   const c: Card = JSON.parse(e.card);
@@ -47,21 +55,22 @@ const badge = (id: string, times: number[], count = false) =>
 const link = (e: Event) =>
   `<a href="${path("hecho", e.id)}">${esc(e.title)}</a>`;
 
-export function storyCard(t: Tema, events: Event[]) {
+export function storyCard(t: Tema, events: Event[], now = Date.now()) {
   const e = events[0],
     hs = events.filter((e) => e.tipo === "hecho");
   if (events.length === 1 && e.tipo === "hecho")
-    return `<article class="suelto" id="card-${esc(e.id)}"><div class="byline">${time(e.first_published_at)}<span>${esc(e.category)}</span></div>
+    return `<article class="suelto" id="card-${esc(e.id)}"><div class="byline">${time(e.first_published_at, false, now)}<span>${esc(e.category)}</span></div>
  <h2>${link(e)}${badge(e.id, [e.first_published_at])}</h2><p class="meta">${plural(e.outlet_count, "medio")}</p>${facts(e)}</article>`;
   const url = path("historia", t.id);
-  const timeline = hs
-    .slice(0, 3)
+  const multi = hs.filter((h) => h.outlet_count >= 2);
+  const shown = (multi.length ? multi : hs).slice(0, 3);
+  const timeline = shown
     .map(
       (h) =>
-        `<li>${time(h.first_published_at)}<span>${link(h)}<span class="sub">${plural(h.outlet_count, "medio")}</span></span></li>`,
+        `<li>${time(h.first_published_at, false, now)}<span>${link(h)}<span class="sub">${plural(h.outlet_count, "medio")}</span></span></li>`,
     )
     .join("");
-  return `<article class="historia" id="card-${esc(t.id)}"><div class="byline">${hs.length ? time(hs[0].first_published_at, true) : "Para entender"}<span>${esc((hs[0] ?? e).category)}</span></div>
+  return `<article class="historia" id="card-${esc(t.id)}"><div class="byline">${hs.length ? time(hs[0].first_published_at, true, now) : "Para entender"}<span>${esc((hs[0] ?? e).category)}</span></div>
  <h2><a href="${url}">${esc(t.title)}</a>${badge(
    t.id,
    hs.map((h) => h.first_published_at),
@@ -136,7 +145,7 @@ export async function temaFeed(
     .all<Event>();
   const cards = page.flatMap((t) => {
     const list = events.filter((e) => e.tema_id === t.id);
-    return list.length ? [storyCard(t, list)] : [];
+    return list.length ? [storyCard(t, list, now)] : [];
   });
   const html = cards.join("");
   const date = new Intl.DateTimeFormat("es-AR", {
@@ -153,31 +162,37 @@ export async function temaFeed(
   };
 }
 
-function eventBlock(e: Event, t: Tema) {
-  return `<article class="ev" id="card-${esc(e.id)}"><div class="byline">${time(e.first_published_at)}</div><h3>${link(e)}${e.tipo === "hecho" ? badge(t.id, [e.first_published_at]) : ""}</h3><p class="meta">${plural(e.outlet_count, "medio")}</p></article>`;
+function eventBlock(e: Event, t: Tema, now: number) {
+  return `<article class="ev" id="card-${esc(e.id)}"><div class="byline">${time(e.first_published_at, false, now)}</div><h3>${link(e)}${e.tipo === "hecho" ? badge(t.id, [e.first_published_at]) : ""}</h3><p class="meta">${plural(e.outlet_count, "medio")}</p></article>`;
 }
-export function storyPage(t: Tema, events: Event[]) {
+export function storyPage(t: Tema, events: Event[], now = Date.now()) {
   const hs = events.filter((e) => e.tipo === "hecho"),
     ps = events.filter((e) => e.tipo === "para_entender");
   const back = '<a class="back" href="/">← Volver al listado</a>';
   return `<div class="temas" data-open="${esc(t.id)}">${back}<h2 class="tema-h">${esc(t.title)}</h2>
- ${meta(t, hs.length)}${hs.length ? time(hs[0].first_published_at, true) : ""}
- <section class="block"><h2>Hechos</h2>${hs.map((h) => eventBlock(h, t)).join("")}</section>
- ${ps.length ? `<section class="block"><h2>Para entender</h2><p class="hint">Perfiles, explicaciones y análisis. No son hechos nuevos.</p>${ps.map((p) => eventBlock(p, t)).join("")}</section>` : ""}${back}</div>`;
+ ${meta(t, hs.length)}${hs.length ? time(hs[0].first_published_at, true, now) : ""}
+ <section class="block"><h2>Hechos</h2>${hs.map((h) => eventBlock(h, t, now)).join("")}</section>
+ ${ps.length ? `<section class="block"><h2>Para entender</h2><p class="hint">Perfiles, explicaciones y análisis. No son hechos nuevos.</p>${ps.map((p) => eventBlock(p, t, now)).join("")}</section>` : ""}${back}</div>`;
 }
-export function eventPage(e: Event, story: boolean, rows: Source[]) {
+export function eventPage(
+  e: Event,
+  story: boolean,
+  rows: Source[],
+  now = Date.now(),
+) {
   const back = story
     ? `<a class="back" href="${path("historia", e.tema_id)}">← Volver a la historia</a>`
     : '<a class="back" href="/">← Volver al listado</a>';
   const items = rows
     .map(
       (r) =>
-        `<li><span class="who">${esc(r.outlet)}</span><a href="${/^https?:\/\//i.test(r.source_url) ? esc(r.source_url) : "#"}" rel="noopener noreferrer">${esc(r.title)}</a></li>`,
+        `<li><a href="${/^https?:\/\//i.test(r.source_url) ? esc(r.source_url) : "#"}" rel="noopener noreferrer"><span class="who">${esc(r.outlet)}</span>${esc(r.title)}</a></li>`,
     )
     .join("");
+  // Reserve “N medios lo cuentan igual” for verified single-angle groups.
   const list = `<ul class="titulares">${items}</ul>`;
-  return `<div class="temas" data-open="${esc(e.id)}">${back}<h2 class="evento-h">${esc(e.title)}</h2><p class="meta">${time(e.first_published_at)} ${plural(e.outlet_count, "medio")}</p>${facts(e)}
- <section class="block"><h2>Cómo lo cuenta cada medio</h2>${e.outlet_count >= 3 ? `<details class="igual"><summary>${e.outlet_count} medios lo cuentan igual</summary>${list}</details>` : list}</section>${back}</div>`;
+  return `<div class="temas" data-open="${esc(e.id)}">${back}<h2 class="evento-h">${esc(e.title)}</h2><p class="meta">${time(e.first_published_at, false, now)} ${plural(e.outlet_count, "medio")}</p>${facts(e)}
+ <section class="block"><h2>Titulares de cada medio</h2>${e.outlet_count >= 3 ? `<details class="igual"><summary>Ver los titulares de ${e.outlet_count} medios</summary>${list}</details>` : list}</section>${back}</div>`;
 }
 export async function detail(db: D1Database, type: string, id: string) {
   const story = type === "historia";

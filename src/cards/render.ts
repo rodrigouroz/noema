@@ -368,6 +368,7 @@ ${datos.map(d => `<div class="dato" data-tipo="${d.tipo}" data-resumen="${escape
 function documentStart(phAttrs: string, canonicalUrl?: string) {
   return `<!doctype html>
 <html lang="es-AR"${phAttrs}><head><meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Noema · Noticias de Argentina</title>${canonicalUrl ? `
 <link rel="canonical" href="${escape(canonicalUrl)}">` : ""}

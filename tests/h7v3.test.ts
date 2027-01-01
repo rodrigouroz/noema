@@ -268,3 +268,111 @@ it("retries an overlong name once with a different cache key", async () => {
   expect(new Set(prompts).size).toBe(2);
   expect(result.groups[0].tema.title).toBe("Temporal en Corrientes");
 });
+
+it("excludes context actors, variants and derived surnames from anchors", () => {
+  const v = new Float32Array([1, 0]);
+  const n = features(
+    note("x"),
+    {
+      ...ficha,
+      lugar: "EE. UU.",
+      protagonistas: [
+        "El Gobierno de Javier Milei",
+        "Gobierno de Otro País",
+        "El Presidente de Brasil",
+        "oficialismo",
+        "Casa Rosada",
+        "Congreso Nacional",
+        "Estado Nacional",
+        "Poder Ejecutivo",
+        "Javier Milei",
+        "Argentina",
+        "País",
+        "Nación",
+        "Buenos Aires",
+        "CABA",
+        "Estados Unidos",
+        "EE.UU.",
+        "Donald Trump",
+        "Gadi Eisenkot",
+      ],
+    },
+    v,
+    v,
+    v,
+    v,
+  );
+  expect([...n.entities]).toEqual(["gadi eisenkot", "eisenkot"]);
+});
+
+it.each([
+  ["loc:rosario", "h7t_x"],
+  ["eisenkot", "t"],
+])("checks weak online matches against %s", async (entity, parent) => {
+  const { ai } = client([{ tema: 1 }], 0.56);
+  const prior = group("e", "a");
+  prior.members[0].entities.add(entity);
+  prior.members[0].cues.add(entity);
+  const article = {
+    ...note("x"),
+    ficha: {
+      ...ficha,
+      hecho: "Otro acto",
+      lugar: "Rosario",
+      protagonistas: ["Eisenkot"],
+    },
+  };
+  const groups = await online(ai, [article], [prior]);
+  expect(groups.at(-1)?.tema.id).toBe(parent);
+});
+
+it("rejects T votes between peripheral matches with incompatible cores", async () => {
+  const { ai, calls } = client([{ rel: "T" }]);
+  const side = group("side", "a", "t", [0, 1]);
+  const other = group("other", "a", "u", [0, 1]);
+  const r = await reconcile(ai, [group("main", "abc"), side, other]);
+  expect(calls[0][0]).toBe(SYS_RECON);
+  expect(r.mergedTemas.size).toBe(0);
+});
+
+it.each(["E", "T", "N"])(
+  "checks paraphrases after L2 before naming, vote %s",
+  async (rel) => {
+    const { ai, calls, titles } = client([
+      { rel: "N" },
+      { mismo_tema: true },
+      { rel },
+      { rel: "E" },
+    ]);
+    const second = group("second", "de", "u", [0.68, Math.sqrt(1 - 0.68 ** 2)]);
+    for (const m of second.members) m.d = new Float32Array([1, 0]);
+    const r = await reconcile(ai, [group("main", "abc"), second]);
+    expect(calls.slice(1, 3).map((c) => c[0])).toEqual([SYS_TEMA, SYS_RECON]);
+    expect(r.mergedTemas.get("u")).toBe("t");
+    expect(r.groups).toHaveLength(rel === "E" ? 1 : 2);
+    expect(titles).toHaveLength(rel === "E" ? 0 : 1);
+  },
+);
+
+it("rechecks the live outlet veto after a paraphrase merge", async () => {
+  const { ai, calls } = client([{ rel: "E" }, { rel: "E" }]);
+  const b = group("b", "cd", "t", [0.7, Math.sqrt(0.51)]);
+  const c = group("c", "ace", "t", [0.7, -Math.sqrt(0.51)]);
+  for (const m of [...b.members, ...c.members]) m.d = new Float32Array([1, 0]);
+  const r = await reconcile(ai, [group("a", "ab"), b, c]);
+  expect(r.groups).toHaveLength(2);
+  expect(calls).toHaveLength(2);
+});
+
+it("skips paraphrases outside the time, profile or tipo boundary", async () => {
+  const { ai, calls } = client([]);
+  for (const key of ["time", "profile", "tipo"]) {
+    const b = group("b", "de", "t", [0.7, Math.sqrt(0.51)]);
+    for (const m of b.members) m.d = new Float32Array([1, 0]);
+    if (key === "time") b.members[0].fetched_at += 36 * 3600000 + 1;
+    if (key === "profile") b.members[0].profile = true;
+    if (key === "tipo") b.tipo = "para_entender";
+    expect((await reconcile(ai, [group("a", "ab"), b])).groups).toHaveLength(2);
+  }
+  expect(calls).toHaveLength(0);
+});

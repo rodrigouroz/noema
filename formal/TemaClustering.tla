@@ -72,6 +72,8 @@ Arrive ==
         /\ topic' = [topic EXCEPT ![n+1] = t]
   /\ UNCHANGED forbidden
 
+\* Both strict and paraphrase confirmations use this same transition.
+\* Next permits it after L2, checking the new siblings and live sources.
 F3b ==
   /\ n >= 6
   /\ \E a,b \in Events :
