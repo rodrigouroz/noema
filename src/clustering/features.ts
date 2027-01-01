@@ -133,7 +133,7 @@ const norm = (s: string) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 const stop = new Set(
-  "para como tras sobre entre desde este esta ante pero cuando donde quién cuál esto estas estos".split(
+  "para como tras sobre entre desde este esta ante pero cuando donde quien cual esto estas estos".split(
     " ",
   ),
 );

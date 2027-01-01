@@ -77,7 +77,7 @@ export async function runH7(env: Env) {
     const judge: Client = async (name, input) => {
       const digest = await crypto.subtle.digest(
         "SHA-256",
-        new TextEncoder().encode(JSON.stringify(input)),
+        new TextEncoder().encode(name + JSON.stringify(input)),
       );
       const key = btoa(String.fromCharCode(...new Uint8Array(digest)));
       const hit = cache.get(key);

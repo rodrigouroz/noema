@@ -70,8 +70,8 @@ const ai: Client = async (name, input) => {
     stats.cacheHits++;
     return JSON.parse(readFileSync(path, "utf8"));
   }
-  const token = process.env.CLOUDFLARE_API_TOKEN;
-  if (!token) throw Error("Set CLOUDFLARE_API_TOKEN for uncached requests");
+  const token = process.env.CLOUDFLARE_WORKERS_AI_TOKEN || process.env.CLOUDFLARE_API_TOKEN;
+  if (!token) throw Error("Set CLOUDFLARE_WORKERS_AI_TOKEN or CLOUDFLARE_API_TOKEN for uncached requests");
   const chat = name === model;
   for (let i = 0; i < 5; i++) {
     await wait(Math.max(0, next - Date.now()));
