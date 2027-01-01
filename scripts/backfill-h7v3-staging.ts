@@ -75,7 +75,7 @@ const ai: Client = async (name, input) => {
   const chat = name === model;
   for (let i = 0; i < 5; i++) {
     await wait(Math.max(0, next - Date.now()));
-    next = Date.now() + (chat ? 3400 : 1000);
+    next = Date.now() + (chat ? 400 : 100);
     if (chat) {
       stats.deepseekCalls++;
       if ((input.messages as { content: string }[])[0].content === SYSTEM)
