@@ -1,0 +1,1 @@
+ALTER TABLE temas ADD COLUMN title_source_events INTEGER NOT NULL DEFAULT 0;

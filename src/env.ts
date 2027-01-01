@@ -1,4 +1,5 @@
 export interface Env {
+  H7_STAGE?: string;
   DB: D1Database;
   ASSETS?: Fetcher;
   NOEMA_SCOPE?: string;

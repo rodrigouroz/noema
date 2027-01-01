@@ -365,6 +365,25 @@ ${datos.map(d => `<div class="dato" data-tipo="${d.tipo}" data-resumen="${escape
 </div></div></section>`;
 }
 
+function documentStart(phAttrs: string, canonicalUrl?: string) {
+  return `<!doctype html>
+<html lang="es-AR"${phAttrs}><head><meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noema · Noticias de Argentina</title>${canonicalUrl ? `
+<link rel="canonical" href="${escape(canonicalUrl)}">` : ""}
+<link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<style>${css}</style><script defer src="/app.js"></script></head>
+<body><main>
+<header><h1>Noema</h1><span>Argentina · Hora local</span></header>
+`;
+}
+
+export function detailHtml(html: string) {
+  return `${documentStart("")}<div id="results">${html}</div></main></body></html>`;
+}
+
 export function documentHtml(
   html: string,
   input: string,
@@ -387,17 +406,7 @@ export function documentHtml(
     analytics?.key && analytics.host && /^https:\/\//i.test(analytics.host)
       ? ` data-ph-key="${escape(analytics.key)}" data-ph-host="${escape(analytics.host)}" data-ph-env="${escape(analytics.environment)}"`
       : "";
-  return `<!doctype html>
-<html lang="es-AR"${phAttrs}><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Noema · Noticias de Argentina</title>${canonicalUrl ? `
-<link rel="canonical" href="${escape(canonicalUrl)}">` : ""}
-<link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<style>${css}</style><script defer src="/app.js"></script></head>
-<body><main>
-<header><h1>Noema</h1><span>Argentina · Hora local</span></header>
-<div class="tools" id="tools" tabindex="-1" aria-label="Búsqueda y filtros">
+  return `${documentStart(phAttrs, canonicalUrl)}<div class="tools" id="tools" tabindex="-1" aria-label="Búsqueda y filtros">
 <p class="tagline">Noticias agrupadas por historia. Resúmenes con IA.</p>
 <div class="search-row"><form id="search" class="search" role="search" method="get" action="/" autocomplete="off">
 <label class="sr-only" for="q">Buscar en las noticias</label>

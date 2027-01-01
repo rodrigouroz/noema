@@ -1152,3 +1152,116 @@ mark {
 @media (max-width: 359px) {
   .datos-toggle { gap: 6px; }
 }
+
+/* Tema navigation */
+.temas .day { margin: 18px 0 0; font-size: 15px; font-weight: 650; }
+.orden { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+
+.ask {
+  margin: 14px 0 4px; padding: 12px 0 4px;
+  border-top: 1px solid var(--rule);
+}
+.ask p { margin: 0; font-size: 15px; }
+.ask .why { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.ask-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px; }
+.pie button {
+  min-height: 44px; padding: 0; border: 0; background: none;
+  color: var(--accent); font: 14px/1.3 Inter, sans-serif; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.ask-actions button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 8px 16px;
+  border: 1px solid var(--accent); border-radius: 6px;
+  background: var(--accent); color: var(--paper);
+  font: 600 14px/1.3 Inter, sans-serif; cursor: pointer; text-decoration: none;
+}
+.ask-actions button.no {
+  background: transparent; border-color: var(--control); color: var(--ink); font-weight: 500;
+}
+.ask-actions button:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.ask-actions button.no:hover { background: var(--mark-bg); border-color: var(--ink); color: var(--ink); }
+
+
+.historia, .suelto, .ev { display: block; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.historia { padding-bottom: 6px; }
+.temas .byline { flex-direction: row; margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: var(--muted); }
+.temas .byline time { font-variant-numeric: tabular-nums; }
+.historia h2, .suelto h2, .tema-h, .evento-h {
+  font-family: Newsreader, Georgia, serif; font-weight: 570;
+  letter-spacing: -0.035em; line-height: 1.1;
+  color: var(--ink); padding: 0; border: 0; text-wrap: balance;
+}
+.historia h2, .suelto h2 { font-size: clamp(26px, 4vw, 33px); margin: 6px 0 0; }
+.historia h2 a, .suelto h2 a { color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; }
+.historia h2 a:hover, .suelto h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.temas .meta { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.timeline { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.timeline li {
+  display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px;
+  padding: 8px 0; border-bottom: 1px solid var(--rule); align-items: baseline;
+}
+.timeline li:last-child { border-bottom: 0; }
+.timeline time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.timeline a { color: var(--ink); text-decoration: none; }
+.timeline a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.timeline .sub { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.nuevo {
+  display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px;
+  background: #dcebe4; color: #096453; font-size: 12px; font-weight: 650; vertical-align: 1px;
+}
+.go { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 14px; }
+
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent); font-size: 14px; }
+.tema-h, .evento-h { font-size: clamp(30px, 5vw, 42px); margin: 4px 0 0; }
+.block { margin-top: 26px; }
+.block h2 {
+  font-family: Inter, sans-serif; font-size: 16px; font-weight: 650; letter-spacing: 0;
+  margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--ink);
+}
+.block .hint { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.ev { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.ev h3 { font-family: Newsreader, Georgia, serif; font-weight: 570; font-size: clamp(26px, 4vw, 33px); line-height: 1.1; letter-spacing: -0.035em; margin: 6px 0 0; }
+.ev h3 a { color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; }
+.ev h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.titulares { list-style: none; margin: 0; padding: 0; }
+.titulares li { padding: 10px 0; border-top: 1px solid var(--rule); display: block; }
+.titulares .who { display: block; margin-bottom: 2px; font-size: 13px; color: var(--muted); }
+.titulares a { color: var(--ink); text-decoration: none; }
+.titulares a:hover { text-decoration: underline; }
+.igual { margin-top: 18px; }
+.igual summary { font-size: 16px; }
+.igual summary { min-height: 44px; cursor: pointer; color: var(--accent); }
+.igual ul { margin: 8px 0 0; padding-left: 18px; }
+
+.pie { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+.pie p { margin: 0; }
+.pie-actions { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+
+
+@media (max-width: 359px) {
+  .timeline li { grid-template-columns: 64px minmax(0, 1fr); }
+}
+.temas { overflow-wrap: anywhere; }
+.temas [hidden] { display: none; }
+.temas .nuevo { font: 650 12px/1.5 Inter, sans-serif; letter-spacing: normal; }
+.story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  overflow: hidden;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.story-meta .k { color: var(--accent); font-weight: 650; }
+/* Place separators in the gap. At the left edge they clip outside the row. */
+.story-meta span, .pie-actions button { position: relative; }
+.story-meta span + span::before, .pie-actions button + button::before {
+  content: "·";
+  position: absolute;
+  left: -10px;
+}
+.pie-actions { overflow: hidden; padding: 4px; }
+.temas a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
