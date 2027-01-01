@@ -1,3 +1,5 @@
+import { dateLabel, preview } from "./preview";
+import { summary, truncate } from "./share";
 import { escapeUTF8 as esc } from "entities";
 import type { Card } from "./card";
 import type { Tipo } from "../clustering/h7v3";
@@ -44,9 +46,14 @@ function time(at: number, last = false, now = Date.now()) {
         : `${local.slice(8, 10)}/${local.slice(5, 7)}`;
   return `<time datetime="${iso}">${last ? "Último hecho: " : ""}${label} ${local.slice(11, 16)}</time>`;
 }
-function facts(e: Event) {
+function factList(e: Event) {
   const c: Card = JSON.parse(e.card);
-  return `<ul class="facts">${[...c.facts, ...(c.attributions ?? [])].map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`;
+  return [...c.facts, ...(c.attributions ?? [])];
+}
+function facts(e: Event) {
+  return `<ul class="facts">${factList(e)
+    .map((f) => `<li>${esc(f)}</li>`)
+    .join("")}</ul>`;
 }
 const meta = (t: Tema, count: number) =>
   `<p class="story-meta"><span class="k">Historia</span><span>${plural(count, "hecho")}</span><span>${plural(t.outlet_count, "medio")}</span></p>`;
@@ -165,12 +172,32 @@ export async function temaFeed(
 function eventBlock(e: Event, t: Tema, now: number) {
   return `<article class="ev" id="card-${esc(e.id)}"><div class="byline">${time(e.first_published_at, false, now)}</div><h3>${link(e)}${e.tipo === "hecho" ? badge(t.id, [e.first_published_at]) : ""}</h3><p class="meta">${plural(e.outlet_count, "medio")}</p></article>`;
 }
+function detailHead(
+  type: "historia" | "hecho",
+  { id, title }: Tema | Event,
+  metadata: string,
+) {
+  const label = type === "historia" ? "la historia" : "el hecho";
+  return `<div class="detail-head detail-${type}"><div class="meta-group">${metadata}</div>
+<div class="share" hidden data-type="${type}" data-id="${esc(id)}" data-title="${esc(title)}">
+<button class="share-btn" aria-label="Compartir ${label}: ${esc(title)}" aria-controls="share-pop" aria-expanded="false" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M7 10H5v11h14V10h-2"/></svg><span>Compartir</span></button>
+<div class="share-pop" id="share-pop" role="group" aria-label="Opciones para compartir" hidden>
+<button type="button" class="share-item" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg><span>Copiar link</span></button>
+<a class="share-item" data-x target="_blank" rel="noopener noreferrer" aria-label="Compartir en X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v6H4V6h6"/></svg><span>Compartir en X</span></a>
+<a class="share-item" data-wa target="_blank" rel="noopener noreferrer" aria-label="Compartir en WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1 1 20.5 11.5Z"/></svg><span>Compartir en WhatsApp</span></a>
+<div class="share-error" hidden><p>No se pudo copiar. Copiá el link de acá:</p><input type="text" readonly aria-label="Link para copiar"></div>
+</div>
+<div class="share-toast" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Link copiado</span></div>
+<p class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+</div></div>`;
+}
+
 export function storyPage(t: Tema, events: Event[], now = Date.now()) {
   const hs = events.filter((e) => e.tipo === "hecho"),
     ps = events.filter((e) => e.tipo === "para_entender");
   const back = '<a class="back" href="/">← Volver al listado</a>';
   return `<div class="temas" data-open="${esc(t.id)}">${back}<h2 class="tema-h">${esc(t.title)}</h2>
- ${meta(t, hs.length)}${hs.length ? time(hs[0].first_published_at, true, now) : ""}
+ ${detailHead("historia", t, meta(t, hs.length) + (hs.length ? time(hs[0].first_published_at, true, now) : ""))}
  <section class="block"><h2>Hechos</h2>${hs.map((h) => eventBlock(h, t, now)).join("")}</section>
  ${ps.length ? `<section class="block"><h2>Para entender</h2><p class="hint">Perfiles, explicaciones y análisis. No son hechos nuevos.</p>${ps.map((p) => eventBlock(p, t, now)).join("")}</section>` : ""}${back}</div>`;
 }
@@ -191,35 +218,75 @@ export function eventPage(
     .join("");
   // Reserve “N medios lo cuentan igual” for verified single-angle groups.
   const list = `<ul class="titulares">${items}</ul>`;
-  return `<div class="temas" data-open="${esc(e.id)}">${back}<h2 class="evento-h">${esc(e.title)}</h2><p class="meta">${time(e.first_published_at, false, now)} ${plural(e.outlet_count, "medio")}</p>${facts(e)}
+  return `<div class="temas" data-open="${esc(e.id)}">${back}<h2 class="evento-h">${esc(e.title)}</h2>${detailHead("hecho", e, `<p class="meta">${time(e.first_published_at, false, now)} ${plural(e.outlet_count, "medio")}</p>`)}${facts(e)}
  <section class="block"><h2>Titulares de cada medio</h2>${e.outlet_count >= 3 ? `<details class="igual"><summary>Ver los titulares de ${e.outlet_count} medios</summary>${list}</details>` : list}</section>${back}</div>`;
 }
 export async function detail(db: D1Database, type: string, id: string) {
   const story = type === "historia";
-  const record = await db
-    .prepare(`SELECT * FROM ${story ? "temas" : "eventos"} WHERE id=?`)
-    .bind(id)
-    .first<Tema & Event & { merged_into: string | null }>();
-  if (!record) return;
-  if (record.merged_into) return { redirect: path(type, record.merged_into) };
+  const table = story ? "temas" : "eventos";
+  const seen = new Set<string>();
+  let record;
+  while (true) {
+    if (seen.has(id) || seen.size >= 16) return;
+    seen.add(id);
+    record = await db
+      .prepare(`SELECT * FROM ${table} WHERE id=?`)
+      .bind(id)
+      .first<Tema & Event & { status: string; merged_into: string | null }>();
+    if (!record) return;
+    if (!record.merged_into) break;
+    id = record.merged_into;
+  }
+  if (record.status !== "active") return;
   const { results } = await db
     .prepare(eventSql + " AND e.tema_id=?" + order)
     .bind(story ? id : record.tema_id)
     .all<Event>();
-  if (story) return { html: storyPage(record, results) };
+  const redirect = seen.size > 1 ? path(type, id) : undefined;
+  if (story) {
+    const topic = record;
+    const hs = results.filter((e) => e.tipo === "hecho");
+    const counts =
+      plural(hs.length, "hecho") + " · " + plural(topic.outlet_count, "medio");
+    const chosen = hs.find((e) => e.outlet_count >= 2);
+    const prefix =
+      counts + (chosen ? ". Último: " : ". Último hecho (1 medio): ");
+    const description = hs.length
+      ? prefix + truncate((chosen ?? hs[0]).title, 155 - prefix.length)
+      : counts + ". Los hechos y los titulares de cada medio en Noema.";
+    const metadata =
+      counts + (hs.length ? " · " + dateLabel(hs[0].first_published_at) : "");
+    return {
+      redirect,
+      preview: await preview(type, id, topic.title, metadata, description),
+      html: () => storyPage(topic, results),
+    };
+  }
   const event = results.find((e) => e.id === id);
   if (!event) return;
-  const { results: rows } = await db
-    .prepare(
-      `SELECT f.outlet,f.source_url,a.title FROM evento_members m JOIN factual_cards f ON f.id=m.article_id JOIN articles a ON a.id=f.id WHERE m.evento_id=? ORDER BY f.outlet,f.published_at`,
-    )
-    .bind(id)
-    .all<Source>();
+  const date = dateLabel(event.first_published_at);
+  const metadata = plural(event.outlet_count, "medio") + " · " + date;
   return {
-    html: eventPage(
-      event,
-      results.length > 1 || event.tipo === "para_entender",
-      rows,
+    redirect,
+    preview: await preview(
+      type,
+      id,
+      event.title,
+      metadata,
+      summary(factList(event), date),
     ),
+    html: async () => {
+      const { results: rows } = await db
+        .prepare(
+          `SELECT f.outlet,f.source_url,a.title FROM evento_members m JOIN factual_cards f ON f.id=m.article_id JOIN articles a ON a.id=f.id WHERE m.evento_id=? ORDER BY f.outlet,f.published_at`,
+        )
+        .bind(id)
+        .all<Source>();
+      return eventPage(
+        event,
+        results.length > 1 || event.tipo === "para_entender",
+        rows,
+      );
+    },
   };
 }

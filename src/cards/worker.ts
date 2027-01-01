@@ -1,3 +1,5 @@
+import { ogImage } from "./og";
+import { origin } from "./share";
 import { detail, temaFeed } from "./temas";
 import { runH7 } from "../clustering/worker";
 import { datosProvincia } from "./pronostico";
@@ -116,7 +118,7 @@ async function feed(
   request: Request,
   home: boolean,
   analytics?: HtmlAnalyticsConfig,
-  canonicalUrl?: string,
+  production: boolean = false,
   h7Enabled = false,
 ) {
   const fragment = !home && request.headers.get("X-Noema-Fragment") === "1";
@@ -234,8 +236,9 @@ async function feed(
         nextCursor,
         result.lastDay,
         stories ? undefined : analytics,
-        canonicalUrl,
+        production || h7Enabled ? origin + "/" : undefined,
         datos,
+        production ? origin : new URL(request.url).origin,
       ),
       { headers },
     );
@@ -283,7 +286,12 @@ function withNoindex(response: Response) {
   });
 }
 
-async function handle(request: Request, env: Env, production: boolean) {
+async function handle(
+  request: Request,
+  env: Env,
+  production: boolean,
+  ctx?: ExecutionContext,
+) {
   const { pathname, searchParams } = new URL(request.url);
   if (
     (request.method === "GET" || request.method === "HEAD") &&
@@ -298,10 +306,12 @@ async function handle(request: Request, env: Env, production: boolean) {
       },
     });
   }
-  const match = /^\/(historia|hecho)\/([^/]+)$/.exec(pathname);
+  const image = /^\/og\/(historia|hecho)\/([^/]+)\.png$/.exec(pathname);
+  const match = image ?? /^\/(historia|hecho)\/([^/]+)\/?$/.exec(pathname);
+  const head = request.method === "HEAD";
   const h7Enabled =
     env.H7_STAGE === (production ? "noema-db" : "noema-preview-db");
-  if (h7Enabled && match && request.method === "GET") {
+  if (h7Enabled && match && (request.method === "GET" || head)) {
     let id: string;
     try {
       id = decodeURIComponent(match[2]);
@@ -309,13 +319,35 @@ async function handle(request: Request, env: Env, production: boolean) {
       return new Response(null, { status: 400 });
     }
     const page = await detail(env.DB, match[1], id);
-    if (!page) return new Response(null, { status: 404 });
+    if (!page)
+      return new Response(null, {
+        status: 404,
+        headers: image ? { "Cache-Control": "public, max-age=60" } : undefined,
+      });
     if (page.redirect)
-      return Response.redirect(new URL(page.redirect, request.url), 302);
+      return Response.redirect(
+        new URL(image ? page.preview.image : page.redirect, request.url),
+        302,
+      );
+    if (image) {
+      const response = await ogImage(
+        page.preview,
+        searchParams.get("v"),
+        env.ASSETS!,
+        ctx,
+      );
+      return head ? new Response(null, response) : response;
+    }
     return textResponse(
-      detailHtml(page.html!),
+      head
+        ? ""
+        : detailHtml(
+            await page.html(),
+            page.preview,
+            production ? origin : new URL(request.url).origin,
+          ),
       "text/html; charset=utf-8",
-      false,
+      head,
     );
   }
   if (request.method === "GET" && pathname === "/api/datos-provincia")
@@ -361,7 +393,7 @@ async function handle(request: Request, env: Env, production: boolean) {
       request,
       pathname === "/",
       analytics,
-      production ? `https://${PRODUCTION_HOST}/` : undefined,
+      production,
       h7Enabled,
     );
     return request.method === "HEAD"
@@ -410,7 +442,7 @@ export const SHADOW_CLUSTER_CRONS = new Set([
 ]);
 
 export default {
-  async fetch(request: Request, env: Env) {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext) {
     const url = new URL(request.url);
     const hostname = url.hostname.toLowerCase();
     if (
@@ -423,7 +455,7 @@ export default {
       );
     }
     const production = hostname === PRODUCTION_HOST;
-    const response = await handle(request, env, production);
+    const response = await handle(request, env, production, ctx);
     return production ? response : withNoindex(response);
   },
   async scheduled(event: ScheduledController, env: Env) {

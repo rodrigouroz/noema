@@ -1,3 +1,4 @@
+import { initShare } from "./share";
 import { initTemas, updateTemas } from "./temas";
 import { localizeDatos } from "./datos";
 import { createAnalytics, readAnalyticsConfig } from "./analytics";
@@ -16,8 +17,10 @@ const PAGE_LIMIT = 10;
 const find = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 const results = find("#results");
-if (results.querySelector(".temas[data-open]")) initTemas();
-else startFeed();
+if (results.querySelector(".temas[data-open]")) {
+  initShare();
+  initTemas();
+} else startFeed();
 
 function startFeed() {
   const temaFeed = !!results.querySelector(".temas");
