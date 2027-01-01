@@ -1,10 +1,17 @@
+import { detail, temaFeed } from "./temas";
+import { runH7 } from "../clustering/worker";
 import { datosProvincia } from "./pronostico";
 import { datosHoy } from "./datos";
 import { pipelineMetrics, logStage } from "../pipeline/metrics";
 import type { Env } from "../env";
 import { pollFeeds } from "../pipeline/feeds";
 import { pipelineLease } from "../pipeline/lease";
-import { documentHtml, renderFeed, type HtmlAnalyticsConfig } from "./render";
+import {
+  detailHtml,
+  documentHtml,
+  renderFeed,
+  type HtmlAnalyticsConfig,
+} from "./render";
 import { FIRST_LIMIT, period, selectedCategories, searchTerms } from "./search";
 import { cardStore, servicioIds, type Cursor } from "./store";
 import { dispatchStages } from "../pipeline/dispatcher";
@@ -46,6 +53,7 @@ export async function refresh(env: Env) {
       ],
       deadlineMs: deadline,
     });
+    await runH7(env);
     const details = dispatch.byStage[CARD_GENERATE_STAGE]?.details ?? {};
     return {
       fetched: stats.fetched,
@@ -109,6 +117,7 @@ async function feed(
   home: boolean,
   analytics?: HtmlAnalyticsConfig,
   canonicalUrl?: string,
+  preview = false,
 ) {
   const fragment = !home && request.headers.get("X-Noema-Fragment") === "1";
   const headers = new Headers();
@@ -162,8 +171,23 @@ async function feed(
       );
     if (raw === position + scope) cursor = decoded;
   }
+  const stories =
+    preview && (home || fragment)
+      ? await temaFeed(db, selected, periodo, terms, cursor?.id, limit)
+      : undefined;
   const [page, categories, datos] = await Promise.all([
-    store.page({ limit, cursor, categories: selected, periodo, q }),
+    stories
+      ? {
+          cards: [],
+          next: stories.next
+            ? {
+                id: stories.next.id,
+                published_at: stories.next.first_published_at,
+              }
+            : undefined,
+          total: stories.total,
+        }
+      : store.page({ limit, cursor, categories: selected, periodo, q }),
     available,
     home ? excluded.then((ids) => datosHoy(db, ids)) : [],
   ]);
@@ -182,16 +206,18 @@ async function feed(
     if (next) headers.set("X-Next-Cursor", nextCursor);
     if (!fragment) return Response.json(cards, { headers });
   }
-  const result = renderFeed(
-    {
-      ...page,
-      q,
-      selected,
-      periodo,
-      next: nextCursor,
-    },
-    cursor ? request.headers : undefined,
-  );
+  const result = stories
+    ? { html: stories.html, lastDay: "" }
+    : renderFeed(
+        {
+          ...page,
+          q,
+          selected,
+          periodo,
+          next: nextCursor,
+        },
+        cursor ? request.headers : undefined,
+      );
   headers.set("Content-Type", "text/html; charset=utf-8");
   if (home) {
     headers.set(
@@ -207,7 +233,7 @@ async function feed(
         categories,
         nextCursor,
         result.lastDay,
-        analytics,
+        stories ? undefined : analytics,
         canonicalUrl,
         datos,
       ),
@@ -215,7 +241,7 @@ async function feed(
     );
   }
   headers.set("X-Last-Day", result.lastDay);
-  headers.set("X-Card-Count", String(cards.length));
+  headers.set("X-Card-Count", String(stories?.count ?? cards.length));
   return new Response(result.html, { headers });
 }
 
@@ -259,6 +285,25 @@ function withNoindex(response: Response) {
 
 async function handle(request: Request, env: Env, production: boolean) {
   const { pathname, searchParams } = new URL(request.url);
+  const match = /^\/(historia|hecho)\/([^/]+)$/.exec(pathname);
+  const preview = !production && env.H7_STAGE === "noema-preview-db";
+  if (preview && match && request.method === "GET") {
+    let id: string;
+    try {
+      id = decodeURIComponent(match[2]);
+    } catch {
+      return new Response(null, { status: 400 });
+    }
+    const page = await detail(env.DB, match[1], id);
+    if (!page) return new Response(null, { status: 404 });
+    if (page.redirect)
+      return Response.redirect(new URL(page.redirect, request.url), 302);
+    return textResponse(
+      detailHtml(page.html!),
+      "text/html; charset=utf-8",
+      false,
+    );
+  }
   if (request.method === "GET" && pathname === "/api/datos-provincia")
     return datosProvincia(request);
   if (
@@ -303,6 +348,7 @@ async function handle(request: Request, env: Env, production: boolean) {
       pathname === "/",
       analytics,
       production ? `https://${PRODUCTION_HOST}/` : undefined,
+      preview,
     );
     return request.method === "HEAD"
       ? new Response(null, {
@@ -329,6 +375,7 @@ async function handle(request: Request, env: Env, production: boolean) {
       const result = await dispatchStages(env, {
         stages: [EMBED_STAGE, CLUSTER_ASSIGN_STAGE, STORY_MATERIALIZE_STAGE],
       });
+      await runH7(env);
       const skipped =
         result.byStage[CLUSTER_ASSIGN_STAGE]?.skipped ??
         result.byStage[EMBED_STAGE]?.skipped;
@@ -376,6 +423,7 @@ export default {
             STORY_MATERIALIZE_STAGE,
           ],
         });
+        await runH7(env);
       } catch (error) {
         console.error("Shadow clustering failed", {
           error: error instanceof Error ? error.message : String(error),

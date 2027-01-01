@@ -1,3 +1,4 @@
+import { initTemas, updateTemas } from "./temas";
 import { localizeDatos } from "./datos";
 import { createAnalytics, readAnalyticsConfig } from "./analytics";
 import { initStories } from "./stories";
@@ -15,9 +16,11 @@ const PAGE_LIMIT = 10;
 const find = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 const results = find("#results");
-startFeed();
+if (results.querySelector(".temas[data-open]")) initTemas();
+else startFeed();
 
 function startFeed() {
+  const temaFeed = !!results.querySelector(".temas");
   const grid = document.querySelector<HTMLElement>(".datos-grid");
   if (grid)
     window.addEventListener(
@@ -90,6 +93,11 @@ function startFeed() {
   function append(html: string) {
     const template = document.createElement("template");
     template.innerHTML = html;
+    const list = results.querySelector(".tema-list");
+    if (list) {
+      list.append(template.content);
+      return;
+    }
     const feed = find(".feed");
     const section = feed.lastElementChild!;
     // Leading articles continue the previous page's last day.
@@ -138,6 +146,7 @@ function startFeed() {
       if (after) append(html);
       else results.innerHTML = html;
       initStories(results, onStoryOpen);
+      updateTemas();
       lastDay = response.headers.get("X-Last-Day")!;
       cursor = response.headers.get("X-Next-Cursor") ?? "";
       const total = Number(response.headers.get("X-Total-Count"));
@@ -210,7 +219,7 @@ function startFeed() {
   }
 
   function apply(save = true) {
-    if (save) {
+    if (save && !temaFeed) {
       try {
         localStorage.setItem(storageKey, JSON.stringify({ cats }));
       } catch {}
@@ -352,6 +361,7 @@ function startFeed() {
     input.focus({ preventScroll: true });
   };
   window.onpopstate = () => {
+    if (temaFeed && history.state?.card) return;
     readFilters(new URLSearchParams(location.search));
     apply(false);
   };
@@ -432,6 +442,7 @@ function startFeed() {
   visibility();
   clear.hidden = !input.value;
   analytics.track("$pageview", {});
+  initTemas(() => (cursor && !pending ? load(cursor) : undefined));
   if (results.classList.contains("restoring")) {
     // Discard the hidden SSR cards before revealing the fragment target.
     results.replaceChildren();

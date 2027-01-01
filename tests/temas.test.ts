@@ -1,0 +1,243 @@
+import { readFileSync } from "node:fs";
+import { beforeAll, afterAll, it, expect } from "vitest";
+import { getPlatformProxy } from "wrangler";
+import { upgradeSchema } from "./migrations";
+import worker from "../src/cards/worker";
+import { restore, writes } from "../src/clustering/storage";
+import { online, reconcile } from "../src/clustering/h7v3";
+import type { Article, Client } from "../src/clustering/features";
+import { SYS_ATTACH, SYSTEM } from "../src/clustering/prompts";
+import { runH7 } from "../src/clustering/worker";
+
+let DB: D1Database, dispose: () => Promise<void>;
+const stage = { H7_STAGE: "noema-preview-db" };
+const get = (path: string) =>
+  worker.fetch(new Request("https://preview.test" + path), { DB, ...stage });
+const now = Date.now() - 10000;
+const ai: Client = async (_, input) => {
+  if (input.text) return { data: (input.text as string[]).map(() => [1, 0]) };
+  const [s, u] = input.messages as { content: string }[];
+  if (s.content === SYSTEM)
+    return {
+      response: {
+        hecho: "Acto",
+        lugar: "",
+        protagonistas: [],
+        fecha_hecho: "",
+        hecho_disparador: "Temporal en Corrientes",
+      },
+    };
+  if (s.content === SYS_ATTACH)
+    return {
+      response: {
+        evento: 0,
+        tema:
+          u.content.startsWith("NOTA NUEVA:") &&
+          !u.content.split("EVENTOS EXISTENTES")[0].includes("Suelto")
+            ? 1
+            : 0,
+        tipo: u.content.split("EVENTOS EXISTENTES")[0].includes("Quién era")
+          ? "para_entender"
+          : "hecho",
+      },
+    };
+  return { response: { rel: "N", mismo_tema: false } };
+};
+async function add(id: string, title: string, source_id: string, at: number) {
+  const url = "https://medio.test/" + id;
+  const card: Article["card"] = {
+    neutral_headline: title,
+    facts: ["Información confirmada por el medio " + id],
+    category: "Sociedad",
+    content_type: "news",
+    scope: "argentina",
+    entities: [],
+    date_precision: "unknown",
+    canonical_event_date: null,
+    attributions: [],
+  };
+  await DB.batch([
+    DB.prepare(
+      "INSERT INTO articles(id,source_id,url,normalized_url,url_hash,title,published_at,fetched_at) VALUES(?,?,?,?,?,?,?,?)",
+    ).bind(id, source_id, url, url, id, title + " <original>", at, at),
+    DB.prepare(
+      "INSERT INTO article_cards(article_id,version,status,card) VALUES(?,'v1','ready',?)",
+    ).bind(id, JSON.stringify(card)),
+  ]);
+  return {
+    id,
+    title,
+    source_id,
+    summary: "",
+    card,
+    published_at: at,
+    fetched_at: at,
+  };
+}
+beforeAll(async () => {
+  const proxy = await getPlatformProxy<{ DB: D1Database }>({
+    persist: false,
+    configPath: "wrangler.phase1.toml",
+  });
+  DB = proxy.env.DB;
+  dispose = proxy.dispose;
+  for (const stmt of readFileSync("migrations/0001_init.sql", "utf8")
+    .trim()
+    .split(/;\n(?=CREATE)/))
+    await DB.prepare(stmt).run();
+  await upgradeSchema(DB);
+  for (const id of ["a", "b", "c"])
+    await DB.prepare(
+      "INSERT INTO sources(id,name,domain,feed_urls_json,poll_interval_minutes,paywall_excerpt_only,enabled) VALUES(?,?,?,'[]',60,0,1)",
+    )
+      .bind(id, "Medio " + id, id + ".test")
+      .run();
+  const articles = [];
+  for (const id of ["a", "b", "c"])
+    articles.push(
+      await add(
+        id,
+        "Una crecida del río obligó a evacuar a varias familias del litoral",
+        id,
+        now,
+      ),
+    );
+  articles.push(
+    await add("d", "Llegó asistencia", "a", now),
+    await add("e", "Quién era el rescatista", "b", now + 1),
+  );
+  for (let i = 0; i < 9; i++)
+    articles.push(await add("s" + i, "Suelto " + i, "c", now + 1000 + i));
+  const result = await reconcile(ai, await online(ai, articles));
+  const statements = [...writes(result, now)].map((w) =>
+    DB.prepare(w.sql).bind(...w.values),
+  );
+  await DB.batch(statements);
+  await DB.batch(statements);
+}, 20000);
+afterAll(async () => dispose());
+it("persists a replayable hierarchy, rehydrates both models and excludes profiles from counts", async () => {
+  const groups = await restore(DB, 0);
+  expect(groups.find((g) => g.id === "h7e_a")?.members).toHaveLength(3);
+  expect(
+    await DB.prepare(
+      "SELECT hecho_count,para_entender_count,outlet_count,last_hecho_at FROM temas WHERE id='h7t_a'",
+    ).first(),
+  ).toEqual({
+    hecho_count: 2,
+    para_entender_count: 1,
+    outlet_count: 3,
+    last_hecho_at: now,
+  });
+  expect((await reconcile(ai, groups)).groups).toHaveLength(groups.length);
+});
+it("serves ranked stories, tie-breaks by outlets and links original headlines safely", async () => {
+  const feed = await (await get("/")).text();
+  expect(feed).toContain("Temporal en Corrientes");
+  expect(feed.indexOf("Una crecida")).toBeLessThan(
+    feed.indexOf("Llegó asistencia"),
+  );
+  expect(feed).not.toContain("Quién era");
+  expect(feed).toContain('href="/hecho/h7e_s0"');
+  const page = await (await get("/historia/h7t_a")).text();
+  expect(page).toContain(
+    "Perfiles, explicaciones y análisis. No son hechos nuevos.",
+  );
+  expect(page.match(/data-seen=/g)).toHaveLength(2);
+  expect(page).toContain("Quién era");
+  const event = await (await get("/hecho/h7e_a")).text();
+  expect(event).toContain("3 medios lo cuentan igual");
+  expect(event.match(/&lt;original&gt;/g)).toHaveLength(3);
+  expect(event).toContain('href="https://medio.test/b"');
+  expect((await get("/hecho/missing")).status).toBe(404);
+  expect(await (await get("/?q=rescatista")).text()).not.toContain("Suelto 0");
+});
+it("appends through the preview Worker with the lease and leaves old memberships intact", async () => {
+  await add("z", "Suelto Z", "a", now + 2);
+  await runH7({ DB, ...stage, AI: { run: ai } as unknown as Ai });
+  expect(
+    await DB.prepare(
+      "SELECT evento_id FROM evento_members WHERE article_id='z'",
+    ).first("evento_id"),
+  ).toBe("h7e_z");
+  expect(
+    await DB.prepare(
+      "SELECT count(*) AS n FROM evento_members WHERE evento_id='h7e_a'",
+    ).first("n"),
+  ).toBe(3);
+});
+
+// Run after npm run build with TEMAS_BROWSER=1 for the actual client bundle.
+if (process.env.TEMAS_BROWSER)
+  it("restores position and focus, waits for consent, and only counts hechos", async () => {
+    const { chromium } = await import("@playwright/test");
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.route("**/*", async (route) => {
+        const url = new URL(route.request().url());
+        if (url.pathname === "/app.js" || url.pathname.startsWith("/fonts/"))
+          return route.fulfill({ path: "dist/phase1" + url.pathname });
+        const response = await get(url.pathname + url.search);
+        await route.fulfill({
+          body: await response.text(),
+          contentType: "text/html",
+        });
+      });
+      const storage = () => page.evaluate(() => ({ ...localStorage }));
+      for (const width of [320, 390, 1280]) {
+        await page.setViewportSize({ width, height: 750 });
+        await page.goto("https://preview.test/?reset=1");
+        expect(await page.locator(".ask").isVisible()).toBe(false);
+        expect(await storage()).toEqual({});
+        const check = async () =>
+          expect(
+            await page.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+          ).toBe(true);
+        await check();
+        const title = page.locator(".historia h2 a").first();
+        await page.evaluate(() => document.fonts.ready);
+        const top = (await title.boundingBox())!.y;
+        await title.click();
+        await check();
+        await page.locator(".ev a").first().click();
+        await check();
+        await page.locator("summary").click();
+        expect(await page.locator(".titulares a").count()).toBe(3);
+        await page.locator(".back").first().click();
+        await page.waitForSelector(".ev a:focus");
+        await page.goBack();
+        await page.waitForSelector(".historia h2 a:focus");
+        expect(Math.abs((await title.boundingBox())!.y - top)).toBeLessThan(2);
+        expect(await storage()).toEqual({});
+        expect(await page.locator(".ask").isVisible()).toBe(true);
+        await check();
+        if (width === 390)
+          await page.screenshot({ path: ".wrangler/temas.png" });
+        await page.getByText("No, gracias").click();
+        expect(await storage()).toEqual({ "noema:nuevo": "rechazado" });
+        await page.getByText("Activar", { exact: true }).click();
+        expect(
+          Object.keys(JSON.parse((await storage())["noema:visitas"])),
+        ).toEqual(["_desde"]);
+        await page.goto(
+          "https://preview.test/?permiso=aceptado&visita=anterior",
+        );
+        expect(await page.locator(".historia .nuevo").innerText()).toBe(
+          "2 nuevos",
+        );
+        await title.click();
+        expect(await page.locator(".nuevo:visible").count()).toBe(2);
+        await page.locator(".back").first().click();
+        await page.waitForSelector(".historia h2 a:focus");
+        expect(await page.locator(".historia .nuevo").isVisible()).toBe(false);
+      }
+      expect(errors).toEqual([]);
+    } finally {
+      await browser.close();
+    }
+  }, 60000);
