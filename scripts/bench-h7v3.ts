@@ -7,7 +7,12 @@ import { online, reconcile } from "../src/clustering/h7v3";
 import { isServicio } from "../src/cards/servicio";
 import { QWEN, type Article, type Client } from "../src/clustering/features";
 import { model } from "../src/cards/model";
-import { SYS_TEMA, SYS_RECON, SYS_ATTACH } from "../src/clustering/prompts";
+import {
+  SYS_SUPPORT,
+  SYS_TEMA,
+  SYS_RECON,
+  SYS_ATTACH,
+} from "../src/clustering/prompts";
 
 const label = process.argv[2];
 if (label !== "BEFORE" && label !== "AFTER")
@@ -40,6 +45,7 @@ for (const day of process.argv[3] === "tune" ? ["30"] : ["30", "29"]) {
   );
   let calls = 0,
     remote = 0,
+    support = 0,
     lex = 0,
     attach = 0,
     recon = 0;
@@ -56,6 +62,7 @@ for (const day of process.argv[3] === "tune" ? ["30"] : ["30", "29"]) {
     }
     calls++;
     const messages = input.messages as { content: string }[];
+    if (messages[0].content === SYS_SUPPORT) support++;
     if (messages[0].content === SYS_TEMA) lex++;
     if (messages[0].content === SYS_ATTACH) attach++;
     if (messages[0].content === SYS_RECON) recon++;
@@ -117,13 +124,14 @@ for (const day of process.argv[3] === "tune" ? ["30"] : ["30", "29"]) {
       recon_tm[m.id] = g.tema.id;
     }
   if (queue.length) throw Error("Unused embeddings");
-  const titles = calls - lex - attach - recon;
+  const titles = calls - lex - attach - recon - support;
   console.log(label, day, rows.length, {
     calls,
     remote,
     attach,
     recon,
     lex,
+    support,
     titles,
   });
   const path = dir + "/" + label + day + ".json";
@@ -136,7 +144,7 @@ for (const day of process.argv[3] === "tune" ? ["30"] : ["30", "29"]) {
         sub_n: rows.length,
         llm_attach_calls: attach,
         recon_calls: recon,
-        extra_calls: titles,
+        extra_calls: titles + support,
         r9_calls: lex,
       },
     }),

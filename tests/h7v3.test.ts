@@ -12,6 +12,7 @@ import {
 } from "../src/clustering/features";
 import {
   SYS_ATTACH,
+  SYS_SUPPORT,
   SYS_TEMA,
   SYS_RECON,
   SYS_TITLE,
@@ -47,7 +48,11 @@ function note(id: string, title = id, source_id = id): Article {
     },
   };
 }
-function client(votes: object[], cos = 1) {
+function client(
+  votes: object[],
+  cos = 1,
+  support: object = { confirmado: true, nexo: "Temporal de Corrientes" },
+) {
   const calls: string[][] = [];
   const titles: string[] = [];
   const ai: Client = async (_, input) => {
@@ -59,6 +64,7 @@ function client(votes: object[], cos = 1) {
         ]),
       };
     const [system, user] = input.messages as { content: string }[];
+    if (system.content === SYS_SUPPORT) return { response: support };
     if (system.content === SYS_TITLE) {
       titles.push(user.content);
       return { response: { title: "Temporal en el litoral" } };
@@ -375,4 +381,89 @@ it("skips paraphrases outside the time, profile or tipo boundary", async () => {
     expect((await reconcile(ai, [group("a", "ab"), b])).groups).toHaveLength(2);
   }
   expect(calls).toHaveLength(0);
+});
+
+it.each([
+  [0.85, "E", 1],
+  [0.85, "T", 2],
+  [0.79, "E", 2],
+] as const)(
+  "checks shared-outlet updates at %f with second vote %s",
+  async (cos, rel, count) => {
+    const a = group("a", "abc");
+    const b = group("b", "ad", "t", [cos, Math.sqrt(1 - cos * cos)]);
+    // One outlier breaks complete linkage while the medoid remains representative.
+    a.members[1].v = new Float32Array([Math.SQRT1_2, -Math.SQRT1_2, 0, 0]);
+    a.members[2].v = new Float32Array([0, 0, Math.SQRT1_2, Math.SQRT1_2]);
+    for (const m of b.members) m.d = new Float32Array([1, 0]);
+    const { ai, calls } = client([{ rel: "E" }, { rel }]);
+    const r = await reconcile(ai, [a, b]);
+    expect(r.groups).toHaveLength(count);
+    expect(calls).toHaveLength(cos < 0.8 ? 0 : 2);
+  },
+);
+
+it("requires concrete evidence for a high-similarity single-outlet tema pick", async () => {
+  const prior = group("e", "a");
+  prior.members[0].entities.add("loc:rosario");
+  const article = {
+    ...note("x"),
+    ficha: {
+      ...ficha,
+      lugar: "Rosario",
+      protagonistas: ["Gobierno", "Presidente", "Milei"],
+    },
+  };
+  for (const support of [
+    { confirmado: false },
+    { confirmado: true, nexo: " " },
+  ]) {
+    const { ai } = client([{ tema: 1 }], 0.69, support);
+    const gs = await online(ai, [article], [prior]);
+    expect(gs.at(-1)?.med.assigned_by).toBe("seed");
+  }
+  const { ai } = client([{ tema: 1 }], 0.75, { confirmado: false });
+  expect((await online(ai, [article], [prior])).at(-1)?.med.assigned_by).toBe(
+    "tema",
+  );
+});
+
+it("blocks both T and L2 from restoring an uncorroborated topic", async () => {
+  const { ai, calls } = client([{ rel: "T" }, { mismo_tema: true }], 1, {
+    confirmado: false,
+  });
+  const single = group("s", "x", "single", [0.8, 0.6]);
+  single.members[0].h = single.members[0].d = new Float32Array([0, 1]);
+  single.tipo = "para_entender";
+  const r = await reconcile(ai, [group("main", "abc"), single]);
+  expect(calls.map((c) => c[0])).toEqual([SYS_RECON, SYS_TEMA]);
+  expect(r.mergedTemas.size).toBe(0);
+});
+
+it("reserves space for seminal events alongside the best covered headlines", async () => {
+  const events = [
+    "a",
+    "ab",
+    "abc",
+    "abcd",
+    "abcde",
+    "abcdef",
+    "abcdefg",
+    "abcdefgh",
+    "abcdefghi",
+  ].map((outlets, i) => {
+    const g = group(String(i), outlets);
+    for (const m of g.members) {
+      m.published_at = i + 1;
+      m.card.neutral_headline = "Headline " + i;
+      m.fetched_at = i * 80 * 3600000;
+    }
+    return g;
+  });
+  const { ai, titles } = client([]);
+  await reconcile(ai, events.reverse());
+  expect(JSON.parse(titles[0])).toEqual(
+    [1, 2, 8, 7, 6, 5].map((i) => "Headline " + i),
+  );
+  expect(SYS_TITLE).toContain("toda la historia");
 });

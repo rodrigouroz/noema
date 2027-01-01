@@ -19,6 +19,13 @@ Pairs(f,k) == {p \in (1..k) \X (1..k) : f[p[1]] = f[p[2]]}
 \* Abstract core by the seminal event. Compatibility is non-transitive:
 \* adjacent cores can overlap even though the endpoints cannot.
 Compatible(i,t) == i <= t + 4 /\ t <= i + 4
+\* Abstract entity or trigger evidence separately from compatibility.
+Evidence(i,t) == i <= t + 2 /\ t <= i + 2
+Covered(t) == Cardinality({Outlets[i] : i \in {j \in 1..n : topic[j] = t}}) > 1
+Supported(a,b) == Evidence(a,b) \/ (Covered(a) /\ Covered(b))
+\* The seminal event represents the online candidate.
+Anchored(i,t) == i = t \/ (Compatible(i,t) /\
+    (Cardinality(Sources(event[t])) > 1 \/ Evidence(i,t)))
 EventCount(e,f,k,t) == Cardinality({e[i] : i \in {j \in 1..k : f[j] = t}})
 Before(t) == EventCount(event,topic,n,t)
 After(t) == EventCount(event',topic',n',t)
@@ -50,8 +57,8 @@ Init ==
 \* Audit the actual new event parent and every displaced root against the
 \* previous core, independently of the candidate chosen by the classifier.
 CheckCores ==
-  /\ drift' = ((n' > n /\ event'[n'] = n' /\ ~Compatible(n',topic'[n']))
-                \/ (\E s \in Topics : ~Compatible(s,topic'[s])))
+  /\ drift' = ((n' > n /\ event'[n'] = n' /\ ~Anchored(n',topic'[n']))
+                \/ (\E s \in Topics : (~Compatible(s,topic'[s]) \/ ~Supported(s,topic'[s]))))
 
 Publish ==
   /\ shownE' = shownE \cup Pairs(event,n)
@@ -67,29 +74,36 @@ Arrive ==
   /\ \E e \in (IF n \in {1,2} THEN {1,n+1}
                ELSE IF n \in {4,5} THEN {4,n+1} ELSE {n+1}) :
       \E t \in (IF e <= n THEN {topic[e]} ELSE Topics \cup {n+1}) :
-        /\ (e <= n \/ Compatible(n+1,t))
+        /\ (e <= n \/ Anchored(n+1,t))
         /\ event' = [event EXCEPT ![n+1] = e]
         /\ topic' = [topic EXCEPT ![n+1] = t]
   /\ UNCHANGED forbidden
 
 \* Both strict and paraphrase confirmations use this same transition.
 \* Next permits it after L2, checking the new siblings and live sources.
+\* Abstract positive votes. Within a trio linkage is strict. Across
+\* trios an overlapping paraphrase also needs high similarity.
+Strict(a,b) == (a <= 3) = (b <= 3)
+High(a,b) == b <= a + 3
 F3b ==
   /\ n >= 6
   /\ \E a,b \in Events :
       /\ a < b /\ topic[a] = topic[b] /\ Fact(a) = Fact(b)
       /\ ~Veto(a,b)
+      /\ Strict(a,b) \/ (~(Big(a) /\ Big(b)) /\
+          (Sources(a) \cap Sources(b) = {} \/ High(a,b)))
       /\ event' = [i \in Notes |-> IF event[i] = b THEN a ELSE event[i]]
-      /\ forbidden' = (Cardinality(Sources(a)) >= 3 /\
+      /\ forbidden' = ((Cardinality(Sources(a)) >= 3 /\
                        Cardinality(Sources(b)) >= 3 /\
                        Cardinality(Sources(a) \cap Sources(b)) >= 2)
+                      \/ (~Strict(a,b) /\ Sources(a) \cap Sources(b) # {} /\ ~High(a,b)))
   /\ UNCHANGED <<n,topic>>
 
-\* An eligible lexical match with positive confirmation only moves topics.
+\* A T vote or lexical confirmation moves topics only with core support.
 L2 ==
   /\ \E a,b \in Topics :
       /\ a # b /\ Size(a) <= 3 /\ Size(b) >= 3
-      /\ Compatible(a,b)
+      /\ Compatible(a,b) /\ Supported(a,b)
       /\ topic' = [i \in Notes |-> IF topic[i] = a THEN b ELSE topic[i]]
   /\ UNCHANGED <<n,event,forbidden>>
 

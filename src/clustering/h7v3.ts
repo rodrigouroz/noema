@@ -9,7 +9,13 @@ import {
   type Client,
   type Note,
 } from "./features";
-import { SYS_ATTACH, SYS_RECON, SYS_TEMA, SYS_TITLE } from "./prompts";
+import {
+  SYS_SUPPORT,
+  SYS_ATTACH,
+  SYS_RECON,
+  SYS_TEMA,
+  SYS_TITLE,
+} from "./prompts";
 
 const hour = 3600000;
 export type Tipo = "hecho" | "para_entender";
@@ -78,7 +84,7 @@ function byTema(groups: Group[]) {
   }
   return map;
 }
-const asym = (a: Group, b: Group | Note) =>
+const asym = (a: Group | Note, b: Group | Note) =>
   Math.max(dot(a.d, b.d), dot(a.h, b.d), dot(a.d, b.h));
 const overlap = (a: Group, b: Group) =>
   shared(a.sources, b.sources).length /
@@ -99,6 +105,52 @@ function compatible(a: Group, b: Group) {
     (similarity >= 0.35 && trigger >= 0.55)
   );
 }
+function covered(ms: Member[]) {
+  return ms.some((m) => m.source_id !== ms[0].source_id);
+}
+
+// Ask for explicit evidence only when the embeddings and extracted
+// protagonists miss a potential common trigger (e.g. an acronym).
+async function corroborated(
+  ai: Client,
+  core: Group,
+  other: Note | Group,
+  match?: [Group, Group],
+) {
+  const reports = "members" in other ? other.members : [other];
+  if (
+    shared(other.entities, core.entities).some((x) => !x.startsWith("loc:")) ||
+    asym(core, other) >= 0.72 ||
+    core.members.some((m) => reports.some((n) => asym(m, n) >= 0.72))
+  )
+    return true;
+  const n = "med" in other ? other.med : other;
+  const evidence = (m: Note) => [
+    m.title,
+    m.ficha.hecho,
+    m.ficha.hecho_disparador,
+    ...m.card.facts.slice(0, 3),
+  ];
+  const pair =
+    match && "members" in other
+      ? [core, other].map((g, i) => ({
+          nucleo: evidence(g.med),
+          otrosTitulares: g.members
+            .filter((m) => m !== g.med)
+            .slice(0, 6)
+            .map((m) => m.title),
+          eventoRelacionado:
+            match[i] === g ? undefined : evidence(match[i].med),
+        }))
+      : [core.med, n].sort(byTime).map(evidence);
+  const answer = await ask(ai, SYS_SUPPORT, JSON.stringify(pair), 150);
+  return (
+    answer.confirmado === true &&
+    typeof answer.nexo === "string" &&
+    !!answer.nexo.trim()
+  );
+}
+
 function anchored(core: Group, n: Note) {
   const similarity = dot(core.center, n.v);
   if (similarity < 0.45) return false;
@@ -113,13 +165,17 @@ function anchored(core: Group, n: Note) {
   );
 }
 
-// Only relax complete linkage when the smaller cluster contributes
-// independent reporting. Keep parallel broad coverage on the strict path.
+// Overlapping outlets may publish updates. Require stronger agreement
+// between both centroids and medoids before seeking confirmation.
 function paraphrase(a: Group, b: Group) {
   const smaller = Math.min(a.sources.size, b.sources.size);
-  if (smaller >= 3 || overlap(a, b) > 0) return false;
-  const floor = smaller === 1 ? 0.72 : 0.66;
-  if (dot(a.center, b.center) < floor || dot(a.med.v, b.med.v) < floor)
+  if (smaller >= 3) return false;
+  const floor = overlap(a, b) > 0 ? 0.8 : smaller === 1 ? 0.72 : 0.66;
+  // A shared-outlet update can keep a representative medoid while an
+  // outlier pulls the centroid down. Judge that path on the medoids.
+  if (overlap(a, b) > 0) {
+    if (dot(a.med.v, b.med.v) < floor) return false;
+  } else if (dot(a.center, b.center) < floor || dot(a.med.v, b.med.v) < floor)
     return false;
   return asym(a, b) >= 0.78;
 }
@@ -256,7 +312,10 @@ export async function online(
           const core = groups
             .filter((x) => x.tema.id === g.tema.id)
             .sort(byCoverage)[0];
-          if (!anchored(core, n)) {
+          if (
+            !anchored(core, n) ||
+            (g.sources.size === 1 && !(await corroborated(ai, core, n)))
+          ) {
             tema = undefined;
             method = "seed";
             sim = null;
@@ -291,10 +350,14 @@ export async function online(
 function comparison(a: Group, b: Group, x = a.med, y = b.med) {
   return `EVENTO A (${a.members.length} notas):\n${brief(x)}\n\nEVENTO B (${b.members.length} notas):\n${brief(y)}`;
 }
-const alternate = (g: Group) =>
+const alternate = (g: Group, other?: Group) =>
   g.members
     .filter((m) => m.source_id !== g.med.source_id)
-    .sort((a, b) => b.density - a.density)[0];
+    .sort((a, b) =>
+      other
+        ? dot(b.v, other.med.v) - dot(a.v, other.med.v) || b.density - a.density
+        : b.density - a.density,
+    )[0];
 
 export async function reconcile(ai: Client, events: Evento[]) {
   const active = new Map(events.map((e) => [e.id, summarize(e)]));
@@ -318,10 +381,16 @@ export async function reconcile(ai: Client, events: Evento[]) {
     mergedTemas.set(from.id, to.id);
     for (const g of [...dest, ...src]) g.tema = tema;
   }
-  function core(tema: Tema) {
-    return [...active.values()]
-      .filter((g) => g.tema.id === tema.id)
-      .sort(byCoverage)[0];
+  async function supported(a: Group, b: Group) {
+    const live = byTema([...active.values()]);
+    const left = live.get(a.tema.id)!.sort(byCoverage);
+    const right = live.get(b.tema.id)!.sort(byCoverage);
+    if (!compatible(left[0], right[0])) return false;
+    const multi = (gs: Group[]) => covered(gs.flatMap((g) => g.members));
+    return (
+      (multi(left) && multi(right)) ||
+      corroborated(ai, left[0], right[0], [a, b])
+    );
   }
   function join(a: Group, b: Group) {
     joinTema(a.tema, b.tema);
@@ -340,8 +409,8 @@ export async function reconcile(ai: Client, events: Evento[]) {
     if (!judged.has(a)) judged.set(a, new Set());
     judged.get(a)!.add(b);
     if ((await vote(comparison(a, b))) !== "E") return false;
-    const alt = alternate(a),
-      other = alt ? undefined : alternate(b);
+    const alt = alternate(a, b),
+      other = alt ? undefined : alternate(b, a);
     return (
       !(alt || other) || (await vote(comparison(a, b, alt, other))) === "E"
     );
@@ -415,10 +484,7 @@ export async function reconcile(ai: Client, events: Evento[]) {
               : ""),
         );
         if (rel === "E" && want) join(a, b);
-        else if (
-          rel === "E" ||
-          (rel === "T" && compatible(core(a.tema), core(b.tema)))
-        )
+        else if (rel === "E" || (rel === "T" && (await supported(a, b))))
           joinTema(a.tema, b.tema);
       }
     }
@@ -454,7 +520,7 @@ async function shortTitle(ai: Client, headlines: string[]) {
   // cannot repeatedly block naming. Preserve the current title on failure.
   for (const instruction of [
     SYS_TITLE,
-    SYS_TITLE + " Resumí solo el hecho principal en TRES palabras.",
+    SYS_TITLE + " Nombrá el tema común en TRES palabras.",
   ]) {
     const answer = await ask(ai, instruction, JSON.stringify(headlines), 100);
     if (typeof answer.title !== "string") continue;
@@ -470,8 +536,11 @@ async function nameStories(ai: Client, groups: Group[], rename: Set<string>) {
     const previous = tema.title_source_events ?? 0;
     if (gs.length < 2 || (gs.length < 3 * previous && !rename.has(id)))
       continue;
-    const headlines = gs
-      .sort(byCoverage)
+    const early = gs
+      .filter((g) => g.sources.size >= 2 && g.tipo === "hecho")
+      .sort((a, b) => a.first - b.first || byCoverage(a, b))
+      .slice(0, 2);
+    const headlines = [...new Set([...early, ...gs.sort(byCoverage)])]
       .slice(0, 6)
       .map((g) => g.med.card.neutral_headline);
     const title = await shortTitle(ai, headlines);
@@ -558,6 +627,11 @@ async function lexical(
       ];
       const user = `NOTA:\n${brief(s.ms[0], true)}\n\nTEMA EXISTENTE (ejemplos):\n${examples.map((m) => brief(m, true)).join("\n\n")}`;
       if ((await ask(ai, SYS_TEMA, user, 120)).mismo_tema === true) {
+        if (
+          (!covered(s.ms) || !covered(t.ms)) &&
+          !(await corroborated(ai, t.core, s.core))
+        )
+          continue;
         join(t.tema, s.tema);
         t.absorbed = true;
         themes.delete(s.tema.id);
