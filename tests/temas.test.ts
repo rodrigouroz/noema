@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { beforeAll, afterAll, it, expect } from "vitest";
+import { beforeAll, afterAll, it, expect, vi } from "vitest";
 import { getPlatformProxy } from "wrangler";
 import { upgradeSchema } from "./migrations";
 import { storyCard, storyPage, eventPage } from "../src/cards/temas";
@@ -356,4 +356,149 @@ it("uses ART calendar days across New Year and falls back to three single-outlet
   expect(mixed).toContain("Nota 2");
   expect(mixed).not.toContain("Nota 0");
   expect(mixed).toContain("Último hecho: hoy 00:00");
+});
+
+it("renders sharing metadata in initial HTML, including preview images and canonical links", async () => {
+  const home = await (await get("/")).text();
+  expect(home).toContain('property="og:type" content="website"');
+  expect(home).toContain(
+    'property="og:image" content="https://preview.test/og/noema.png"',
+  );
+  expect(home).toContain(
+    'name="description" content="Las noticias de Argentina, contadas por historia. Leé los hechos y compará cómo los cuenta cada medio."',
+  );
+  expect(home).not.toContain('class="share-btn"');
+  for (const path of ["/historia/h7t_a", "/hecho/h7e_a"]) {
+    const res = await get(path + "/?utm_source=test");
+    const html = await res.text();
+    expect(html).toContain(`rel="canonical" href="https://noema.ar${path}"`);
+    expect(html).toContain(
+      `property="og:url" content="https://noema.ar${path}"`,
+    );
+    expect(html).toContain('name="twitter:card" content="summary_large_image"');
+    expect(html).toContain('class="share" hidden');
+    expect(html).toContain(
+      path.startsWith("/historia")
+        ? 'name="description" content="2 hechos · 3 medios. Último: Una crecida'
+        : 'name="description" content="Información confirmada por el medio',
+    );
+    const head = await worker.fetch(
+      new Request("https://preview.test" + path, { method: "HEAD" }),
+      { DB, ...stage },
+    );
+    expect(head.status).toBe(200);
+    expect([...head.headers]).toEqual([...res.headers]);
+    expect(head.body).toBeNull();
+  }
+});
+
+it("resolves merge chains in one hop for HTML, HEAD and images and rejects cycles", async () => {
+  for (const [table, type, id] of [
+    ["temas", "historia", "h7t_"],
+    ["eventos", "hecho", "h7e_"],
+  ]) {
+    const merge = async (from: string, to: string) =>
+      DB.prepare(
+        `UPDATE ${table} SET status='merged', merged_into=? WHERE id=?`,
+      )
+        .bind(id + to, id + from)
+        .run();
+    await merge("s0", "s1");
+    await merge("s1", "a");
+    const path = "/" + type + "/" + id;
+    for (const method of ["GET", "HEAD"]) {
+      const res = await worker.fetch(
+        new Request("https://preview.test" + path + "s0?utm=1", { method }),
+        { DB, ...stage },
+      );
+      expect(res.status).toBe(302);
+      expect(res.headers.get("location")).toBe(
+        "https://preview.test" + path + "a",
+      );
+      expect(res.body).toBeNull();
+    }
+    const image = await get("/og" + path + "s0.png?v=old");
+    expect(image.status).toBe(302);
+    expect(image.headers.get("location")).toContain("/og" + path + "a.png?v=");
+    await merge("s1", "s0");
+    expect((await get(path + "s0")).status).toBe(404);
+  }
+});
+
+it("serves versioned PNGs, changes the hash with the title and escapes attributes", async () => {
+  const assets = {
+    fetch: async (url: string) =>
+      new Response(readFileSync("public" + new URL(url).pathname)),
+  } as unknown as Fetcher;
+  const request = (url: string) =>
+    worker.fetch(new Request(url), {
+      DB,
+      ASSETS: assets,
+      H7_STAGE: "noema-db",
+    });
+  const imageUrl = (html: string) =>
+    html.match(/property="og:image" content="([^"]+)"/)![1];
+  const story = "https://noema.ar/historia/h7t_s2";
+  const html = await (await request(story)).text();
+  expect(html).toContain("1 hecho · 1 medio. Último hecho (1 medio): Suelto 2");
+  const url = imageUrl(html);
+  expect(url).toMatch(
+    /^https:\/\/noema\.ar\/og\/historia\/h7t_s2\.png\?v=[a-f0-9]{12}$/,
+  );
+  const cache = { match: vi.fn(), put: vi.fn(async () => {}) };
+  vi.stubGlobal("caches", { default: cache });
+  const waitUntil = vi.fn();
+  const image = await worker.fetch(
+    new Request(url + "&title=ignored"),
+    { DB, ASSETS: assets, H7_STAGE: "noema-db" },
+    { waitUntil } as unknown as ExecutionContext,
+  );
+  expect(cache.match).toHaveBeenCalledWith(url);
+  expect(cache.put).toHaveBeenCalledWith(url, expect.any(Response));
+  expect(waitUntil).toHaveBeenCalledOnce();
+  expect(image.status).toBe(200);
+  expect(image.headers.get("content-type")).toBe("image/png");
+  expect(image.headers.get("etag")).toBe('"' + url.slice(-12) + '"');
+  expect(image.headers.get("cache-control")).toBe(
+    "public, max-age=86400, s-maxage=31536000, immutable",
+  );
+  const png = Buffer.from(await image.arrayBuffer());
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  await DB.prepare("UPDATE temas SET title=? WHERE id='h7t_s2'")
+    .bind(`A <B> & "C" 'D'`)
+    .run();
+  const changed = await (await request(story)).text();
+  expect(changed).toContain(
+    'content="A &lt;B&gt; &amp; &quot;C&quot; &apos;D&apos; · Noema"',
+  );
+  expect(imageUrl(changed)).not.toBe(url);
+  for (const stale of [url, "https://noema.ar/og/hecho/h7e_a.png"]) {
+    const res = await request(stale);
+    expect(res.headers.get("cache-control")).toBe("public, max-age=300");
+    expect(res.headers.get("content-type")).toBe("image/png");
+  }
+  const missing = await get("/og/hecho/missing.png");
+  expect(missing.status).toBe(404);
+  expect(missing.headers.get("cache-control")).toContain("max-age=60");
+});
+
+it("dates the image by the latest real hecho while preferring broader coverage in the description", async () => {
+  const at = Date.parse("2027-01-01T02:59:00Z");
+  for (const [index, outlets] of [1, 2, 3, 3].entries()) {
+    await DB.prepare(
+      "UPDATE eventos SET tema_id='h7t_s3',first_published_at=?,outlet_count=? WHERE id=?",
+    )
+      .bind(index === 0 ? at : at - 86400000, outlets, "h7e_s" + (index + 3))
+      .run();
+  }
+  const story = async () => (await get("/historia/h7t_s3")).text();
+  const html = await story();
+  expect(html).toContain('content="4 hechos · 1 medio. Último: Suelto 5"');
+  expect(html).toContain("4 hechos · 1 medio · 31 dic 2026");
+  await DB.prepare(
+    "UPDATE eventos SET tipo='para_entender' WHERE tema_id='h7t_s3'",
+  ).run();
+  expect(await story()).toContain(
+    "0 hechos · 1 medio. Los hechos y los titulares de cada medio en Noema.",
+  );
 });

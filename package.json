@@ -15,6 +15,8 @@
     "seed:phase1": "npm run predev && wrangler d1 execute DB --local -c wrangler.phase1.toml --file scripts/phase1-demo.sql"
   },
   "dependencies": {
+    "@shuding/opentype.js": "^1.4.0-beta.0",
+    "cf-workers-og": "^3.0.1",
     "entities": "^7",
     "fast-xml-parser": "^5",
     "hono": "^4",
