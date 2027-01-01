@@ -1,7 +1,10 @@
-# H7 story navigation on preview
+# H7 story navigation on preview and production
 
-Only `wrangler.preview.toml` sets `H7_STAGE = "noema-preview-db"`.
-Migrations 0016 and 0017 are additive. Apply them to preview before enabling the new
+Production uses `H7_STAGE = "noema-db"` in `wrangler.production.toml`.
+Preview uses `H7_STAGE = "noema-preview-db"` in `wrangler.preview.toml`.
+Without the flag, H7 clustering and story navigation are disabled.
+
+Migrations 0016 and 0017 are additive. Apply them to the target database before enabling the new
 reader. An empty H7 feed falls back to the existing reader. The JSON cards
 contract stays unchanged. HTML fragments use the same ranking as the homepage.
 

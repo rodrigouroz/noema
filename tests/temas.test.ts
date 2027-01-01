@@ -11,6 +11,7 @@ import { SYS_ATTACH, SYSTEM, SYS_TITLE } from "../src/clustering/prompts";
 import { runH7 } from "../src/clustering/worker";
 
 let DB: D1Database, dispose: () => Promise<void>;
+let emptyH7Feed: string;
 const stage = { H7_STAGE: "noema-preview-db" };
 const get = (path: string) =>
   worker.fetch(new Request("https://preview.test" + path), { DB, ...stage });
@@ -111,6 +112,12 @@ beforeAll(async () => {
   );
   for (let i = 0; i < 9; i++)
     articles.push(await add("s" + i, "Suelto " + i, "c", now + 1000 + i));
+  emptyH7Feed = await (
+    await worker.fetch(new Request("https://noema.ar/"), {
+      DB,
+      H7_STAGE: "noema-db",
+    })
+  ).text();
   const result = await reconcile(ai, await online(ai, articles));
   const statements = [...writes(result, now)].map((w) =>
     DB.prepare(w.sql).bind(...w.values),
@@ -175,20 +182,52 @@ it("serves ranked stories, tie-breaks by outlets and links original headlines sa
   expect((await get("/hecho/missing")).status).toBe(404);
   expect(await (await get("/?q=rescatista")).text()).not.toContain("Suelto 0");
 });
-it("appends through the preview Worker with the lease and leaves old memberships intact", async () => {
-  await add("z", "Suelto Z", "a", now + 2);
-  await runH7({ DB, ...stage, AI: { run: ai } as unknown as Ai });
-  expect(
-    await DB.prepare(
-      "SELECT evento_id FROM evento_members WHERE article_id='z'",
-    ).first("evento_id"),
-  ).toBe("h7e_z");
-  expect(
-    await DB.prepare(
-      "SELECT count(*) AS n FROM evento_members WHERE evento_id='h7e_a'",
-    ).first("n"),
-  ).toBe(3);
+it("uses the existing production reader when H7 tables are empty", () => {
+  expect(emptyH7Feed).toContain("Una crecida");
+  expect(emptyH7Feed).not.toContain('href="/historia/');
 });
+
+it.each([
+  ["noema.ar", "noema-db", true],
+  ["noema.ar", undefined, false],
+  ["noema.ar", "noema-preview-db", false],
+  ["preview.test", "noema-preview-db", true],
+  ["preview.test", undefined, false],
+  ["preview.test", "noema-db", false],
+] as const)(
+  "gates story navigation on %s with stage %s",
+  async (host, H7_STAGE, enabled) => {
+    const request = (path: string) =>
+      worker.fetch(new Request(`https://${host}${path}`), { DB, H7_STAGE });
+    const feed = await (await request("/")).text();
+    expect(feed.includes("Temporal en Corrientes")).toBe(enabled);
+    for (const path of ["/historia/h7t_a", "/hecho/h7e_a"])
+      expect((await request(path)).status).toBe(enabled ? 200 : 404);
+  },
+);
+
+it.each(["noema-preview-db", "noema-db"])(
+  "appends with the lease on %s and leaves old memberships intact",
+  async (H7_STAGE) => {
+    await DB.prepare("DELETE FROM ai_rate_requests").run();
+    const id = H7_STAGE === "noema-db" ? "y" : "z";
+    await add(id, "Suelto " + id, "a", now + 2);
+    const AI = { run: ai } as unknown as Ai;
+    const membership = () =>
+      DB.prepare("SELECT evento_id FROM evento_members WHERE article_id=?")
+        .bind(id)
+        .first("evento_id");
+    await runH7({ DB, AI });
+    expect(await membership()).toBeNull();
+    await runH7({ DB, H7_STAGE, AI });
+    expect(await membership()).toBe("h7e_" + id);
+    expect(
+      await DB.prepare(
+        "SELECT count(*) AS n FROM evento_members WHERE evento_id='h7e_a'",
+      ).first("n"),
+    ).toBe(3);
+  },
+);
 
 // Run after npm run build with TEMAS_BROWSER=1 for the actual client bundle.
 if (process.env.TEMAS_BROWSER)

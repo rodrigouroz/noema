@@ -10,7 +10,11 @@ import type { Client } from "./features";
 class Deferred extends Error {}
 export async function runH7(env: Env) {
   const { DB: db, AI } = env;
-  if (env.H7_STAGE !== "noema-preview-db" || !AI) return;
+  if (
+    !AI ||
+    (env.H7_STAGE !== "noema-preview-db" && env.H7_STAGE !== "noema-db")
+  )
+    return;
   const lease = pipelineLease(db, crypto.randomUUID(), "h7");
   if (!(await lease.acquire())) return;
   const now = Date.now(),

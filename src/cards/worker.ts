@@ -117,7 +117,7 @@ async function feed(
   home: boolean,
   analytics?: HtmlAnalyticsConfig,
   canonicalUrl?: string,
-  preview = false,
+  h7Enabled = false,
 ) {
   const fragment = !home && request.headers.get("X-Noema-Fragment") === "1";
   const headers = new Headers();
@@ -172,7 +172,7 @@ async function feed(
     if (raw === position + scope) cursor = decoded;
   }
   const stories =
-    preview && (home || fragment)
+    h7Enabled && (home || fragment)
       ? await temaFeed(db, selected, periodo, terms, cursor?.id, limit)
       : undefined;
   const [page, categories, datos] = await Promise.all([
@@ -299,8 +299,9 @@ async function handle(request: Request, env: Env, production: boolean) {
     });
   }
   const match = /^\/(historia|hecho)\/([^/]+)$/.exec(pathname);
-  const preview = !production && env.H7_STAGE === "noema-preview-db";
-  if (preview && match && request.method === "GET") {
+  const h7Enabled =
+    env.H7_STAGE === (production ? "noema-db" : "noema-preview-db");
+  if (h7Enabled && match && request.method === "GET") {
     let id: string;
     try {
       id = decodeURIComponent(match[2]);
@@ -361,7 +362,7 @@ async function handle(request: Request, env: Env, production: boolean) {
       pathname === "/",
       analytics,
       production ? `https://${PRODUCTION_HOST}/` : undefined,
-      preview,
+      h7Enabled,
     );
     return request.method === "HEAD"
       ? new Response(null, {
