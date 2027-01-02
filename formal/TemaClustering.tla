@@ -115,7 +115,8 @@ L2(strongPair) ==
       /\ topic' = [i \in Notes |-> IF topic[i] = a THEN b ELSE topic[i]]
   /\ UNCHANGED <<n,event,forbidden>>
 
-\* Lexical confirmations use FALSE. A T vote may have either pair strength.
+\* T votes explore both pair strengths. Multi-outlet lexical matches use
+\* TRUE to require Evidence for weak cores. Other lexical matches use FALSE.
 Next == ( (((Arrive \/ F3b) /\ CheckCores(FALSE))
            \/ (\E strongPair \in BOOLEAN : L2(strongPair) /\ CheckCores(strongPair)))
           /\ Publish /\ Name)

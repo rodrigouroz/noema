@@ -55,6 +55,7 @@ function client(
 ) {
   const calls: string[][] = [];
   const titles: string[] = [];
+  const supportCalls: string[] = [];
   const ai: Client = async (_, input) => {
     if (input.text)
       return {
@@ -64,7 +65,10 @@ function client(
         ]),
       };
     const [system, user] = input.messages as { content: string }[];
-    if (system.content === SYS_SUPPORT) return { response: support };
+    if (system.content === SYS_SUPPORT) {
+      supportCalls.push(user.content);
+      return { response: support };
+    }
     if (system.content === SYS_TITLE) {
       titles.push(user.content);
       return { response: { title: "Temporal en el litoral" } };
@@ -72,7 +76,7 @@ function client(
     calls.push((input.messages as { content: string }[]).map((m) => m.content));
     return { response: votes.shift() };
   };
-  return { ai, calls, titles };
+  return { ai, calls, titles, supportCalls };
 }
 function group(id: string, outlets: string, tema = "t", v = [1, 0]): Evento {
   const vector = new Float32Array(v);
@@ -188,6 +192,31 @@ it("L2 uses rare lexical anchors, changes only tema and rejects common words", a
   ]);
   expect(calls).toHaveLength(1);
 });
+
+it.each([
+  { similarity: 0.49, entity: false, merged: false, judges: 0 },
+  { similarity: 0.49, entity: true, merged: true, judges: 0 },
+  { similarity: 0.5, entity: false, merged: true, judges: 1 },
+])(
+  "checks multi-outlet L2 cores at $similarity with shared entity $entity",
+  async ({ similarity, entity, merged, judges }) => {
+    const { ai, calls, supportCalls } = client([{ mismo_tema: true }]);
+    const target = group("main", "abc");
+    const seed = group("seed", "de", "small", [
+      similarity,
+      Math.sqrt(1 - similarity ** 2),
+    ]);
+    // Keep 0.5 exact across the Float32 normalization of combined embeddings.
+    for (const m of [...target.members, ...seed.members]) m.v = m.h;
+    if (entity)
+      for (const g of [target, seed]) g.members[0].entities.add("bcra");
+    const r = await reconcile(ai, [target, seed]);
+    expect(calls[0][0]).toBe(SYS_TEMA);
+    expect(r.mergedTemas.has("small")).toBe(merged);
+    expect(supportCalls).toHaveLength(judges);
+  },
+);
+
 it("halves rank every 24 hours", () => expect(rank(8, 0, 86400000)).toBe(4));
 
 it("rejects an online tema pick supported only by a peripheral event", async () => {
@@ -357,19 +386,18 @@ function cubaRisk(core: string, similarity: number) {
   bridge.members[0].title =
     "Advierten que el factor Cuba profundiza el riesgo financiero de Argentina";
   const risk = group("riesgo país", "efgh", "mercados", [1, 0, 0]);
-  for (const g of [cuba, risk])
-    for (const m of g.members) m.title = g.id;
+  for (const g of [cuba, risk]) for (const m of g.members) m.title = g.id;
   return [cuba, bridge, risk];
 }
 
 it("rechecks a cached T against the new Cuba core before absorbing risk coverage", async () => {
-  const { ai, calls } = client([{ rel: "T" }], 1, { confirmado: false });
+  const { ai, calls, supportCalls } = client([{ rel: "T" }], 1, {
+    confirmado: false,
+  });
   const cache = new Map<string, unknown>();
-  const support: string[] = [];
   let hits = 0;
   const judge: Client = async (model, input) => {
-    const [system, user] = input.messages as { content: string }[];
-    if (system.content === SYS_SUPPORT) support.push(user.content);
+    const [system] = input.messages as { content: string }[];
     if (system.content !== SYS_RECON) return ai(model, input);
     const key = model + JSON.stringify(input);
     if (cache.has(key)) {
@@ -383,26 +411,64 @@ it("rechecks a cached T against the new Cuba core before absorbing risk coverage
 
   const first = await reconcile(judge, cubaRisk("Papa", 0.25));
   expect(first.mergedTemas.size).toBe(0);
-  expect(support).toHaveLength(0);
+  expect(supportCalls).toHaveLength(0);
 
   const second = await reconcile(judge, cubaRisk("Milei en Florida", 0.405));
   expect(calls).toHaveLength(1);
   expect(hits).toBe(1);
   expect(second.mergedTemas.size).toBe(0);
-  expect(support).toHaveLength(1);
-  expect(support[0]).toContain("Milei en Florida");
-  expect(support[0]).toContain("riesgo país");
-  expect(support[0]).toContain("factor Cuba");
+  expect(supportCalls).toHaveLength(0);
 });
 
-it("accepts a bridge when the judge corroborates the link between cores", async () => {
-  const { ai } = client([{ rel: "T" }], 1, {
+it("keeps Cuba and risk separate even when the support judge would confirm the cores", async () => {
+  const { ai, supportCalls } = client([{ rel: "T" }], 1, {
     confirmado: true,
-    nexo: "Impacto del anuncio en los bonos argentinos",
+    nexo: "Milei respaldó el ataque de Trump a Cuba en el Escudo de las Américas",
   });
-  const r = await reconcile(ai, cubaRisk("Anuncio en Florida", 0.405));
-  expect(r.mergedTemas.get("mercados")).toBe("cuba");
+  const [cuba, bridge, risk] = cubaRisk("Milei en Florida", 0.405);
+  const report = bridge.members[0];
+  report.ficha = {
+    ...report.ficha,
+    hecho:
+      "El ataque de EE. UU. a Cuba golpeó a los mercados argentinos y el riesgo país cerró en 794 puntos",
+  };
+  const result = await reconcile(ai, [cuba, bridge, risk]);
+  expect(result.mergedTemas.size).toBe(0);
+  expect(supportCalls).toHaveLength(0);
 });
+
+it("keeps the related event for non-bridge votes needing support", async () => {
+  const { ai, supportCalls } = client([{ rel: "T" }]);
+  const [cuba, side, risk] = cubaRisk("Bonos argentinos", 0.55);
+  risk.members = risk.members.slice(0, 1);
+  const result = await reconcile(ai, [cuba, side, risk]);
+  expect(result.mergedTemas.get("mercados")).toBe("cuba");
+  expect(JSON.parse(supportCalls[0])[0].eventoRelacionado[0]).toBe(
+    side.members[0].title,
+  );
+});
+
+it.each(["location", "entity", "trigger", "member"])(
+  "decides a bridge from core evidence alone (%s)",
+  async (kind) => {
+    const { ai, supportCalls } = client([{ rel: "T" }]);
+    const [left, side, right] = cubaRisk("Anuncio en Florida", 0.405);
+    const entity = kind === "entity" ? "bcra" : "loc:argentina";
+    left.members[0].entities.add(entity);
+    right.members[0].entities.add(entity);
+    if (kind === "trigger") {
+      // Opposing components cancel. Only the blended trigger clears 0.72.
+      const z = Math.sqrt(1 - 0.54 ** 2);
+      left.members[0].d = new Float32Array([0.54, 0, z]);
+      left.members[1].d = new Float32Array([0.54, 0, -z]);
+      left.members[2].d = new Float32Array([0, 1, 0]);
+    }
+    if (kind === "member") left.members[0].d = right.members[0].d;
+    const r = await reconcile(ai, [left, side, right]);
+    expect(r.mergedTemas.size).toBe(kind === "location" ? 0 : 1);
+    expect(supportCalls).toHaveLength(0);
+  },
+);
 
 it("accepts multi-outlet coverage for a T with closely aligned cores", async () => {
   const { ai } = client([{ rel: "T" }], 1, { confirmado: false });
