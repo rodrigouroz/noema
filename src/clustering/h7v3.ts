@@ -391,8 +391,13 @@ export async function reconcile(ai: Client, events: Evento[]) {
     const right = live.get(b.tema.id)!.sort(byCoverage);
     if (!compatible(left[0], right[0])) return false;
     const multi = (gs: Group[]) => covered(gs.flatMap((g) => g.members));
+    // The matched events agree, but the cores of the two temas do not:
+    // the match is a bridge, so multi-outlet coverage is not enough.
+    const bridge =
+      dot(left[0].center, right[0].center) < 0.5 &&
+      dot(a.center, b.center) >= 0.72;
     return (
-      (multi(left) && multi(right)) ||
+      (!bridge && multi(left) && multi(right)) ||
       corroborated(ai, left[0], right[0], [a, b])
     );
   }

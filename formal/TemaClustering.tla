@@ -22,7 +22,11 @@ Compatible(i,t) == i <= t + 4 /\ t <= i + 4
 \* Abstract entity or trigger evidence separately from compatibility.
 Evidence(i,t) == i <= t + 2 /\ t <= i + 2
 Covered(t) == Cardinality({Outlets[i] : i \in {j \in 1..n : topic[j] = t}}) > 1
-Supported(a,b) == Evidence(a,b) \/ (Covered(a) /\ Covered(b))
+\* A strong triggering pair (>= 0.72) can span weak cores (< 0.5).
+\* Core distance abstracts similarity independently of the pair vote.
+Bridge(a,b,strongPair) == strongPair /\ (a > b + 1 \/ b > a + 1)
+Supported(a,b,strongPair) ==
+  Evidence(a,b) \/ (~Bridge(a,b,strongPair) /\ Covered(a) /\ Covered(b))
 \* The seminal event represents the online candidate.
 Anchored(i,t) == i = t \/ (Compatible(i,t) /\
     (Cardinality(Sources(event[t])) > 1 \/ Evidence(i,t)))
@@ -56,9 +60,13 @@ Init ==
 \* Any committed state may have been shown. Preserve all previously shown pairs.
 \* Audit the actual new event parent and every displaced root against the
 \* previous core, independently of the candidate chosen by the classifier.
-CheckCores ==
+CheckCores(strongPair) ==
   /\ drift' = ((n' > n /\ event'[n'] = n' /\ ~Anchored(n',topic'[n']))
-                \/ (\E s \in Topics : (~Compatible(s,topic'[s]) \/ ~Supported(s,topic'[s]))))
+                \/ (\E s \in Topics :
+                      LET t == topic'[s] IN
+                        \/ ~Compatible(s,t)
+                        \/ ~Supported(s,t,strongPair)
+                        \/ (Bridge(s,t,strongPair) /\ ~Evidence(s,t))))
 
 Publish ==
   /\ shownE' = shownE \cup Pairs(event,n)
@@ -100,14 +108,18 @@ F3b ==
   /\ UNCHANGED <<n,topic>>
 
 \* A T vote or lexical confirmation moves topics only with core support.
-L2 ==
+L2(strongPair) ==
   /\ \E a,b \in Topics :
       /\ a # b /\ Size(a) <= 3 /\ Size(b) >= 3
-      /\ Compatible(a,b) /\ Supported(a,b)
+      /\ Compatible(a,b) /\ Supported(a,b,strongPair)
       /\ topic' = [i \in Notes |-> IF topic[i] = a THEN b ELSE topic[i]]
   /\ UNCHANGED <<n,event,forbidden>>
 
-Next == ((Arrive \/ F3b \/ L2) /\ Publish /\ CheckCores /\ Name) \/ UNCHANGED vars
+\* Lexical confirmations use FALSE. A T vote may have either pair strength.
+Next == ( (((Arrive \/ F3b) /\ CheckCores(FALSE))
+           \/ (\E strongPair \in BOOLEAN : L2(strongPair) /\ CheckCores(strongPair)))
+          /\ Publish /\ Name)
+        \/ UNCHANGED vars
 Spec == Init /\ [][Next]_vars
 Membership == \A i \in 1..n :
   /\ event[i] \in 1..n /\ event[event[i]] = event[i]

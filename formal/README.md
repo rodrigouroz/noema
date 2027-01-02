@@ -344,11 +344,19 @@ Negative controls (run in scratch copies outside the repo):
 ### Tema clustering
 
 Run `npx everystate formal/TemaClustering.tla` from the repository root.
-Everystate 0.4.14 checked 547,668 states (98,475 distinct, depth 15), with
+Everystate 0.4.14 checked 373,331 states (55,052 distinct, depth 16), with
 an empty queue and zero violations. Seven arrivals model two three-outlet
 events with two common outlets and a profile. Reports may also form smaller
-events. Every commit is a potential reader snapshot. The five invariants
+events. Every commit is a potential reader snapshot. The seven invariants
 check membership, active parents, preservation of shown pairs at both levels,
-the dynamic F3b sibling veto and per-topic fact counts. The model abstracts
-similarity and positive model votes as choices, allows L2 at any step and
-checks F3b after the two trios arrive. It does not measure classifier quality.
+the dynamic F3b sibling veto, per-topic fact counts, core support and title
+stability. The model allows L2 at any step and checks F3b after the two
+trios arrive.
+
+For T votes, L2 explores both sides of the 0.72 pair threshold. A distance
+greater than one between seminal events represents core similarity below
+0.5. When both conditions form a bridge, CoreAnchored independently checks
+for evidence even if both topics have multiple outlets. Restoring the old
+coverage shortcut in Supported violates CoreAnchored after 237 generated
+states. The model abstracts similarity and votes and does not measure
+classifier quality.

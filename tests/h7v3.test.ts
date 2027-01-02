@@ -341,6 +341,75 @@ it("rejects T votes between peripheral matches with incompatible cores", async (
   expect(r.mergedTemas.size).toBe(0);
 });
 
+// Against the risk core (first axis), the bridge scores 0.749 regardless
+// of which event leads Cuba. The other axes keep it away from that core.
+function cubaRisk(core: string, similarity: number) {
+  const cuba = group(core, "abc", "cuba", [
+    similarity,
+    Math.sqrt(1 - similarity ** 2),
+    0,
+  ]);
+  const bridge = group("af31997b", "d", "cuba", [
+    0.749,
+    0,
+    Math.sqrt(1 - 0.749 ** 2),
+  ]);
+  bridge.members[0].title =
+    "Advierten que el factor Cuba profundiza el riesgo financiero de Argentina";
+  const risk = group("riesgo país", "efgh", "mercados", [1, 0, 0]);
+  for (const g of [cuba, risk])
+    for (const m of g.members) m.title = g.id;
+  return [cuba, bridge, risk];
+}
+
+it("rechecks a cached T against the new Cuba core before absorbing risk coverage", async () => {
+  const { ai, calls } = client([{ rel: "T" }], 1, { confirmado: false });
+  const cache = new Map<string, unknown>();
+  const support: string[] = [];
+  let hits = 0;
+  const judge: Client = async (model, input) => {
+    const [system, user] = input.messages as { content: string }[];
+    if (system.content === SYS_SUPPORT) support.push(user.content);
+    if (system.content !== SYS_RECON) return ai(model, input);
+    const key = model + JSON.stringify(input);
+    if (cache.has(key)) {
+      hits++;
+      return cache.get(key);
+    }
+    const result = await ai(model, input);
+    cache.set(key, result);
+    return result;
+  };
+
+  const first = await reconcile(judge, cubaRisk("Papa", 0.25));
+  expect(first.mergedTemas.size).toBe(0);
+  expect(support).toHaveLength(0);
+
+  const second = await reconcile(judge, cubaRisk("Milei en Florida", 0.405));
+  expect(calls).toHaveLength(1);
+  expect(hits).toBe(1);
+  expect(second.mergedTemas.size).toBe(0);
+  expect(support).toHaveLength(1);
+  expect(support[0]).toContain("Milei en Florida");
+  expect(support[0]).toContain("riesgo país");
+  expect(support[0]).toContain("factor Cuba");
+});
+
+it("accepts a bridge when the judge corroborates the link between cores", async () => {
+  const { ai } = client([{ rel: "T" }], 1, {
+    confirmado: true,
+    nexo: "Impacto del anuncio en los bonos argentinos",
+  });
+  const r = await reconcile(ai, cubaRisk("Anuncio en Florida", 0.405));
+  expect(r.mergedTemas.get("mercados")).toBe("cuba");
+});
+
+it("accepts multi-outlet coverage for a T with closely aligned cores", async () => {
+  const { ai } = client([{ rel: "T" }], 1, { confirmado: false });
+  const r = await reconcile(ai, cubaRisk("Bonos argentinos", 0.55));
+  expect(r.mergedTemas.get("mercados")).toBe("cuba");
+});
+
 it.each(["E", "T", "N"])(
   "checks paraphrases after L2 before naming, vote %s",
   async (rel) => {
