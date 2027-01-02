@@ -356,7 +356,11 @@ trios arrive.
 For T votes, L2 explores both sides of the 0.72 pair threshold. A distance
 greater than one between seminal events represents core similarity below
 0.5. When both conditions form a bridge, CoreAnchored independently checks
-for evidence even if both topics have multiple outlets. Restoring the old
+for shared entity or trigger evidence even if both topics have multiple
+outlets. Multi-outlet lexical matches use the strong-pair branch because
+weak cores require the same evidence without a support vote. For closer
+cores the model allows all positive corroboration outcomes. Cross-topic
+E votes are outside this model. Restoring the old
 coverage shortcut in Supported violates CoreAnchored after 237 generated
 states. The model abstracts similarity and votes and does not measure
 classifier quality.

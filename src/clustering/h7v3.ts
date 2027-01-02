@@ -109,21 +109,24 @@ function covered(ms: Member[]) {
   return ms.some((m) => m.source_id !== ms[0].source_id);
 }
 
+function hasEvidence(core: Group, other: Note | Group) {
+  const reports = "members" in other ? other.members : [other];
+  return (
+    shared(other.entities, core.entities).some((x) => !x.startsWith("loc:")) ||
+    asym(core, other) >= 0.72 ||
+    core.members.some((m) => reports.some((n) => asym(m, n) >= 0.72))
+  );
+}
+
 // Ask for explicit evidence only when the embeddings and extracted
 // protagonists miss a potential common trigger (e.g. an acronym).
 async function corroborated(
   ai: Client,
   core: Group,
   other: Note | Group,
-  match?: [Group, Group] | "cores",
+  match?: [Group, Group],
 ) {
-  const reports = "members" in other ? other.members : [other];
-  if (
-    shared(other.entities, core.entities).some((x) => !x.startsWith("loc:")) ||
-    asym(core, other) >= 0.72 ||
-    core.members.some((m) => reports.some((n) => asym(m, n) >= 0.72))
-  )
-    return true;
+  if (hasEvidence(core, other)) return true;
   const n = "med" in other ? other.med : other;
   const evidence = (m: Note) => [
     m.title,
@@ -139,10 +142,7 @@ async function corroborated(
             .filter((m) => m !== g.med)
             .slice(0, 6)
             .map((m) => m.title),
-          eventoRelacionado:
-            match === "cores" || match[i] === g
-              ? undefined
-              : evidence(match[i].med),
+          eventoRelacionado: match[i] === g ? undefined : evidence(match[i].med),
         }))
       : [core.med, n].sort(byTime).map(evidence);
   const answer = await ask(ai, SYS_SUPPORT, JSON.stringify(pair), 150);
@@ -398,9 +398,10 @@ export async function reconcile(ai: Client, events: Evento[]) {
     const bridge =
       dot(left[0].center, right[0].center) < 0.5 &&
       dot(a.center, b.center) >= 0.72;
+    if (bridge) return hasEvidence(left[0], right[0]);
     return (
-      (!bridge && multi(left) && multi(right)) ||
-      corroborated(ai, left[0], right[0], bridge ? "cores" : [a, b])
+      (multi(left) && multi(right)) ||
+      corroborated(ai, left[0], right[0], [a, b])
     );
   }
   function join(a: Group, b: Group) {
@@ -644,11 +645,15 @@ async function lexical(
       ];
       const user = `NOTA:\n${brief(s.ms[0], true)}\n\nTEMA EXISTENTE (ejemplos):\n${examples.map((m) => brief(m, true)).join("\n\n")}`;
       if ((await ask(ai, SYS_TEMA, user, 120)).mismo_tema === true) {
-        if (
-          (!covered(s.ms) || !covered(t.ms)) &&
-          !(await corroborated(ai, t.core, s.core))
-        )
-          continue;
+        // L2 has no triggering pair. Treat weak multi-outlet cores as a bridge.
+        const bridge =
+          covered(s.ms) &&
+          covered(t.ms) &&
+          dot(t.core.center, s.core.center) < 0.5;
+        const supported = bridge
+          ? hasEvidence(t.core, s.core)
+          : await corroborated(ai, t.core, s.core);
+        if (!supported) continue;
         join(t.tema, s.tema);
         t.absorbed = true;
         themes.delete(s.tema.id);
