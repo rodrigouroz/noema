@@ -115,7 +115,7 @@ async function corroborated(
   ai: Client,
   core: Group,
   other: Note | Group,
-  match?: [Group, Group],
+  match?: [Group, Group] | "cores",
 ) {
   const reports = "members" in other ? other.members : [other];
   if (
@@ -140,7 +140,9 @@ async function corroborated(
             .slice(0, 6)
             .map((m) => m.title),
           eventoRelacionado:
-            match[i] === g ? undefined : evidence(match[i].med),
+            match === "cores" || match[i] === g
+              ? undefined
+              : evidence(match[i].med),
         }))
       : [core.med, n].sort(byTime).map(evidence);
   const answer = await ask(ai, SYS_SUPPORT, JSON.stringify(pair), 150);
@@ -398,7 +400,7 @@ export async function reconcile(ai: Client, events: Evento[]) {
       dot(a.center, b.center) >= 0.72;
     return (
       (!bridge && multi(left) && multi(right)) ||
-      corroborated(ai, left[0], right[0], [a, b])
+      corroborated(ai, left[0], right[0], bridge ? "cores" : [a, b])
     );
   }
   function join(a: Group, b: Group) {

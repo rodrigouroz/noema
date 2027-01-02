@@ -392,7 +392,66 @@ it("rechecks a cached T against the new Cuba core before absorbing risk coverage
   expect(support).toHaveLength(1);
   expect(support[0]).toContain("Milei en Florida");
   expect(support[0]).toContain("riesgo país");
-  expect(support[0]).toContain("factor Cuba");
+  expect(support[0]).not.toContain("factor Cuba");
+});
+
+it("keeps Cuba and risk separate when only the bridge convinces the support judge", async () => {
+  const { ai } = client([{ rel: "T" }]);
+  const [cuba, bridge, risk] = cubaRisk("Milei en Florida", 0.405);
+  const report = bridge.members[0];
+  report.ficha = {
+    ...report.ficha,
+    hecho:
+      "El ataque de EE. UU. a Cuba golpeó a los mercados argentinos y el riesgo país cerró en 794 puntos",
+  };
+  const support: string[] = [];
+  const judge: Client = async (model, input) => {
+    const [system, user] = input.messages as { content: string }[];
+    if (system.content !== SYS_SUPPORT) return ai(model, input);
+    support.push(user.content);
+    const confirmado =
+      user.content.includes(report.title) ||
+      user.content.includes(report.ficha.hecho);
+    return {
+      response: {
+        confirmado,
+        nexo: confirmado
+          ? "Riesgo país argentino supera 800 puntos y BCRA sin comprar dólares"
+          : "",
+      },
+    };
+  };
+
+  const result = await reconcile(judge, [cuba, bridge, risk]);
+  expect(result.mergedTemas.size).toBe(0);
+  expect(support).toHaveLength(1);
+  expect(JSON.parse(support[0])).toEqual(
+    [cuba, risk].map((g) => ({
+      nucleo: [
+        g.id,
+        ficha.hecho,
+        ficha.hecho_disparador,
+        ...g.members[0].card.facts,
+      ],
+      otrosTitulares: g.members.slice(1).map((m) => m.title),
+    })),
+  );
+});
+
+it("keeps the related event for non-bridge votes needing support", async () => {
+  const { ai } = client([{ rel: "T" }]);
+  const [cuba, side, risk] = cubaRisk("Bonos argentinos", 0.55);
+  risk.members = risk.members.slice(0, 1);
+  const support: string[] = [];
+  const judge: Client = async (model, input) => {
+    const [system, user] = input.messages as { content: string }[];
+    if (system.content === SYS_SUPPORT) support.push(user.content);
+    return ai(model, input);
+  };
+  await reconcile(judge, [cuba, side, risk]);
+  expect(JSON.parse(support[0])[0].eventoRelacionado[0]).toBe(
+    side.members[0].title,
+  );
 });
 
 it("accepts a bridge when the judge corroborates the link between cores", async () => {
